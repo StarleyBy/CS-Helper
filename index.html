@@ -81,6 +81,78 @@
   </div>
 </div>
 
+<!-- ── BOTTOM DOCK NAVIGATION ────────────────────────── -->
+<nav class="bottom-dock" id="bottom-dock" aria-label="Main Navigation">
+  <button class="dock-item active" data-tab="quick" title="Fast Desk (1)">
+    <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+    </svg>
+    <span class="dock-label">Fast</span>
+  </button>
+  
+  <button class="dock-item" data-tab="calcs" title="Calculators & Scales (2)">
+    <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+      <line x1="8" y1="6" x2="16" y2="6"></line>
+
+      <line x1="16" y1="14" x2="16" y2="18"></line>
+      <line x1="8" y1="10" x2="8" y2="10.01"></line>
+      <line x1="12" y1="10" x2="12" y2="10.01"></line>
+      <line x1="16" y1="10" x2="16" y2="10.01"></line>
+      <line x1="8" y1="14" x2="8" y2="14.01"></line>
+      <line x1="12" y1="14" x2="12" y2="14.01"></line>
+      <line x1="8" y1="18" x2="8" y2="18.01"></line>
+      <line x1="12" y1="18" x2="12" y2="18.01"></line>
+    </svg>
+    <span class="dock-label">Calcs</span>
+  </button>
+  
+  <button class="dock-action-search" id="cmdSearchBtn" aria-label="Global Spotlight Search (Cmd+K)" title="Search (Cmd+K)">
+    <div class="search-pill-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </div>
+  </button>
+  
+  <button class="dock-item" data-tab="library" title="Library & Protocols (3)">
+    <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+    </svg>
+    <span class="dock-label">Library</span>
+  </button>
+  
+  <button class="dock-item" data-tab="icd" title="ICD-9 Register (4)">
+    <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+      <line x1="7" y1="7" x2="7.01" y2="7"></line>
+    </svg>
+    <span class="dock-label">ICD-9</span>
+  </button>
+</nav>
+
+<!-- ── COMMAND PALETTE / SPOTLIGHT OVERLAY ────────────── -->
+<div class="cmd-palette-overlay" id="cmdOverlay" aria-hidden="true">
+  <div class="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Global Search">
+    <div class="cmd-header">
+      <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="cmdInput" placeholder="Quick search calculators, protocols, scales, ICD-9..." autocomplete="off" spellcheck="false">
+      <kbd id="cmdEscBtn">ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+    <div class="cmd-footer">
+      <span class="cmd-hint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+      <span class="cmd-hint"><kbd>↵</kbd> Select</span>
+      <span class="cmd-hint"><kbd>ESC</kbd> Close</span>
+    </div>
+  </div>
+</div>
+
 <!-- ── LIBS (Local for offline PWA) ── -->
 <script src="./libs/js-yaml.min.js"></script>
 <script src="./libs/marked.min.js"></script>

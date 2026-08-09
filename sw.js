@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cs-helper-v14';
+const CACHE_NAME = 'cs-helper-v15';
 
 const STATIC_ASSETS = [
   './',
