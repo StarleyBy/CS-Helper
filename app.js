@@ -46,19 +46,69 @@ const State = {
 // ── DOM REFS ─────────────────────────────────────────────
 const $ = id => document.getElementById(id);
 
-// ── THEME ────────────────────────────────────────────────
+// ── THEME MANAGER ────────────────────────────────────────
+const THEMES = ['light', 'dark', 'oled', 'system'];
+const THEME_ICONS = { light: '☀️', dark: '🌙', oled: '🖤', system: '💻' };
+const THEME_LABELS = { light: 'Light', dark: 'Dark', oled: 'OLED Pitch Black', system: 'Auto (System)' };
+
 function initTheme() {
-  const saved = localStorage.getItem('pmr-theme') || 'dark';
+  const saved = localStorage.getItem('cs_theme') || localStorage.getItem('pmr-theme') || 'dark';
   setTheme(saved);
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (State.themeMode === 'system') {
+        applyResolvedTheme('system');
+      }
+    });
+  }
 }
+
 function setTheme(t) {
-  State.theme = t;
-  document.documentElement.setAttribute('data-theme', t);
-  $('theme-toggle').textContent = t === 'dark' ? '☀️' : '🌙';
+  if (!THEMES.includes(t)) t = 'dark';
+  State.themeMode = t;
+  localStorage.setItem('cs_theme', t);
   localStorage.setItem('pmr-theme', t);
+  applyResolvedTheme(t);
 }
+
+function resolveTheme(t) {
+  if (t === 'system') {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  return t;
+}
+
+function applyResolvedTheme(t) {
+  const activeTheme = resolveTheme(t);
+  State.theme = activeTheme;
+  document.documentElement.setAttribute('data-theme', activeTheme);
+  
+  const toggleBtn = $('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.textContent = THEME_ICONS[t] || '🌙';
+    toggleBtn.title = `Theme: ${THEME_LABELS[t] || t} (Click to cycle themes)`;
+  }
+
+  updateIframeTheme(activeTheme);
+}
+
 function toggleTheme() {
-  setTheme(State.theme === 'dark' ? 'light' : 'dark');
+  const currentIndex = THEMES.indexOf(State.themeMode || 'dark');
+  const nextTheme = THEMES[(currentIndex + 1) % THEMES.length];
+  setTheme(nextTheme);
+  triggerHaptic(10);
+}
+
+function updateIframeTheme(activeTheme) {
+  const frame = $('calc-frame');
+  if (!frame) return;
+  try {
+    const doc = frame.contentWindow ? frame.contentWindow.document : null;
+    if (doc && doc.documentElement) {
+      doc.documentElement.setAttribute('data-theme', activeTheme);
+    }
+  } catch(e) {}
 }
 
 // ── AUTH ─────────────────────────────────────────────────
@@ -966,31 +1016,111 @@ function renderHTML(item, area) {
   frame.onload = () => {
     try {
       const doc = frame.contentWindow.document;
-      const style = doc.createElement('style');
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      doc.documentElement.setAttribute('data-theme', activeTheme);
+
+      let style = doc.getElementById('cs-tokens-injected');
+      if (!style) {
+        style = doc.createElement('style');
+        style.id = 'cs-tokens-injected';
+        doc.head.appendChild(style);
+      }
+
       style.textContent = `
-        body { background: transparent !important; padding: 0 !important; margin: 0 !important; }
-        /* Auto-fit any container */
-        [class*="-container"] { max-width: none !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; width: 100% !important; }
-        .content { padding: 20px !important; }
-        
-        /* Universal Table Fix: make all tables scrollable by default */
-        table { 
-          display: block !important; 
-          width: 100% !important; 
-          overflow-x: auto !important; 
-          -webkit-overflow-scrolling: touch !important;
-          border-collapse: collapse !important;
+        :root, [data-theme="light"] {
+          --bg-primary: #f8fafc; --bg-surface: #ffffff; --bg-card: #f1f5f9; --bg-hover: #eef0f5;
+          --text-primary: #0f172a; --text-secondary: #475569; --text-muted: #6b7a99;
+          --accent-color: #2563eb; --accent-light: #e8effe; --accent-dim: #1d4ed8;
+          --border-color: #e2e8f0; --table-header-bg: #f8fafc; --table-stripe-bg: #f8fafc;
+          --bg: #f8fafc; --bg-panel: #ffffff; --text: #0f172a; --text-muted: #6b7a99; --accent: #2563eb; --border: #e2e8f0;
         }
-        
+        [data-theme="dark"] {
+          --bg-primary: #0f1117; --bg-surface: #181c27; --bg-card: #252b3d; --bg-hover: #1e2233;
+          --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #6b7a99;
+          --accent-color: #3b82f6; --accent-light: #1a2a4a; --accent-dim: #2563eb;
+          --border-color: #252b3d; --table-header-bg: #0f172a; --table-stripe-bg: #1e293b;
+          --bg: #0f1117; --bg-panel: #181c27; --text: #f8fafc; --text-muted: #6b7a99; --accent: #3b82f6; --border: #252b3d;
+        }
+        [data-theme="oled"] {
+          --bg-primary: #000000; --bg-surface: #0a0a0a; --bg-card: #121212; --bg-hover: #181818;
+          --text-primary: #ffffff; --text-secondary: #a1a1aa; --text-muted: #71717a;
+          --accent-color: #60a5fa; --accent-light: #0d1e3a; --accent-dim: #3b82f6;
+          --border-color: #27272a; --table-header-bg: #050505; --table-stripe-bg: #0d0d0d;
+          --bg: #000000; --bg-panel: #0a0a0a; --text: #ffffff; --text-muted: #71717a; --accent: #60a5fa; --border: #27272a;
+        }
+
+        body { 
+          background: var(--bg-primary) !important; 
+          color: var(--text-primary) !important; 
+          font-family: 'IBM Plex Sans', system-ui, sans-serif !important; 
+          line-height: 1.6 !important;
+          padding: 0 !important; 
+          margin: 0 !important; 
+        }
+
+        /* Auto-fit containers */
+        [class*="-container"], .acls-container, .container { 
+          max-width: 100% !important; 
+          margin: 0 auto !important; 
+          border-radius: 0 !important; 
+          box-shadow: none !important; 
+          width: 100% !important; 
+          background: transparent !important;
+        }
+        .content { padding: 20px !important; }
+
+        /* Universal Cards & Input styling */
+        .card, .panel, .box, [class*="card"] {
+          background: var(--bg-surface) !important;
+          border-color: var(--border-color) !important;
+          color: var(--text-primary) !important;
+          border-radius: 12px !important;
+        }
+        input, select, textarea {
+          background: var(--bg-surface) !important;
+          color: var(--text-primary) !important;
+          border-color: var(--border-color) !important;
+          border-radius: 8px !important;
+        }
+
+        /* Universal Table Standardization */
+        table { 
+          width: 100% !important; 
+          border-collapse: separate !important;
+          border-spacing: 0 !important;
+          background: var(--bg-surface) !important;
+          border: 1px solid var(--border-color) !important;
+          border-radius: 12px !important;
+          overflow: hidden !important;
+          margin-bottom: 1rem !important;
+          display: table !important;
+        }
+        th {
+          background: var(--table-header-bg) !important;
+          color: var(--text-primary) !important;
+          font-weight: 600 !important;
+          padding: 12px 16px !important;
+          border-bottom: 1px solid var(--border-color) !important;
+          text-align: left !important;
+        }
+        td {
+          color: var(--text-secondary) !important;
+          padding: 12px 16px !important;
+          border-bottom: 1px solid var(--border-color) !important;
+        }
+        tr:nth-child(even) { background: var(--table-stripe-bg) !important; }
+        tr:last-child td { border-bottom: none !important; }
+
+        /* Mobile Responsive Touch & Screen bounds */
         @media (max-width: 720px) {
           .content { padding: 12px !important; }
           .header { padding: 16px !important; }
           .header h1 { font-size: 20px !important; }
           .grid-main, .grid-2col, .card-grid { flex-direction: column !important; display: flex !important; }
           .input-panel, .result-panel { min-width: 0 !important; width: 100% !important; }
+          th, td { padding: 8px 10px !important; font-size: 13px !important; }
         }
       `;
-      doc.head.appendChild(style);
 
       // Auto-resize handler
       const updateHeight = () => {

@@ -1,76 +1,148 @@
 /* ============================================================
    CS HELPER — Main Stylesheet
-   Two themes: light (default) / dark
+   Centralized Design System on CSS Variables (Tokens System)
+   Themes: light / dark / oled
    Font: IBM Plex Sans + IBM Plex Mono
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-/* ── TOKENS ─────────────────────────────────────────────── */
-:root {
-  --bg:          #f5f6f8;
-  --bg-panel:    #ffffff;
-  --bg-sidebar:  #1a2035;
-  --bg-hover:    #eef0f5;
-  --bg-active:   #e3e8f5;
+/* ── DESIGN SYSTEM TOKENS ────────────────────────────────── */
+:root, [data-theme="light"] {
+  --bg-primary:         #f8fafc;
+  --bg-surface:         #ffffff;
+  --bg-card:            #f1f5f9;
+  --bg-hover:           #eef0f5;
+  --bg-active:          #e3e8f5;
 
-  --text:        #1c2333;
-  --text-muted:  #6b7a99;
-  --text-sidebar:#c8d0e7;
+  --text-primary:       #0f172a;
+  --text-secondary:     #475569;
+  --text-muted:         #6b7a99;
+
+  --accent-color:       #2563eb;
+  --accent-light:       #e8effe;
+  --accent-dim:         #1d4ed8;
+
+  --border-color:       #e2e8f0;
+  --border-dark:        #cbd5e1;
+
+  --table-header-bg:    #f8fafc;
+  --table-stripe-bg:    #f8fafc;
+
+  --shadow-sm:          0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:          0 4px 16px rgba(0,0,0,0.10);
+
+  --radius-sm:          6px;
+  --radius-md:          8px;
+  --radius-lg:          12px;
+
+  /* Legacy variable mappings for complete backwards compatibility */
+  --bg:                 var(--bg-primary);
+  --bg-panel:           var(--bg-surface);
+  --bg-sidebar:         #1a2035;
+  --text:               var(--text-primary);
+  --text-sidebar:       #c8d0e7;
   --text-sidebar-muted: #7a8aaa;
+  --accent:             var(--accent-color);
+  --border:             var(--border-color);
 
-  --accent:      #3b6ff5;
-  --accent-light:#e8effe;
-  --accent-dim:  #2a52c9;
+  --tag-calc:           #e8f4e8; --tag-calc-text:    #2d6a2d;
+  --tag-ref:            #e8f0ff; --tag-ref-text:     #2a4aaa;
+  --tag-scale:          #fff4e0; --tag-scale-text:   #8a5a00;
+  --tag-proto:          #f3e8ff; --tag-proto-text:   #6a2aaa;
+  --tag-cheat:          #ffe8e8; --tag-cheat-text:   #aa2a2a;
+  --tag-icd:            #e0f7f4; --tag-icd-text:     #00796b;
 
-  --border:      #dde1ec;
-  --border-dark: #c5cad8;
+  --radius:             8px;
+  --sidebar-w:          260px;
+  --header-h:           56px;
 
-  --tag-calc:    #e8f4e8; --tag-calc-text:    #2d6a2d;
-  --tag-ref:     #e8f0ff; --tag-ref-text:     #2a4aaa;
-  --tag-scale:   #fff4e0; --tag-scale-text:   #8a5a00;
-  --tag-proto:   #f3e8ff; --tag-proto-text:   #6a2aaa;
-  --tag-cheat:   #ffe8e8; --tag-cheat-text:   #aa2a2a;
-  --tag-icd:     #e0f7f4; --tag-icd-text:     #00796b;
-
-  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
-  --shadow-md:   0 4px 16px rgba(0,0,0,0.10);
-  --radius:      8px;
-  --sidebar-w:   260px;
-  --header-h:    56px;
-
-  --font-body:   'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono:   'IBM Plex Mono', monospace;
+  --font-body:          'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:          'IBM Plex Mono', monospace;
 }
 
 [data-theme="dark"] {
-  --bg:          #0f1117;
-  --bg-panel:    #181c27;
-  --bg-sidebar:  #0b0e17;
-  --bg-hover:    #1e2233;
-  --bg-active:   #1a2540;
+  --bg-primary:         #0f1117;
+  --bg-surface:         #181c27;
+  --bg-card:            #252b3d;
+  --bg-hover:           #1e2233;
+  --bg-active:          #1a2540;
 
-  --text:        #e0e4f0;
-  --text-muted:  #6b7a99;
-  --text-sidebar:#c8d0e7;
+  --text-primary:       #f8fafc;
+  --text-secondary:     #94a3b8;
+  --text-muted:         #6b7a99;
+
+  --accent-color:       #3b82f6;
+  --accent-light:       #1a2a4a;
+  --accent-dim:         #2563eb;
+
+  --border-color:       #252b3d;
+  --border-dark:        #2e3650;
+
+  --table-header-bg:    #0f172a;
+  --table-stripe-bg:    #1e293b;
+
+  --shadow-sm:          0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:          0 4px 16px rgba(0,0,0,0.4);
+
+  /* Legacy variable mappings */
+  --bg:                 var(--bg-primary);
+  --bg-panel:           var(--bg-surface);
+  --bg-sidebar:         #0b0e17;
+  --text:               var(--text-primary);
+  --text-sidebar:       #c8d0e7;
   --text-sidebar-muted: #5a6a8a;
+  --accent:             var(--accent-color);
+  --border:             var(--border-color);
 
-  --accent:      #4d7fff;
-  --accent-light:#1a2a4a;
-  --accent-dim:  #3b6ff5;
+  --tag-calc:           #1a2e1a; --tag-calc-text:    #5aaa5a;
+  --tag-ref:            #1a2040; --tag-ref-text:     #6a8aee;
+  --tag-scale:          #2a2000; --tag-scale-text:   #ddaa33;
+  --tag-proto:          #200a30; --tag-proto-text:   #cc88ff;
+  --tag-cheat:          #2a0a0a; --tag-cheat-text:   #ee6666;
+  --tag-icd:            #002825; --tag-icd-text:     #26c6b3;
+}
 
-  --border:      #252b3d;
-  --border-dark: #2e3650;
+[data-theme="oled"] {
+  --bg-primary:         #000000;
+  --bg-surface:         #0a0a0a;
+  --bg-card:            #121212;
+  --bg-hover:           #181818;
+  --bg-active:          #222222;
 
-  --tag-calc:    #1a2e1a; --tag-calc-text:    #5aaa5a;
-  --tag-ref:     #1a2040; --tag-ref-text:     #6a8aee;
-  --tag-scale:   #2a2000; --tag-scale-text:   #ddaa33;
-  --tag-proto:   #200a30; --tag-proto-text:   #cc88ff;
-  --tag-cheat:   #2a0a0a; --tag-cheat-text:   #ee6666;
-  --tag-icd:     #002825; --tag-icd-text:     #26c6b3;
+  --text-primary:       #ffffff;
+  --text-secondary:     #a1a1aa;
+  --text-muted:         #71717a;
 
-  --shadow-sm:   0 1px 3px rgba(0,0,0,0.3);
-  --shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+  --accent-color:       #60a5fa;
+  --accent-light:       #0d1e3a;
+  --accent-dim:         #3b82f6;
+
+  --border-color:       #27272a;
+  --border-dark:        #3f3f46;
+
+  --table-header-bg:    #050505;
+  --table-stripe-bg:    #0d0d0d;
+
+  --shadow-sm:          0 1px 3px rgba(0,0,0,0.6);
+  --shadow-md:          0 4px 16px rgba(0,0,0,0.7);
+
+  /* Legacy variable mappings */
+  --bg:                 var(--bg-primary);
+  --bg-panel:           var(--bg-surface);
+  --bg-sidebar:         #000000;
+  --text:               var(--text-primary);
+  --text-sidebar:       #e4e4e7;
+  --text-sidebar-muted: #71717a;
+  --accent:             var(--accent-color);
+  --border:             var(--border-color);
+
+  --tag-calc:           #0a200a; --tag-calc-text:    #4ade80;
+  --tag-ref:            #0a1428; --tag-ref-text:     #60a5fa;
+  --tag-scale:          #201500; --tag-scale-text:   #fbbf24;
+  --tag-proto:          #1a0525; --tag-proto-text:   #c084fc;
+  --tag-cheat:          #250505; --tag-cheat-text:   #f87171;
+  --tag-icd:            #001a18; --tag-icd-text:     #2dd4bf;
 }
 
 /* ── RESET ──────────────────────────────────────────────── */
@@ -531,8 +603,18 @@ body {
   margin: 0 0 14px;
 }
 .md-body pre code { background: none; border: none; padding: 0; }
-.md-body table {
-  width: 100%; border-collapse: collapse; margin: 0 0 16px;
+.md-body { max-width: 75ch; }
+
+/* ── UI KIT: TABLES & CONTAINERS ───────────────────────── */
+table, .md-body table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
   font-size: 13.5px;
 }
 .table-wrapper {
@@ -540,17 +622,25 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin-bottom: 16px;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 .table-wrapper table { margin-bottom: 0; }
-.md-body th {
-  background: var(--bg-active);
-  font-weight: 600; text-align: left;
-  padding: 8px 12px; border: 1px solid var(--border);
-  font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+th, .md-body th {
+  background: var(--table-header-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
 }
-.md-body td { padding: 8px 12px; border: 1px solid var(--border); }
-.md-body tr:nth-child(even) td { background: var(--bg-hover); }
+td, .md-body td {
+  color: var(--text-secondary);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+tr:nth-child(even), .md-body tr:nth-child(even) td { background: var(--table-stripe-bg); }
+tr:last-child td, .md-body tr:last-child td { border-bottom: none; }
+
 .md-body blockquote {
   border-left: 3px solid var(--accent);
   padding: 8px 14px;
