@@ -1,7 +1,7 @@
 meta:
   app: CS Helper
   version: 1.0.0
-  updated: 2026-08-16 07:57
+  updated: 2026-09-24 07:59
 
 sections:
   - id: calculators
@@ -235,6 +235,12 @@ sections:
       - id: inotrops
         title: "Inotropes &amp; Vasoactive Drugs | Cardiac Surgery ICU"
         file: books/cheatsheets/inotrops.html
+        type: cheatsheet
+        visible: true
+        tags: []
+      - id: lungcancer
+        title: "Lung Cancer TNM Staging — 9th Edition (IASLC) Clinical Reference"
+        file: books/cheatsheets/lungcancer.html
         type: cheatsheet
         visible: true
         tags: []
