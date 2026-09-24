@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lung Cancer TNM Staging — 9th Edition (IASLC) Clinical Reference</title>
+<style>
+/* ─── TOKENS ───────────────────────────────────────────────────── */
+:root {
+  --bg:#070d1a;--bg2:#0d1627;--bg3:#111e35;--bg4:#162440;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.025);
+  --text:#e2eaf8;--muted:#7b90b8;--dim:#4a5a78;
+
+  --gold:#f0c040;--gold2:#c99a20;
+  --red:#e85555;--red-dim:rgba(232,85,85,0.15);
+  --green:#42c47a;--green-dim:rgba(66,196,122,0.12);
+  --blue:#4c9fff;--blue-dim:rgba(76,159,255,0.12);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);
+  --teal:#2dd4bf;--teal-dim:rgba(45,212,191,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+
+  --r:14px;--r2:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(240,192,64,.3);color:#fff}
+
+/* ─── HEADER ───────────────────────────────────────────────────── */
+.header{position:sticky;top:0;z-index:300;background:rgba(7,13,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rim)}
+.header-inner{display:flex;align-items:center;padding:12px 24px;gap:12px}
+.logo{font-size:17px;font-weight:800;color:var(--gold);line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+
+/* TAB GRID */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:2px solid var(--rim);
+  padding:14px 20px;
+  position:sticky;top:53px;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.tg-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  background:var(--bg3);
+  border:1px solid var(--rim);
+  border-radius:12px;
+  padding:10px 6px 8px;
+  cursor:pointer;
+  transition:all .18s;
+  min-height:64px;
+}
+.tg-btn:hover{border-color:rgba(240,192,64,.4);background:rgba(240,192,64,.06)}
+.tg-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tg-icon{font-size:18px;line-height:1}
+.tg-label{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;letter-spacing:.01em}
+.tg-btn.active .tg-label{color:var(--gold)}
+.tg-btn:hover .tg-label{color:var(--text)}
+
+@media(max-width:860px){
+  .tab-grid-wrap{padding:10px 12px;top:49px}
+  .tab-grid{grid-template-columns:repeat(5,1fr)}
+  .tg-btn{padding:8px 4px 6px;min-height:56px;border-radius:10px}
+  .tg-icon{font-size:16px}
+  .tg-label{font-size:9px}
+}
+@media(max-width:400px){
+  .tab-grid{gap:4px}
+  .tg-btn{min-height:52px;padding:6px 3px}
+  .tg-icon{font-size:15px}
+  .tg-label{font-size:8.5px}
+}
+
+.page{max-width:1440px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:28px}
+.sh h2{font-size:28px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:800px}
+
+/* ─── GRID HELPERS ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+
+/* ─── CARD ──────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:var(--glass);pointer-events:none}
+.card-title{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-accent-red .card-title{color:var(--red)}
+.card-accent-green .card-title{color:var(--green)}
+.card-accent-blue .card-title{color:var(--blue)}
+.card-accent-amber .card-title{color:var(--amber)}
+.card-accent-teal .card-title{color:var(--teal)}
+.card-accent-purple .card-title{color:var(--purple)}
+.card-accent-gold .card-title{color:var(--gold)}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.7}
+.card ul,.card ol{padding-left:18px}
+.card li{margin-bottom:5px}
+.card-accent-red{border-top:3px solid var(--red)}
+.card-accent-green{border-top:3px solid var(--green)}
+.card-accent-blue{border-top:3px solid var(--blue)}
+.card-accent-amber{border-top:3px solid var(--amber)}
+.card-accent-teal{border-top:3px solid var(--teal)}
+.card-accent-purple{border-top:3px solid var(--purple)}
+.card-accent-gold{border-top:3px solid var(--gold)}
+
+/* ─── PEARL / ALERT ─────────────────────────────────────────────── */
+.pearl{background:rgba(240,192,64,0.07);border:1px solid rgba(240,192,64,0.25);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.pearl strong{color:var(--gold)}
+.alert-red{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-red strong{color:var(--red)}
+.alert-blue{background:var(--blue-dim);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-blue strong{color:var(--blue)}
+.alert-green{background:var(--green-dim);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-green strong{color:var(--green)}
+
+/* ─── TABLE ──────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);color:var(--gold);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em}
+td{padding:9px 14px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.up{color:var(--red)}.dn{color:var(--green)}.nc{color:var(--muted)}
+td strong{color:var(--text)}
+
+/* ─── BADGE ──────────────────────────────────────────────────────── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:40px;letter-spacing:.06em;margin-right:4px;margin-bottom:4px}
+.badge-red{background:var(--red-dim);color:var(--red)}
+.badge-green{background:var(--green-dim);color:var(--green)}
+.badge-blue{background:var(--blue-dim);color:var(--blue)}
+.badge-amber{background:var(--amber-dim);color:var(--amber)}
+.badge-teal{background:var(--teal-dim);color:var(--teal)}
+.badge-gold{background:rgba(240,192,64,0.12);color:var(--gold)}
+.badge-purple{background:var(--purple-dim);color:var(--purple)}
+
+.divider{height:1px;background:var(--rim);margin:32px 0}
+
+/* ─── PARAMETER STRIP (glance card) ─────────────────────────────── */
+.glance-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.glance-pill{background:var(--bg3);border:1px solid var(--rim);border-radius:40px;padding:8px 16px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.glance-pill b{color:var(--text)}
+.glance-pill .arrow-up{color:var(--red)}
+.glance-pill .arrow-dn{color:var(--green)}
+
+/* ─── EFFECT TREE ────────────────────────────────────────────────── */
+.tree{font-family:'Courier New', Courier, monospace;font-size:13px;line-height:1.9;background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);padding:18px 22px;color:var(--muted);overflow-x:auto;white-space:pre}
+.tree .node{color:var(--text)}
+.tree .up{color:var(--red)}.tree .dn{color:var(--green)}
+
+/* ─── INTERACTIVE SIM ────────────────────────────────────────────── */
+.sim-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;margin-bottom:24px}
+.sim-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.canvas-wrap{background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+canvas{display:block;max-width:100%;height:auto}
+.sliders{display:flex;flex-direction:column;gap:16px;min-width:230px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mode-btn{background:var(--bg3);border:1px solid var(--rim);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s}
+.mode-btn:hover{border-color:var(--gold);color:var(--text)}
+.mode-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);color:var(--gold)}
+.sl-row{display:flex;flex-direction:column;gap:6px}
+.sl-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text)}
+.sl-label span:last-child{font-family:'Courier New', Courier, monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:4px;cursor:pointer}
+.diag-box{margin-top:16px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px 18px}
+.diag-box .dline{font-size:12.5px;margin-bottom:6px;color:var(--muted)}
+.diag-box .dline b{color:var(--gold)}
+.diag-box .dline:last-child{margin-bottom:0}
+
+/* ─── DECISION TREE TOOL ─────────────────────────────────────────── */
+.dt-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px}
+.dt-q{font-size:16px;color:var(--text);margin-bottom:16px;font-weight:600}
+.dt-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.dt-opt{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 16px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;text-align:left;width:100%}
+.dt-opt:hover{border-color:var(--gold);color:var(--text)}
+.dt-result{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:16px 20px;margin-top:8px}
+.dt-result.res-ok{border-color:var(--green);background:var(--green-dim)}
+.dt-result.res-caution{border-color:var(--amber);background:var(--amber-dim)}
+.dt-result.res-no{border-color:var(--red);background:var(--red-dim)}
+.dt-trail{font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+.dt-restart{margin-top:14px;background:var(--bg4);border:1px solid var(--rim);border-radius:var(--r);padding:8px 16px;cursor:pointer;color:var(--muted);font-size:12.5px}
+.dt-restart:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ─── CALCULATORS ────────────────────────────────────────────────── */
+.calc-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:18px 20px}
+.calc-card h4{font-size:13.5px;color:var(--gold);margin-bottom:12px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}
+.calc-row label{flex:1;color:var(--muted)}
+.calc-row input{width:90px;background:var(--bg);border:1px solid var(--rim);border-radius:6px;padding:5px 8px;color:var(--text);font-family:'Courier New', Courier, monospace;font-size:12.5px}
+.calc-out{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px;font-family:'Courier New', Courier, monospace;font-size:14px;color:var(--gold);text-align:center}
+.calc-out .unit{font-size:10px;color:var(--dim);display:block;margin-top:2px}
+
+.formula{font-family:'Courier New', Courier, monospace;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:12px 18px;margin:12px 0;font-size:13px;color:var(--teal);display:block}
+
+/* ─── KEY POINTS LIST ────────────────────────────────────────────── */
+.kp-list{list-style:none;padding:0;margin:0}
+.kp-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rim);font-size:14px;color:var(--muted)}
+.kp-list li:last-child{border-bottom:none}
+.kp-list .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px}
+
+/* ─── FLOW / ALGORITHM DIAGRAM ───────────────────────────────────── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0}
+.flow-step{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 18px;font-size:13px;color:var(--text);text-align:center;min-width:220px}
+.flow-step.warn{border-color:var(--red);background:var(--red-dim);color:var(--red)}
+.flow-arrow{color:var(--dim);font-size:16px;line-height:1}
+
+.footnote{text-align:center;font-size:12px;color:var(--dim);padding:40px 20px 0;border-top:1px solid var(--rim);margin-top:60px}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .g12,.g21{grid-template-columns:1fr}
+  .sim-top{grid-template-columns:1fr}
+  .sliders{flex-direction:column}
+  .header-inner{padding:10px 16px}
+  .page{padding:20px 16px 60px}
+  .sh h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      🫁 Lung Cancer TNM
+      <small>9th Edition (IASLC, effective Jan 2025) — Staging &amp; Treatment Reference</small>
+    </div>
+  </div>
+</header>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid" id="tabGrid">
+    <button class="tg-btn active" onclick="gt(0,this)"><span class="tg-icon">⚡</span><span class="tg-label">At a Glance</span></button>
+    <button class="tg-btn" onclick="gt(1,this)"><span class="tg-icon">🔴</span><span class="tg-label">T — Tumor</span></button>
+    <button class="tg-btn" onclick="gt(2,this)"><span class="tg-icon">🟡</span><span class="tg-label">N — Nodes</span></button>
+    <button class="tg-btn" onclick="gt(3,this)"><span class="tg-icon">🔵</span><span class="tg-label">M — Metastasis</span></button>
+    <button class="tg-btn" onclick="gt(4,this)"><span class="tg-icon">📊</span><span class="tg-label">Stage Grouping</span></button>
+    <button class="tg-btn" onclick="gt(5,this)"><span class="tg-icon">🩺</span><span class="tg-label">Treatment by Stage</span></button>
+    <button class="tg-btn" onclick="gt(6,this)"><span class="tg-icon">🧩</span><span class="tg-label">Special Situations</span></button>
+    <button class="tg-btn" onclick="gt(7,this)"><span class="tg-icon">🔬</span><span class="tg-label">Workup &amp; Reporting</span></button>
+    <button class="tg-btn" onclick="gt(8,this)"><span class="tg-icon">📈</span><span class="tg-label">Prognosis</span></button>
+    <button class="tg-btn" onclick="gt(9,this)"><span class="tg-icon">🧮</span><span class="tg-label">Tools &amp; Calculator</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>⚡ Lung Cancer TNM — At a Glance</h2>
+    <p>The 9th Edition (IASLC) became the staging standard on <strong style="color:var(--text)">January 1, 2025</strong>, superseding the 8th Edition. TNM 9 provides a shared anatomic staging framework that can also be applied to SCLC and pulmonary neuroendocrine tumors (including typical carcinoids) — but these entities have their own <strong style="color:var(--text)">histology-specific management frameworks</strong> that differ substantially from NSCLC (see <em>Treatment by Stage</em>). This system does <strong style="color:var(--text)">not</strong> apply to pulmonary sarcomas or lymphomas.</p>
+  </div>
+
+  <div class="g21">
+    <div class="card card-accent-gold">
+      <div class="card-title">🆕 What actually changed from the 8th Edition</div>
+      <div class="tbl-wrap" style="margin:0 0 14px">
+        <table>
+          <tr><th>Component</th><th>Change</th></tr>
+          <tr><td><strong>T</strong></td><td>No changes</td></tr>
+          <tr><td><strong>N</strong></td><td><strong style="color:var(--gold)">N2 split</strong> into N2a (single ipsilateral mediastinal/subcarinal station) and N2b (multiple stations)</td></tr>
+          <tr><td><strong>M</strong></td><td><strong style="color:var(--gold)">M1c split</strong> into M1c1 (multiple mets, one organ system) and M1c2 (multiple mets, multiple organ systems)</td></tr>
+        </table>
+      </div>
+      <div class="pearl"><strong>Downstream effect:</strong> these two splits rearrange which T/N combinations fall into stage groups IIA, IIB, IIIA, and IIIB. Stage 0, IA1–IB, IIIC, and IV boundaries are otherwise unchanged. Net effect in validation cohorts: roughly a quarter of old-IIB patients move to IIA, and old-IIIA/IIIB split more evenly by single- vs. multi-station N2.</div>
+    </div>
+
+    <div class="card card-accent-blue">
+      <div class="card-title">📋 Staging prefixes — always specify which one</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><td><strong>c</strong> — clinical</td><td>All pretreatment information (exam, imaging, biopsy)</td></tr>
+          <tr><td><strong>p</strong> — pathologic</td><td>Post-resection findings only; never used outside this context</td></tr>
+          <tr><td><strong>y</strong> — restaging</td><td>After treatment — ycTNM (no resection) or ypTNM (post-resection)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Example: <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--teal)">pT1cN0M0</code> — pathologic stage after resection, tumor 2–3 cm, no nodes, no metastases → Stage IA3.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-title">T — Tumor</div>
+      <p>Size of the invasive component (≤1, 1–2, 2–3, 3–4, 4–5, 5–7, &gt;7 cm) <strong style="color:var(--text)">or</strong> specific invasion of adjacent structures, whichever gives the higher category.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">N — Nodes</div>
+      <p>Anatomic compartment (ipsilateral hilar → ipsilateral mediastinal → contralateral/supraclavicular) <strong style="color:var(--text)">plus</strong>, since the 9th edition, the number of mediastinal stations involved (single vs. multiple).</p>
+    </div>
+    <div class="card">
+      <div class="card-title">M — Metastasis</div>
+      <p>Intrathoracic spread (M1a) vs. extrathoracic (M1b/c) — and among extrathoracic disease, a single metastasis (M1b) vs. multiple metastases in one organ system (M1c1) vs. multiple organ systems (M1c2), which is increasingly relevant to local consolidative therapy discussions.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Why this matters at the bedside:</strong> TNM stage is the single strongest driver of treatment strategy in lung cancer — it determines whether a patient's default pathway is surgery, multimodality (surgery + systemic therapy), definitive chemoradiation, or systemic therapy alone. The <em>Treatment by Stage</em> tab on this page maps each stage group to its current standard-of-care pathway.</div>
+</section>
+
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🔴 T — Primary Tumor</h2>
+    <p>The T category is assigned according to the <strong style="color:var(--text)">applicable highest T descriptor</strong> — size and invasion criteria are evaluated together, and a small tumor meeting a specific invasion criterion is staged by that criterion regardless of size (e.g. a small tumor invading the mediastinum is still T4).</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Size-based T categories</div>
+    <svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<defs><style>.tlab{font-family:Segoe UI, sans-serif;}</style></defs>
+<rect x="20.0" y="40" width="128.3" height="60" rx="8" fill="#22c55e" opacity="0.85"/>
+<text class="tlab" x="84.1" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T1a</text>
+<text class="tlab" x="84.1" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">≤1 cm</text>
+<line x1="151.3" y1="30" x2="151.3" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="154.3" y="40" width="128.3" height="60" rx="8" fill="#4ade80" opacity="0.85"/>
+<text class="tlab" x="218.4" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T1b</text>
+<text class="tlab" x="218.4" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">>1–2 cm</text>
+<line x1="285.6" y1="30" x2="285.6" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="288.6" y="40" width="128.3" height="60" rx="8" fill="#a3e635" opacity="0.85"/>
+<text class="tlab" x="352.7" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T1c</text>
+<text class="tlab" x="352.7" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">>2–3 cm</text>
+<line x1="419.9" y1="30" x2="419.9" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="422.9" y="40" width="128.3" height="60" rx="8" fill="#facc15" opacity="0.85"/>
+<text class="tlab" x="487.0" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T2a</text>
+<text class="tlab" x="487.0" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">>3–4 cm</text>
+<line x1="554.1" y1="30" x2="554.1" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="557.1" y="40" width="128.3" height="60" rx="8" fill="#fb923c" opacity="0.85"/>
+<text class="tlab" x="621.3" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T2b</text>
+<text class="tlab" x="621.3" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">>4–5 cm</text>
+<line x1="688.4" y1="30" x2="688.4" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="691.4" y="40" width="128.3" height="60" rx="8" fill="#f87171" opacity="0.85"/>
+<text class="tlab" x="755.6" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T3</text>
+<text class="tlab" x="755.6" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">>5–7 cm</text>
+<line x1="822.7" y1="30" x2="822.7" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="825.7" y="40" width="128.3" height="60" rx="8" fill="#ef4444" opacity="0.85"/>
+<text class="tlab" x="889.9" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T4</text>
+<text class="tlab" x="889.9" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">>7 cm</text>
+<text class="tlab" x="20" y="20" font-size="12" fill="#7b90b8">Size = greatest dimension of the invasive component</text>
+<text class="tlab" x="20" y="152" font-size="12" fill="#7b90b8">Any of these size categories is upgraded if specific invasion criteria (next panel) are met, regardless of size</text>
+</svg>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">T1 — details</div>
+      <p>Tumor surrounded by lung or visceral pleura, without invasion more proximal than the lobar bronchus.</p>
+      <ul>
+        <li><strong style="color:var(--text)">T1mi</strong> — minimally invasive adenocarcinoma (invasive component ≤5 mm within a predominantly lepidic/ground-glass lesion ≤30 mm)</li>
+        <li><strong style="color:var(--text)">T1a</strong> — ≤1 cm</li>
+        <li><strong style="color:var(--text)">T1b</strong> — &gt;1–2 cm</li>
+        <li><strong style="color:var(--text)">T1c</strong> — &gt;2–3 cm</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">T2 — details</div>
+      <p>Any ONE of the following:</p>
+      <ul>
+        <li><strong style="color:var(--text)">T2a</strong>: &gt;3–4 cm, <strong>or</strong> invasion of visceral pleura, <strong>or</strong> involvement of the main bronchus (not the carina), <strong>or</strong> atelectasis/obstructive pneumonitis extending to the hilum</li>
+        <li><strong style="color:var(--text)">T2b</strong>: &gt;4–5 cm (with or without the above features)</li>
+      </ul>
+      <div class="pearl" style="margin:10px 0 0"><strong>Note:</strong> main-bronchus involvement is T2 <em>regardless of distance from the carina</em> — the old "2 cm from carina" rule from earlier editions no longer applies.</div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">T3 — any ONE of:</div>
+      <ul>
+        <li>&gt;5–7 cm in greatest dimension</li>
+        <li>Invasion of the parietal pleura or chest wall</li>
+        <li>Invasion of the pericardium, phrenic nerve, or azygos vein</li>
+        <li>Invasion of thoracic nerve roots (T1/T2) or the stellate ganglion</li>
+        <li>Separate tumor nodule(s) in the <strong style="color:var(--text)">same lobe</strong> as the primary</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">T4 — any ONE of:</div>
+      <ul>
+        <li>&gt;7 cm in greatest dimension</li>
+        <li>Invasion of mediastinum, thymus, trachea, carina, recurrent laryngeal nerve, vagus nerve, esophagus, or diaphragm</li>
+        <li>Invasion of heart, great vessels, intrapericardial pulmonary artery/veins, supra-aortic arteries, brachiocephalic veins, subclavian vessels, vertebral body, lamina, spinal canal, cervical nerve roots, or brachial plexus</li>
+        <li>Separate tumor nodule(s) in a <strong style="color:var(--text)">different ipsilateral lobe</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Schematic — invasion targets defining T3 vs. T4</div>
+    <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto">
+<defs><style>.lab{font-family:Segoe UI, sans-serif;fill:#cdd6e6;font-size:13px}.labh{font-family:Segoe UI, sans-serif;font-size:12px;font-weight:700}</style></defs>
+<path d="M 150 60 Q 90 60 80 160 L 70 460 Q 70 540 160 560 L 740 560 Q 830 540 830 460 L 820 160 Q 810 60 750 60 Z" fill="none" stroke="#4a5a78" stroke-width="2"/>
+<path d="M 95 120 Q 450 102 805 120" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 165 Q 450 147 805 165" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 210 Q 450 192 805 210" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 255 Q 450 237 805 255" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 300 Q 450 282 805 300" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 345 Q 450 327 805 345" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 390 Q 450 372 805 390" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 435 Q 450 417 805 435" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<rect x="435" y="70" width="30" height="470" rx="10" fill="#1e293b" stroke="#4a5a78" stroke-width="1.5"/>
+<text class="lab" x="450" y="45" text-anchor="middle" fill="#94a3b8">Vertebral body</text>
+<path d="M 170 130 Q 120 200 130 350 Q 140 450 220 470 Q 300 460 320 380 Q 330 250 300 150 Q 260 110 170 130 Z" fill="#1e293b" opacity="0.5" stroke="#4a5a78"/>
+<path d="M 730 130 Q 780 200 770 350 Q 760 450 680 470 Q 600 460 580 380 Q 570 250 600 150 Q 640 110 730 130 Z" fill="#1e293b" opacity="0.5" stroke="#4a5a78"/>
+<rect x="435" y="95" width="30" height="90" rx="8" fill="#334155" stroke="#64748b"/>
+<path d="M 435 185 Q 400 210 340 240 M 465 185 Q 500 210 560 240" fill="none" stroke="#64748b" stroke-width="16" stroke-linecap="round"/>
+<path d="M 400 260 Q 360 240 340 290 Q 330 340 400 400 Q 450 430 500 400 Q 570 340 560 290 Q 540 240 500 260 Q 470 245 450 260 Q 430 245 400 260 Z" fill="#7f1d1d" opacity="0.55" stroke="#ef4444" stroke-width="1.5"/>
+<text class="labh" x="450" y="335" text-anchor="middle" fill="#fca5a5">Heart /</text>
+<text class="labh" x="450" y="350" text-anchor="middle" fill="#fca5a5">pericardium</text>
+<rect x="470" y="190" width="14" height="260" rx="6" fill="#475569" opacity="0.8"/>
+<path d="M 420 130 Q 450 90 500 110 Q 540 130 520 170 Q 500 200 460 190" fill="none" stroke="#60a5fa" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+<text class="lab" x="560" y="105" fill="#93c5fd">Great vessels /</text>
+<text class="lab" x="560" y="120" fill="#93c5fd">aorta</text>
+<path d="M 90 470 Q 450 520 810 470" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0.85"/>
+<text class="labh" x="450" y="545" text-anchor="middle" fill="#fbbf24">Diaphragm</text>
+<text class="lab" x="60" y="300" fill="#fcd34d" transform="rotate(-90 60 300)" text-anchor="middle">Parietal pleura / chest wall</text>
+<ellipse cx="185" cy="95" rx="35" ry="16" fill="#ef4444" opacity="0.4"/>
+<text class="lab" x="185" y="70" text-anchor="middle" fill="#fca5a5">Brachial plexus /</text>
+<text class="lab" x="185" y="83" text-anchor="middle" fill="#fca5a5">subclavian vessels</text>
+<text class="lab" x="330" y="230" fill="#fbbf24">Phrenic n. /</text>
+<text class="lab" x="330" y="245" fill="#fbbf24">azygos v.</text>
+<text class="lab" x="500" y="150" fill="#fca5a5">Trachea / carina /</text>
+<text class="lab" x="500" y="165" fill="#fca5a5">RLN / vagus n.</text>
+<circle cx="230" cy="230" r="10" fill="#f87171"/>
+<circle cx="250" cy="290" r="6" fill="#fca5a5"/>
+<text class="lab" x="150" y="410" fill="#fca5a5">Separate nodule,</text>
+<text class="lab" x="150" y="425" fill="#fca5a5">same lobe = T3</text>
+<circle cx="650" cy="230" r="10" fill="#ef4444"/>
+<circle cx="700" cy="400" r="6" fill="#f87171"/>
+<text class="lab" x="640" y="440" fill="#f87171">Nodule, different</text>
+<text class="lab" x="640" y="455" fill="#f87171">ipsilateral lobe = T4</text>
+<rect x="620" y="500" width="16" height="16" rx="3" fill="#f59e0b" opacity="0.85"/>
+<text class="lab" x="644" y="513" fill="#e2eaf8">T3 invasion target</text>
+<rect x="620" y="525" width="16" height="16" rx="3" fill="#ef4444" opacity="0.85"/>
+<text class="lab" x="644" y="538" fill="#e2eaf8">T4 invasion target</text>
+</svg>
+    <p style="margin-top:14px;color:var(--dim);font-size:11.5px">Original schematic illustration for educational orientation only — not a substitute for cross-sectional imaging correlation.</p>
+  </div>
+
+  <div class="alert-blue" style="margin-top:20px"><strong>Staging rules for invasion:</strong> direct invasion of an adjacent structure by the primary tumor is scored as T (not M); direct invasion of a lymph node is scored as N; direct invasion of an extrathoracic organ (e.g. the liver, across the diaphragm) is scored as T4, <strong>not</strong> M1.</div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-teal">
+    <div class="card-title">Subsolid (ground-glass / part-solid) lesions</div>
+    <p>Radiology reports must document <strong style="color:var(--text)">both</strong> total lesion size and, if present, the size of any solid component, measured on contiguous thin-slice (&lt;1.5 mm) CT in lung windows.</p>
+    <div class="tbl-wrap" style="margin:12px 0 0">
+      <table>
+        <tr><th>Appearance</th><th>Rule</th></tr>
+        <tr><td><strong>Pure ground-glass, ≤30 mm</strong></td><td>Classified by total dimension; at most cTis</td></tr>
+        <tr><td><strong>Pure ground-glass, &gt;30 mm</strong></td><td>At least cT1a, regardless of pure GGO or part-solid morphology</td></tr>
+        <tr><td><strong>Part-solid, total ≤30 mm, solid ≤5 mm</strong></td><td>cT1mi (minimally invasive)</td></tr>
+        <tr><td><strong>Part-solid, total &gt;30 mm, solid ≤5 mm</strong></td><td>cT1a (total size drives it, since it exceeds 30 mm)</td></tr>
+        <tr><td><strong>Part-solid, solid component 11–20 mm</strong></td><td>cT1b</td></tr>
+        <tr><td><strong>Part-solid, solid component 21–30 mm</strong></td><td>cT1c</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px">The solid component is presumed to represent the histologically invasive portion of the tumor — this is why <strong style="color:var(--text)">clinical (radiologic)</strong> staging of a part-solid lesion is driven by solid-component size, not total size. <strong style="color:var(--text)">Pathologic staging after resection is different</strong>: pT is based on the actual measured invasive component on histology, not the preoperative CT solid-component estimate — the two can differ, and pT supersedes cT once resection has occurred.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Multiple sites of malignancy — which rule applies</div>
+    <div class="g4">
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">1. Synchronous primaries</p>
+        <p style="font-size:13px;color:var(--muted)">Biologically distinct tumors — each staged <strong style="color:var(--text)">separately</strong>, with its own complete TNM.</p>
+      </div>
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">2. Separate nodules, same malignancy</p>
+        <p style="font-size:13px;color:var(--muted)">Same lobe → T3. Different ipsilateral lobe → T4. Contralateral lobe → M1a. One N/M for all nodules combined.</p>
+      </div>
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">3. Multifocal ground-glass/lepidic</p>
+        <p style="font-size:13px;color:var(--muted)">T-stage set by the single most advanced (dominant) lesion; multiplicity noted as (#/m) — e.g. 3 lesions = (3/m).</p>
+      </div>
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">4. Diffuse pneumonic-type</p>
+        <p style="font-size:13px;color:var(--muted)">Same lobe → T3. Same side, different lobe → T4. Contralateral → M1a.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>🟡 N — Regional Lymph Nodes</h2>
+    <p>N-category depends on anatomic compartment — <strong style="color:var(--text)">and, since the 9th edition, on the number of involved mediastinal stations.</strong> This is the biggest substantive change in this edition.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">IASLC Lymph Node Map — schematic</div>
+    <svg viewBox="0 0 960 650" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:680px;display:block;margin:0 auto">
+<defs><style>.lab{font-family:Segoe UI, sans-serif;fill:#cdd6e6;font-size:12px}.stn{font-family:Segoe UI, sans-serif;font-size:11px;font-weight:800;fill:#0b1220}</style></defs>
+<path d="M 150 70 Q 90 70 80 170 L 70 470 Q 70 550 160 570 L 740 570 Q 830 550 830 470 L 820 170 Q 810 70 750 70 Z" fill="none" stroke="#334155" stroke-width="2"/>
+<path d="M 170 140 Q 120 210 130 360 Q 140 460 220 480 Q 300 470 320 390 Q 330 260 300 160 Q 260 120 170 140 Z" fill="#1e293b" opacity="0.4"/>
+<path d="M 730 140 Q 780 210 770 360 Q 760 460 680 480 Q 600 470 580 390 Q 570 260 600 160 Q 640 120 730 140 Z" fill="#1e293b" opacity="0.4"/>
+<rect x="435" y="110" width="30" height="95" rx="8" fill="#334155" stroke="#64748b"/>
+<path d="M 435 205 Q 390 230 330 260 M 465 205 Q 510 230 570 260" fill="none" stroke="#64748b" stroke-width="14" stroke-linecap="round" fill="none"/>
+<circle cx="400" cy="55" r="22" fill="#ef4444" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="400" y="59" text-anchor="middle">1</text>
+<text class="lab" x="330" y="58" text-anchor="end">Low cervical /</text>
+<text class="lab" x="330" y="72" text-anchor="end">supraclavicular</text>
+<circle cx="478" cy="100" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="478" y="104" text-anchor="middle">2R</text>
+<circle cx="422" cy="100" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="422" y="104" text-anchor="middle">2L</text>
+<circle cx="510" cy="140" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="510" y="144" text-anchor="middle">3A</text>
+<circle cx="390" cy="175" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="390" y="179" text-anchor="middle">3P</text>
+<circle cx="490" cy="195" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="490" y="199" text-anchor="middle">4R</text>
+<circle cx="410" cy="195" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="410" y="199" text-anchor="middle">4L</text>
+<circle cx="370" cy="220" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="370" y="224" text-anchor="middle">5</text>
+<circle cx="345" cy="195" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="345" y="199" text-anchor="middle">6</text>
+<circle cx="450" cy="250" r="18" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="450" y="254" text-anchor="middle">7</text>
+<circle cx="470" cy="320" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="470" y="324" text-anchor="middle">8</text>
+<circle cx="470" cy="400" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="470" y="404" text-anchor="middle">9</text>
+<circle cx="340" cy="250" r="16" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="340" y="254" text-anchor="middle">10R</text>
+<circle cx="560" cy="250" r="16" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="560" y="254" text-anchor="middle">10L</text>
+<circle cx="280" cy="300" r="12" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="280" y="304" text-anchor="middle">11</text>
+<circle cx="250" cy="350" r="11" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="250" y="354" text-anchor="middle">12</text>
+<circle cx="620" cy="300" r="12" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="620" y="304" text-anchor="middle">11</text>
+<circle cx="650" cy="350" r="11" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="650" y="354" text-anchor="middle">12</text>
+<text class="lab" x="200" y="410" fill="#93c5fd">13/14 (segmental/</text>
+<text class="lab" x="200" y="424" fill="#93c5fd">subsegmental) not shown</text>
+<circle cx="630" cy="480" r="10" fill="#60a5fa"/>
+<text class="lab" x="650" y="484" font-size="12">N1 — ipsilateral hilar/intrapulmonary</text>
+<circle cx="630" cy="506" r="10" fill="#f59e0b"/>
+<text class="lab" x="650" y="510" font-size="12">N2 — ipsilateral mediastinal/subcarinal</text>
+<circle cx="630" cy="532" r="10" fill="#ef4444"/>
+<text class="lab" x="650" y="536" font-size="12">N3 — contralateral, or scalene/SCF</text>
+<text class="lab" x="200" y="130" fill="#7b90b8" font-size="13" font-weight="700">RIGHT</text>
+<text class="lab" x="700" y="130" fill="#7b90b8" font-size="13" font-weight="700">LEFT</text>
+<text class="lab" x="450" y="600" text-anchor="middle" fill="#7b90b8" font-size="11">Station numbers per the IASLC lymph node map — schematic positions, not to anatomical scale</text>
+</svg>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g4">
+    <div class="card">
+      <div class="card-title">N1</div>
+      <p>Ipsilateral <strong style="color:var(--text)">intrapulmonary, peribronchial, or hilar</strong> lymph nodes (stations 10–14), including direct extension.</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:12.5px">Alters prognosis but generally not the overall management pathway (still typically resectable).</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">N2a <span class="badge badge-gold" style="margin-left:6px">NEW split</span></div>
+      <p>Metastasis to a <strong style="color:var(--text)">single</strong> ipsilateral mediastinal or subcarinal lymph node station (2–9).</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">N2b <span class="badge badge-gold" style="margin-left:6px">NEW split</span></div>
+      <p>Metastasis to <strong style="color:var(--text)">multiple</strong> ipsilateral mediastinal and/or subcarinal stations.</p>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">N3</div>
+      <p><strong style="color:var(--text)">Contralateral</strong> hilar or mediastinal nodes, or <strong style="color:var(--text)">any</strong> scalene/supraclavicular nodes. Generally considered unresectable disease.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Counting rule:</strong> nodal disease in the 9th edition is measured by the <strong>number of involved nodal stations</strong>, not the total number of individual lymph nodes affected — five positive nodes within one station is still N2a; two positive nodes in two different stations is N2b.</div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Right lung tumors</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><td><strong>N1</strong></td><td>Ipsilateral peribronchial/hilar (10R–14R)</td></tr>
+          <tr><td><strong>N2</strong></td><td>Ipsilateral mediastinal/midline (2R, 3A/P, 4R, 7, 8R, 9R)</td></tr>
+          <tr><td><strong>N3</strong></td><td>Contralateral mediastinal/hilar + any supraclavicular (1, 2L, 3AL, 4L, 5, 6, 8L, 9L, 10L–14L)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Left lung tumors</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><td><strong>N1</strong></td><td>Ipsilateral peribronchial/hilar (10L–14L)</td></tr>
+          <tr><td><strong>N2</strong></td><td>Ipsilateral mediastinal/midline (2L, 3A/P, 4L, 7, 8L, 9L)</td></tr>
+          <tr><td><strong>N3</strong></td><td>Contralateral mediastinal/hilar + any supraclavicular (1, 2R, 3AR, 3PR, 4R, 8R, 9R, 10R–14R)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-blue">
+      <div class="card-title">Imaging performance</div>
+      <ul>
+        <li><strong style="color:var(--text)">CT alone is unreliable</strong> for nodal staging regardless of the size threshold used</li>
+        <li><strong style="color:var(--text)">PET-CT</strong> is substantially more reliable for N-status, with a high negative predictive value</li>
+        <li>False positives on PET-CT occur with sarcoidosis, tuberculosis, and other granulomatous/infectious conditions</li>
+        <li>Pathologic confirmation (EBUS-TBNA, mediastinoscopy) is recommended when feasible and when it would change the treatment pathway</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Why N2a vs. N2b matters clinically</div>
+      <p>Single-station N2 disease (N2a) — especially without bulky or extracapsular extension — trends toward a more favorable prognosis and is more often <em>considered</em> for a surgical (multimodality) pathway. Multi-station N2 disease (N2b) behaves more like N3 disease in aggregate data and more often trends toward definitive chemoradiation instead of surgery. <strong style="color:var(--text)">Neither is an automatic rule</strong> — actual resectability is an MDT judgment weighing bulk, fixation, extranodal extension, and more (see <em>Treatment by Stage</em>).</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:12.5px">This prognostic distinction is exactly why the N2 split was introduced in the 9th edition.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Station-by-station quick reference</div>
+    <div class="g2" style="gap:20px">
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Station</th><th>Name</th><th>N-category</th></tr>
+          <tr><td>1</td><td>Low cervical / supraclavicular / sternal notch</td><td>N3</td></tr>
+          <tr><td>2R / 2L</td><td>Upper paratracheal</td><td>N2</td></tr>
+          <tr><td>3A</td><td>Prevascular</td><td>N2</td></tr>
+          <tr><td>3P</td><td>Prevertebral (retrotracheal)</td><td>N2</td></tr>
+          <tr><td>4R / 4L</td><td>Lower paratracheal</td><td>N2</td></tr>
+          <tr><td>5</td><td>Subaortic (aortopulmonary window)</td><td>N2</td></tr>
+          <tr><td>6</td><td>Para-aortic (ascending aorta/phrenic)</td><td>N2</td></tr>
+          <tr><td>7</td><td>Subcarinal</td><td>N2</td></tr>
+        </table>
+      </div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Station</th><th>Name</th><th>N-category</th></tr>
+          <tr><td>8</td><td>Paraesophageal (below carina)</td><td>N2</td></tr>
+          <tr><td>9</td><td>Pulmonary ligament</td><td>N2</td></tr>
+          <tr><td>10R / 10L</td><td>Hilar</td><td>N1</td></tr>
+          <tr><td>11</td><td>Interlobar</td><td>N1</td></tr>
+          <tr><td>12</td><td>Lobar</td><td>N1</td></tr>
+          <tr><td>13</td><td>Segmental</td><td>N1</td></tr>
+          <tr><td>14</td><td>Subsegmental</td><td>N1</td></tr>
+        </table>
+      </div>
+    </div>
+    <p style="margin-top:10px;color:var(--dim);font-size:12px">N-category for stations 2–9 is always relative to laterality (ipsilateral = N2, contralateral = N3) — see the Right/Left lung tumor tables above for the side-specific breakdown.</p>
+  </div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>🔵 M — Distant Metastasis</h2>
+    <p>M-staging is based on the presence, location, and multiplicity of metastases. The 9th edition's key addition: splitting M1c by whether multiple metastases sit in one organ system or several — a distinction that feeds into (but does not by itself define) local consolidative therapy discussions.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">M Categories — schematic</div>
+    <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:820px;display:block;margin:0 auto">
+<defs><style>.lab{font-family:Segoe UI, sans-serif;fill:#cdd6e6;font-size:12.5px}.labh{font-family:Segoe UI, sans-serif;font-size:13px;font-weight:800}</style></defs>
+<rect x="20" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#4c9fff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="120" cy="55" r="18" fill="#4c9fff"/>
+<text class="labh" x="120" y="60" text-anchor="middle" fill="#0b1220">1a</text>
+<text class="labh" x="120" y="90" text-anchor="middle" fill="#4c9fff">M1a</text>
+<circle cx="120" cy="130" r="16" fill="#334155"/>
+<rect x="98" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="90" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="140" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="104" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="123" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="106" cy="170" r="6" fill="#4c9fff"/>
+<circle cx="136" cy="175" r="6" fill="#4c9fff"/>
+<text class="lab" x="120" y="300" text-anchor="middle">Contralateral lung</text>
+<text class="lab" x="120" y="316" text-anchor="middle">nodule(s)</text>
+<text class="lab" x="120" y="340" text-anchor="middle">Malignant pleural</text>
+<text class="lab" x="120" y="356" text-anchor="middle">or pericardial</text>
+<text class="lab" x="120" y="372" text-anchor="middle">effusion/nodules</text>
+<text class="lab" x="120" y="404" text-anchor="middle" fill="#7b90b8">(intrathoracic /</text>
+<text class="lab" x="120" y="420" text-anchor="middle" fill="#7b90b8">regional spread)</text>
+<rect x="240" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#a78bfa" stroke-width="1.5" opacity="0.9"/>
+<circle cx="340" cy="55" r="18" fill="#a78bfa"/>
+<text class="labh" x="340" y="60" text-anchor="middle" fill="#0b1220">1b</text>
+<text class="labh" x="340" y="90" text-anchor="middle" fill="#a78bfa">M1b</text>
+<circle cx="340" cy="130" r="16" fill="#334155"/>
+<rect x="318" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="310" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="360" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="324" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="343" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="340" cy="245" r="7" fill="#a78bfa"/>
+<text class="lab" x="340" y="300" text-anchor="middle">Single metastasis</text>
+<text class="lab" x="340" y="316" text-anchor="middle">in a single organ</text>
+<text class="lab" x="340" y="332" text-anchor="middle">system</text>
+<text class="lab" x="340" y="360" text-anchor="middle" fill="#7b90b8">e.g. one adrenal</text>
+<text class="lab" x="340" y="376" text-anchor="middle" fill="#7b90b8">met, OR one distant</text>
+<text class="lab" x="340" y="392" text-anchor="middle" fill="#7b90b8">node, OR one bone</text>
+<text class="lab" x="340" y="408" text-anchor="middle" fill="#7b90b8">lesion — not both</text>
+<rect x="460" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#f59e0b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="560" cy="55" r="18" fill="#f59e0b"/>
+<text class="labh" x="560" y="60" text-anchor="middle" fill="#0b1220">1c1</text>
+<text class="labh" x="560" y="90" text-anchor="middle" fill="#f59e0b">M1c1</text>
+<circle cx="560" cy="130" r="16" fill="#334155"/>
+<rect x="538" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="530" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="580" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="544" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="563" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="550" cy="175" r="5" fill="#f59e0b"/>
+<circle cx="572" cy="245" r="5" fill="#f59e0b"/>
+<circle cx="552" cy="260" r="5" fill="#f59e0b"/>
+<circle cx="565" cy="270" r="5" fill="#f59e0b"/>
+<text class="lab" x="560" y="300" text-anchor="middle">Multiple metastases,</text>
+<text class="lab" x="560" y="316" text-anchor="middle">ONE organ system</text>
+<text class="lab" x="560" y="344" text-anchor="middle" fill="#7b90b8">e.g. multiple bone</text>
+<text class="lab" x="560" y="360" text-anchor="middle" fill="#7b90b8">lesions, or multiple</text>
+<text class="lab" x="560" y="376" text-anchor="middle" fill="#7b90b8">skin nodules</text>
+<text class="lab" x="560" y="400" text-anchor="middle" fill="#7b90b8">(paired organs =</text>
+<text class="lab" x="560" y="416" text-anchor="middle" fill="#7b90b8">one system)</text>
+<rect x="680" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#ef4444" stroke-width="1.5" opacity="0.9"/>
+<circle cx="780" cy="55" r="18" fill="#ef4444"/>
+<text class="labh" x="780" y="60" text-anchor="middle" fill="#0b1220">1c2</text>
+<text class="labh" x="780" y="90" text-anchor="middle" fill="#ef4444">M1c2</text>
+<circle cx="780" cy="130" r="16" fill="#334155"/>
+<rect x="758" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="750" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="800" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="764" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="783" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="770" cy="175" r="5" fill="#ef4444"/>
+<circle cx="780" cy="245" r="5" fill="#ef4444"/>
+<circle cx="790" cy="270" r="5" fill="#ef4444"/>
+<circle cx="766" cy="255" r="5" fill="#ef4444"/>
+<text class="lab" x="780" y="300" text-anchor="middle">Multiple metastases,</text>
+<text class="lab" x="780" y="316" text-anchor="middle">MULTIPLE organs</text>
+<text class="lab" x="780" y="344" text-anchor="middle" fill="#7b90b8">e.g. bone + adrenal,</text>
+<text class="lab" x="780" y="360" text-anchor="middle" fill="#7b90b8">or liver + brain</text>
+<text class="lab" x="450" y="480" text-anchor="middle" fill="#7b90b8" font-size="11">M0 = no distant metastases. Original schematic for educational orientation only.</text>
+</svg>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Category</th><th>Definition</th><th>Stage group</th></tr>
+      <tr><td><strong>M0</strong></td><td>No distant metastasis</td><td>Stage 0 – IIIC (per T/N)</td></tr>
+      <tr><td><strong>M1a</strong></td><td>Separate tumor nodule(s) in a contralateral lobe; malignant pleural or pericardial nodules/effusion</td><td>IVA</td></tr>
+      <tr><td><strong>M1b</strong></td><td>Single extrathoracic metastasis (including a single non-regional lymph node)</td><td>IVA</td></tr>
+      <tr><td><strong>M1c1</strong> <span class="badge badge-gold">NEW split</span></td><td>Multiple extrathoracic metastases, confined to a single organ system</td><td>IVB</td></tr>
+      <tr><td><strong>M1c2</strong> <span class="badge badge-gold">NEW split</span></td><td>Multiple extrathoracic metastases, across multiple organ systems</td><td>IVB</td></tr>
+    </table>
+  </div>
+
+  <div class="pearl" style="margin-top:16px"><strong>"Organ system" is defined broadly:</strong> it denotes all sites of that system throughout the body, or both sides of a paired organ. Multiple lesions confined to the skeletal system (anywhere) = M1c1. Multiple lesions in both the skeletal system <em>and</em> the adrenal glands = M1c2 (two different systems).</div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Common metastatic sites</div>
+      <p>Almost any organ can be involved, but metastases are most commonly seen in:</p>
+      <div class="glance-strip">
+        <div class="glance-pill">🧠 Brain</div>
+        <div class="glance-pill">🦴 Bone</div>
+        <div class="glance-pill">🫘 Adrenal glands</div>
+        <div class="glance-pill">🫀 Liver</div>
+        <div class="glance-pill">📍 Lymph nodes (non-regional)</div>
+      </div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Why the M1c split matters clinically</div>
+      <p>Selected patients with M1b or, in some cases, limited M1c1 disease may be evaluated for <strong style="color:var(--text)">local consolidative therapy</strong> — surgery or SBRT to both the primary tumor and the metastasis — alongside systemic therapy, with intent to extend disease control. <strong style="color:var(--text)">M1c1 is not synonymous with "oligometastatic disease"</strong> — M1c1 only specifies that metastases are confined to one organ system, which can still mean a large burden of disease. Oligometastatic disease is a separate clinical judgment based on number and distribution of lesions, feasibility of radical local control, and multidisciplinary assessment — TNM category alone does not define it. Multi-organ M1c2 disease is treated with systemic therapy as the primary modality.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>📊 Stage Grouping</h2>
+    <p>T, N, and M categories combine into stage groups sharing similar prognosis. The 9th edition rearranges stage groups IIA, IIB, IIIA, and IIIB only — everything else is unchanged from the 8th edition.</p>
+  </div>
+
+  <div class="alert-red"><strong>Any</strong> M1 (M1a, M1b, M1c1, or M1c2) immediately confers at least Stage IVA — M0 is implicitly assumed for every Stage 0 through IIIC combination below.</div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">Full M0 stage-grouping grid</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>T \ N</th><th>N0</th><th>N1</th><th>N2a<br><span style="font-weight:400;color:var(--dim)">(single station)</span></th><th>N2b<br><span style="font-weight:400;color:var(--dim)">(multi-station)</span></th><th>N3</th></tr>
+        <tr><td><strong>T1a</strong> (≤1cm) / T1mi</td><td class="dn">IA1</td><td>IIA</td><td>IIB</td><td>IIIA</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T1b</strong> (1–2cm)</td><td class="dn">IA2</td><td>IIA</td><td>IIB</td><td>IIIA</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T1c</strong> (2–3cm)</td><td class="dn">IA3</td><td>IIA</td><td>IIB</td><td>IIIA</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T2a</strong> (3–4cm / visceral pleura / main bronchus / partial atelectasis)</td><td class="dn">IB</td><td>IIB</td><td>IIIA</td><td>IIIB</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T2b</strong> (4–5cm)</td><td>IIA</td><td>IIB</td><td>IIIA</td><td>IIIB</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T3</strong> (5–7cm / chest wall / pericardium / same-lobe nodule)</td><td>IIB</td><td>IIIA</td><td>IIIA</td><td>IIIB</td><td class="up">IIIC</td></tr>
+        <tr><td><strong>T4</strong> (&gt;7cm / mediastinum / carina / different ipsilateral lobe nodule)</td><td>IIIA</td><td>IIIA</td><td>IIIB</td><td>IIIB</td><td class="up">IIIC</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:12px;color:var(--dim);font-size:12px">Add Tis N0 M0 = Stage 0 (carcinoma in situ) above the T1 row.</p>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-red">
+      <div class="card-title">Stage IV (any T, any N)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>M category</th><th>Stage</th></tr>
+          <tr><td>M1a or M1b</td><td><strong>IVA</strong></td></tr>
+          <tr><td>M1c1 or M1c2</td><td><strong>IVB</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card card-accent-gold">
+      <div class="card-title">What actually moved in the 9th edition</div>
+      <ul>
+        <li><strong style="color:var(--text)">T1N1</strong>: IIB → <strong>IIA</strong></li>
+        <li><strong style="color:var(--text)">T1N2a</strong>: IIIA → <strong>IIB</strong></li>
+        <li><strong style="color:var(--text)">T2N2a</strong>: IIIA (unchanged position, now explicitly N2a)</li>
+        <li><strong style="color:var(--text)">T3N2a</strong>: IIIB → <strong>IIIA</strong></li>
+        <li><strong style="color:var(--text)">T2N2b</strong>: IIIA → <strong>IIIB</strong></li>
+        <li><strong style="color:var(--text)">T4N2a</strong>: IIIA → <strong>IIIB</strong></li>
+      </ul>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">In one large validation cohort: ~26% of old-IIB patients (T1N2a) moved to IIB from IIIA-equivalent groupings; ~12% moved IIIA→IIIB (T2N2b); ~61% of old-IIIB (T3N2a) moved down to IIIA.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px">Use the <strong>Tools &amp; Calculator</strong> tab to enter a specific T/N/M and get the resulting stage group directly, along with its treatment-pathway implications.</div>
+</section>
+
+<section class="tab" id="t5">
+  <div class="sh">
+    <h2>🩺 Treatment by Stage</h2>
+    <p>This is where TNM stage translates into an actual management pathway. Molecular/biomarker testing is central to nearly every pathway below — for resectable disease it informs perioperative and adjuvant therapy selection, and for advanced disease it drives first-line therapy choice entirely. See the <em>Molecular testing</em> card further down for what to order and when — the panel differs by setting and is not a fixed short list.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-teal">
+      <div class="card-title">Stage 0 (Tis)</div>
+      <p><strong style="color:var(--text)">Approach:</strong> local therapy only.</p>
+      <ul>
+        <li>Sublobar resection (wedge or segmentectomy) is generally sufficient — no lobectomy or nodal dissection typically required for pure carcinoma in situ</li>
+        <li>Bronchoscopic ablative techniques or close surveillance in selected, non-operative candidates</li>
+        <li>No systemic therapy</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-green">
+      <div class="card-title">Stage I (IA1–IB)</div>
+      <p><strong style="color:var(--text)">Approach:</strong> surgery is the default; systemic therapy is selective and depends heavily on tumor size within Stage I.</p>
+      <ul>
+        <li>Lobectomy + systematic/lobe-specific mediastinal nodal dissection remains the surgical standard</li>
+        <li>Sublobar resection (segmentectomy) is an accepted alternative for peripheral tumors ≤2 cm with adequate margins (JCOG0802/CALGB140503 data), preserving lung function</li>
+        <li>Stereotactic body radiotherapy (SBRT) for medically inoperable patients — excellent local control</li>
+      </ul>
+      <div class="tbl-wrap" style="margin:12px 0 0">
+        <table>
+          <tr><th>Substage</th><th>Systemic therapy consideration</th></tr>
+          <tr><td><strong>IA (any)</strong></td><td>Surgery alone in most cases</td></tr>
+          <tr><td><strong>IB, T2a &lt;4 cm</strong></td><td>Individualized — high-risk features (poor differentiation, vascular invasion, wedge resection, visceral pleural invasion, incomplete nodal sampling) may prompt discussion</td></tr>
+          <tr><td><strong>IB, T2a ≥4 cm</strong></td><td>Adjuvant systemic therapy more often indicated — this ≥4 cm threshold is specifically what several adjuvant immunotherapy approvals (e.g. pembrolizumab, spanning IB≥4cm/II/IIIA) are anchored to</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Adjuvant osimertinib (EGFR-mutant, per ADAURA) or adjuvant immunotherapy (PD-L1-selected, driver-negative) is increasingly considered even within Stage I in selected higher-risk resected patients — confirm current institutional protocol and the specific agent's approved stage range, since eligibility criteria differ by drug.</p>
+    </div>
+
+    <div class="card card-accent-amber">
+      <div class="card-title">Stage II (IIA–IIB)</div>
+      <p><strong style="color:var(--text)">Approach:</strong> surgery + adjuvant (or increasingly perioperative) systemic therapy.</p>
+      <ul>
+        <li>Lobectomy (or anatomic resection) with systematic mediastinal lymphadenectomy</li>
+        <li>Adjuvant platinum-doublet chemotherapy is standard for resected Stage II</li>
+        <li>Adjuvant osimertinib for resected EGFR-mutant disease (ADAURA)</li>
+        <li>Adjuvant immunotherapy (atezolizumab, pembrolizumab) for PD-L1–positive resected disease without a targetable driver</li>
+        <li><strong style="color:var(--text)">Perioperative</strong> chemo-immunotherapy (neoadjuvant + adjuvant, see Stage III) is increasingly used from Stage II upward in eligible, biomarker-appropriate patients per current NCCN updates</li>
+        <li>SBRT remains an option for medically inoperable patients</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-red">
+      <div class="card-title">Stage III (IIIA–IIIC) — the pivotal branch point</div>
+      <p><strong style="color:var(--text)">Approach:</strong> the single most important question is <strong>resectable vs. unresectable</strong> — decided by a multidisciplinary tumor board (surgeon + medical oncologist + radiation oncologist), not by stage label or N-category alone.</p>
+      <div class="alert-blue" style="margin:10px 0"><strong>N2a/N2b informs but does not by itself determine resectability.</strong> The MDT weighs bulky vs. non-bulky nodes, fixed vs. mobile disease, extranodal extension, relationship to vessels/airway, T category, pulmonary reserve, anticipated completeness of resection (R0 feasibility), response to induction therapy, and institutional/surgical expertise.</div>
+      <div class="g2" style="margin-top:10px;gap:14px">
+        <div>
+          <p style="color:var(--green);font-weight:700;margin-bottom:6px">If assessed as resectable</p>
+          <div class="tree" style="margin:0">Neoadjuvant chemo + immunotherapy
+    ↓
+Surgical resection
+    ↓
+Adjuvant immunotherapy</div>
+          <p style="margin-top:8px;font-size:12.5px">Perioperative regimens (CheckMate 816, KEYNOTE-671, AEGEAN, CheckMate 77T) all show event-free/overall survival benefit over chemotherapy alone. Single-station N2a disease without bulky/fixed nodes is more commonly considered for this pathway, but it is an MDT judgment, not an automatic rule.</p>
+        </div>
+        <div>
+          <p style="color:var(--red);font-weight:700;margin-bottom:6px">If assessed as unresectable</p>
+          <div class="tree" style="margin:0">Definitive concurrent chemoradiation (cCRT)
+    ↓
+Biomarker-specific consolidation
+ ├── EGFR exon19del / L858R → osimertinib (LAURA)
+ └── other/no driver → durvalumab (PACIFIC)</div>
+          <p style="margin-top:8px;font-size:12.5px">Definitive chemoradiotherapy followed by consolidation therapy is standard for unresectable Stage III. Since the LAURA trial (osimertinib approved for this setting, Sept 2024), EGFR-mutant unresectable Stage III no longer defaults to durvalumab — check EGFR status <em>before</em> selecting the consolidation agent. Multi-station N2b disease and most N3/IIIB/IIIC more often fall into this pathway, again as an MDT judgment.</p>
+        </div>
+      </div>
+      <div class="pearl" style="margin-top:14px"><strong>Why the N2a/N2b split still matters:</strong> it is a meaningful prognostic and discussion-framing input — single-station disease trends toward the surgical pathway and multi-station disease trends toward chemoradiation in aggregate data — but treat it as one input to the MDT decision, not a determinative rule for an individual patient.</div>
+    </div>
+
+    <div class="card card-accent-purple">
+      <div class="card-title">Stage IV (IVA–IVB)</div>
+      <p><strong style="color:var(--text)">Approach:</strong> systemic therapy is primary; biomarker result dictates first-line choice.</p>
+      <div class="tree">Comprehensive biomarker testing
+(EGFR, ALK, ROS1, BRAF, MET, RET, KRAS G12C, NTRK, PD-L1)
+        ↓
+┌──────────────────┐
+Driver mutation +        No driver mutation
+        ↓                     ↓
+Targeted TKI       PD-L1 high → IO alone or
+ first-line          chemo-IO combination
+                    PD-L1 low/neg → chemo-IO
+                         combination</div>
+      <ul style="margin-top:12px">
+        <li>Oligometastatic disease (M1b, selected M1c1) — consider local consolidative therapy (surgery or SBRT to primary + metastasis) alongside systemic therapy</li>
+        <li>Multi-organ M1c2 disease — systemic therapy is the primary and usually sole modality</li>
+        <li>CNS and bone metastases need dedicated local therapy (SRS, radiotherapy, bone-modifying agents) regardless of systemic regimen</li>
+        <li>Palliative and supportive care integration from diagnosis, not just at the end of the pathway</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Small cell lung carcinoma (SCLC) — a parallel practical framework</div>
+    <p>TNM 9th edition formally applies to SCLC too, but clinical practice still commonly layers a simpler binary framework on top for treatment selection:</p>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <p style="color:var(--teal);font-weight:700;margin-bottom:6px">Limited stage (≈ Stage I–III, fits one radiotherapy field)</p>
+        <p style="font-size:13px;color:var(--muted)">Concurrent platinum–etoposide chemoradiotherapy, followed by consolidation durvalumab in eligible patients without disease progression (ADRIATIC regimen). Prophylactic cranial irradiation considered as a separate decision after response. Selected very-early (T1–T2N0) cases may be surgical candidates with adjuvant chemotherapy.</p>
+      </div>
+      <div>
+        <p style="color:var(--red);font-weight:700;margin-bottom:6px">Extensive stage (≈ Stage IV, or contralateral disease beyond one field)</p>
+        <p style="font-size:13px;color:var(--muted)">Platinum-etoposide chemotherapy + immunotherapy (atezolizumab or durvalumab) is standard first-line systemic therapy.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-blue" style="margin-top:20px"><strong>This field moves fast.</strong> Perioperative immunotherapy regimens, adjuvant targeted therapy indications, and biomarker panels are updated frequently (NCCN updates several times per year). Treat the pathways above as a framework for understanding <em>why</em> stage drives the decision — confirm the exact current regimen and eligibility criteria against your institution's active protocol before treating a specific patient.</div>
+</section>
+
+<section class="tab" id="t6">
+  <div class="sh">
+    <h2>🧩 Special Situations</h2>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">Scope of this TNM system</div>
+      <ul>
+        <li><strong style="color:var(--text)">Applies to (anatomic staging):</strong> non-small cell lung carcinoma (NSCLC), small cell lung carcinoma (SCLC), and neuroendocrine neoplasms including typical carcinoid tumors</li>
+        <li><strong style="color:var(--text)">But management differs by histology:</strong> SCLC and pulmonary neuroendocrine tumors share this anatomic framework with NSCLC but are treated per their own histology-specific pathways (see <em>Treatment by Stage</em>) — TNM stage alone does not imply an NSCLC-style treatment approach</li>
+        <li><strong style="color:var(--text)">Does NOT apply to:</strong> pulmonary sarcomas, lymphomas, or other rare primary lung tumors — these use their own staging systems</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Regional vs. non-regional nodes</div>
+      <p>Regional lymph nodes = intrathoracic, scalene, and supraclavicular nodes (stations 1–14). Involvement of less common sites — parasternal, axillary, or other nodal groups outside this map — is scored as <strong style="color:var(--text)">metastatic disease (M1b/M1c)</strong>, not as N-category nodal spread.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Evaluation ('E') categories — document how the stage was determined</div>
+    <p>Recommended alongside the TNM prefix to specify the diagnostic method used for each component:</p>
+    <div class="g4" style="margin-top:12px">
+      <div class="calc-card"><h4>E1</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Physical examination</p></div>
+      <div class="calc-card"><h4>E2</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Imaging</p></div>
+      <div class="calc-card"><h4>E3</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Tissue sampling — E3a: cytology, E3b: histology</p></div>
+      <div class="calc-card"><h4>E4</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Resection</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <tr><th>Example</th><th>Meaning</th></tr>
+        <tr><td><code style="color:var(--teal)">cT2aN2aM0 E3a</code></td><td>Clinical staging; N-status confirmed by cytology (e.g. EBUS-TBNA)</td></tr>
+        <tr><td><code style="color:var(--teal)">pT1cN0M0 E4</code></td><td>Pathologic staging based on definitive surgical resection</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-teal">
+      <div class="card-title">Multifocal disease — quick recap</div>
+      <p>Full detail is on the <em>T — Tumor</em> tab. In short: synchronous primaries are staged separately; separate nodules of the same tumor follow the same-lobe(T3)/different-lobe(T4)/contralateral(M1a) rule; multifocal ground-glass/lepidic disease is staged by the dominant lesion with a (#/m) multiplicity note; diffuse pneumonic-type disease follows the same lobar logic as separate nodules.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Second primary vs. metastasis — why it matters</div>
+      <p>Distinguishing a second primary lung cancer from an intrapulmonary metastasis of the first tumor changes everything — stage, prognosis, and whether curative-intent local therapy (a second resection) is appropriate. Histologic comparison, molecular/genomic profiling, and growth pattern all inform this distinction; when genuinely uncertain, multidisciplinary discussion is warranted before committing to either interpretation.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Practical takeaway for the reporting physician:</strong> always state the prefix (c/p/y), the evaluation category where relevant, and — for multifocal disease — which of the four multifocality patterns applies. A bare "T2N1M0" without this context is frequently ambiguous to the next clinician reading the chart.</div>
+</section>
+
+<section class="tab" id="t7">
+  <div class="sh">
+    <h2>🔬 Workup &amp; Reporting</h2>
+    <p>How the T, N, and M categories actually get determined in practice — the imaging and tissue pathways behind the letters.</p>
+  </div>
+
+  <div class="g3">
+    <div class="card card-accent-gold">
+      <div class="card-title">T workup</div>
+      <ul>
+        <li>Contiguous thin-slice (&lt;1.5 mm) CT, lung windows, multiplanar reconstruction — the greatest dimension may not be on the axial plane</li>
+        <li>For subsolid lesions: measure both total lesion size and solid-component size separately</li>
+        <li>MRI for selected chest-wall/vertebral/brachial-plexus invasion questions (Pancoast tumors)</li>
+        <li>Bronchoscopy for central/endobronchial extent</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">N workup</div>
+      <ul>
+        <li>CT is <strong style="color:var(--text)">unreliable</strong> for nodal staging at any size cutoff</li>
+        <li>PET-CT is the primary non-invasive tool — high negative predictive value, but false positives in granulomatous disease</li>
+        <li>EBUS-TBNA (endobronchial ultrasound-guided needle aspiration) — first-line tissue sampling for mediastinal/hilar stations</li>
+        <li>Mediastinoscopy — when EBUS is non-diagnostic or specific stations are inaccessible</li>
+        <li>Pathologic confirmation of N2/N3 disease is recommended when feasible and when the result would change management (e.g. before ruling a patient out of a surgical pathway) — some situations, such as unequivocal PET-avid bulky N3 disease or an inaccessible station with metastatic disease already confirmed elsewhere, may proceed without it</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">M workup</div>
+      <ul>
+        <li>PET-CT (skull base to mid-thigh) — standard for occult metastasis detection in candidates for curative-intent therapy</li>
+        <li>Brain MRI — indicated regardless of stage for any neurologic symptoms; also routinely obtained for locally advanced disease and for patients being evaluated for potentially curative therapy. Exact stage-based thresholds vary by guideline and institution — treat "Stage ≥II" as a common but not universal cutoff, not an absolute rule</li>
+        <li>SCLC — brain imaging is obtained routinely at diagnosis given the high baseline incidence of occult CNS metastases</li>
+        <li>Dedicated imaging or biopsy of any PET-avid or symptomatic site before it changes management</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Molecular / biomarker testing — when to order</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Population</th><th>Testing approach</th></tr>
+          <tr><td><strong>Resectable NSCLC</strong> (Stage IB–IIIB being considered for surgery)</td><td>Histology, PD-L1, and actionable genomic alterations relevant to perioperative/adjuvant therapy — EGFR at minimum, plus ALK and others per current guideline and stage/context. This list is guideline-dependent and changes as new adjuvant/perioperative approvals arrive.</td></tr>
+          <tr><td><strong>Advanced / metastatic NSCLC</strong></td><td>Comprehensive molecular profiling, not a short fixed panel — at minimum EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, MET exon 14, RET, NTRK, HER2/ERBB2, and PD-L1.</td></tr>
+        </table>
+      </div>
+      <div class="pearl" style="margin:12px 0 0"><strong>Broad NGS (next-generation sequencing) is preferred over sequential single-gene testing</strong> where feasible and available — it's faster overall, tissue-sparing, and captures emerging actionable alterations that a fixed gene-by-gene panel may miss.</div>
+      <p style="margin-top:10px">Rapid-turnaround assays are preferred so results are back before a treatment decision is needed — don't let a slow send-out test delay potentially curative therapy.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Reporting checklist</div>
+      <ul class="kp-list">
+        <li><span class="dot" style="background:var(--gold)"></span>Correct prefix: c / p / y</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Full T, N, M with subcategories (not just "T2N1M0")</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Evaluation category (E1–E4) for how each component was determined</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Multifocality pattern and (#/m) notation if applicable</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Resulting stage group spelled out (e.g. "Stage IIIA")</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-purple">
+    <div class="card-title">Pathology reporting — what the resection specimen report should include</div>
+    <p>TNM stage is only part of what a surgeon and oncologist need from the pathology report. A complete report documents:</p>
+    <div class="g3" style="margin-top:12px">
+      <ul style="margin:0">
+        <li>Histologic type and grade</li>
+        <li>Invasive tumor size (not total lesion size)</li>
+        <li>Visceral pleural invasion (VPI)</li>
+        <li>Lymphovascular invasion (LVI)</li>
+      </ul>
+      <ul style="margin:0">
+        <li>Margins (proximal bronchial, parenchymal, other)</li>
+        <li>Nodal stations examined and number of positive nodes per station</li>
+        <li>Extranodal extension, if present</li>
+      </ul>
+      <ul style="margin:0">
+        <li>STAS (see below)</li>
+        <li>Molecular profile and PD-L1 TPS</li>
+        <li>Treatment response, if post-neoadjuvant (see below)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">STAS — Spread Through Air Spaces</div>
+      <p>Tumor cells found within air spaces of the lung parenchyma beyond the edge of the main tumor, seen on histology.</p>
+      <div class="alert-blue" style="margin-top:10px"><strong>STAS is a histopathologic descriptor and is <em>not</em> a T-category modifier</strong> in the TNM 9 stage grouping — it does not change T, N, or M. It is, however, an increasingly reported adverse prognostic feature and may influence extent-of-resection discussions (e.g. an argument against sublobar resection in a given case) — that is a treatment-planning input, not a staging one.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">R-status — completeness of resection</div>
+      <p>Documents whether the tumor was completely removed — <strong style="color:var(--text)">TNM stage does not incorporate this</strong>, so it must be reported separately.</p>
+      <div class="tbl-wrap" style="margin:10px 0 0">
+        <table>
+          <tr><td><strong>R0</strong></td><td>Complete resection, margins clear</td></tr>
+          <tr><td><strong>R1</strong></td><td>Microscopic residual tumor at the margin</td></tr>
+          <tr><td><strong>R2</strong></td><td>Macroscopic residual tumor</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Post-neoadjuvant pathologic assessment</div>
+    <p>Now a routine part of the resected-Stage-III (and increasingly Stage II) pathway given widespread perioperative therapy:</p>
+    <div class="tree">cTNM (pretreatment clinical stage)
+        ↓
+Neoadjuvant chemo ± immunotherapy
+        ↓
+Surgical resection
+        ↓
+ypTNM (post-neoadjuvant pathologic stage)
+        ↓
+Pathologic response assessment
+ ├── pCR — pathologic complete response (no viable tumor)
+ ├── MPR — major pathologic response (≤10% viable tumor)
+ └── Residual viable tumor quantified (%)
+        ↓
+Informs adjuvant strategy</div>
+    <p style="margin-top:10px">pCR and MPR are strong favorable prognostic markers and are increasingly reported as trial endpoints and used to inform the adjuvant discussion — report the percentage of viable residual tumor explicitly, not just "responded" or "did not respond."</p>
+  </div>
+</section>
+
+<section class="tab" id="t8">
+  <div class="sh">
+    <h2>📈 Prognosis</h2>
+    <p>Broad 5-year survival ranges by clinical stage group, drawn from large multi-institutional staging-project cohorts. These are population-level, historical reference points — not a prediction for an individual patient.</p>
+  </div>
+
+  <div class="alert-red"><strong>Use with real caution.</strong> The 9th edition rearranged several stage groups (see <em>Stage Grouping</em>); mature, edition-specific outcome data for these new groupings is still accumulating, so these figures are extrapolated from historical staging cohorts rather than confirmed 9th-edition results. They also substantially predate widespread perioperative immunotherapy and modern targeted adjuvant therapy, both of which are expected to improve outcomes at most stages. Treat the ranges below as orientation for staging discrimination — not as a number to quote to a specific patient.</div>
+
+  <div class="card card-accent-gold" style="margin-top:16px">
+    <div class="card-title">5-year survival by stage — approximate ranges</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Stage</th><th>Approx. 5-yr survival range</th><th>Broad tier</th></tr>
+        <tr><td><strong>IA1</strong></td><td class="dn">~85–95%</td><td rowspan="4" style="vertical-align:middle">Favorable</td></tr>
+        <tr><td><strong>IA2</strong></td><td class="dn">~80–90%</td></tr>
+        <tr><td><strong>IA3</strong></td><td class="dn">~75–85%</td></tr>
+        <tr><td><strong>IB</strong></td><td>~65–78%</td></tr>
+        <tr><td><strong>IIA</strong></td><td>~58–70%</td><td rowspan="3" style="vertical-align:middle">Intermediate</td></tr>
+        <tr><td><strong>IIB</strong></td><td>~48–60%</td></tr>
+        <tr><td><strong>IIIA</strong></td><td>~34–46%</td></tr>
+        <tr><td><strong>IIIB</strong></td><td>~18–29%</td><td rowspan="4" style="vertical-align:middle">Adverse</td></tr>
+        <tr><td><strong>IIIC</strong></td><td class="up">~8–16%</td></tr>
+        <tr><td><strong>IVA</strong></td><td class="up">~6–14%</td></tr>
+        <tr><td><strong>IVB</strong></td><td class="up">~0–5%</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px;color:var(--dim);font-size:12px">Ranges are approximate and rounded for teaching purposes, intended to convey ordering and rough separation between stage groups rather than a precise figure.</p>
+  </div>
+
+  <div class="pearl" style="margin-top:16px"><strong>Why survival is improving faster than these ranges suggest:</strong> contemporary resected patients receiving perioperative chemo-immunotherapy or adjuvant osimertinib are expected to do meaningfully better than these historical benchmarks — use this table for staging-discrimination context, not as a ceiling on what's achievable today.</div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Factors that modify prognosis beyond stage</div>
+      <ul>
+        <li>ECOG performance status</li>
+        <li>Histologic subtype and grade</li>
+        <li>Presence of a targetable driver mutation</li>
+        <li>PD-L1 expression level</li>
+        <li>Completeness of resection (R0 vs. R1/R2)</li>
+        <li>Response to neoadjuvant therapy (pathologic complete response is strongly favorable)</li>
+        <li>Comorbidity burden and pulmonary reserve</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Why staging discrimination matters practically</div>
+      <p>The entire point of refining N and M descriptors in the 9th edition was to sharpen prognostic separation between adjacent stage groups — validated in IASLC cohorts to better distinguish outcomes between, for example, single- vs. multi-station N2 disease. Better discrimination means better-matched treatment intensity: fewer patients over- or under-treated relative to their actual risk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t9">
+  <div class="sh">
+    <h2>🧮 Tools &amp; Calculator</h2>
+    <p>Select T, N, and M — the resulting stage group and management framework update automatically. This tool assigns TNM stage only; it does not determine resectability or select a specific regimen — those require multidisciplinary assessment.</p>
+  </div>
+
+  <div class="sim-panel">
+    <div class="card-title" style="margin-bottom:14px">🧮 TNM → Stage Calculator</div>
+    <div id="tnmCalc"></div>
+    <div class="diag-box" id="tnmResult" style="margin-top:16px">
+      <div class="dline"><b>Stage group:</b> <span id="tnmStage">–</span></div>
+      <div class="dline"><b>Approx. 5-yr survival:</b> <span id="tnmSurvival">–</span></div>
+      <div class="dline"><b>Management framework:</b> <span id="tnmPathway">–</span></div>
+    </div>
+  </div>
+
+  <div class="pearl">This calculator implements the M0 grid and Stage IV logic from the <em>Stage Grouping</em> tab exactly — use it to double-check a specific combination rather than reading across the table by eye. <strong>Note:</strong> T1mi is a distinct histologic entity from T1a, but the two follow identical N/M→stage groupings, so T1mi is calculated using the T1a row. Selecting Tis with any N other than N0 (or any M other than M0) returns "Invalid combination" — carcinoma in situ is by definition N0M0.</div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-red">
+    <div class="card-title">⚠️ TNM traps — common staging errors</div>
+    <p style="margin-bottom:12px">Boundary cases that are easy to get wrong at the bedside or on exam:</p>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Scenario</th><th>Correct category</th><th>Why it's a trap</th></tr>
+        <tr><td>3.1 cm solid tumor</td><td><strong>T2a</strong>, not T1c</td><td>Crosses the 3 cm threshold by 1 mm — easy to round down by eye</td></tr>
+        <tr><td>4.1 cm tumor</td><td><strong>T2b</strong>, not T2a</td><td>Same rounding trap at the 4 cm threshold</td></tr>
+        <tr><td>7.1 cm tumor</td><td><strong>T4</strong> (by size alone)</td><td>Easy to under-call as T3 near the boundary</td></tr>
+        <tr><td>Separate nodule, same lobe as primary</td><td><strong>T3</strong></td><td>Often mistaken for M1a or ignored entirely</td></tr>
+        <tr><td>Separate nodule, different ipsilateral lobe</td><td><strong>T4</strong>, not M1a</td><td>Confused with the contralateral-lobe rule</td></tr>
+        <tr><td>Separate nodule, contralateral lung</td><td><strong>M1a</strong>, not T4</td><td>Crossing the midline changes T to M</td></tr>
+        <tr><td>Single adrenal metastasis</td><td><strong>M1b</strong></td><td>Mistaken for M1c1 — M1c requires <em>multiple</em> metastases</td></tr>
+        <tr><td>Three bone metastases, no other organ involved</td><td><strong>M1c1</strong>, not M1b</td><td>Multiple lesions in one organ system is c1, not b</td></tr>
+        <tr><td>Bone metastasis + adrenal metastasis</td><td><strong>M1c2</strong></td><td>Two different organ systems, even if each has only one lesion</td></tr>
+        <tr><td>Two positive nodes, both in station 7</td><td><strong>N2a</strong></td><td>Count matters by <em>station</em>, not by number of nodes</td></tr>
+        <tr><td>One positive node in station 4R + one in station 7</td><td><strong>N2b</strong></td><td>Two stations = N2b, even though it's also two nodes total — easy to conflate with the previous trap</td></tr>
+        <tr><td>Main bronchus involvement, tumor abuts carina but doesn't invade it</td><td><strong>T2</strong> (main bronchus), not T4</td><td>Carina must be actually invaded, not just approached, for T4</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Quick-reference: what changed, one more time</div>
+    <div class="g3">
+      <div class="calc-card"><h4>T</h4><p style="color:var(--muted);font-size:13px;margin:0">No changes from 8th edition</p></div>
+      <div class="calc-card"><h4>N</h4><p style="color:var(--muted);font-size:13px;margin:0">N2 split into N2a (single station) / N2b (multi-station)</p></div>
+      <div class="calc-card"><h4>M</h4><p style="color:var(--muted);font-size:13px;margin:0">M1c split into M1c1 (one organ system) / M1c2 (multiple systems)</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="footnote">
+  📚 <strong>Staging basis:</strong> IASLC Staging Manual in Thoracic Oncology, 3rd Edition; Detterbeck et al., "The Proposed Ninth Edition TNM Classification of Lung Cancer," Chest 2024;166(4):882-895; IASLC Lung Cancer Staging Project N- and M-descriptor revision papers, J Thorac Oncol 2024;19. The 9th edition became the staging standard on January 1, 2025, superseding the 8th edition.
+  <br><br><strong>Treatment basis (verify against the current version before use):</strong> NCCN Clinical Practice Guidelines in Oncology — Non-Small Cell Lung Cancer and Small Cell Lung Cancer (consult current version); ESMO and ASCO guidance where relevant. Pivotal trials referenced: CheckMate 816, KEYNOTE-671, AEGEAN, CheckMate 77T (perioperative NSCLC), ADAURA (adjuvant osimertinib), PACIFIC (consolidation durvalumab, unresectable Stage III), LAURA (consolidation osimertinib, unresectable EGFR-mutant Stage III), ADRIATIC (consolidation durvalumab, limited-stage SCLC). Treatment guidance in this reference reflects understanding as of early 2026 and changes frequently — this is the section most likely to be out of date; the staging (TNM) content is comparatively stable.
+  <br><br>All diagrams on this page are original schematic illustrations created for educational purposes and are not reproductions of any copyrighted source. Staging and treatment decisions must be individualized by a multidisciplinary tumor board; this page is an educational reference, not a substitute for institutional protocols or specialist judgment.
+  <br><br>Built for clinical education · StarleyBy · 2026
+</div>
+
+</main>
+
+<script>
+// ─── TAB NAVIGATION ──────────────────────────────────────────────
+const tabs = document.querySelectorAll('.tab');
+const tgBtns = document.querySelectorAll('.tg-btn');
+function gt(idx, btn){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgBtns.forEach(b=>b.classList.remove('active'));
+  tabs[idx].classList.add('active');
+  btn.classList.add('active');
+  const page = document.querySelector('.page');
+  if(page){
+    const y = page.getBoundingClientRect().top + window.scrollY - 10;
+    window.scrollTo({top:y, behavior:'smooth'});
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ─── TNM → STAGE CALCULATOR ───────────────────────────────────────
+(function(){
+  const root = document.getElementById('tnmCalc');
+  if(!root) return;
+
+  const tOpts = [
+    {key:'Tis', label:'Tis'}, {key:'T1mi', label:'T1mi'}, {key:'T1a', label:'T1a (\u22641cm)'},
+    {key:'T1b', label:'T1b (1\u20132cm)'}, {key:'T1c', label:'T1c (2\u20133cm)'}, {key:'T2a', label:'T2a (3\u20134cm)'},
+    {key:'T2b', label:'T2b (4\u20135cm)'}, {key:'T3', label:'T3 (5\u20137cm)'}, {key:'T4', label:'T4 (>7cm)'}
+  ];
+  const nOpts = [
+    {key:'N0', label:'N0'}, {key:'N1', label:'N1'}, {key:'N2a', label:'N2a (single stn)'},
+    {key:'N2b', label:'N2b (multi stn)'}, {key:'N3', label:'N3'}
+  ];
+  const mOpts = [
+    {key:'M0', label:'M0'}, {key:'M1a', label:'M1a'}, {key:'M1b', label:'M1b'},
+    {key:'M1c1', label:'M1c1'}, {key:'M1c2', label:'M1c2'}
+  ];
+
+  const state = {T:'T2a', N:'N0', M:'M0'};
+
+  function buildGroup(title, opts, key){
+    let html = '<div class="sl-row" style="margin-bottom:14px"><div class="sl-label"><span>'+title+'</span></div>';
+    html += '<div class="mode-grid" style="grid-template-columns:repeat('+Math.min(opts.length,5)+',1fr)" data-key="'+key+'">';
+    opts.forEach(o=>{
+      html += '<button class="mode-btn'+(o.key===state[key]?' active':'')+'" data-val="'+o.key+'">'+o.label+'</button>';
+    });
+    html += '</div></div>';
+    return html;
+  }
+
+  root.innerHTML = buildGroup('T category', tOpts, 'T') + buildGroup('N category', nOpts, 'N') + buildGroup('M category', mOpts, 'M');
+
+  // T-row bucket for grid lookup: Tis and T1mi/T1a share the T1a row
+  const bucketOf = { Tis:'Tis', T1mi:'T1a', T1a:'T1a', T1b:'T1b', T1c:'T1c', T2a:'T2a', T2b:'T2b', T3:'T3', T4:'T4' };
+
+  const grid = {
+    T1a: {N0:'IA1 (or IA1-equiv.)', N1:'IIA', N2a:'IIB', N2b:'IIIA', N3:'IIIB'},
+    T1b: {N0:'IA2', N1:'IIA', N2a:'IIB', N2b:'IIIA', N3:'IIIB'},
+    T1c: {N0:'IA3', N1:'IIA', N2a:'IIB', N2b:'IIIA', N3:'IIIB'},
+    T2a: {N0:'IB',  N1:'IIB', N2a:'IIIA', N2b:'IIIB', N3:'IIIB'},
+    T2b: {N0:'IIA', N1:'IIB', N2a:'IIIA', N2b:'IIIB', N3:'IIIB'},
+    T3:  {N0:'IIB', N1:'IIIA', N2a:'IIIA', N2b:'IIIB', N3:'IIIC'},
+    T4:  {N0:'IIIA', N1:'IIIA', N2a:'IIIB', N2b:'IIIB', N3:'IIIC'}
+  };
+  // T1a row label needs adjustment per actual T selected (T1mi->IA1, T1a->IA1)
+  function iaLabelFor(tKey){
+    if(tKey==='T1mi' || tKey==='T1a') return 'IA1';
+    return null;
+  }
+
+  const survival = {
+    '0':'~100% (pre-invasive)', IA1:'~85\u201395%', IA2:'~80\u201390%', IA3:'~75\u201385%', IB:'~65\u201378%',
+    IIA:'~58\u201370%', IIB:'~48\u201360%', IIIA:'~34\u201346%', IIIB:'~18\u201329%', IIIC:'~8\u201316%', IVA:'~6\u201314%', IVB:'~0\u20135%'
+  };
+
+  const pathway = {
+    '0':'Local therapy only (sublobar resection or ablation) \u2014 no systemic therapy',
+    IA1:'Surgery (lobectomy or sublobar); adjuvant systemic therapy generally not routine',
+    IA2:'Surgery (lobectomy or sublobar); adjuvant systemic therapy generally not routine',
+    IA3:'Surgery (lobectomy or sublobar); adjuvant systemic therapy generally not routine',
+    IB:'Surgery; adjuvant/perioperative systemic therapy considered \u2014 more likely if \u22654 cm or other high-risk features (see Treatment by Stage)',
+    IIA:'Surgery + adjuvant or perioperative systemic therapy generally considered',
+    IIB:'Surgery + adjuvant or perioperative systemic therapy generally considered',
+    IIIA:'Multimodality \u2014 resectability assessed by MDT (not by N-category alone); pathway is either surgery-based (\u00b1 perioperative therapy) or definitive chemoradiation \u2014 see Treatment by Stage',
+    IIIB:'Multimodality \u2014 resectability assessed by MDT; more often definitive chemoradiation, but selected cases remain surgical candidates \u2014 see Treatment by Stage',
+    IIIC:'Generally definitive chemoradiation \u2014 confirm resectability assessment with MDT',
+    IVA:'Systemic therapy per biomarker profile; ask MDT whether this is a candidate for local consolidative therapy (TNM category alone does not define oligometastatic disease)',
+    IVB:'Systemic therapy per biomarker profile \u2014 multi-organ disease, systemic therapy is the primary modality'
+  };
+
+  function computeStage(){
+    if(state.T === 'Tis'){
+      if(state.N === 'N0' && state.M === 'M0') return '0';
+      return 'invalid';
+    }
+    if(state.M !== 'M0'){
+      return (state.M === 'M1a' || state.M === 'M1b') ? 'IVA' : 'IVB';
+    }
+    const bucket = bucketOf[state.T];
+    let stage = grid[bucket][state.N];
+    const iaOverride = iaLabelFor(state.T);
+    if(iaOverride && state.N === 'N0') stage = iaOverride;
+    return stage;
+  }
+
+  function recompute(){
+    const stage = computeStage();
+    if(stage === 'invalid'){
+      document.getElementById('tnmStage').textContent = 'Invalid combination';
+      document.getElementById('tnmSurvival').textContent = '\u2013';
+      document.getElementById('tnmPathway').textContent = 'Tis (carcinoma in situ) is by definition N0 M0 \u2014 select N0 and M0, or choose an invasive T category if nodal/metastatic disease is present.';
+      return;
+    }
+    const stageDisplay = stage === '0' ? 'Stage 0' : 'Stage ' + stage;
+    document.getElementById('tnmStage').textContent = stageDisplay;
+    document.getElementById('tnmSurvival').textContent = (survival[stage] || '\u2013') + ' (historical reference \u2014 see Prognosis tab)';
+    document.getElementById('tnmPathway').textContent = pathway[stage] || '\u2013';
+  }
+
+  root.querySelectorAll('.mode-grid').forEach(grid_=>{
+    const key = grid_.dataset.key;
+    grid_.querySelectorAll('.mode-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        grid_.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        state[key] = btn.dataset.val;
+        recompute();
+      });
+    });
+  });
+  recompute();
+})();
+</script>
+
+</body>
+</html>
