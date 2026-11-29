@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерпретатор КЩС | Анализ газов артериальной крови</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #080f1a;
+  --bg2:     #0d1826;
+  --bg3:     #111f30;
+  --bg4:     #162438;
+  --rim:     rgba(255,255,255,0.07);
+  --glass:   rgba(255,255,255,0.03);
+  --text:    #d8e8f8;
+  --muted:   #6a88a8;
+  --dim:     #3a5068;
+  --cyan:    #00c8e0;
+  --cyan-d:  rgba(0,200,224,0.12);
+  --cyan-b:  rgba(0,200,224,0.25);
+  --red:     #f05060;
+  --red-d:   rgba(240,80,96,0.13);
+  --blue:    #4090f0;
+  --blue-d:  rgba(64,144,240,0.13);
+  --green:   #30c880;
+  --green-d: rgba(48,200,128,0.12);
+  --amber:   #f0a030;
+  --amber-d: rgba(240,160,48,0.13);
+  --purple:  #a060f0;
+  --purple-d:rgba(160,96,240,0.13);
+  --mono:    'Space Mono', monospace;
+  --sans:    'Space Grotesk', sans-serif;
+  --r:       12px;
+  --r2:      20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(0,200,224,.3)}
+
+/* ── HEADER ── */
+.hdr{
+  background:linear-gradient(135deg,#060d18 0%,#0a1830 50%,#0d2040 100%);
+  border-bottom:1px solid var(--rim);
+  padding:18px 20px 14px;
+  text-align:center;
+  position:relative;
+}
+.hdr::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(0,200,224,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hdr-title{
+  font-family:var(--mono);font-size:22px;font-weight:700;
+  letter-spacing:.06em;color:var(--cyan);
+  text-shadow:0 0 30px rgba(0,200,224,.4);
+}
+.hdr-title span{color:var(--text);opacity:.7}
+.hdr-sub{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+
+/* ── TAB GRID NAV ── */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:1px solid var(--rim);
+  padding:12px 14px;
+  position:sticky;top:0;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  max-width:700px;
+  margin:0 auto;
+}
+.tg{
+  display:flex;flex-direction:column;align-items:center;
+  gap:4px;background:var(--bg3);
+  border:1px solid var(--rim);border-radius:var(--r);
+  padding:9px 4px 7px;cursor:pointer;
+  transition:all .16s;
+}
+.tg:hover{border-color:var(--cyan-b);background:var(--cyan-d)}
+.tg.active{background:var(--cyan-d);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.tg-icon{font-size:18px;line-height:1}
+.tg-lbl{
+  font-size:10px;font-weight:600;color:var(--muted);
+  text-align:center;line-height:1.25;letter-spacing:.02em;
+}
+.tg.active .tg-lbl{color:var(--cyan)}
+.tg:hover .tg-lbl{color:var(--text)}
+
+/* ── LAYOUT ── */
+.page{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.tab{display:none}.tab.active{display:block}
+
+/* ── SECTION HEADS ── */
+.sh{margin-bottom:18px}
+.sh h2{
+  font-family:var(--mono);font-size:17px;font-weight:700;
+  color:var(--cyan);letter-spacing:.04em;
+  display:flex;align-items:center;gap:10px;
+}
+.sh p{color:var(--muted);font-size:13px;margin-top:5px}
+
+/* ── CARDS ── */
+.card{
+  background:var(--bg2);border:1px solid var(--rim);
+  border-radius:var(--r2);padding:18px;margin-bottom:14px;
+}
+.card h3{
+  font-size:14px;font-weight:700;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.6}
+.card ul,.card ol{padding-left:16px}
+.card li{margin-bottom:4px}
+.card li strong{color:var(--text)}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+
+/* ── NORMAL VALUES BLOCKS ── */
+.nv-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:8px;margin:12px 0;
+}
+.nv{
+  background:var(--bg3);border:1px solid var(--rim);
+  border-radius:var(--r);padding:10px 12px;text-align:center;
+}
+.nv .val{
+  font-family:var(--mono);font-size:18px;font-weight:700;
+  color:var(--cyan);display:block;
+}
+.nv .lbl{font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.04em}
+.nv .unit{font-size:10px;color:var(--dim);display:block}
+
+/* ── CALLOUTS ── */
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-cyan  {background:var(--cyan-d); border-left:3px solid var(--cyan)}
+.box-red   {background:var(--red-d);  border-left:3px solid var(--red)}
+.box-blue  {background:var(--blue-d); border-left:3px solid var(--blue)}
+.box-green {background:var(--green-d);border-left:3px solid var(--green)}
+.box-amber {background:var(--amber-d);border-left:3px solid var(--amber)}
+.box-purple{background:var(--purple-d);border-left:3px solid var(--purple)}
+.box strong{color:inherit;font-weight:700}
+
+/* ── BADGES ── */
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:30px;margin:1px;letter-spacing:.04em}
+.bdg-c{background:var(--cyan-d);color:var(--cyan)}
+.bdg-r{background:var(--red-d);color:var(--red)}
+.bdg-b{background:var(--blue-d);color:var(--blue)}
+.bdg-g{background:var(--green-d);color:var(--green)}
+.bdg-a{background:var(--amber-d);color:var(--amber)}
+.bdg-p{background:var(--purple-d);color:var(--purple)}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);color:var(--cyan);font-weight:700;padding:8px 11px;
+   text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.04em;white-space:nowrap}
+td{padding:7px 11px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,200,224,.04)}
+td strong{color:var(--text)}
+
+/* ── DIVIDER ── */
+.dv{height:1px;background:var(--rim);margin:20px 0}
+
+/* ── FOOTNOTE ── */
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:24px 0 0;border-top:1px solid var(--rim);margin-top:32px}
+
+@media(max-width:500px){
+  .hdr-title{font-size:18px}
+  .nv-grid{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">КЩС <span>/</span> ГАЗЫ АРТЕРИАЛЬНОЙ КРОВИ</div>
+  <div class="hdr-sub">Интерпретатор КЩС · Калькулятор компенсации · Клинический справочник кардиохирургии и ОРИТ</div>
+</div>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid">
+    <button class="tg active" onclick="gt(0,this)"><span class="tg-icon">📖</span><span class="tg-lbl">Справочник</span></button>
+    <button class="tg" onclick="gt(1,this)"><span class="tg-icon">🧮</span><span class="tg-lbl">Калькулятор</span></button>
+    <button class="tg" onclick="gt(2,this)"><span class="tg-icon">🔬</span><span class="tg-lbl">Нарушения</span></button>
+    <button class="tg" onclick="gt(3,this)"><span class="tg-icon">📝</span><span class="tg-lbl">Клин. задачи</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ══════════════════════ TAB 0: REFERENCE ══════════════════════ -->
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>📖 Референсные значения и параметры КЩС</h2>
+    <p>Физиологические диапазоны газов артериальной крови и клиническое значение ключевых показателей.</p>
+  </div>
+
+  <!-- Normal values grid -->
+  <div class="card">
+    <h3 style="color:var(--cyan)">🎯 Нормальные значения газов артериальной крови</h3>
+    <div class="nv-grid">
+      <div class="nv"><span class="val">7,35–7,45</span><span class="lbl">pH</span><span class="unit">ед.</span></div>
+      <div class="nv"><span class="val">35–45</span><span class="lbl">PaCO₂</span><span class="unit">мм рт. ст.</span></div>
+      <div class="nv"><span class="val">22–26</span><span class="lbl">HCO₃⁻</span><span class="unit">ммоль/л</span></div>
+      <div class="nv"><span class="val">−2...+2</span><span class="lbl">BE (дефицит/избыток)</span><span class="unit">ммоль/л</span></div>
+      <div class="nv"><span class="val">80–100</span><span class="lbl">PaO₂</span><span class="unit">мм рт. ст.</span></div>
+      <div class="nv"><span class="val">95–100%</span><span class="lbl">SaO₂</span><span class="unit">%</span></div>
+      <div class="nv"><span class="val">7–13</span><span class="lbl">A-a градиент (DO₂)</span><span class="unit">мм рт. ст.</span></div>
+      <div class="nv"><span class="val">8–12</span><span class="lbl">Анионная разница (AG)</span><span class="unit">ммоль/л</span></div>
+      <div class="nv"><span class="val">136–145</span><span class="lbl">Na⁺</span><span class="unit">ммоль/л</span></div>
+      <div class="nv"><span class="val">0,5–2,0</span><span class="lbl">Лактат</span><span class="unit">ммоль/л</span></div>
+    </div>
+  </div>
+
+  <!-- Parameters explained -->
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--cyan)">Водородный показатель (pH)</h3>
+      <p>Отрицательный десятичный логарифм концентрации ионов [H⁺]. Отражает итоговое кислотно-щелочное равновесие организма.</p>
+      <div class="tw"><table>
+        <tr><th>Диапазон</th><th>Интерпретация</th></tr>
+        <tr><td><strong>&lt;6,80</strong></td><td>Несовместимо с жизнью</td></tr>
+        <tr><td><strong>6,80–7,10</strong></td><td>Критическая декомпенсированная ацидемия</td></tr>
+        <tr><td><strong>7,10–7,35</strong></td><td>Ацидемия (ацидоз)</td></tr>
+        <tr><td><strong style="color:var(--green)">7,35–7,45</strong></td><td style="color:var(--green)">Норма (физиологический оптимум)</td></tr>
+        <tr><td><strong>7,45–7,60</strong></td><td>Алкалемия (алкалоз)</td></tr>
+        <tr><td><strong>&gt;7,60</strong></td><td>Тяжёлая декомпенсированная алкалемия</td></tr>
+        <tr><td><strong>&gt;7,80</strong></td><td>Несовместимо с жизнью</td></tr>
+      </table></div>
+      <div class="box box-cyan"><strong>Важное различие:</strong> pH &lt;7,35 = <em>ацидемия</em> (состояние крови). Патологический процесс, ведущий к этому = <em>ацидоз</em>. У пациента могут одновременно присутствовать метаболический ацидоз и респираторный алкалоз с совершенно нормальным pH.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--blue)">PaCO₂ — Респираторный компонент</h3>
+      <p>Парциальное давление диоксида углерода в артериальной крови. Регулируется альвеолярной вентиляцией. Первичная дыхательная переменная.</p>
+      <div class="tw"><table>
+        <tr><th>Значение</th><th>Интерпретация</th></tr>
+        <tr><td><strong>&lt;35 мм рт. ст.</strong></td><td>Гипокапния → Респираторный алкалоз (гипервентиляция)</td></tr>
+        <tr><td><strong style="color:var(--green)">35–45 мм рт. ст.</strong></td><td style="color:var(--green)">Нормокапния (адекватная вентиляция)</td></tr>
+        <tr><td><strong>&gt;45 мм рт. ст.</strong></td><td>Гиперкапния → Респираторный ацидоз (гиповентиляция)</td></tr>
+        <tr><td><strong>&gt;60 мм рт. ст.</strong></td><td>Тяжёлая дыхательная недостаточность</td></tr>
+        <tr><td><strong>&gt;80 мм рт. ст.</strong></td><td>Критическая гиперкапния — угроза гиперкапнической комы</td></tr>
+      </table></div>
+      <div class="box box-blue"><strong>Правило:</strong> Динамика PaCO₂ разнонаправлена с pH. ↑PaCO₂ → ↓pH (ацидоз). ↓PaCO₂ → ↑pH (алкалоз). CO₂ является летучей "респираторной кислотой".</div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--amber)">Бикарбонат (HCO₃⁻) — Метаболический компонент</h3>
+      <p>Концентрация бикарбоната в плазме. Основной метаболический буфер внеклеточной жидкости. Регулируется почками (от нескольких часов до 3-5 суток). В большинстве анализаторов рассчитывается по уравнению Гендерсона-Гассельбаха.</p>
+      <div class="tw"><table>
+        <tr><th>Значение</th><th>Интерпретация</th></tr>
+        <tr><td><strong>&lt;18 ммоль/л</strong></td><td>Выраженный метаболический ацидоз</td></tr>
+        <tr><td><strong>18–22 ммоль/л</strong></td><td>Умеренно снижен / лёгкий метаболический ацидоз</td></tr>
+        <tr><td><strong style="color:var(--green)">22–26 ммоль/л</strong></td><td style="color:var(--green)">Норма</td></tr>
+        <tr><td><strong>26–30 ммоль/л</strong></td><td>Умеренно повышен / лёгкий метаболический алкалоз</td></tr>
+        <tr><td><strong>&gt;30 ммоль/л</strong></td><td>Метаболический алкалоз</td></tr>
+        <tr><td><strong>&gt;40 ммоль/л</strong></td><td>Тяжёлый метаболический алкалоз</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--green)">Избыток / дефицит оснований (Base Excess, BE)</h3>
+      <p>Количество сильной кислоты или основания (в ммоль/л), необходимое для титрования 1 литра крови до pH 7,40 при PaCO₂ 40 мм рт. ст. и температуре 37°C. Чистый метаболический маркер, независимый от респираторных сдвигов.</p>
+      <div class="tw"><table>
+        <tr><th>Диапазон BE</th><th>Интерпретация</th></tr>
+        <tr><td><strong>&lt; −10 ммоль/л</strong></td><td>Тяжёлый метаболический ацидоз (выраженный дефицит оснований)</td></tr>
+        <tr><td><strong>−2...−10 ммоль/л</strong></td><td>Метаболический ацидоз</td></tr>
+        <tr><td><strong style="color:var(--green)">−2...+2 ммоль/л</strong></td><td style="color:var(--green)">Нормальное кислотно-щелочное равновесие</td></tr>
+        <tr><td><strong>+2...+10 ммоль/л</strong></td><td>Метаболический алкалоз (избыток оснований)</td></tr>
+        <tr><td><strong>&gt; +10 ммоль/л</strong></td><td>Тяжёлый метаболический алкалоз</td></tr>
+      </table></div>
+      <div class="box box-green"><strong>В кардиохирургии:</strong> BE &lt; −5 ммоль/л в раннем послеоперационном периоде указывает на гипоперфузию, нарастающий лактат-ацидоз или синдром малого сердечного выброса (СМСВ), требуя немедленной оптимизации гемодинамики.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--red)">Анионный промежуток (Anion Gap, AG)</h3>
+      <p>Расчётная разница между измеренными катионами и анионами плазмы. Выявляет накопление неизмеряемых анионов (лактат, кетокислоты, токсины, сульфаты/фосфаты при уремии).</p>
+      <div class="box box-amber" style="margin-bottom:10px">
+        <strong>Формула:</strong><br>
+        AG = [Na⁺] − ([Cl⁻] + [HCO₃⁻])<br>
+        Норма: 8–12 ммоль/л (для ионселективных электродов 6–11 ммоль/л)<br>
+        <strong>Коррекция по альбумину:</strong> AG<sub>скорр</sub> = AG + 2,5 × (4,0 − Альбумин г/дл)
+      </div>
+      <div class="tw"><table>
+        <tr><th>AG</th><th>Характер метаболического ацидоза</th></tr>
+        <tr><td><strong style="color:var(--green)">&lt;12</strong></td><td>Нормальный AG (гиперхлоремический) — диарея, канальцевый ацидоз, избыток 0,9% NaCl</td></tr>
+        <tr><td><strong style="color:var(--amber)">12–20</strong></td><td>Умеренно повышен — начальный лактат-ацидоз, лёгкий кетоацидоз</td></tr>
+        <tr><td><strong style="color:var(--red)">&gt;20</strong></td><td>Высокий AG — органический ацидоз (MUDPILES)</td></tr>
+        <tr><td><strong style="color:var(--red)">&gt;30</strong></td><td>Тяжёлое накопление органических кислот (лактат, кетоны, токсины)</td></tr>
+      </table></div>
+      <div class="box box-red"><strong>Мнемоника MUDPILES:</strong> Methanol (метанол) · Uremia (уремия/ХПН) · DKA (диабетический кетоацидоз) · Propylene glycol (пропиленгликоль) · Isoniazid/Iron (изониазид/железо) · Lactic acidosis (лактат-ацидоз) · Ethylene glycol (этиленгликоль) · Salicylates (салицилаты).</div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--purple)">PaO₂ и показатели оксигенации</h3>
+      <div class="tw"><table>
+        <tr><th>PaO₂ (мм рт. ст.)</th><th>Степень тяжести</th><th>Примерная SaO₂</th></tr>
+        <tr><td>&gt;100</td><td>Гипероксия (при оксигенотерапии)</td><td>~100%</td></tr>
+        <tr><td style="color:var(--green)">80–100</td><td style="color:var(--green)">Нормоксемия (на комнатном воздухе)</td><td>96–99%</td></tr>
+        <tr><td>60–80</td><td>Лёгкая гипоксемия</td><td>90–95%</td></tr>
+        <tr><td>40–60</td><td>Среднетяжёлая гипоксемия</td><td>75–90%</td></tr>
+        <tr><td>&lt;40</td><td>Жизнеугрожающая гипоксемия</td><td>&lt;75%</td></tr>
+      </table></div>
+      <div class="box box-purple">
+        <strong>Альвеоло-артериальный градиент:</strong> P(A-a)O₂ = PAO₂ − PaO₂<br>
+        PAO₂ = (FiO₂ × [P<sub>атм</sub> − P<sub>H₂O</sub>]) − PaCO₂/0,8<br>
+        Норма на комнатном воздухе: Возраст / 4 + 4 (для 40 лет &lt;14 мм рт. ст.)<br>
+        <strong>↑ A-a градиента</strong> = нарушение V/Q соотношения, внутрилёгочный шунт, диффузионный блок.<br>
+        <strong>Нормальный A-a градиент + гипоксемия</strong> = изолированная альвеолярная гиповентиляция или низкая FiO₂.
+      </div>
+    </div>
+  </div>
+
+  <!-- Compensation rules -->
+  <div class="card" style="margin-top:4px">
+    <h3 style="color:var(--cyan)">⚖️ Формулы ожидаемой физиологической компенсации</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Первичное нарушение</th><th>Ожидаемая компенсация</th><th>Время полного развития</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Метаболический ацидоз</strong></td><td>PaCO₂ = 1,5 × [HCO₃⁻] + 8 ± 2<br><small>(Формула Винтера / Winter's formula)</small></td><td>12–24 часа (гипервентиляция)</td></tr>
+        <tr><td><strong>Метаболический алкалоз</strong></td><td>PaCO₂ = 0,7 × [HCO₃⁻] + 21 ± 2<br><small>(или ↑PaCO₂ на 0,7 мм рт. ст. на каждый 1 ммоль/л ↑[HCO₃⁻])</small></td><td>12–24 часа (гиповентиляция)</td></tr>
+        <tr><td><strong>Острый респираторный ацидоз</strong></td><td>[HCO₃⁻] ↑ на 1 ммоль/л на каждые 10 мм рт. ст. ↑PaCO₂</td><td>Минуты (тканевое буферирование)</td></tr>
+        <tr><td><strong>Хронический респираторный ацидоз</strong></td><td>[HCO₃⁻] ↑ на 3,5 ммоль/л на каждые 10 мм рт. ст. ↑PaCO₂</td><td>3–5 суток (почечная задержка HCO₃⁻)</td></tr>
+        <tr><td><strong>Острый респираторный алкалоз</strong></td><td>[HCO₃⁻] ↓ на 2 ммоль/л на каждые 10 мм рт. ст. ↓PaCO₂</td><td>Минуты (буферные системы)</td></tr>
+        <tr><td><strong>Хронический респираторный алкалоз</strong></td><td>[HCO₃⁻] ↓ на 5 ммоль/л на каждые 10 мм рт. ст. ↓PaCO₂</td><td>3–5 суток (почечная экскреция HCO₃⁻)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-amber"><strong>Фундаментальное правило:</strong> Физиологическая компенсация <em>никогда не нормализует pH полностью и не перекрывает исходное нарушение</em>. Если измеренное значение компенсации выходит за расчётные границы — у пациента имеется <strong>смешанное нарушение КЩС</strong>.</div>
+  </div>
+
+  <!-- Step-by-step -->
+  <div class="card">
+    <h3 style="color:var(--cyan)">📐 5-шаговый системный алгоритм интерпретации КЩС</h3>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--cyan-d);border:1px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cyan);flex-shrink:0">1</div>
+        <div><strong style="color:var(--text)">Оценить pH крови: ацидемия или алкалемия?</strong><br><span style="color:var(--muted);font-size:13px">pH &lt;7,35 = ацидемия · pH &gt;7,45 = алкалемия · pH 7,35–7,45 = норма (или сбалансированное смешанное нарушение)</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--cyan-d);border:1px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cyan);flex-shrink:0">2</div>
+        <div><strong style="color:var(--text)">Определить первичное нарушение</strong><br><span style="color:var(--muted);font-size:13px">Ацидемия + ↑PaCO₂ = респираторный ацидоз · Ацидемия + ↓[HCO₃⁻] = метаболический ацидоз<br>Алкалемия + ↓PaCO₂ = респираторный алкалоз · Алкалемия + ↑[HCO₃⁻] = метаболический алкалоз</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--cyan-d);border:1px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cyan);flex-shrink:0">3</div>
+        <div><strong style="color:var(--text)">Проверить адекватность компенсации</strong><br><span style="color:var(--muted);font-size:13px">Применить формулы ожидаемой компенсации (формула Винтера и др.). Если фактическое значение не укладывается в диапазон → смешанное нарушение.</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--cyan-d);border:1px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cyan);flex-shrink:0">4</div>
+        <div><strong style="color:var(--text)">Рассчитать анионный промежуток (AG)</strong><br><span style="color:var(--muted);font-size:13px">AG = [Na⁺] − ([Cl⁻] + [HCO₃⁻]). Если повышен (&gt;12) → HAGMA (лактат, кетоацидоз, токсины). Если нормальный → NAGMA (гиперхлоремический ацидоз, диарея, избыток физраствора).</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:11px 0">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--cyan-d);border:1px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cyan);flex-shrink:0">5</div>
+        <div><strong style="color:var(--text)">Оценить коэффициент дельта-дельта (Δ/Δ)</strong><br><span style="color:var(--muted);font-size:13px">Δ/Δ = (AG − 12) / (24 − [HCO₃⁻]). &lt;0,4: изолированный гиперхлоремический ацидоз; 0,4–0,8: сочетание HAGMA + гиперхлоремический ацидоз; 1,0–2,0: чистый ацидоз с высоким AG; &gt;2,0: HAGMA в сочетании с предсуществующим метаболическим алкалозом.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv"></div>
+
+  <!-- AG Albumin Correction -->
+  <div class="card">
+    <h3 style="color:var(--amber)">⚠️ Коррекция анионной разницы по альбумину</h3>
+    <div class="box box-amber"><strong>AG<sub>скорр</sub> = AG + 2,5 × (4,0 − Альбумин<sub>г/дл</sub>)</strong><br>
+    Каждое снижение концентрации альбумина на 1,0 г/дл ниже 4,0 г/дл уменьшает измеренный AG приблизительно на 2,5 ммоль/л, что маскирует истинный ацидоз с высокой анионной разницей.
+    </div>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:8px">Клинический пример: Пациент ОРИТ в септическом шоке с альбумином 1,8 г/дл и измеренным AG = 12 ммоль/л (кажущаяся норма). Скорректированный AG = 12 + 2,5 × (4,0 − 1,8) = <strong style="color:var(--amber)">17,5 ммоль/л — существенно повышен</strong>. Скрытый лактат-ацидоз был бы пропущен без учёта альбумина.</p>
+        <div class="box box-red"><strong>Правило:</strong> У кардиохирургических пациентов в ОРИТ на фоне гемодилюции и системного воспаления гипоальбуминемия выявляется почти всегда — обязательна поправка AG на альбумин!</div>
+      </div>
+      <div>
+        <div class="tw"><table>
+          <tr><th>Альбумин (г/дл)</th><th>Поправка AG</th><th>Клиническая ситуация</th></tr>
+          <tr><td>3,5–4,0</td><td>+1–2 ммоль/л</td><td>Лёгкая гипоальбуминемия</td></tr>
+          <tr><td>2,5–3,5</td><td>+2–4 ммоль/л</td><td>ОРИТ, нутритивная недостаточность</td></tr>
+          <tr><td>1,5–2,5</td><td>+4–6 ммоль/л</td><td>Сепсис, печёночная недостаточность</td></tr>
+          <tr><td>&lt;1,5</td><td>&gt;6 ммоль/л</td><td>Критическая гипоальбуминемия</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VBG vs ABG -->
+  <div class="card">
+    <h3 style="color:var(--cyan)">🩸 Газы венозной крови (КВК) против артериальной (КАК)</h3>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:10px">В условиях ОРИТ венозный забор (из центрального или периферического катетера) часто заменяет артериальную пункцию для мониторинга трендов.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Параметр</th><th>Согласованность КВК–КАК</th><th>Смещение в венозной крови</th><th>Клиническая применимость</th></tr></thead>
+      <tbody>
+        <tr><td><strong>pH</strong></td><td style="color:var(--green)">Высокая (±0,03–0,05)</td><td>Венозный pH на 0,03–0,05 ниже</td><td style="color:var(--green)">Да — надёжен для оценки динамики КЩС</td></tr>
+        <tr><td><strong>HCO₃⁻</strong></td><td style="color:var(--green)">Высокая (±2 ммоль/л)</td><td>В венозной крови ниже на 1–2 ммоль/л</td><td style="color:var(--green)">Да — надёжен для скрининга ацидоза/алкалоза</td></tr>
+        <tr><td><strong>PvCO₂</strong></td><td style="color:var(--amber)">Умеренная (±5 мм рт. ст.)</td><td>Венозное CO₂ на 5–6 мм рт. ст. выше</td><td style="color:var(--amber)">Да — для оценки вентиляционных трендов</td></tr>
+        <tr><td><strong>PaO₂</strong></td><td style="color:var(--red)">Крайне низкая</td><td>PvO₂ на 30–40+ мм рт. ст. ниже</td><td style="color:var(--red)">Нет — венозное PO₂ не отражает оксигенацию!</td></tr>
+        <tr><td><strong>Лактат</strong></td><td style="color:var(--green)">Высокая</td><td>Различия минимальны (&lt;0,2 ммоль/л)</td><td style="color:var(--green)">Да — центральный венозный лактат полностью валиден</td></tr>
+        <tr><td><strong>ScvO₂</strong></td><td style="color:var(--green)">Суррогат SvO₂</td><td>ScvO₂ обычно на 5–8% выше смешанной SvO₂</td><td style="color:var(--green)">Да — ключевой маркер баланса доставки (DO₂) и потребления (VO₂) кислорода</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-cyan"><strong>Практическое правило:</strong> Используйте венозную кровь (ЦВК) для оценки динамики pH, лактата и бикарбоната. Артериальная кровь (КАК) строго обязательна при оценке гипоксемии, расчёте респираторного индекса PaO₂/FiO₂ и диагностике ОРДС.</div>
+  </div>
+
+  <!-- Stewart approach + O2 Delivery -->
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--purple)">⚛️ Физико-химический подход Стюарта (Stewart)</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:10px">Современная концепция КЩС, имеющая решающее значение в кардиохирургии при инфузии больших объёмов кристаллоидов.</p>
+      <div class="box box-purple"><strong>Три независимые переменные определяют pH:</strong><br>
+        1. <strong>SID (разность сильных ионов)</strong> = [Na⁺] + [K⁺] − [Cl⁻] − [лактат] (норма 40–44 мэкв/л)<br>
+        2. <strong>A<sub>tot</sub> (общая концентрация слабых нелетучих кислот)</strong> = преимущественно альбумин и фосфаты<br>
+        3. <strong>PaCO₂</strong>
+      </div>
+      <ul style="font-size:13px;color:var(--muted)">
+        <li><strong>↓ SID → метаболический ацидоз.</strong> Массивная инфузия 0,9% NaCl ([Cl⁻] = 154 ммоль/л) приводит к гиперхлоремии, падению SID и развитию выраженного ацидоза. Решение: сбалансированные растворы (Стерофундин, Плазма-Лит, Рингер-лактат).</li>
+        <li><strong>↓ A<sub>tot</sub> (гипоальбуминемия) → алкалотический сдвиг.</strong> Снижение буферной ёмкости альбумина объясняет скрытый алкалоз у тяжелобольных.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--blue)">🫀 Доставка и потребление кислорода (DO₂ / VO₂)</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:8px">Нормальное значение PaO₂ не исключает тканевой гипоксии — доставка кислорода определяется сердечным выбросом и гемоглобином.</p>
+      <div class="box box-blue">
+        <strong>DO₂ = СВ × CaO₂ × 10</strong> (норма 950–1150 мл/мин)<br>
+        CaO₂ = (Hb × 1,34 × SaO₂) + (PaO₂ × 0,0031)<br>
+        VO₂ (потребление O₂): 200–250 мл/мин<br>
+        Коэффициент экстракции O₂ (OER) = VO₂ / DO₂ ≈ 0,20–0,30
+      </div>
+      <div class="box box-red"><strong>Клинический вывод:</strong> При Hb 65 г/л и SaO₂ 98% доставка кислорода снижена почти в 2 раза, несмотря на идеальные цифры сатурации. Нарастание лактата в такой ситуации отражает тканевую гипоксию из-за нехватки переносчиков O₂. Повышение FiO₂ здесь бесполезно — требуется трансфузия эритроцитов и/или инотропная поддержка СВ.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ TAB 1: CALCULATOR ══════════════════════ -->
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🧮 Интерактивный калькулятор КЩС</h2>
+    <p>Введите обязательные показатели (pH, PaCO₂, HCO₃⁻) и дополнительные данные для прецизионного расчёта.</p>
+  </div>
+
+  <div class="card" id="calcCard">
+    <h3 style="color:var(--cyan)">Ввод параметров анализа газов крови</h3>
+
+    <!-- Required -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px">
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">pH <span style="color:var(--red)">*</span></label>
+        <input id="inp-ph" type="number" step="0.01" min="6.5" max="8" placeholder="7.40"
+          style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:9px 11px;color:var(--text);font-family:var(--mono);font-size:15px;outline:none">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">PaCO₂ (мм рт. ст.) <span style="color:var(--red)">*</span></label>
+        <input id="inp-co2" type="number" step="0.1" min="10" max="120" placeholder="40"
+          style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:9px 11px;color:var(--text);font-family:var(--mono);font-size:15px;outline:none">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">HCO₃⁻ (ммоль/л) <span style="color:var(--red)">*</span></label>
+        <input id="inp-hco3" type="number" step="0.1" min="5" max="55" placeholder="24"
+          style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:9px 11px;color:var(--text);font-family:var(--mono);font-size:15px;outline:none">
+      </div>
+    </div>
+
+    <!-- Optional -->
+    <details style="margin-bottom:14px">
+      <summary style="cursor:pointer;font-size:12px;color:var(--muted);font-weight:600;padding:6px 0;user-select:none">⊕ Дополнительные данные (для расчёта AG, оксигенации и дельта-дельта)</summary>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px">
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">Na⁺ (ммоль/л)</label>
+          <input id="inp-na" type="number" step="0.1" min="100" max="180" placeholder="140"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">Cl⁻ (ммоль/л)</label>
+          <input id="inp-cl" type="number" step="0.1" min="70" max="140" placeholder="104"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">PaO₂ (мм рт. ст.)</label>
+          <input id="inp-po2" type="number" step="0.1" min="20" max="600" placeholder="90"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">Альбумин (г/дл)</label>
+          <input id="inp-alb" type="number" step="0.1" min="1" max="6" placeholder="4.0"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">Лактат (ммоль/л)</label>
+          <input id="inp-lac" type="number" step="0.1" min="0" max="25" placeholder="1.2"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">FiO₂ (0,21–1,0)</label>
+          <input id="inp-fio2" type="number" step="0.01" min="0.21" max="1" placeholder="0.21"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">K⁺ (ммоль/л)</label>
+          <input id="inp-k" type="number" step="0.1" min="2" max="8" placeholder="4.2"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:block;margin-bottom:4px">SaO₂ (%)</label>
+          <input id="inp-sao2" type="number" step="0.1" min="50" max="100" placeholder="98"
+            style="width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        </div>
+      </div>
+    </details>
+
+    <button id="calcBtn" onclick="runCalc()"
+      style="width:100%;background:var(--cyan-d);border:1px solid var(--cyan);border-radius:10px;
+             padding:12px;color:var(--cyan);font-family:var(--mono);font-size:14px;font-weight:700;
+             cursor:pointer;letter-spacing:.06em;transition:all .16s">
+      ▶ ВЫПОЛНИТЬ ИНТЕРПРЕТАЦИЮ КЩС
+    </button>
+  </div>
+
+  <!-- Results area -->
+  <div id="calcResult" style="display:none"></div>
+</section>
+
+<!-- ══════════════════════ TAB 2: CONDITIONS ══════════════════════ -->
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>🔬 Патологические состояния КЩС</h2>
+    <p>Академическое руководство по первичным и смешанным расстройствам, компенсации и клиническому контексту в кардиохирургии.</p>
+  </div>
+
+  <!-- Respiratory Acidosis -->
+  <div class="card">
+    <h3 style="color:var(--red)">🔴 Респираторный ацидоз</h3>
+    <p>pH &lt;7,35 · PaCO₂ &gt;45 мм рт. ст. · [HCO₃⁻] в норме (острый) или повышен (хронический)</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="box box-red"><strong>Патофизиология:</strong> Альвеолярная гиповентиляция → задержка CO₂ → ↑H₂CO₃ → диссоциация на H⁺ + HCO₃⁻ → декомпенсированное снижение pH.</div>
+        <strong style="color:var(--text);font-size:13px">Основные этиологические факторы:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Угнетение ЦНС:</strong> опиоиды, бензодиазепины, остаточная седация, ОНМК, ЧМТ</li>
+          <li><strong>Нервно-мышечные нарушения:</strong> остаточный блок миорелаксантами, миастения, синдром Гийена-Барре</li>
+          <li><strong>Обструкция ДП:</strong> обострение ХОБЛ, тяжёлый бронхоспазм, аспирация инородного тела</li>
+          <li><strong>Каркас грудной клетки:</strong> торакотомический болевой синдром, пневмо-/гемоторакс, морбидное ожирение</li>
+          <li><strong>В кардиохирургии:</strong> парез купола диафрагмы вследствие холодовой травмы диафрагмального нерва во время ИК, выраженная гиповентиляция после экстубации</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tw"><table>
+          <tr><th>Форма</th><th>pH</th><th>PaCO₂</th><th>Компенсация HCO₃⁻</th></tr>
+          <tr><td>Острая</td><td>&lt;7,35</td><td>↑↑</td><td>↑ 1 ммоль/л на 10 мм рт. ст. CO₂</td></tr>
+          <tr><td>Хроническая</td><td>7,33–7,40</td><td>↑↑</td><td>↑ 3,5 ммоль/л на 10 мм рт. ст. CO₂</td></tr>
+        </table></div>
+        <div class="box box-amber"><strong>Тактика:</strong><br>• Острый: восстановление минутной вентиляции (НИВЛ, интубация ТА, реверсия миорелаксантов Сугаммадексом, антидоты опиоидов — Налоксон)<br>• Хронический: терапия основного заболевания; избегать форсированного снижения CO₂ во избежание «постгиперкапнического метаболического алкалоза»</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Respiratory Alkalosis -->
+  <div class="card">
+    <h3 style="color:var(--blue)">🔵 Респираторный алкалоз</h3>
+    <p>pH &gt;7,45 · PaCO₂ &lt;35 мм рт. ст. · [HCO₃⁻] в норме (острый) или снижен (хронический)</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="box box-blue"><strong>Патофизиология:</strong> Альвеолярная гипервентиляция → избыточное вымывание CO₂ → смещение равновесия влево → снижение [H⁺] → подъём pH.</div>
+        <strong style="color:var(--text);font-size:13px">Причины:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Стимуляция гипоксемией:</strong> ТЭЛА, отёк лёгких, выраженная анемия, пневмония</li>
+          <li><strong>Центральная стимуляция:</strong> болевой синдром, тревога, лихорадка, сепсис (ранняя гипердинамическая фаза), печёночная энцефалопатия</li>
+          <li><strong>Ятрогенная гипервентиляция на ИВЛ:</strong> неадекватно завышенный дыхательный объём или ЧДД (наиболее частая причина в кардиореанимации)</li>
+          <li><strong>Беременность:</strong> прогестерон-индуцированная физиологическая гипервентиляция</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tw"><table>
+          <tr><th>Форма</th><th>Снижение [HCO₃⁻]</th></tr>
+          <tr><td>Острая</td><td>↓ 2 ммоль/л на 10 мм рт. ст. ↓CO₂</td></tr>
+          <tr><td>Хроническая</td><td>↓ 5 ммоль/л на 10 мм рт. ст. ↓CO₂</td></tr>
+        </table></div>
+        <div class="box box-blue"><strong>Опасности алкалоза (pH &gt;7,55):</strong><br>• Церебральная вазоконстрикция с ишемией мозга<br>• Падение ионизированного Ca²⁺ (связывание с альбумином) → судороги, ларингоспазм<br>• Желудочковые и наджелудочковые аритмии<br>• Сдвиг кривой диссоциации оксигемоглобина влево (эффект Бора — ухудшение отдачи O₂ тканям)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metabolic Acidosis -->
+  <div class="card">
+    <h3 style="color:var(--amber)">🟡 Метаболический ацидоз</h3>
+    <p>pH &lt;7,35 · [HCO₃⁻] &lt;22 ммоль/л · PaCO₂ компенсаторно снижен (дыхание Куссмауля)</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="box box-amber"><strong>Патогенез:</strong> Накопление эндогенных/экзогенных кислот либо потеря бикарбоната. Легочная компенсация: стимуляция хеморецепторов → гипервентиляция Куссмауля → вымывание CO₂.</div>
+        <strong style="color:var(--text);font-size:13px">Ацидоз с высоким анионным промежутком (HAGMA, AG &gt;12):</strong>
+        <ul style="margin-top:4px">
+          <li><strong>Лактат-ацидоз</strong> — гипоперфузия, шок, тампонада сердца, СМСВ, мезентериальная ишемия</li>
+          <li><strong>Кетоацидоз</strong> — ДКА, алкогольный кетоацидоз, голодание</li>
+          <li><strong>Уремический ацидоз</strong> — ОПП, терминальная ХБП</li>
+          <li><strong>Интоксикации</strong> — метанол, этиленгликоль, салицилаты</li>
+        </ul>
+        <strong style="color:var(--text);font-size:13px;display:block;margin-top:10px">Ацидоз с нормальным AG (NAGMA, гиперхлоремический):</strong>
+        <ul style="margin-top:4px">
+          <li>Потери HCO₃⁻ через ЖКТ: профузная диарея, свищи тонкой кишки, дренирование панкреатического сока</li>
+          <li>Почечный тубулярный ацидоз (ПТА 1 и 2 типов)</li>
+          <li>Массивная инфузия 0,9% NaCl (дилюционный гиперхлоремический ацидоз)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box box-amber"><strong>Ожидаемое PaCO₂ (формула Винтера):</strong><br>PaCO₂ = 1,5 × [HCO₃⁻] + 8 ± 2<br>Если измеренное CO₂ &gt; расчётного → сопутствующий респираторный ацидоз.<br>Если измеренное CO₂ &lt; расчётного → сопутствующий респираторный алкалоз.</div>
+        <div class="box box-red"><strong>Лактат-ацидоз после операций на сердце:</strong> Ранний маркер неадекватной перфузии органов. Рост лактата &gt;4 ммоль/л требует исключения тампонады перикарда, окклюзии шунтов при АКШ, дисфункции протезов и гиповолемии.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metabolic Alkalosis -->
+  <div class="card">
+    <h3 style="color:var(--green)">🟢 Метаболический алкалоз</h3>
+    <p>pH &gt;7,45 · [HCO₃⁻] &gt;26 ммоль/л · PaCO₂ компенсаторно повышено (гиповентиляция)</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="box box-green"><strong>Патофизиология:</strong> Потеря ионов водорода или избыточное поступление/задержка бикарбоната. Респираторная компенсация: угнетение дыхания → задержка CO₂ (ограничена нарастающей гипоксемией).</div>
+        <strong style="color:var(--text);font-size:13px">Дифференциальная диагностика по хлориду мочи:</strong>
+        <ul style="margin-top:4px">
+          <li><strong>Хлор-чувствительный (Cl⁻ мочи &lt;20 ммоль/л):</strong> рвота, назогастральный зонд (потеря HCl), терапия петлевыми и тиазидными диуретиками (контракционный алкалоз), постгиперкапнический алкалоз</li>
+          <li><strong>Хлор-резистентный (Cl⁻ мочи &gt;20 ммоль/л):</strong> первичный гиперальдостеронизм, синдром Кушинга, синдромы Барттера/Гительмана, тяжёлая гипокалиемия</li>
+          <li><strong>В кардиохирургии:</strong> массивная трансфузия компонентов крови (метаболизм цитрата в бикарбонат), агрессивная диуретическая терапия, неоправданное введение 4% гидрокарбоната натрия</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box box-green"><strong>Ожидаемая компенсация PaCO₂:</strong><br>PaCO₂ = 0,7 × [HCO₃⁻] + 21 ± 2<br>Максимальный предел респираторной компенсации ≈ 55–60 мм рт. ст. (дальнейшая гиповентиляция блокируется гипоксическим стимулом).</div>
+        <div class="box box-green"><strong>Лечение:</strong><br>• Хлор-чувствительный: восполнение объёма растворами NaCl + хлорид калия (KCl)<br>• При тяжёлом алкалозе (pH &gt;7,55–7,60): Диакарб (ацетазоламид) 250–500 мг в/в для усиления почечной экскреции бикарбоната.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mixed Disorders -->
+  <div class="card">
+    <h3 style="color:var(--purple)">🟣 Смешанные нарушения кислотно-основного состояния</h3>
+    <p>Одновременное наличие двух или более независимых первичных расстройств КЩС.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Смешанное нарушение</th><th>pH</th><th>PaCO₂</th><th>HCO₃⁻</th><th>Ключевой признак</th><th>Клинический пример</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Мет. ацидоз + Респираторный ацидоз</strong></td><td>↓↓ (критический)</td><td>↑↑</td><td>↓</td><td>PaCO₂ выше расчётного по Винтеру</td><td>Остановка кровообращения, сепсис + тяжёлая ДН</td></tr>
+        <tr><td><strong>Мет. ацидоз + Респираторный алкалоз</strong></td><td>≈ норма</td><td>↓↓</td><td>↓↓</td><td>PaCO₂ ниже расчётного по Винтеру</td><td>Ранний септический шок; отравление салицилатами</td></tr>
+        <tr><td><strong>Мет. алкалоз + Респираторный ацидоз</strong></td><td>≈ норма / ↑</td><td>↑↑</td><td>↑↑</td><td>pH ближе к норме при крайне высоком CO₂; избыток HCO₃⁻</td><td>Обострение ХОБЛ на фоне приёма фуросемида</td></tr>
+        <tr><td><strong>Мет. алкалоз + Респираторный алкалоз</strong></td><td>↑↑ (тяжёлый)</td><td>↓↓</td><td>↑</td><td>Оба параметра сдвигают pH в сторону ощелачивания</td><td>Печёночная кома + рвота; гипервентиляция на ИВЛ + НГЗ</td></tr>
+        <tr><td><strong>Мет. ацидоз (HAGMA) + Мет. алкалоз</strong></td><td>≈ норма</td><td>≈ норма</td><td>≈ норма</td><td>Высокий AG при нормальном HCO₃⁻ и Δ/Δ &gt;2</td><td>ДКА на фоне неукротимой рвоты; лактат-ацидоз + диуретики</td></tr>
+        <tr><td><strong>Тройное нарушение</strong></td><td>Переменный</td><td>Переменный</td><td>Переменный</td><td>Аномальный Δ/Δ + нестыковка формул компенсации</td><td>ХОБЛ + диуретики + уросепсис с лактат-ацидозом</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Special conditions -->
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--red)">🚨 Лактат-ацидоз в ОРИТ</h3>
+      <div class="box box-red"><strong>Тип A (тканевая гипоксия/гипоперфузия):</strong> Все виды шока (кардиогенный, септический, гиповолемический), остановка сердца, тампонада, острая ишемия конечностей/кишечника.</div>
+      <div class="box box-amber"><strong>Тип B (без выраженной тканевой гипоксии):</strong> Терапия метформином на фоне ХБП, острая печёночная недостаточность, дефицит тиамина (B1), инфузия адреналина в высоких дозах (β₂-гликолиз), опухолевый лизис.</div>
+      <strong style="color:var(--text);font-size:13px;display:block;margin:8px 0 4px">Градации лактатемии:</strong>
+      <ul>
+        <li><strong>2–4 ммоль/л:</strong> Умеренная — активный поиск причины, мониторинг клиренса лактата</li>
+        <li><strong>4–8 ммоль/л:</strong> Выраженная — агрессивная гемодинамическая оптимизация</li>
+        <li><strong>8–15 ммоль/л:</strong> Тяжёлая — летальность превышает 50%</li>
+        <li><strong>&gt;15 ммоль/л:</strong> Катастрофическая — показания к экстренной механической поддержке кровообращения (ВА-ЭКМО, ВАБК)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">⚡ Особенности КЩС после искусственного кровообращения (ИК)</h3>
+      <ul>
+        <li><strong>Дилюционный метаболический ацидоз:</strong> Гемодилюция бескарбонатным первичным объёмом заполнения аппарата ИК → падение [HCO₃⁻] при нормальном AG</li>
+        <li><strong>Респираторный алкалоз:</strong> Неадекватная гипервентиляция в первые часы после перевода на аппаратную ИВЛ в ОРИТ</li>
+        <li><strong>Метаболический алкалоз:</strong> Следствие массивной гемотрансфузии (метаболизм натрия цитрата в бикарбонат) и терапии диуретиками</li>
+        <li><strong>Лактат-ацидоз с высоким AG:</strong> Снижение сердечного выброса, несостоятельность коронарных шунтов, периферический вазоспазм</li>
+        <li><strong>Гиперхлоремический ацидоз:</strong> Введение больших объёмов 0,9% физраствора интра- и раннем послеоперационном периоде</li>
+      </ul>
+      <div class="box box-amber">Клиренс лактата &gt;10% в час и нормализация &lt;2 ммоль/л за первые 24 часа — ключевой прогностический критерий благоприятного исхода после кардиохирургических вмешательств.</div>
+    </div>
+  </div>
+
+  <!-- Permissive Hypercapnia -->
+  <div class="card">
+    <h3 style="color:var(--blue)">🫁 Пермиссивная гиперкапния</h3>
+    <p style="color:var(--muted);font-size:13px">Осознанный допуск умеренно повышенного уровня PaCO₂ ради протективной вентиляции лёгких малыми объёмами и низким давлением плато.</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="box box-blue"><strong>Допустимые параметры:</strong><br>
+          &bull; PaCO₂ до 60–75 мм рт. ст. при условии гемодинамической стабильности<br>
+          &bull; Минимально допустимый уровень pH: ≥7,20–7,25<br>
+          &bull; Избегать резких колебаний CO₂ (риск фатальных аритмий)<br>
+          &bull; Обеспечивает протекцию: Vt 4–6 мл/кг идеальной массы, Pplat ≤30 см вод. ст., driving pressure ≤14 см вод. ст.
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--text);font-size:13px">Противопоказания:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Внутричерепная гипертензия (ЧМТ, нейрохирургия):</strong> CO₂ расширяет сосуды мозга и лавинообразно повышает ВЧД!</li>
+          <li><strong>Лёгочная гипертензия:</strong> Ацидоз и гиперкапния резко увеличивают ЛСС (PVR)</li>
+          <li><strong>Острая правожелудочковая недостаточность:</strong> Повышение постнагрузки на правый желудочек может вызвать его декомпенсацию</li>
+          <li><strong>Тяжёлый декомпенсированный метаболический ацидоз (pH &lt;7,15)</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ECMO -->
+  <div class="card">
+    <h3 style="color:var(--purple)">🔄 ЭКМО — Особенности КЩС и газообмена</h3>
+    <p style="color:var(--muted);font-size:13px">Экстракорпоральная мембранная оксигенация принципиально меняет физиологию газообмена.</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="box box-purple"><strong>ВА-ЭКМО (вено-артериальное):</strong><br>
+          &bull; <strong>Синдром «Арлекина» (дифференциальная гипоксемия):</strong> При восстановлении функции ЛЖ плохо оксигенированная кровь из лёгких пациента поступает в восходящую аорту и брахиоцефальный ствол, а оксигенированная кровь из контура ЭКМО снабжает нижнюю половину тела.<br>
+          &bull; <strong>Мониторинг:</strong> Артериальная линия СТРОГО в правой лучевой артерии (оценка оксигенации головного мозга и миокарда)!<br>
+          &bull; Контроль сатурации на правой руке и стопе.
+        </div>
+      </div>
+      <div>
+        <div class="box box-purple"><strong>ВВ-ЭКМО (вено-венозное):</strong><br>
+          &bull; Обеспечивает оксигенацию и элиминацию CO₂; насосной функции сердца не замещает.<br>
+          &bull; ИВЛ переводится в режим «отдыха лёгких» (Vt 2–4 мл/кг, PEEP 10–14, Ppeak ≤25 см вод. ст.).<br>
+          &bull; Клиренс CO₂ регулируется потоком свежего газа (sweep gas flow) через оксигенатор — эквивалент минутной вентиляции.
+        </div>
+        <div class="box box-red"><strong>Рост лактата на ЭКМО:</strong> Требует немедленного исключения тромбоза контура, ишемии нижней конечности со стороны канюляции (необходим дистальный перфузионный катетер) или мезентериального тромбоза.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vasoplegic syndrome + Mesenteric ischemia -->
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--red)">🔴 Вазоплегический синдром после операций с ИК</h3>
+      <div class="box box-red"><strong>Определение:</strong> Тяжёлая системная вазодилатация после ИК с падением ОПСС (SVR &lt;700 дин·с/см⁵) на фоне нормального или повышенного сердечного индекса (СИ &gt;2,5 л/мин/м²).</div>
+      <strong style="color:var(--text);font-size:13px;display:block;margin:8px 0 4px">Картина КЩС:</strong>
+      <ul>
+        <li>Нарастающий лактат-ацидоз при сохранном или высоком сердечном выбросе</li>
+        <li>Высокая сатурация смешанной венозной крови (SvO₂ &gt;75–80%) из-за шунтирования и блокирования экстракции O₂ тканями</li>
+      </ul>
+      <div class="box box-amber"><strong>Терапия:</strong> Норэпинефрин, вазопрессин, инфузия метиленового синего (ингибитор растворимой гуанилатциклазы и NO-синтазы).</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">⚠️ Острая мезентериальная ишемия после кардиохирургии</h3>
+      <div class="box box-amber"><strong>Патогенез:</strong> Неокклюзионная брыжеечная ишемия вследствие спазма спланхнических сосудов при низком сердечном выбросе во время или после ИК. Летальность достигает 70–90%.</div>
+      <strong style="color:var(--text);font-size:13px;display:block;margin:8px 0 4px">Маркеры КЩС:</strong>
+      <ul>
+        <li><strong>Прогрессирующий лактат-ацидоз с высоким AG</strong> при видимом гемодинамическом благополучии</li>
+        <li>Отсутствие снижения лактата несмотря на массивную инотропную терапию</li>
+        <li>Скудная абдоминальная симптоматика на ранних этапах у седатированных пациентов</li>
+      </ul>
+      <div class="box box-red"><strong>Критическая настороженность:</strong> Необъяснимый рост лактата &gt;4–5 ммоль/л у пожилых пациентов с генерализованным атеросклерозом после длительного ИК — прямое показание к экстренной КТ-ангиографии ОБП. Промедление ведёт к тотальному некрозу кишечника.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ TAB 3: QUIZ ══════════════════════ -->
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>📝 Клинические задачи по интерпретации КЩС</h2>
+    <p>Решите реальные клинические сценарии из практики кардиохирургического стационара и ОРИТ с подробным разбором.</p>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--rim);border-radius:20px;padding:16px 18px;margin-bottom:16px;text-align:center">
+    <div style="font-family:var(--mono);font-size:32px;font-weight:700;color:var(--cyan)" id="qscr">0 / 20</div>
+    <div style="height:5px;background:var(--bg3);border-radius:3px;margin:10px 0 4px;overflow:hidden">
+      <div id="qpbar" style="height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:3px;transition:width .4s;width:0"></div>
+    </div>
+    <div style="font-size:11px;color:var(--dim);margin-bottom:10px" id="qmsg">Выберите правильный вариант для каждой задачи</div>
+    <button onclick="qreset()" style="background:var(--bg3);border:1px solid var(--rim);color:var(--muted);border-radius:8px;padding:6px 16px;cursor:pointer;font-size:12px">↺ Сбросить все ответы</button>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="footnote" style="margin-top:16px">Клинические задачи составлены в соответствии с академическими стандартами АССХ, ФАР и международными рекомендациями по интенсивной терапии.</div>
+</section>
+
+<div class="footnote" id="mainFooter" style="max-width:900px;margin:0 auto;padding:16px 16px 24px">
+  Источники: Marino PL — The ICU Book; Berend K et al. — NEJM Acid-Base Disorders; Bojar RM — Manual of Perioperative Care in Adult Cardiac Surgery; Rose BD — Clinical Physiology of Acid-Base Disorders. Только для клинического и образовательного использования.
+</div>
+
+<script>
+// ── TAB NAVIGATION ──────────────────────────────────────────────
+const tabs = document.querySelectorAll('.tab');
+const tgs  = document.querySelectorAll('.tg');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  tgs.forEach(n => n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── CALCULATOR ──────────────────────────────────────────────────
+function v(id) {
+  const val = parseFloat(document.getElementById(id).value);
+  return isNaN(val) ? null : val;
+}
+
+function runCalc() {
+  const pH   = v('inp-ph');
+  const co2  = v('inp-co2');
+  const hco3 = v('inp-hco3');
+  if (!pH || !co2 || !hco3) {
+    alert('Пожалуйста, введите основные обязательные параметры: pH, PaCO₂ и HCO₃⁻');
+    return;
+  }
+  const na   = v('inp-na');
+  const cl   = v('inp-cl');
+  const po2  = v('inp-po2');
+  const alb  = v('inp-alb');
+  const lac  = v('inp-lac');
+  const fio2 = v('inp-fio2');
+  const k    = v('inp-k');
+  const sao2 = v('inp-sao2');
+
+  // ── РАСЧЁТЫ ──
+  const acidemia = pH < 7.35;
+  const alkalemia = pH > 7.45;
+  const normalPH = !acidemia && !alkalemia;
+
+  let primary = '';
+  let mixedNotes = [];
+  let disorders = [];
+  let severity = '';
+
+  const respAcidosis  = co2 > 45;
+  const respAlkalosis = co2 < 35;
+  const metAcidosis   = hco3 < 22;
+  const metAlkalosis  = hco3 > 26;
+
+  if (acidemia) {
+    if (respAcidosis && metAcidosis) {
+      primary = 'Смешанное нарушение: Респираторный ацидоз + Метаболический ацидоз';
+      disorders = ['resp-acid', 'met-acid'];
+      mixedNotes.push('⚠️ ИСТИННОЕ СМЕШАННОЕ НАРУШЕНИЕ — PaCO₂ ' + co2 + ' мм рт. ст. (повышено) и [HCO₃⁻] ' + hco3 + ' ммоль/л (снижено) одновременно и независимо усугубляют ацидемию. При изолированном дыхательном ацидозе бикарбонат должен быть нормальным или компенсаторно повышенным. При изолированном метаболическом ацидозе CO₂ должно быть компенсаторно снижено (гипервентиляция). Взаимное усугубление свидетельствует о тяжёлой сочетанной недостаточности.');
+    } else if (respAcidosis) {
+      primary = 'Респираторный ацидоз';
+      disorders = ['resp-acid'];
+    } else if (metAcidosis) {
+      primary = 'Метаболический ацидоз';
+      disorders = ['met-acid'];
+    } else {
+      primary = 'Ацидемия — пограничные значения параметров, сопоставьте с клиникой';
+      disorders = ['mixed'];
+    }
+  } else if (alkalemia) {
+    if (respAlkalosis && metAlkalosis) {
+      primary = 'Смешанное нарушение: Респираторный алкалоз + Метаболический алкалоз';
+      disorders = ['resp-alk', 'met-alk'];
+      mixedNotes.push('⚠️ ИСТИННОЕ СМЕШАННОЕ НАРУШЕНИЕ — PaCO₂ ' + co2 + ' мм рт. ст. (гипервентиляция) и [HCO₃⁻] ' + hco3 + ' ммоль/л (повышено) совместно индуцируют тяжёлую алкалемию. Крайне высокий риск аритмий и падения ионизированного кальция!');
+    } else if (respAlkalosis) {
+      primary = 'Респираторный алкалоз';
+      disorders = ['resp-alk'];
+    } else if (metAlkalosis) {
+      primary = 'Метаболический алкалоз';
+      disorders = ['met-alk'];
+    } else {
+      primary = 'Алкалемия — пограничные значения параметров';
+      disorders = ['mixed'];
+    }
+  } else if (normalPH) {
+    if (metAcidosis && respAlkalosis) { 
+      primary = 'Смешанное нарушение (при нормальном pH): Метаболический ацидоз + Респираторный алкалоз'; 
+      disorders = ['met-acid','resp-alk']; 
+    } else if (metAlkalosis && respAcidosis) { 
+      primary = 'Смешанное нарушение (при нормальном pH): Метаболический алкалоз + Респираторный ацидоз'; 
+      disorders = ['met-alk','resp-acid']; 
+    } else if (!metAcidosis && !metAlkalosis && !respAcidosis && !respAlkalosis) { 
+      primary = 'Нормальный анализ газов артериальной крови (КЩС в норме)'; 
+      disorders = ['normal']; 
+    } else { 
+      primary = 'Компенсированное нарушение КЩС — pH в пределах референса'; 
+      disorders = ['mixed']; 
+    }
+  }
+
+  // pH severity
+  if (pH < 7.10) severity = '🔴 КРИТИЧЕСКАЯ декомпенсированная ацидемия';
+  else if (pH < 7.20) severity = '🟠 Выраженная тяжёлая ацидемия';
+  else if (pH < 7.35) severity = '🟡 Умеренная ацидемия';
+  else if (pH > 7.60) severity = '🔴 КРИТИЧЕСКАЯ декомпенсированная алкалемия';
+  else if (pH > 7.55) severity = '🟠 Выраженная тяжёлая алкалемия';
+  else if (pH > 7.45) severity = '🟡 Умеренная алкалемия';
+  else severity = '🟢 Нормальный pH крови';
+
+  // Острота
+  let acuteVsChronic = '';
+  if (disorders.includes('resp-acid')) {
+    const expectedAcute = 24 + (co2 - 40) * 0.1;
+    const expectedChronic = 24 + (co2 - 40) * 0.35;
+    if (Math.abs(hco3 - expectedAcute) < Math.abs(hco3 - expectedChronic)) {
+      acuteVsChronic = 'Вероятно ОСТРЫЙ (ожидаемый [HCO₃⁻] для острой формы ~' + expectedAcute.toFixed(1) + ' ммоль/л, для хронической ~' + expectedChronic.toFixed(1) + ')';
+    } else {
+      acuteVsChronic = 'Вероятно ХРОНИЧЕСКИЙ (почечная компенсация с задержкой [HCO₃⁻] ~' + expectedChronic.toFixed(1) + ' ммоль/л)';
+    }
+  }
+  if (disorders.includes('resp-alk')) {
+    const expectedAcute = 24 - (40 - co2) * 0.2;
+    const expectedChronic = 24 - (40 - co2) * 0.5;
+    if (Math.abs(hco3 - expectedAcute) < Math.abs(hco3 - expectedChronic)) {
+      acuteVsChronic = 'Вероятно ОСТРЫЙ (ожидаемый [HCO₃⁻] ~' + Math.max(expectedAcute, 15).toFixed(1) + ' ммоль/л)';
+    } else {
+      acuteVsChronic = 'Вероятно ХРОНИЧЕСКИЙ (ожидаемый [HCO₃⁻] ~' + Math.max(expectedChronic, 15).toFixed(1) + ' ммоль/л)';
+    }
+  }
+
+  // Анализ компенсации
+  let compLines = [];
+  let compMixed = '';
+  if (disorders.includes('met-acid')) {
+    const expectedCO2 = 1.5 * hco3 + 8;
+    compLines.push('Ожидаемое PaCO₂ по формуле Винтера: ' + (expectedCO2 - 2).toFixed(1) + '–' + (expectedCO2 + 2).toFixed(1) + ' мм рт. ст.');
+    if (co2 > expectedCO2 + 2) compMixed = '⚠️ PaCO₂ выше ожидаемого → Наслоение сопутствующего РЕСПИРАТОРНОГО АЦИДОЗА';
+    else if (co2 < expectedCO2 - 2) compMixed = '⚠️ PaCO₂ ниже ожидаемого → Наслоение сопутствующего РЕСПИРАТОРНОГО АЛКАЛОЗА';
+    else compMixed = '✅ Дыхательная компенсация адекватна — изолированный метаболический ацидоз';
+  }
+  if (disorders.includes('met-alk')) {
+    const expectedCO2 = 0.7 * hco3 + 21;
+    compLines.push('Ожидаемое PaCO₂: ' + (expectedCO2 - 2).toFixed(1) + '–' + (expectedCO2 + 2).toFixed(1) + ' мм рт. ст.');
+    if (co2 > expectedCO2 + 2) compMixed = '⚠️ PaCO₂ выше ожидаемого → Сопутствующий РЕСПИРАТОРНЫЙ АЦИДОЗ';
+    else if (co2 < expectedCO2 - 2) compMixed = '⚠️ PaCO₂ ниже ожидаемого → Сопутствующий РЕСПИРАТОРНЫЙ АЛКАЛОЗ';
+    else compMixed = '✅ Дыхательная компенсация адекватна — изолированный метаболический алкалоз';
+  }
+  if (disorders.includes('resp-acid')) {
+    const expAcute = 24 + (co2 - 40) * 0.1;
+    const expChronic = 24 + (co2 - 40) * 0.35;
+    compLines.push('Ожидаемый [HCO₃⁻] при острой форме: ' + expAcute.toFixed(1) + ' ммоль/л · при хронической: ' + expChronic.toFixed(1) + ' ммоль/л');
+    if (hco3 > expChronic + 2) compMixed = '⚠️ [HCO₃⁻] превышает хроническую компенсацию → Сопутствующий МЕТАБОЛИЧЕСКИЙ АЛКАЛОЗ';
+    else if (hco3 < expAcute - 2) compMixed = '⚠️ [HCO₃⁻] ниже острой компенсации → Сопутствующий МЕТАБОЛИЧЕСКИЙ АЦИДОЗ';
+    else compMixed = '✅ Метаболическая компенсация в пределах расчётных величин';
+  }
+  if (disorders.includes('resp-alk')) {
+    const expAcute = 24 - (40 - co2) * 0.2;
+    const expChronic = 24 - (40 - co2) * 0.5;
+    compLines.push('Ожидаемый [HCO₃⁻] при острой форме: ' + Math.max(expAcute, 15).toFixed(1) + ' · при хронической: ' + Math.max(expChronic, 15).toFixed(1) + ' ммоль/л');
+    if (hco3 < Math.max(expChronic, 15) - 2) compMixed = '⚠️ [HCO₃⁻] ниже расчётного минимума → Сопутствующий МЕТАБОЛИЧЕСКИЙ АЦИДОЗ';
+    else if (hco3 > Math.max(expAcute, 15) + 2) compMixed = '⚠️ [HCO₃⁻] выше расчётного → Сопутствующий МЕТАБОЛИЧЕСКИЙ АЛКАЛОЗ';
+    else compMixed = '✅ Метаболическая компенсация адекватна';
+  }
+
+  // 4. Anion Gap
+  let agSection = '';
+  let agCorr = null;
+  let ag = null;
+  let ddRatio = '';
+  if (na !== null && cl !== null) {
+    ag = na - (cl + hco3);
+    agCorr = alb !== null ? (ag + 2.5 * (4 - alb)).toFixed(1) : null;
+    const agDisplay = agCorr ? ag.toFixed(1) + ' (скорректированный по альбумину: ' + agCorr + ')' : ag.toFixed(1);
+    let agInterp = ag < 12 ? '🟢 Нормальная анионная разница (гиперхлоремический ацидоз)' : ag < 20 ? '🟡 Умеренно повышенный AG — вероятен органический ацидоз' : '🔴 Высокий AG — накопление органических кислот (MUDPILES)';
+    agSection = `<div class="box box-amber"><strong>Анионный промежуток (AG):</strong> ${agDisplay} ммоль/л &nbsp;·&nbsp; ${agInterp}</div>`;
+
+    if (disorders.includes('met-acid') && ag > 12) {
+      const dd = (ag - 12) / (24 - hco3);
+      ddRatio = `<div class="box box-purple"><strong>Коэффициент Дельта-Дельта (Δ/Δ):</strong> ${dd.toFixed(2)}<br>` +
+        (dd < 0.4 ? '→ Изолированный NAGMA (гиперхлоремический ацидоз) — нет значимого компонента HAGMA' :
+         dd < 0.8 ? '→ Смешанный HAGMA + NAGMA (сочетание ацидоза с высоким AG и гиперхлоремического ацидоза)' :
+         dd < 2   ? '→ Чистый HAGMA (ацидоз с высоким AG — снижение бикарбоната эквивалентно росту AG)' :
+                    '→ HAGMA + сопутствующий МЕТАБОЛИЧЕСКИЙ АЛКАЛОЗ ([HCO₃⁻] несоразмерно высок для данной степени накопления анионов)') + '</div>';
+    }
+  } else if (disorders.includes('met-acid')) {
+    agSection = '<div class="box box-amber">💡 Введите концентрацию Na⁺ и Cl⁻ для расчёта анионного промежутка и коэффициента Дельта-Дельта.</div>';
+  }
+
+  // 5. Оксигенация
+  let o2Section = '';
+  if (po2 !== null) {
+    let hypox = '';
+    if (po2 < 40) hypox = '🔴 КРИТИЧЕСКАЯ жизнеугрожающая гипоксемия';
+    else if (po2 < 60) hypox = '🟠 Выраженная тяжёлая гипоксемия';
+    else if (po2 < 80) hypox = '🟡 Умеренная гипоксемия';
+    else hypox = '🟢 Адекватная нормоксемия';
+
+    if (fio2 !== null && fio2 > 0.21) {
+      const pao2 = fio2 * (760 - 47) - co2 / 0.8;
+      const aag = pao2 - po2;
+      const aaInterp = aag < 15 ? '🟢 Нормальный A-a градиент — причина в гиповентиляции или низкой FiO₂' : aag < 30 ? '🟡 Умеренно повышен — нарушение V/Q' : aag < 50 ? '🟠 Значительно повышен — выраженный внутрилёгочный шунт' : '🔴 Резко повышен — массивный шунт / диффузионный блок';
+      const pfi = (po2 / fio2).toFixed(0);
+      let pfiInterp = pfi > 300 ? '🟢 Норма (PaO₂/FiO₂ >300 — нет признаков ОРДС)' : pfi > 200 ? '🟡 Лёгкий ОРДС (Берлин: P/F 201–300 при PEEP ≥5 см вод. ст.)' : pfi > 100 ? '🟠 Среднетяжёлый ОРДС (Берлин: P/F 101–200 при PEEP ≥5 см вод. ст.)' : '🔴 Тяжёлый ОРДС (Берлин: P/F ≤100 при PEEP ≥5 см вод. ст.)';
+      o2Section = `<div class="box box-purple"><strong>PaO₂:</strong> ${po2} мм рт. ст. — ${hypox}<br><strong>A-a градиент:</strong> ${aag.toFixed(1)} мм рт. ст. — ${aaInterp}<br><strong>Индекс оксигенации (P/F):</strong> ${pfi} — ${pfiInterp}<br><span style="font-size:11px;opacity:.7">⚠️ Берлинские критерии ОРДС валидны только при условии проведения респираторной поддержки с PEEP ≥5 см вод. ст.</span></div>`;
+    } else {
+      o2Section = `<div class="box box-purple"><strong>PaO₂:</strong> ${po2} мм рт. ст. — ${hypox}</div>`;
+    }
+  }
+
+  // 6. Лактат
+  let lacSection = '';
+  if (lac !== null) {
+    const lacInterp = lac < 2 ? '🟢 Норма' : lac < 4 ? '🟡 Умеренная гиперлактатемия — контроль перфузии' : lac < 8 ? '🟠 Выраженный лактат-ацидоз — шок/гипоперфузия' : '🔴 Критический лактат-ацидоз — угроза фатального исхода, рассмотреть ЭКМО/ВАБК';
+    lacSection = `<div class="box box-red"><strong>Лактат плазмы:</strong> ${lac} ммоль/л — ${lacInterp}</div>`;
+  }
+
+  // 7. BE estimate
+  const be = hco3 - 24 + 16 * (pH - 7.40);
+  const beInterp = be > 2 ? '↑ Избыток оснований → вклад метаболического алкалоза' : be < -2 ? '↓ Дефицит оснований → вклад метаболического ацидоза' : '≈ Нормальный расчётный уровень BE';
+
+  // ── СБОРКА РЕЗУЛЬТАТА ──
+  const primaryColor = (disorders.length > 1 && !disorders.includes('normal')) ? 'var(--purple)' :
+                       disorders.includes('resp-acid') ? 'var(--red)' :
+                       disorders.includes('resp-alk')  ? 'var(--blue)' :
+                       disorders.includes('met-acid')  ? 'var(--amber)' :
+                       disorders.includes('met-alk')   ? 'var(--green)' :
+                       disorders.includes('normal')    ? 'var(--cyan)' : 'var(--purple)';
+
+  const html = `
+<div class="card" style="border-top:3px solid ${primaryColor}">
+  <h3 style="color:${primaryColor};font-size:18px">🩸 ${primary}</h3>
+  ${mixedNotes.length ? `<div class="box box-red" style="margin:8px 0 12px">${mixedNotes.join('<br>')}</div>` : ''}
+  <div style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:12px">
+    <span>pH: <strong style="color:var(--text)">${pH}</strong></span>
+    <span>PaCO₂: <strong style="color:var(--text)">${co2}</strong> мм рт. ст.</span>
+    <span>HCO₃⁻: <strong style="color:var(--text)">${hco3}</strong> ммоль/л</span>
+    ${na?'<span>Na⁺: <strong style="color:var(--text)">'+na+'</strong> ммоль/л</span>':''}
+    ${cl?'<span>Cl⁻: <strong style="color:var(--text)">'+cl+'</strong> ммоль/л</span>':''}
+  </div>
+
+  <div class="box" style="background:rgba(0,200,224,.08);border-left:3px solid var(--cyan)">
+    <strong>Статус pH:</strong> ${severity}<br>
+    <strong>Расчётный BE (ориентировочно):</strong> ${be.toFixed(1)} ммоль/л — ${beInterp}
+    ${acuteVsChronic ? '<br><strong>Острота процесса:</strong> ' + acuteVsChronic : ''}
+  </div>
+
+  ${compLines.length ? `<div class="box box-blue"><strong>Анализ физиологической компенсации:</strong><br>${compLines.join('<br>')}<br>${compMixed}</div>` : ''}
+  ${agSection}
+  ${ddRatio}
+  ${o2Section}
+  ${lacSection}
+
+  <div class="box" style="background:var(--bg3);border-left:3px solid var(--dim)">
+    <strong style="color:var(--muted)">💡 Клиническая интерпретация завершена.</strong>
+    <span style="color:var(--dim);font-size:12px"> Полученные результаты всегда должны оцениваться в контексте анамнеза, клинической картины и параметров гемодинамики.</span>
+  </div>
+</div>`;
+
+  document.getElementById('calcResult').style.display = 'block';
+  document.getElementById('calcResult').innerHTML = html;
+}
+
+// ── БАЗА КЛИНИЧЕСКИХ ЗАДАЧ (20 задач) ──────────────────────────
+const QDATA = [
+  {
+    q: 'Пациент 65 лет с сахарным диабетом 1 типа. Рвота в течение 3 дней, спутанность сознания, шумное глубокое дыхание Куссмауля. Анализ газов артериальной крови: pH 7,22 · PaCO₂ 28 мм рт. ст. · HCO₃⁻ 11 ммоль/л · Na⁺ 140 · Cl⁻ 104 ммоль/л. Ваш диагноз?',
+    opts: [
+      'Метаболический алкалоз с респираторной компенсацией',
+      'Метаболический ацидоз с адекватной дыхательной компенсацией',
+      'Респираторный ацидоз с почечной компенсацией',
+      'Смешанный метаболический и дыхательный ацидоз'
+    ],
+    ans: 1,
+    exp: '<strong>Метаболический ацидоз с адекватной респираторной компенсацией (ДКА).</strong> pH 7,22 = ацидемия. [HCO₃⁻] 11 = метаболический ацидоз. Ожидаемое PaCO₂ по формуле Винтера: 1,5 × 11 + 8 = 24,5 ± 2 мм рт. ст. Измеренное PaCO₂ 28 мм рт. ст. попадает в расчётный коридор (22,5–26,5... 28 близко к границе) → адекватная компенсация. Анионный промежуток AG = 140 − (104 + 11) = 25 ммоль/л (высокий AG за счёт кетокислот: бета-оксибутирата и ацетоацетата). Дыхание Куссмауля — типичное проявление дыхательной компенсации.'
+  },
+  {
+    q: 'Женщина 28 лет доставлена в приёмный покой во время панической атаки. Жалобы на онемение пальцев рук, покалывание вокруг рта, частое дыхание (ЧДД 32 в мин). КЩС: pH 7,49 · PaCO₂ 30 мм рт. ст. · HCO₃⁻ 23 ммоль/л. Интерпретация:',
+    opts: [
+      'Острый респираторный алкалоз',
+      'Хронический респираторный алкалоз',
+      'Метаболический алкалоз',
+      'Смешанный метаболический и респираторный алкалоз'
+    ],
+    ans: 0,
+    exp: '<strong>Острый респираторный алкалоз.</strong> pH 7,49 = алкалемия. PaCO₂ 30 мм рт. ст. = гипервентиляция (вымывание CO₂). Бикарбонат 23 ммоль/л — практически в норме, так как почки ещё не успели вывести избыток бикарбоната. Парестезии вызваны снижением уровня ионизированного кальция из-за сдвига pH в щелочную сторону.'
+  },
+  {
+    q: 'Пациент с длительным анамнезом ХОБЛ переведён на ИВЛ. Установлен дыхательный объём 350 мл, ЧДД 10 в мин. КЩС: pH 7,30 · PaCO₂ 60 мм рт. ст. · HCO₃⁻ 29 ммоль/л. Диагноз:',
+    opts: [
+      'Острый респираторный ацидоз без компенсации',
+      'Хронический респираторный ацидоз с компенсацией',
+      'Метаболический алкалоз',
+      'Смешанный респираторный и метаболический ацидоз'
+    ],
+    ans: 1,
+    exp: '<strong>Хронический респираторный ацидоз с почечной компенсацией.</strong> pH 7,30 = ацидемия. PaCO₂ 60 мм рт. ст. = гиперкапния. Ожидаемый [HCO₃⁻] для хронической формы: 24 + (60 − 40) × 0,35 = 31 ммоль/л. Фактический [HCO₃⁻] 29 ммоль/л близок к расчётному, что свидетельствует о многодневной почечной задержке оснований. Осторожно: форсированное снижение PaCO₂ на ИВЛ приведёт к тяжёлому постгиперкапническому алкалозу!'
+  },
+  {
+    q: 'Пациент на 2-е сутки после операции АКШ. В течение 2 дней получает высокие дозы фуросемида, функционирует активный назогастральный зонд. КЩС: pH 7,52 · PaCO₂ 48 мм рт. ст. · HCO₃⁻ 38 ммоль/л. Состояние:',
+    opts: [
+      'Респираторный ацидоз',
+      'Острый респираторный алкалоз',
+      'Метаболический алкалоз с адекватной дыхательной компенсацией',
+      'Смешанный метаболический алкалоз и дыхательный ацидоз'
+    ],
+    ans: 2,
+    exp: '<strong>Метаболический алкалоз с адекватной респираторной компенсацией.</strong> pH 7,52 = алкалемия. [HCO₃⁻] 38 = выраженный метаболический алкалоз. Ожидаемое PaCO₂: 0,7 × 38 + 21 = 47,6 ± 2 мм рт. ст. Измеренное PaCO₂ 48 мм рт. ст. идеально соответствует формуле. Причины: потеря HCl по зонду + выведение Cl⁻ и K⁺ с мочой под действием фуросемида (контракционный хлор-чувствительный алкалоз). Тактика: коррекция гипокалиемии (KCl) и инфузия физиологического раствора.'
+  },
+  {
+    q: 'Пациент 55 лет с ХОБЛ на плановом амбулаторном приёме. Жалоб на ухудшение нет. КЩС: pH 7,38 · PaCO₂ 60 мм рт. ст. · HCO₃⁻ 35 ммоль/л. Интерпретация:',
+    opts: [
+      'Хронический респираторный ацидоз с полной почечной компенсацией',
+      'Метаболический алкалоз',
+      'Смешанный метаболический алкалоз и респираторный ацидоз',
+      'Острый респираторный ацидоз'
+    ],
+    ans: 0,
+    exp: '<strong>Хронический респираторный ацидоз в фазе полной компенсации.</strong> pH 7,38 находится в пределах нормального диапазона благодаря выраженной почечной задержке бикарбоната (35 ммоль/л). Это индивидуальная норма для данного пациента с хронической дыхательной недостаточностью. Вмешательств по коррекции газов не требуется.'
+  },
+  {
+    q: 'Пациент без сознания после передозировки фентанила. ЧДД 4 в мин, точечные зрачки. КЩС: pH 7,18 · PaCO₂ 70 мм рт. ст. · HCO₃⁻ 26 ммоль/л. Диагноз:',
+    opts: [
+      'Метаболический ацидоз',
+      'Острый декомпенсированный респираторный ацидоз без компенсации',
+      'Хронический респираторный ацидоз',
+      'Смешанный ацидоз'
+    ],
+    ans: 1,
+    exp: '<strong>Острый декомпенсированный респираторный ацидоз.</strong> Опиоидная депрессия дыхательного центра вызвала гиповентиляцию и задержку CO₂ до 70 мм рт. ст. Почки не успели включиться в компенсацию (бикарбонат нормален — 26 ммоль/л), в результате чего развилась опасная ацидемия (pH 7,18). Показано экстренное введение Налоксона и вспомогательная вентиляция мешком Амбу.'
+  },
+  {
+    q: 'Септический шок. КЩС: pH 7,35 · PaCO₂ 22 мм рт. ст. · HCO₃⁻ 12 ммоль/л · Na⁺ 138 · Cl⁻ 108 · Лактат 8,5 ммоль/л. Интерпретация:',
+    opts: [
+      'Изолированный метаболический ацидоз',
+      'Смешанное нарушение: Метаболический ацидоз + Респираторный алкалоз',
+      'Изолированный респираторный алкалоз',
+      'Нормальный анализ газов крови'
+    ],
+    ans: 1,
+    exp: '<strong>Смешанное нарушение: метаболический лактат-ацидоз + респираторный алкалоз.</strong> pH 7,35 = на нижней границе нормы. [HCO₃⁻] 12 = тяжёлый метаболический ацидоз. По формуле Винтера ожидаемое PaCO₂ = 1,5 × 12 + 8 = 26 ± 2 мм рт. ст. Однако фактическое PaCO₂ составляет 22 мм рт. ст., что существенно ниже расчётного предела (24 мм рт. ст.). Это доказывает наличие самостоятельного респираторного алкалоза (гипервентиляция на фоне септической стимуляции дыхательного центра), маскирующего выраженность ацидемии.'
+  },
+  {
+    q: 'Пациентка на 34-й неделе неосложнённой беременности. Плановый скрининг: pH 7,44 · PaCO₂ 26 мм рт. ст. · HCO₃⁻ 18 ммоль/л. Заключение:',
+    opts: [
+      'Патологический респираторный алкалоз',
+      'Метаболический ацидоз',
+      'Физиологический компенсированный респираторный алкалоз беременных',
+      'Нормальные параметры небеременного человека'
+    ],
+    ans: 2,
+    exp: '<strong>Физиологический респираторный алкалоз беременных.</strong> Высокий уровень прогестерона в III триместре напрямую стимулирует дыхательный центр, вызывая физиологическую гипервентиляцию (норма PaCO₂ 28–32 мм рт. ст.). Почки компенсируют это снижением реабсорбции бикарбоната (норма [HCO₃⁻] 18–22 ммоль/л). Это нормальное состояние для данного срока.'
+  },
+  {
+    q: 'Пациент на 1-е сутки после операции АКШ находится на принудительной ИВЛ (ЧДД 20, дыхательный объём 550 мл). КЩС: pH 7,55 · PaCO₂ 28 мм рт. ст. · HCO₃⁻ 24 ммоль/л. Причина:',
+    opts: [
+      'Адекватные настройки ИВЛ',
+      'Острый ятрогенный респираторный алкалоз вследствие гипервентиляции на ИВЛ',
+      'Метаболический алкалоз',
+      'Хронический респираторный алкалоз'
+    ],
+    ans: 1,
+    exp: '<strong>Острый ятрогенный респираторный алкалоз вследствие гипервентиляции.</strong> Неоправданно завышенный минутный объём вентиляции (ЧДД 20 при ДО 550 мл) привёл к гипокапнии и выраженной алкалемии (pH 7,55). Опасно риском аритмий и спазма коронарных и мозговых артерий. Действие: уменьшить ЧДД до 12–14 в мин.'
+  },
+  {
+    q: 'Пациент в ОРИТ после резекции желудка получил интраоперационно 6 литров 0,9% раствора NaCl. КЩС: pH 7,32 · PaCO₂ 36 мм рт. ст. · HCO₃⁻ 19 ммоль/л · Na⁺ 140 · Cl⁻ 118 ммоль/л. Характер ацидоза:',
+    opts: [
+      'Ацидоз с высоким анионным промежутком (HAGMA)',
+      'Гиперхлоремический ацидоз с нормальной анионной разницей (NAGMA)',
+      'Респираторный ацидоз',
+      'Смешанный алкалоз'
+    ],
+    ans: 1,
+    exp: '<strong>Гиперхлоремический дилюционный метаболический ацидоз (NAGMA).</strong> AG = 140 − (118 + 19) = 3 ммоль/л (норма или даже снижен). Концентрация хлорида 118 ммоль/л (гиперхлоремия) вызвана массивным введением физраствора, где [Cl⁻] составляет 154 ммоль/л. С позиции физико-химического подхода Стюарта это привело к критическому падению разности сильных ионов (SID). Показан переход на сбалансированные кристаллоиды.'
+  },
+  {
+    q: 'Пациент 60 лет с циррозом печени и гипоальбуминемией (альбумин 2,0 г/дл). КЩС: pH 7,40 · PaCO₂ 40 мм рт. ст. · HCO₃⁻ 24 ммоль/л · Na⁺ 140 · Cl⁻ 101 ммоль/л. Истинное состояние КЩС:',
+    opts: [
+      'Идеальная норма КЩС, нарушений нет',
+      'Скрытый ацидоз с высоким анионным промежутком, маскируемый гипоальбуминемией',
+      'Первичный метаболический алкалоз',
+      'Изолированный респираторный алкалоз'
+    ],
+    ans: 1,
+    exp: '<strong>Скрытый метаболический ацидоз с высоким AG.</strong> Измеренный AG = 140 − (101 + 24) = 15 ммоль/л. Однако при альбумине 2,0 г/дл необходима коррекция: AG_скорр = 15 + 2,5 × (4,0 − 2,0) = 20 ммоль/л! Гипоальбуминемия снизила неизмеряемые анионы, скрыв выраженное накопление органических кислот (начальный лактат-ацидоз при печёночной недостаточности). Без поправки на альбумин диагноз был бы упущен.'
+  },
+  {
+    q: 'Пациент 72 лет доставлен после 10 минут СЛР по поводу остановки кровообращения. Интубирован. КЩС: pH 7,20 · PaCO₂ 55 мм рт. ст. · HCO₃⁻ 21 ммоль/л. Характер расстройства:',
+    opts: [
+      'Изолированный респираторный ацидоз',
+      'Смешанный респираторный и метаболический ацидоз',
+      'Метаболический ацидоз с компенсацией',
+      'Хронический респираторный ацидоз'
+    ],
+    ans: 1,
+    exp: '<strong>Смешанный респираторный и метаболический ацидоз.</strong> Классический синдром остановки кровообращения: тканевая гипоперфузия привела к накоплению лактата (метаболический компонент со снижением [HCO₃⁻] до 21), а неэффективная альвеолярная вентиляция в ходе СЛР — к задержке CO₂ до 55 мм рт. ст. (респираторный компонент). Оба фактора синергично сдвигают pH до критических 7,20.'
+  },
+  {
+    q: 'Пациент доставлен в стационар с подозрением на отравление салицилатами (аспирином). В сознании, частое дыхание, шум в ушах. КЩС: pH 7,60 · PaCO₂ 18 мм рт. ст. · HCO₃⁻ 17 ммоль/л. Заключение:',
+    opts: [
+      'Изолированный респираторный алкалоз',
+      'Изолированный метаболический ацидоз',
+      'Смешанное нарушение: респираторный алкалоз + метаболический ацидоз с высоким AG',
+      'Метаболический алкалоз'
+    ],
+    ans: 2,
+    exp: '<strong>Смешанное нарушение: респираторный алкалоз + метаболический ацидоз (патогномонично для салицилатов).</strong> Салицилаты прямо стимулируют дыхательный центр продолговатого мозга (вызывая глубокую гипервентиляцию и падение PaCO₂ до 18), и одновременно разобщают окислительное фосфорилирование в митохондриях, приводя к накоплению лактата и кетокислот (метаболический ацидоз с высоким AG). Респираторный алкалоз преобладает, поэтому pH резко повышен (7,60).'
+  },
+  {
+    q: 'Пациент с бронхиальной астмой доставлен в приёмное отделение с выраженным удушьем. При аускультации — «немое лёгкое», аускультативные шумы резко ослаблены. КЩС: pH 7,15 · PaCO₂ 80 мм рт. ст. · HCO₃⁻ 27 ммоль/л · K⁺ 6,5 ммоль/л. Действия:',
+    opts: [
+      'Продолжить ингаляции сальбутамола через небулайзер',
+      'Немедленный перевод на ИВЛ, интубация трахеи, введение сульфата магния и системных кортикостероидов',
+      'Введение натрия гидрокарбоната',
+      'Назначение седативных препаратов'
+    ],
+    ans: 1,
+    exp: '<strong>Острая декомпенсированная дыхательная недостаточность, астматический статус, угроза остановки сердца.</strong> PaCO₂ 80 мм рт. ст. при астме указывает на истощение дыхательной мускулатуры. В сочетании с симптомом «немого лёгкого» и гиперкалиемией на фоне тяжёлого ацидоза (pH 7,15) требуется экстренная интубация трахеи, миорелаксация и агрессивная бронхолитическая терапия.'
+  },
+  {
+    q: 'У пациента на ВА-ЭКМО сатурация по пульсоксиметру на правой руке составляет 82%, а на левой стопе — 98%. PaO₂ в правой лучевой артерии — 52 мм рт. ст. Какое осложнение развилось?',
+    opts: [
+      'Тромбоэмболия лёгочной артерии',
+      'Синдром «Арлекина» (дифференциальная гипоксемия верхней половины тела)',
+      'Дисфункция мембранного оксигенатора',
+      'Септический шок'
+    ],
+    ans: 1,
+    exp: '<strong>Синдром «Арлекина» (Harlequin syndrome / дифференциальная гипоксемия).</strong> При периферической ВА-ЭКМО (отток из бедренной вены, возврат в бедренную артерию) восстанавливающийся левый желудочек выбрасывает в восходящую аорту плохо оксигенированную кровь из собственных поражённых лёгких. Она поступает в брахиоцефальный ствол (правая рука и правая сонная артерия, головной мозг), в то время как оксигенированная кровь из контура ЭКМО ретроградно доходит только до уровня нисходящей аорты. Требуется перевод в V-A-V конфигурацию либо оптимизация вентиляции лёгких.'
+  },
+  {
+    q: 'На 3-и сутки после протезирования аортального клапана у стабильного пациента отмечается нарастание лактата с 1,8 до 5,6 ммоль/л. СИ 3,1 л/мин/м², АД 125/70 мм рт. ст., живот мягкий при пальпации, перистальтика ослаблена. О каком грозном осложнении следует думать в первую очередь?',
+    opts: [
+      'Острая мезентериальная ишемия (неокклюзионный инфаркт кишечника)',
+      'Анафилактический шок на антибиотики',
+      'Тромбоз глубоких вен голени',
+      'Острый инфаркт миокарда'
+    ],
+    ans: 0,
+    exp: '<strong>Острая неокклюзионная мезентериальная ишемия.</strong> Классическая диагностическая ловушка кардиохирургии: прогрессирующий лактат-ацидоз при сохранных гемодинамических показателях (АД и СИ в норме). Вследствие спазма брыжеечных сосудов на фоне ИК развивается ишемия кишечника. Скудность абдоминальных жалоб на ранней стадии часто ведёт к задержке диагностики. Показана экстренная КТ-ангиография брюшной полости.'
+  },
+  {
+    q: 'Пациент после кардиохирургического вмешательства с длительным ИК. АД 75/40 мм рт. ст. на фоне норадреналина 0,4 мкг/кг/мин. По катетеру Свана-Ганца: СИ 3,8 л/мин/м², ОПСС (SVR) 520 дин·с/см⁵. Лактат 4,8 ммоль/л, SvO₂ 81%. Какой синдром развился?',
+    opts: [
+      'Кардиогенный шок с синдромом малого сердечного выброса',
+      'Вазоплегический синдром после искусственного кровообращения',
+      'Геморрагический шок вследствие кровотечения из шунтов',
+      'Острая тампонада сердца'
+    ],
+    ans: 1,
+    exp: '<strong>Вазоплегический синдром после ИК.</strong> Характеризуется глубокой артериальной гипотензией вследствие патологической системной вазодилатации (SVR &lt;700) на фоне сохранного или повышенного сердечного индекса (СИ &gt;2,5). Высокая сатурация смешанной венозной крови (SvO₂ 81%) отражает шунтирование и нарушение микроциркуляторной экстракции кислорода. Показано добавление вазопрессина или метиленового синего.'
+  },
+  {
+    q: 'У пациента с ОРДС на фоне ИВЛ: PaO₂ 78 мм рт. ст., FiO₂ 0,60, PEEP 12 см вод. ст. Рассчитайте респираторный индекс (PaO₂/FiO₂) и определите тяжесть ОРДС по Берлинским критериям:',
+    opts: [
+      'P/F = 130 — Среднетяжёлый ОРДС',
+      'P/F = 210 — Лёгкий ОРДС',
+      'P/F = 78 — Тяжёлый ОРДС',
+      'P/F = 350 — ОРДС отсутствует'
+    ],
+    ans: 0,
+    exp: '<strong>Индекс PaO₂/FiO₂ = 78 / 0,60 = 130. Согласно Берлинским критериям (при PEEP ≥5 см вод. ст.): диапазон 101–200 соответствует ОРДС средней степени тяжести.</strong> Показана протективная ИВЛ (ДО 4–6 мл/кг идеальной массы, ограничение driving pressure ≤14 см вод. ст., прон-позиция).'
+  },
+  {
+    q: 'КЩС: pH 7,24 · PaCO₂ 15 мм рт. ст. · HCO₃⁻ 6 ммоль/л · Na⁺ 139 · Cl⁻ 105 · Глюкоза 32 ммоль/л · Кетонурия (++++). Пациент 18 лет в сопоре. Ведущий патологический механизм:',
+    opts: [
+      'Респираторный алкалоз с компенсацией',
+      'Тяжёлый диабетический кетоацидоз (HAGMA) с максимальной дыхательной гипервентиляцией Куссмауля',
+      'Гиперосмолярное некетотическое состояние',
+      'Гиперхлоремический ацидоз'
+    ],
+    ans: 1,
+    exp: '<strong>Тяжёлый диабетический кетоацидоз (HAGMA).</strong> Анионный промежуток AG = 139 − (105 + 6) = 28 ммоль/л (резко повышен). PaCO₂ 15 мм рт. ст. соответствует пределу компенсаторных возможностей лёгких по формуле Винтера (1,5 × 6 + 8 = 17 ± 2). Экстренная инфузионная терапия, контроль калия и непрерывная инфузия инсулина короткого действия.'
+  },
+  {
+    q: 'После успешной реанимации (ROSC) у пациента после АКШ: pH 7,20 · PaCO₂ 18 мм рт. ст. · HCO₃⁻ 7 ммоль/л · Na⁺ 145 · Cl⁻ 104 · Лактат 14 ммоль/л. Что является первоочередной задачей интенсивной терапии?',
+    opts: [
+      'Болюсное введение 500 мл 4% соды (натрия гидрокарбоната)',
+      'Оптимизация доставки кислорода: инотропная поддержка сердечного выброса, восполнение ОЦК, оценка проходимости шунтов, поддержание минутной вентиляции',
+      'Увеличение седации для снижения метаболизма',
+      'Снижение частоты дыхания на ИВЛ'
+    ],
+    ans: 1,
+    exp: '<strong>Оптимизация системной гемодинамики и тканевой перфузии.</strong> Катастрофический лактат-ацидоз (лактат 14 ммоль/л, AG = 34) вызван глобальной ишемией во время остановки сердца и миокардиальным станнингом. Рутинное струйное введение соды противопоказано, так как гидрокарбонат парадоксально усугубляет внутриклеточный ацидоз и сдвигает кривую диссоциации HbO₂ влево. Главное — восстановить адекватный сердечный выброс и доставку O₂.'
+  }
+];
+
+// ── QUIZ RENDERING ───────────────────────────────────────────────
+const TOTAL = QDATA.length;
+let sc = new Array(TOTAL).fill(null);
+const correct = QDATA.map(q => q.ans);
+
+function buildQuiz() {
+  const con = document.getElementById('quizContainer');
+  con.innerHTML = QDATA.map((q, i) => `
+    <div class="quiz-q" id="qq${i}" style="background:var(--bg2);border:1px solid var(--rim);border-radius:18px;padding:18px;margin-bottom:14px">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--cyan-d);border:1px solid var(--cyan);
+                    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+                    color:var(--cyan);flex-shrink:0;font-family:var(--mono)">${i+1}</div>
+        <div style="font-size:13.5px;color:var(--text);line-height:1.55;font-weight:500">${q.q}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px" id="opts${i}">
+        ${q.opts.map((o, oi) => `
+          <button onclick="qa(${i},${oi})"
+            style="background:var(--bg3);border:1px solid var(--rim);border-radius:9px;
+                   padding:9px 13px;text-align:left;cursor:pointer;font-size:13px;
+                   color:var(--muted);width:100%;transition:all .14s;font-family:var(--sans)"
+            class="qo-btn" id="opt${i}_${oi}">
+            <span style="font-family:var(--mono);font-size:10px;color:var(--dim);margin-right:6px">${String.fromCharCode(65+oi)}.</span>${o}
+          </button>`).join('')}
+      </div>
+      <div id="exp${i}" style="display:none;background:rgba(0,200,224,.07);border:1px solid var(--cyan-b);
+                                border-radius:9px;padding:11px 13px;font-size:13px;color:var(--text);
+                                margin-top:10px;line-height:1.6">${q.exp}</div>
+    </div>
+  `).join('');
+}
+
+function qa(qi, ci) {
+  if (sc[qi] !== null) return;
+  sc[qi] = ci === correct[qi];
+  const btns = document.querySelectorAll(`#opts${qi} .qo-btn`);
+  btns.forEach(b => b.disabled = true);
+  if (sc[qi]) {
+    btns[ci].style.background = 'rgba(48,200,128,.15)';
+    btns[ci].style.borderColor = 'var(--green)';
+    btns[ci].style.color = 'var(--green)';
+  } else {
+    btns[ci].style.background = 'rgba(240,80,96,.15)';
+    btns[ci].style.borderColor = 'var(--red)';
+    btns[ci].style.color = 'var(--red)';
+    btns[correct[qi]].style.background = 'rgba(48,200,128,.15)';
+    btns[correct[qi]].style.borderColor = 'var(--green)';
+    btns[correct[qi]].style.color = 'var(--green)';
+  }
+  document.getElementById('exp'+qi).style.display = 'block';
+  qupdate();
+}
+
+function qupdate() {
+  const ans = sc.filter(s => s !== null).length;
+  const right = sc.filter(s => s === true).length;
+  document.getElementById('qscr').textContent = right + ' / ' + ans;
+  document.getElementById('qpbar').style.width = (right / TOTAL * 100) + '%';
+  const msgs = ['Ответьте на клинические задачи ниже','Продолжайте решение!','Хороший прогресс!','Отличный результат! 🎉','Великолепное владение материалом!'];
+  document.getElementById('qmsg').textContent = ans === TOTAL
+    ? (right >= 18 ? '🏆 Экспертный уровень! ' + right + '/' + TOTAL : '✅ Завершено: ' + right + '/' + TOTAL + ' — изучите пояснения')
+    : msgs[Math.min(Math.floor(right / 5), 4)];
+}
+
+function qreset() {
+  sc = new Array(TOTAL).fill(null);
+  buildQuiz();
+  document.getElementById('qscr').textContent = '0 / ' + TOTAL;
+  document.getElementById('qpbar').style.width = '0';
+  document.getElementById('qmsg').textContent = 'Выберите правильный вариант для каждой задачи';
+}
+
+document.querySelectorAll('input[type="number"]').forEach(inp => {
+  inp.addEventListener('focus', () => inp.style.borderColor = 'var(--cyan)');
+  inp.addEventListener('blur',  () => inp.style.borderColor = 'rgba(255,255,255,0.07)');
+});
+
+buildQuiz();
+</script>
+
+</main>
+</body>
+</html>

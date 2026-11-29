@@ -380,6 +380,53 @@ body {
   flex: 1;
 }
 #topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+#topbar-logo {
+  font-size: 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.15s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+.secret-lang-trigger {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.secret-lang-trigger:active, #topbar-logo:active {
+  transform: scale(0.8);
+}
+
+/* ── TOAST NOTIFICATION ──────────────────────────────── */
+#cs-toast {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--accent-color);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#cs-toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
 .topbar-btn {
   background: transparent;
   border: 1px solid var(--border);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cs-helper-v15';
+const CACHE_NAME = 'cs-helper-v16';
 
 const STATIC_ASSETS = [
   './',
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   './app.css',
   './app.js',
   './app-manifest.yml',
+  './app-manifest-ru.yml',
   './libs/js-yaml.min.js',
   './libs/marked.min.js',
   './manifest.json',

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шкала HAS-BLED</title>
+<style>
+  :root{--bg:#f5f6f8;--bg-panel:#fff;--text:#1c2333;--text-muted:#6b7a99;--accent:#3b6ff5;--accent-light:#e8effe;--border:#dde1ec;--bg-hover:#eef0f5;--green:#2d6a2d;--green-bg:#e8f4e8;--orange:#8a5a00;--orange-bg:#fff4e0;--font:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;}
+  [data-theme="dark"]{--bg:#0f1117;--bg-panel:#181c27;--text:#e0e4f0;--text-muted:#6b7a99;--accent:#4d7fff;--accent-light:#1a2a4a;--border:#252b3d;--bg-hover:#1e2233;--green:#5aaa5a;--green-bg:#1a2e1a;--orange:#ddaa33;--orange-bg:#2a2000;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;padding:20px;}
+  h1{font-size:20px;font-weight:600;margin-bottom:4px;}
+  .subtitle{color:var(--text-muted);font-size:13px;margin-bottom:20px;}
+  .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;}
+  .card h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  
+  .criterion {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+    margin-bottom: 4px;
+  }
+  .criterion:hover { background: var(--bg-hover); }
+  .criterion input {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    cursor: pointer;
+  }
+  .criterion-label { flex: 1; font-size: 14px; }
+  .criterion-points {
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 30px;
+    text-align: right;
+  }
+
+  .score-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .score-label { font-weight: 600; font-size: 16px; }
+  .score-value { font-size: 32px; font-weight: 700; font-family: var(--mono); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg-hover); padding: 8px 10px; text-align: left; border: 1px solid var(--border); font-size: 11px; text-transform: uppercase; }
+  td { padding: 8px 10px; border: 1px solid var(--border); }
+  
+  .highlight-row { background: var(--accent-light) !important; font-weight: 600; }
+  .highlight-row td { border-color: var(--accent); }
+
+  .note { font-size: 12px; color: var(--text-muted); margin-top: 15px; line-height: 1.6; }
+  .note strong { color: var(--text); }
+  
+  ul { padding-left: 20px; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<script>
+  const theme=(window.parent?.document.documentElement.getAttribute('data-theme'))||localStorage.getItem('pmr-theme')||'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+</script>
+
+<h1>Шкала HAS-BLED</h1>
+<p class="subtitle">Оценка риска больших кровотечений у пациентов, получающих антикоагулянтную терапию при фибрилляции предсердий</p>
+
+<div class="card">
+  <h2>Критерии шкалы</h2>
+  <label class="criterion">
+    <input type="checkbox" id="h_htn" value="1" onchange="update()">
+    <span class="criterion-label"><strong>H</strong> — Неконтролируемая артериальная гипертензия (САД &gt; 160 мм рт. ст.)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="a_renal" value="1" onchange="update()">
+    <span class="criterion-label"><strong>A</strong> — Нарушение функции почек (креатинин &gt; 200 мкмоль/л, диализ или трансплантация почки)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="a_liver" value="1" onchange="update()">
+    <span class="criterion-label"><strong>A</strong> — Нарушение функции печени (цирроз или билирубин &gt; 2x нормы + АЛТ/АСТ/ЩФ &gt; 3x нормы)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="s_stroke" value="1" onchange="update()">
+    <span class="criterion-label"><strong>S</strong> — Инсульт в анамнезе (ишемический или геморрагический)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="b_bleed" value="1" onchange="update()">
+    <span class="criterion-label"><strong>B</strong> — Кровотечение в анамнезе или предрасположенность к нему (ЖКТ, анемия, геморрагический диатез)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="l_labile" value="1" onchange="update()">
+    <span class="criterion-label"><strong>L</strong> — Лабильное МНО (время в целевом диапазоне TTR &lt; 60% при приёме варфарина)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="e_elderly" value="1" onchange="update()">
+    <span class="criterion-label"><strong>E</strong> — Пожилой возраст (старше 65 лет)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="d_drugs" value="1" onchange="update()">
+    <span class="criterion-label"><strong>D</strong> — Приём препаратов, повышающих риск кровотечения (антиагреганты: аспирин, клопидогрел; НПВП)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+  <label class="criterion">
+    <input type="checkbox" id="d_alcohol" value="1" onchange="update()">
+    <span class="criterion-label"><strong>D</strong> — Злоупотребление алкоголем (≥ 8 доз/неделю)</span>
+    <span class="criterion-points">+1</span>
+  </label>
+</div>
+
+<div class="score-display">
+  <span class="score-label">Суммарный балл HAS-BLED:</span>
+  <span class="score-value" id="total-score">0</span>
+</div>
+
+<div class="card">
+  <h2>Интерпретация результатов</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Сумма баллов</th>
+        <th>Категория риска</th>
+        <th>Ожидаемая частота больших кровотечений в год</th>
+      </tr>
+    </thead>
+    <tbody id="interp-body">
+      <tr id="row_low">
+        <td>0–1 балл</td>
+        <td>Низкий риск</td>
+        <td>~1,0% в год</td>
+      </tr>
+      <tr id="row_mod">
+        <td>2 балла</td>
+        <td>Умеренный риск</td>
+        <td>~1,9% в год</td>
+      </tr>
+      <tr id="row_high">
+        <td>≥ 3 баллов</td>
+        <td>Высокий риск кровотечений</td>
+        <td>~3,7–8,7% в год</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p class="note">
+    <strong>Важнейший клинический принцип (РКО / ESC):</strong> Высокий балл по шкале HAS-BLED (≥ 3) <strong>НЕ является поводом для отказа от антикоагулянтной терапии</strong>! Он указывает на необходимость тщательного контроля, частых повторных визитов и активного устранения модифицируемых факторов риска. Польза предотвращения кардиоэмболического инсульта при баллах CHA₂DS₂-VASc ≥ 2 почти всегда существенно превышает геморрагические риски.
+  </p>
+</div>
+
+<div class="card">
+  <h2>Модифицируемые факторы геморрагического риска</h2>
+  <div class="note">
+    <ul>
+      <li><strong>Неконтролируемая артериальная гипертензия:</strong> Титрование антигипертензивных препаратов до достижения целевого САД &lt; 130–140 мм рт. ст.</li>
+      <li><strong>Лабильное МНО при терапии варфарином:</strong> Перевод пациента на прямые оральные антикоагулянты (ПОАК: апиксабан, ривароксабан, дабигатран).</li>
+      <li><strong>Сопутствующий приём медикаментов:</strong> Отмена нестероидных противовоспалительных препаратов (НПВП) и необоснованной сопутствующей антиагрегантной терапии (аспирин, клопидогрел).</li>
+      <li><strong>Злоупотребление алкоголем:</strong> Разъяснительная беседа, строгое ограничение приёма алкоголя.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function update() {
+    const ids = ['h_htn', 'a_renal', 'a_liver', 's_stroke', 'b_bleed', 'l_labile', 'e_elderly', 'd_drugs', 'd_alcohol'];
+    let score = 0;
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el.checked) score += parseInt(el.value);
+    });
+
+    document.getElementById('total-score').textContent = score;
+
+    document.querySelectorAll('#interp-body tr').forEach(tr => tr.classList.remove('highlight-row'));
+
+    if (score <= 1) {
+      document.getElementById('row_low').classList.add('highlight-row');
+    } else if (score === 2) {
+      document.getElementById('row_mod').classList.add('highlight-row');
+    } else {
+      document.getElementById('row_high').classList.add('highlight-row');
+    }
+  }
+
+  update();
+</script>
+</body>
+</html>

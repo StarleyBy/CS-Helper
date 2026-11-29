@@ -1,0 +1,306 @@
+meta:
+  app: CS Helper
+  version: 1.0.0
+  updated: 2026-11-29 17:20
+  lang: ru
+
+sections:
+  - id: calculators
+    title: Калькуляторы и схемы
+    icon: 🧮
+    items:
+      - id: abg
+        title: "Анализ КЩС и газов крови | Интерпретатор газов артериальной крови"
+        file: books_ru/calculators/abg.html
+        type: calculator
+        visible: true
+        tags: [кщс, газы крови, ацидоз, алкалоз, орит]
+      - id: drug-dilution
+        title: "Калькулятор разведения препаратов"
+        file: books_ru/calculators/drug-dilution.html
+        type: calculator
+        visible: true
+        tags: [разведение, дозировки, инфузия, шприц]
+      - id: heparin
+        title: "Протокол гепаринотерапии в кардиохирургии | Приложение 7"
+        file: books_ru/calculators/heparin.html
+        type: calculator
+        visible: true
+        tags: [гепарин, протамин, авк, антикоагуляция]
+      - id: insulin-bb
+        title: "Инсулинотерапия: Базис-болюс"
+        file: books_ru/calculators/insulin-bb.html
+        type: calculator
+        visible: true
+        tags: [инсулин, диабет, эндокринология, гликемия]
+      - id: iv-infusion
+        title: "Скорость инфузии и дозирование"
+        file: books_ru/calculators/iv-infusion.html
+        type: calculator
+        visible: true
+        tags: [инфузия, скорость, дозатор, капельница]
+      - id: pediatric-doses
+        title: "Неотложные и реанимационные дозы в педиатрии"
+        file: books_ru/calculators/pediatric-doses.html
+        type: calculator
+        visible: true
+        tags: [педиатрия, дети, реанимация, дозы]
+      - id: ppm
+        title: "Калькулятор ППН | Протезо-пациентное несоответствие · Bicarbon · С поправкой на ИМТ"
+        file: books_ru/calculators/ppm.html
+        type: calculator
+        visible: true
+        tags: [ппн, эпо, иэпо, клапаны, пак, пмк, протезирование]
+
+  - id: references
+    title: Справочники
+    icon: 📋
+    items:
+      - id: drug-formulary
+        title: "Формуляр лекарственных средств отделения"
+        file: books_ru/references/drug-formulary.md
+        type: reference
+        visible: true
+        tags: [препараты, фармакология, формуляр]
+      - id: ecg-norms
+        title: "Нормы ЭКГ"
+        file: books_ru/references/ecg-norms.md
+        type: reference
+        visible: true
+        tags: [экг, нормы, электрофизиология, интервалы]
+      - id: echo-norms
+        title: "Нормы эхокардиографии (ЭхоКГ)"
+        file: books_ru/references/echo-norms.md
+        type: reference
+        visible: true
+        tags: [эхокг, нормы, кдр, кср, фв, объемы]
+      - id: platelets
+        title: "Антиагреганты и антитромботическая терапия после АКШ | Кардиохирургия"
+        file: books_ru/references/platelets.html
+        type: reference
+        visible: true
+        tags: [антиагреганты, акш, аспирин, клопидогрел, тикагрелор, кровотечение]
+
+  - id: scales
+    title: Шкалы и скоры
+    icon: 📊
+    items:
+      - id: cha2ds2-vasc
+        title: "Шкала CHA₂DS₂-VASc"
+        file: books_ru/scales/cha2ds2-vasc.html
+        type: scale
+        visible: true
+        tags: [cha2ds2-vasc, фибрилляция предсердий, инсульт, антикоагулянты]
+      - id: euroscore2
+        title: "EuroSCORE II – Калькулятор операционного риска в кардиохирургии"
+        file: books_ru/scales/euroscore2.html
+        type: scale
+        visible: true
+        tags: [euroscore, риск, смертность, летальность, кардиохирургия]
+      - id: has-bled
+        title: "Шкала HAS-BLED"
+        file: books_ru/scales/has-bled.html
+        type: scale
+        visible: true
+        tags: [has-bled, кровотечения, риск, антикоагулянты]
+      - id: nyha
+        title: "Функциональная классификация ХСН по NYHA"
+        file: books_ru/scales/nyha.md
+        type: scale
+        visible: true
+        tags: [хсн, сердечная недостаточность, nyha, фк]
+      - id: staging
+        title: "Стадирование клапанных пороков сердца и ОКС | AHA/ACC • ESC"
+        file: books_ru/scales/staging.html
+        type: scale
+        visible: true
+        tags: [пороки, окс, стадирование, клапаны, стеноз, недостаточность]
+
+  - id: protocols
+    title: Протоколы
+    icon: 📄
+    items:
+      - id: heparin-protocol
+        title: "Протокол антикоагуляции гепарином — Кардиохирургия (Приложение 7)"
+        file: books_ru/protocols/heparin-protocol.md
+        type: protocol
+        visible: true
+        tags: [гепарин, антикоагуляция, протокол, кардиохирургия]
+      - id: insulin-bb-protocol
+        title: "Протокол базис-болюсной инсулинотерапии"
+        file: books_ru/protocols/insulin-bb-protocol.md
+        type: protocol
+        visible: true
+        tags: [инсулин, протокол, базис-болюс, гликемия]
+
+  - id: cheatsheets
+    title: Шпаргалки и руководства
+    icon: 🗒️
+    items:
+      - id: acls2025
+        title: "ACLS 2025: Краткое руководство – Рекомендации AHA"
+        file: books_ru/cheatsheets/acls2025.html
+        type: cheatsheet
+        visible: true
+        tags: [acls, слр, реанимация, aha]
+      - id: alter_coagulation
+        title: "Альтернативная антикоагуляция | Ангиомакс, Илопрост, ПОАК, Аргатробан, Фондапаринукс и Дефибротид"
+        file: books_ru/cheatsheets/alter_coagulation.html
+        type: cheatsheet
+        visible: true
+        tags: [гит, бивалирудин, ангиомакс, поак, аргатробан]
+      - id: atls
+        title: "ATLS – Руководство по кардиоторакальной травме"
+        file: books_ru/cheatsheets/atls.html
+        type: cheatsheet
+        visible: true
+        tags: [травма, торакальная травма, гемоторакс, пневмоторакс, тампонада]
+      - id: auscultation
+        title: "Аускультация сердца | Клиническое руководство · Кардиохирургия"
+        file: books_ru/cheatsheets/auscultation.html
+        type: cheatsheet
+        visible: true
+        tags: [аускультация, шумы, тоны, пороки, клапаны]
+      - id: cardiac-acls
+        title: "Реанимация в кардиохирургии (CALS)"
+        file: books_ru/cheatsheets/cardiac-acls.html
+        type: cheatsheet
+        visible: true
+        tags: [cals, орит, стернотомия, остановка сердца, кардиохирургия]
+      - id: cardiac-echo
+        title: "Эхокардиография: нормативные показатели и градация тяжести | ASE/EACVI"
+        file: books_ru/cheatsheets/cardiac-echo.html
+        type: cheatsheet
+        visible: true
+        tags: [эхокг, нормы, регургитация, стеноз, градиенты]
+      - id: carotid-doppler
+        title: "УЗДГ брахиоцефальных и позвоночных артерий — Интерпретация"
+        file: books_ru/cheatsheets/carotid-doppler.md
+        type: cheatsheet
+        visible: true
+        tags: [допплер, сонные артерии, уздг, стеноз, кровоток]
+      - id: cirrhosis
+        title: "Цирроз печени — Краткий справочник"
+        file: books_ru/cheatsheets/cirrhosis.md
+        type: cheatsheet
+        visible: true
+        tags: [печень, цирроз, гепатология, портальная гипертензия]
+      - id: cp-rcm
+        title: "Констриктивный перикардит vs Рестриктивная кардиомиопатия"
+        file: books_ru/cheatsheets/cp-rcm.html
+        type: cheatsheet
+        visible: true
+        tags: [перикардит, ркмп, дифференциальный диагноз]
+      - id: duke
+        title: "Критерии Дьюка (Duke) инфекционного эндокардита | ISCVID 2023 vs Modified Duke 2015"
+        file: books_ru/cheatsheets/duke.html
+        type: cheatsheet
+        visible: true
+        tags: [эндокардит, дьюк, критерии, вегетации]
+      - id: ecg
+        title: "Экспертное руководство по клинической ЭКГ"
+        file: books_ru/cheatsheets/ecg.html
+        type: cheatsheet
+        visible: true
+        tags: [экг, блокады, инфаркт, аритмии, ишемия]
+      - id: electrolytes
+        title: "Электролитные нарушения | ОРИТ кардиохирургии"
+        file: books_ru/cheatsheets/electrolytes.html
+        type: cheatsheet
+        visible: true
+        tags: [калий, натрий, магний, кальций, электролиты, орит]
+      - id: external_pacing
+        title: "Временная наружная электрокардиостимуляция (ЭКС) – Клиническое руководство"
+        file: books_ru/cheatsheets/external_pacing.html
+        type: cheatsheet
+        visible: true
+        tags: [экс, стимуляция, пейсмейкер, временный кардиостимулятор]
+      - id: hepatology
+        title: "Цирроз и желтухи — Руководство дежурного врача"
+        file: books_ru/cheatsheets/hepatology.html
+        type: cheatsheet
+        visible: true
+        tags: [желтуха, печень, билирубин, энцефалопатия, цирроз]
+      - id: iabc
+        title: "ВАБК — Внутриаортальная баллонная контрпульсация | Полное клиническое руководство"
+        file: books_ru/cheatsheets/iabc.html
+        type: cheatsheet
+        visible: true
+        tags: [вабк, iabp, контрпульсация, кардиогенный шок, гемодинамика]
+      - id: infection
+        title: "Инфекции в кардиохирургии и антибиотикотерапия | 2025"
+        file: books_ru/cheatsheets/infection.html
+        type: cheatsheet
+        visible: true
+        tags: [антибиотики, медиастинит, инфекция, эндокардит]
+      - id: inotrops
+        title: "Инотропные и вазоактивные препараты | ОРИТ кардиохирургии"
+        file: books_ru/cheatsheets/inotrops.html
+        type: cheatsheet
+        visible: true
+        tags: [норадреналин, адреналин, добутамин, левосимендан, вазопрессин, шок]
+      - id: lungcancer
+        title: "TNM-классификация рака легкого — 9-я редакция (IASLC)"
+        file: books_ru/cheatsheets/lungcancer.html
+        type: cheatsheet
+        visible: true
+        tags: [онкология, рак легкого, tnm, стадирование, торакальная хирургия]
+      - id: picco
+        title: "Мониторинг PiCCO – Комплексное клиническое руководство"
+        file: books_ru/cheatsheets/picco.html
+        type: cheatsheet
+        visible: true
+        tags: [picco, термодилюция, сердечный выброс, гемодинамика, свлсс]
+      - id: prism-setup
+        title: "Настройка аппарата PRISM — Краткое руководство"
+        file: books_ru/cheatsheets/prism-setup.md
+        type: cheatsheet
+        visible: false
+        tags: [prism, зпт, crrt, гемофильтрация, аппарат]
+      - id: pv-loop-guide
+        title: "Атлас петель давление–объем (PV-Loops) | Полное клиническое руководство"
+        file: books_ru/cheatsheets/pv-loop-guide.html
+        type: cheatsheet
+        visible: true
+        tags: [pv-loop, петля давление-объем, сократимость, постнагрузка, преднагрузка]
+      - id: renal-failure
+        title: "Острое почечное повреждение (ОПП) — Краткое руководство"
+        file: books_ru/cheatsheets/renal-failure.md
+        type: cheatsheet
+        visible: true
+        tags: [опп, почки, aki, kdigo, почечная недостаточность]
+      - id: steroids
+        title: "Системная глюкокортикостероидная терапия | Клинический протокол"
+        file: books_ru/cheatsheets/steroids.html
+        type: cheatsheet
+        visible: true
+        tags: [стероиды, преднизолон, дексаметазон, гидрокортизон, гкс]
+      - id: ventilation
+        title: "Hamilton C1 · Руководство по механической вентиляции легких (ИВЛ)"
+        file: books_ru/cheatsheets/ventilation.html
+        type: cheatsheet
+        visible: true
+        tags: [ивл, hamilton, вентиляция, asv, peep]
+      - id: warfarin
+        title: "Антикоагуляция варфарином в кардиохирургии | Инициация · Мониторинг · Реверсия · Периоперационное ведение"
+        file: books_ru/cheatsheets/warfarin.html
+        type: cheatsheet
+        visible: true
+        tags: [варфарин, мно, антикоагуляция, пкс, клапаны]
+
+  - id: icd
+    title: Коды МКБ
+    icon: 🏷️
+    items:
+      - id: diagnoses
+        title: "Диагнозы (МКБ-9)"
+        file: books_ru/icd/diagnoses.json
+        type: icd
+        visible: true
+        tags: [диагнозы, мкб, кардиохирургия]
+      - id: procedures
+        title: "Операции и процедуры (МКБ-9)"
+        file: books_ru/icd/procedures.json
+        type: icd
+        visible: true
+        tags: [операции, процедуры, вмешательства, мкб]

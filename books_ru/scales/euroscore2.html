@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>EuroSCORE II – Калькулятор операционного риска в кардиохирургии</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --bg-panel: #ffffff;
+    --text: #1c2333;
+    --text-muted: #6b7a99;
+    --accent: #3b6ff5;
+    --accent-light: #e8effe;
+    --border: #dde1ec;
+    --bg-hover: #eef0f5;
+    --green: #2d6a2d;
+    --green-bg: #e8f4e8;
+    --orange: #c96f0d;
+    --orange-bg: #fff0e5;
+    --red: #b91c1c;
+    --red-bg: #feeaea;
+    --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1117;
+    --bg-panel: #181c27;
+    --text: #e0e4f0;
+    --text-muted: #8e9cc0;
+    --accent: #5d8aff;
+    --accent-light: #1a2a4a;
+    --border: #252b3d;
+    --bg-hover: #1e2233;
+    --green: #6fbf6f;
+    --green-bg: #1a2e1a;
+    --orange: #f0a347;
+    --orange-bg: #2a1e0c;
+    --red: #f56c6c;
+    --red-bg: #2e1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 20px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; border-left: 3px solid var(--accent); padding-left: 12px; }
+  
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .card h2 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .grid-2cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .field-group label { font-weight: 500; font-size: 13px; color: var(--text-muted); }
+  
+  select, input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.1s;
+    user-select: none;
+  }
+  .checkbox-row:hover { background: var(--bg-hover); }
+  .checkbox-row input { width: 18px; height: 18px; cursor: pointer; }
+
+  .score-panel {
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .risk-value { font-size: 40px; font-weight: 800; color: var(--accent); font-family: var(--mono); }
+  
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { padding: 10px; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--bg-hover); font-weight: 600; }
+  .highlight-row { background: var(--accent-light) !important; font-weight: 600; }
+
+  .note { font-size: 11px; color: var(--text-muted); margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 10px; }
+  
+  @media (max-width: 600px) {
+    .grid-2cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<script>
+  (function() {
+    const theme = (window.parent?.document.documentElement.getAttribute('data-theme')) || localStorage.getItem('pmr-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+
+<div class="container">
+  <h1>EuroSCORE II</h1>
+  <p class="subtitle">Оценка риска госпитальной летальности при кардиохирургических вмешательствах у взрослых</p>
+
+  <div class="score-panel">
+    <span style="font-weight:600; font-size:16px;">Расчётная летальность:</span>
+    <div><span class="risk-value" id="riskValue">0.00</span><span style="font-size:18px; font-weight:600; color:var(--accent);">%</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Факторы пациента</h2>
+    <div class="grid-2cols">
+      <div class="field-group">
+        <label>Возраст (полных лет)</label>
+        <input type="number" id="age" value="65" min="1" max="110" oninput="calc()">
+      </div>
+      <div class="field-group">
+        <label>Пол</label>
+        <select id="sex" onchange="calc()">
+          <option value="0">Мужской</option>
+          <option value="0.2196434">Женский</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="field-group">
+      <label>Функция почек (Клиренс креатинина по формуле Кокрофта-Голта)</label>
+      <select id="renal" onchange="calc()">
+        <option value="0">Нормальная (КлКр &gt; 85 мл/мин)</option>
+        <option value="0.303553">Умеренная дисфункция (КлКр 50–85 мл/мин)</option>
+        <option value="0.8592256">Тяжёлая дисфункция (КлКр &lt; 50 мл/мин без диализа)</option>
+        <option value="0.6421565">Программный гемодиализ</option>
+      </select>
+    </div>
+
+    <label class="checkbox-row"><input type="checkbox" id="extracardiac" onchange="calc()"> <span>Экстракардиальная артериопатия (сонные артерии, ЗПА, бляшки в аорте)</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="mobility" onchange="calc()"> <span>Нарушение мобильности (тяжёлые двигательные ограничения)</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="reoperation" onchange="calc()"> <span>Повторная кардиохирургическая операция (рестернотомия)</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="lung" onchange="calc()"> <span>Хроническое заболевание лёгких (ХОБЛ с регулярным приёмом бронходилататоров)</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="endocarditis" onchange="calc()"> <span>Активный инфекционный эндокардит (антибиотикотерапия на момент вмешательства)</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="critical" onchange="calc()"> <span>Критическое предоперационное состояние (ИВЛ, ВАБК, инотропы, анурия, СЛР)</span></label>
+    <label class="checkbox-row"><input type="checkbox" id="diabetes" onchange="calc()"> <span>Инсулинопотребный сахарный диабет</span></label>
+  </div>
+
+  <div class="card">
+    <h2>Кардиальные факторы</h2>
+    <div class="grid-2cols">
+      <div class="field-group">
+        <label>Функциональный класс ХСН (NYHA)</label>
+        <select id="nyha" onchange="calc()">
+          <option value="0">NYHA I ФК</option>
+          <option value="0.107054">NYHA II ФК</option>
+          <option value="0.2958358">NYHA III ФК</option>
+          <option value="0.5597929">NYHA IV ФК</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Стенокардия IV ФК по CCS (в покое)</label>
+        <label class="checkbox-row" style="padding:0;"><input type="checkbox" id="ccs4" onchange="calc()"> <span>Да</span></label>
+      </div>
+    </div>
+
+    <div class="grid-2cols">
+      <div class="field-group">
+        <label>Функция левого желудочка (ФВ ЛЖ)</label>
+        <select id="lv" onchange="calc()">
+          <option value="0">Сохранная (ФВ &gt; 50%)</option>
+          <option value="0.3150652">Умеренно сниженная (ФВ 31–50%)</option>
+          <option value="0.8084096">Низкая (ФВ 21–30%)</option>
+          <option value="0.9346919">Крайне низкая (ФВ ≤ 20%)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Недавний инфаркт миокарда (≤ 90 суток)</label>
+        <label class="checkbox-row" style="padding:0;"><input type="checkbox" id="mi" onchange="calc()"> <span>Да</span></label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Лёгочная гипертензия (систолическое ДЛА)</label>
+      <select id="paph" onchange="calc()">
+        <option value="0">Нет (сДЛА ≤ 30 мм рт. ст.)</option>
+        <option value="0.1788899">Умеренная (сДЛА 31–55 мм рт. ст.)</option>
+        <option value="0.3491475">Тяжёлая (сДЛА &gt; 55 мм рт. ст.)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Факторы операции</h2>
+    <div class="grid-2cols">
+      <div class="field-group">
+        <label>Срочность вмешательства</label>
+        <select id="urgency" onchange="calc()">
+          <option value="0">Плановое (Elective)</option>
+          <option value="0.3174673">Срочное (Urgent: до плановой выписки)</option>
+          <option value="0.7039121">Экстренное (Emergency: до следующего рабочего дня)</option>
+          <option value="1.362947">Жизнеспасающее (Salvage: СЛР по пути в операционную)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Объём и категория вмешательства</label>
+        <select id="weight" onchange="calc()">
+          <option value="0">Изолированное АКШ (CABG)</option>
+          <option value="0.0062118">Одно вмешательство без АКШ (клапан, дефект и др.)</option>
+          <option value="0.5521478">2 процедуры (например, АКШ + клапан)</option>
+          <option value="0.9724533">3 процедуры (например, АКШ + 2 клапана)</option>
+        </select>
+      </div>
+    </div>
+    <label class="checkbox-row"><input type="checkbox" id="aorta" onchange="calc()"> <span>Вмешательство на грудной аорте (корень, восходящая, дуга)</span></label>
+  </div>
+
+  <div class="card">
+    <h2>Градация риска госпитальной летальности</h2>
+    <table>
+      <tr id="row_low"><td>&lt; 2%</td><td>Низкий операционный риск</td></tr>
+      <tr id="row_mid"><td>2 – 5%</td><td>Умеренный (промежуточный) риск</td></tr>
+      <tr id="row_high"><td>&gt; 5%</td><td>Высокий операционный риск</td></tr>
+    </table>
+    <div class="note">
+      Математическая модель: Логистическая регрессия P = e<sup>logit</sup> / (1 + e<sup>logit</sup>)<br>
+      Базовый свободный член (Intercept): -5,324537 | Возрастной коэффициент: 0,0285181 на год старше 60 лет.<br>
+      Первоисточник: Nashef SA et al. Eur J Cardiothorac Surg 2012;41:734-745.
+    </div>
+  </div>
+</div>
+
+<script>
+  function calc() {
+    let logit = -5.324537;
+    
+    // Возраст
+    let age = parseFloat(document.getElementById('age').value) || 0;
+    let agePoints = age <= 60 ? 1 : (age - 59);
+    logit += agePoints * 0.0285181;
+
+    // Выпадающие списки
+    logit += parseFloat(document.getElementById('sex').value);
+    logit += parseFloat(document.getElementById('renal').value);
+    logit += parseFloat(document.getElementById('nyha').value);
+    logit += parseFloat(document.getElementById('lv').value);
+    logit += parseFloat(document.getElementById('paph').value);
+    logit += parseFloat(document.getElementById('urgency').value);
+    logit += parseFloat(document.getElementById('weight').value);
+
+    // Флажки
+    if (document.getElementById('extracardiac').checked) logit += 0.5360268;
+    if (document.getElementById('mobility').checked) logit += 0.2407181;
+    if (document.getElementById('reoperation').checked) logit += 1.118599;
+    if (document.getElementById('lung').checked) logit += 0.1886564;
+    if (document.getElementById('endocarditis').checked) logit += 0.6194522;
+    if (document.getElementById('critical').checked) logit += 1.086517;
+    if (document.getElementById('diabetes').checked) logit += 0.3542749;
+    if (document.getElementById('ccs4').checked) logit += 0.2226147;
+    if (document.getElementById('mi').checked) logit += 0.1528943;
+    if (document.getElementById('aorta').checked) logit += 0.6527205;
+
+    let risk = (Math.exp(logit) / (1 + Math.exp(logit))) * 100;
+    document.getElementById('riskValue').textContent = risk.toFixed(2);
+
+    document.getElementById('row_low').className = risk < 2 ? 'highlight-row' : '';
+    document.getElementById('row_mid').className = (risk >= 2 && risk <= 5) ? 'highlight-row' : '';
+    document.getElementById('row_high').className = risk > 5 ? 'highlight-row' : '';
+  }
+
+  window.onload = calc;
+</script>
+</body>
+</html>

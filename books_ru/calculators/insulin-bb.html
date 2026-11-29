@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+metadata:
+  title: "Инсулинотерапия: Базис-болюс"
+  tags: [инсулин, диабет, эндокринология, гликемия]
+  visible: true
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инсулинотерапия в кардиохирургии и ОРИТ (в/в инфузия и п/к базис-болюс)</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --bg-panel: #fff; --text: #1c2333;
+    --text-muted: #6b7a99; --accent: #3b6ff5; --accent-light: #e8effe;
+    --border: #dde1ec; --bg-hover: #eef0f5;
+    --green: #2d6a2d; --green-bg: #e8f4e8;
+    --orange: #8a5a00; --orange-bg: #fff4e0;
+    --red: #b91c1c; --red-bg: #fee2e2;
+    --font: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1117; --bg-panel: #181c27; --text: #e0e4f0;
+    --text-muted: #6b7a99; --accent: #4d7fff; --accent-light: #1a2a4a;
+    --border: #252b3d; --bg-hover: #1e2233;
+    --green: #5aaa5a; --green-bg: #1a2e1a;
+    --orange: #ddaa33; --orange-bg: #2a2000;
+    --red: #f87171; --red-bg: #3b0a0a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font); background: var(--bg); color: var(--text);
+    font-size: 14px; line-height: 1.5; padding: 20px;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+  .card {
+    background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px; margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  label { font-size: 13px; min-width: 180px; font-weight: 500; }
+  input[type=number], select {
+    background: var(--bg-hover); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text);
+    font-family: var(--font); font-size: 14px;
+    padding: 7px 10px; outline: none; width: 140px;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  .unit { color: var(--text-muted); font-size: 12px; }
+  .mode-toggle {
+    display: flex; gap: 12px; margin-bottom: 20px;
+  }
+  .mode-btn {
+    flex: 1; text-align: center; padding: 10px;
+    background: var(--bg-hover); border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: var(--accent); border-color: var(--accent);
+    color: white;
+  }
+  .divider {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    margin-top: 6px;
+  }
+  .result-item {
+    background: var(--bg-hover); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px;
+  }
+  .result-item .r-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .result-item .r-value { font-size: 22px; font-weight: 600; font-family: var(--mono); }
+  .result-item .r-unit  { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
+  .result-item.accent { background: var(--accent-light); border-color: var(--accent); }
+  .result-item.accent .r-value { color: var(--accent); }
+  .result-item.green-card { background: var(--green-bg); border-color: var(--green); }
+  .result-item.green-card .r-value { color: var(--green); }
+  .result-item.warning { background: var(--orange-bg); border-color: var(--orange); }
+  .alert {
+    background: var(--orange-bg); border: 1px solid var(--orange);
+    color: var(--orange); border-radius: 6px; padding: 10px 14px;
+    font-size: 13px; margin-top: 10px; display: none;
+  }
+  .alert.red {
+    background: var(--red-bg); border-color: var(--red); color: var(--red);
+  }
+  h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .note { font-size: 12px; color: var(--text-muted); margin-top: 12px; line-height: 1.6; }
+  .note strong { color: var(--text); }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--bg-hover); border-radius: 8px;
+  }
+  th, td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left;
+  }
+  th {
+    background: var(--bg-panel); font-weight: 600;
+  }
+  .inline-code {
+    font-family: var(--mono); background: var(--bg-hover); padding: 2px 4px;
+    border-radius: 4px; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<script>
+  const parent = window.parent;
+  const theme = (parent && parent.document.documentElement.getAttribute('data-theme')) || 
+                localStorage.getItem('pmr-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+</script>
+
+<h1>Управление гликемией и инсулинотерапия</h1>
+<p class="subtitle">Кардиохирургия и ОРИТ — протокол в/в инфузии и переход на подкожный базис-болюс (мг/дл)</p>
+
+<div class="mode-toggle">
+  <div id="modeIV" class="mode-btn active" onclick="setMode('iv')">💉 В/в инфузия инсулина (ОРИТ)</div>
+  <div id="modeSC" class="mode-btn" onclick="setMode('sc')">💊 Подкожный базис-болюс (отделение)</div>
+</div>
+
+<!-- ==================== IV MODE ==================== -->
+<div id="iv-mode">
+  <div class="card">
+    <h2>Текущая гликемия и параметры инфузии</h2>
+    <div class="row">
+      <label>Текущая гликемия (мг/дл)</label>
+      <input type="number" id="iv_glucose" value="180" step="5" oninput="updateIV()">
+      <span class="unit">мг/дл (mg/dL)</span>
+    </div>
+    <div class="row">
+      <label>Текущая скорость инфузии (ЕД/ч)</label>
+      <input type="number" id="iv_rate" value="2" step="0.5" oninput="updateIV()">
+      <span class="unit">ЕД/ч (U/h)</span>
+    </div>
+    <div class="alert red" id="iv_alert_md"></div>
+    <div class="alert" id="iv_alert_k"></div>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Неотложные действия (по протоколу)</h2>
+    <div id="iv_action" class="result-item accent" style="margin-bottom: 10px;">
+      <div class="r-label">Рекомендуемое вмешательство</div>
+      <div><span class="r-value" id="iv_bolus">—</span><span class="r-unit" id="iv_bolus_unit"></span></div>
+      <div style="margin-top: 6px;"><span id="iv_rate_change">—</span></div>
+    </div>
+    <div class="note" id="iv_note"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Таблица титрации в/в инфузии инсулина</h2>
+    <table id="iv_table">
+      <thead><tr><th>Гликемия (мг/дл)</th><th>В/в болюс</th><th>Изменение скорости инфузии</th></tr></thead>
+      <tbody>
+        <tr style="background: var(--red-bg);"><td>&lt; 90</td><td>½ амп. 50% глюкозы (25 г) в/в</td><td>Остановить инфузию (вызвать врача)</td></tr>
+        <tr style="background: var(--red-bg);"><td>91–110</td><td>Без болюса</td><td>Остановить; возобновить с 50% прежней скорости при гликемии &lt;150 мг/дл</td></tr>
+        <tr style="background: var(--green-bg);"><td>111–150</td><td>Без болюса</td><td>Без изменений (целевой диапазон)</td></tr>
+        <tr><td>151–200</td><td>Без болюса</td><td>Увеличить на 2 ЕД/ч</td></tr>
+        <tr><td>201–240</td><td>4 ЕД</td><td>Увеличить на 2 ЕД/ч</td></tr>
+        <tr><td>241–280</td><td>6 ЕД</td><td>Увеличить на 2 ЕД/ч</td></tr>
+        <tr><td>281–320</td><td>10 ЕД</td><td>Увеличить на 4 ЕД/ч</td></tr>
+        <tr style="background: var(--orange-bg);"><td>&gt; 320</td><td colspan="2">Срочно вызвать дежурного врача / реаниматолога</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><strong>Целевой диапазон гликемии:</strong> 111–150 мг/дл (6.2–8.3 ммоль/л) после кардиохирургических операций. <br>
+    <strong>Целевой уровень калия:</strong> удерживать K⁺ плазмы 4.0–4.5 ммоль/л (дотация калия по необходимости).</p>
+  </div>
+
+  <div class="card">
+    <h2>🔄 Перевод на подкожную инсулинотерапию (Basal-Bolus)</h2>
+    <div class="row">
+      <label>Средняя часовая потребность в инсулине (за последние 4 ч)</label>
+      <input type="number" id="avg_hourly" value="1.5" step="0.1" oninput="updateTransition()">
+      <span class="unit">ЕД/ч</span>
+    </div>
+    <div id="transition_result" class="divider"></div>
+    <p class="note">
+      <strong>Алгоритм расчета:</strong> Суточная доза (СДИ / TDD) = средняя часовая скорость × 24 × 0.8 (80% от в/в потребности).<br>
+      Назначается <strong>50% в виде базального инсулина (Гларгин / Лантус) 1 раз/сут</strong> и <strong>50% ультракороткого (Аспарт / НовоРапид), разделенного на 3 основных приема пищи</strong>.<br>
+      Первая подкожная инъекция выполняется <strong>за 30 минут до прекращения в/в инфузии инсулина</strong>.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== SUBCUTANEOUS MODE ==================== -->
+<div id="sc-mode" style="display: none;">
+  <div class="card">
+    <h2>Параметры пациента (подкожный режим)</h2>
+    <div class="row">
+      <label>Масса тела (кг)</label>
+      <input type="number" id="sc_weight" value="70" step="0.5" oninput="calcSC()">
+    </div>
+    <div class="row">
+      <label>HbA1c (за последние 3 мес.)</label>
+      <select id="sc_hba1c" onchange="calcSC()">
+        <option value="6.5">&lt;7.0% (хороший контроль)</option>
+        <option value="8.0" selected>7.0–9.0% (умеренный контроль)</option>
+        <option value="10.0">&gt;9.0% (декомпенсация)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Функция почек (СКФ / eGFR)</label>
+      <select id="sc_renal" onchange="calcSC()">
+        <option value="normal">Норма (СКФ ≥ 60 мл/мин)</option>
+        <option value="mild">Легкая ХБП (СКФ 30–59)</option>
+        <option value="moderate">Умеренная ХБП (СКФ 15–29)</option>
+        <option value="severe">Тяжелая ХПН (СКФ &lt;15) / ЗПТ</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Анамнез инсулинотерапии</label>
+      <select id="sc_control" onchange="calcSC()">
+        <option value="naive">Ранее без инсулина (Insulin-naive)</option>
+        <option value="good">Компенсированный ранее</option>
+        <option value="poor">Плохой контроль (HbA1c &gt;9%)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Режим питания</label>
+      <select id="sc_eating" onchange="calcSC()">
+        <option value="full">Обычное энтеральное (3 приема пищи)</option>
+        <option value="partial">Щадящая диета / частичный прием</option>
+        <option value="npo">Стол 0 / голод (NPO) / зондовое питание</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Статус кардиохирургического вмешательства</label>
+      <select id="sc_cardsurg" onchange="calcSC()">
+        <option value="no">Без операции / стабильный</option>
+        <option value="preop">Предоперационный период</option>
+        <option value="postop">Ранний послеоперационный период</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Расчетные подкожные дозы</h2>
+    <div id="sc_results" class="divider"></div>
+    <div id="sc_note" class="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Коррекционная шкала (на доедальную гипергликемию)</h2>
+    <div class="divider" id="sc_correction"></div>
+    <p class="note"><strong>Целевая гликемия в отделении:</strong> 110–180 мг/дл (6.1–10.0 ммоль/л). Коррекционный болюс суммируется с прандиальной дозой.</p>
+  </div>
+
+  <!-- Коррекция персистирующей гипергликемии -->
+  <div class="card">
+    <h2>🔧 Персистирующая гипергликемия (>180 мг/дл после 2 суток базис-болюса)</h2>
+    <p class="note" style="margin-bottom: 12px;">Если гликемия натощак или постпрандиально остается выше 180 мг/дл на фоне адекватного базис-болюса в течение ≥2 суток, используйте таблицу ниже для дополнительной коррекции. <strong>Не применять до истечения 48 ч стабильного режима.</strong></p>
+    <div class="row">
+      <label>Текущая гликемия (мг/дл)</label>
+      <input type="number" id="persistent_glucose" value="210" step="5" oninput="updatePersistentCorrection()">
+    </div>
+    <div class="row">
+      <label>Время измерения</label>
+      <select id="persistent_timing" onchange="updatePersistentCorrection()">
+        <option value="postprandial">После еды (постпрандиально)</option>
+        <option value="fasting">Натощак</option>
+      </select>
+    </div>
+    <div id="persistent_result" class="result-item accent">
+      <div class="r-label">Дополнительный коррекционный инсулин</div>
+      <div><span class="r-value" id="persistent_units">—</span><span class="r-unit">ЕД (ультракороткий инсулин)</span></div>
+    </div>
+    <div id="persistent_table" class="divider" style="margin-top: 16px;"></div>
+    <p class="note"><strong>Важно:</strong> Пересматривайте суточную дозу (СДИ) каждые 2–3 дня. Персистирующая гипергликемия требует титрации суммарной дозы вверх на 10–20%. Избегайте «наслаивания» (insulin stacking) частых коррекционных инъекций.</p>
+  </div>
+</div>
+
+<script>
+  function setMode(mode) {
+    const ivDiv = document.getElementById('iv-mode');
+    const scDiv = document.getElementById('sc-mode');
+    const btnIV = document.getElementById('modeIV');
+    const btnSC = document.getElementById('modeSC');
+    if (mode === 'iv') {
+      ivDiv.style.display = 'block';
+      scDiv.style.display = 'none';
+      btnIV.classList.add('active');
+      btnSC.classList.remove('active');
+      updateIV();
+    } else {
+      ivDiv.style.display = 'none';
+      scDiv.style.display = 'block';
+      btnIV.classList.remove('active');
+      btnSC.classList.add('active');
+      calcSC();
+      updatePersistentCorrection();
+    }
+  }
+
+  function updateIV() {
+    let glucose = parseFloat(document.getElementById('iv_glucose').value) || 180;
+    let currentRate = parseFloat(document.getElementById('iv_rate').value) || 2;
+    let bolus = 0;
+    let rateChange = 0;
+    let actionText = '';
+    let alertMD = false;
+
+    if (glucose < 90) {
+      actionText = '⛔ Остановить инфузию. Ввести ½ амп. 50% глюкозы в/в (25 г декстрозы). Немедленно вызвать врача.';
+      document.getElementById('iv_bolus').innerHTML = '½ амп. 50% глюкозы';
+      document.getElementById('iv_bolus_unit').innerHTML = '';
+      document.getElementById('iv_rate_change').innerHTML = 'Остановить инфузию';
+      alertMD = true;
+    } 
+    else if (glucose >= 91 && glucose <= 110) {
+      actionText = 'Остановить инфузию. Возобновить с 50% прежней скорости (' + (currentRate * 0.5).toFixed(1) + ' ЕД/ч), когда гликемия станет <150 мг/дл.';
+      document.getElementById('iv_bolus').innerHTML = '0';
+      document.getElementById('iv_bolus_unit').innerHTML = 'ЕД болюс';
+      document.getElementById('iv_rate_change').innerHTML = 'Стоп → затем 50% скорости';
+      alertMD = false;
+    }
+    else if (glucose >= 111 && glucose <= 150) {
+      actionText = 'Целевой диапазон. Скорость без изменений.';
+      document.getElementById('iv_bolus').innerHTML = '0';
+      document.getElementById('iv_bolus_unit').innerHTML = 'ЕД болюс';
+      document.getElementById('iv_rate_change').innerHTML = 'Без изменений';
+      alertMD = false;
+    }
+    else if (glucose >= 151 && glucose <= 200) {
+      bolus = 0;
+      rateChange = 2;
+      actionText = `Увеличить скорость на ${rateChange} ЕД/ч → новая скорость: ${(currentRate + rateChange).toFixed(1)} ЕД/ч. Без болюса.`;
+      document.getElementById('iv_bolus').innerHTML = bolus;
+      document.getElementById('iv_bolus_unit').innerHTML = 'ЕД болюс';
+      document.getElementById('iv_rate_change').innerHTML = `Увеличить на ${rateChange} ЕД/ч`;
+    }
+    else if (glucose >= 201 && glucose <= 240) {
+      bolus = 4;
+      rateChange = 2;
+      actionText = `Ввести ${bolus} ЕД в/в болюс. Увеличить скорость на ${rateChange} ЕД/ч → новая скорость: ${(currentRate + rateChange).toFixed(1)} ЕД/ч.`;
+      document.getElementById('iv_bolus').innerHTML = bolus;
+      document.getElementById('iv_bolus_unit').innerHTML = 'ЕД в/в болюс';
+      document.getElementById('iv_rate_change').innerHTML = `↑ на ${rateChange} ЕД/ч`;
+    }
+    else if (glucose >= 241 && glucose <= 280) {
+      bolus = 6;
+      rateChange = 2;
+      actionText = `Ввести ${bolus} ЕД в/в болюс. Увеличить скорость на ${rateChange} ЕД/ч → новая скорость: ${(currentRate + rateChange).toFixed(1)} ЕД/ч.`;
+      document.getElementById('iv_bolus').innerHTML = bolus;
+      document.getElementById('iv_bolus_unit').innerHTML = 'ЕД в/в болюс';
+      document.getElementById('iv_rate_change').innerHTML = `↑ на ${rateChange} ЕД/ч`;
+    }
+    else if (glucose >= 281 && glucose <= 320) {
+      bolus = 10;
+      rateChange = 4;
+      actionText = `Ввести ${bolus} ЕД в/в болюс. Увеличить скорость на ${rateChange} ЕД/ч → новая скорость: ${(currentRate + rateChange).toFixed(1)} ЕД/ч.`;
+      document.getElementById('iv_bolus').innerHTML = bolus;
+      document.getElementById('iv_bolus_unit').innerHTML = 'ЕД в/в болюс';
+      document.getElementById('iv_rate_change').innerHTML = `↑ на ${rateChange} ЕД/ч`;
+    }
+    else if (glucose > 320) {
+      actionText = '⚠️ ТЯЖЕЛАЯ ГИПЕРГЛИКЕМИЯ >320 мг/дл. Немедленно вызвать дежурного врача.';
+      document.getElementById('iv_bolus').innerHTML = 'Вызов врача';
+      document.getElementById('iv_bolus_unit').innerHTML = '';
+      document.getElementById('iv_rate_change').innerHTML = 'Не менять без осмотра';
+      alertMD = true;
+    }
+
+    document.getElementById('iv_note').innerHTML = actionText;
+    const alertDiv = document.getElementById('iv_alert_md');
+    if (alertMD) {
+      alertDiv.style.display = 'block';
+      alertDiv.innerHTML = '⚠️ Оповестить дежурного реаниматолога / хирурга (гликемия <90 или >320 мг/дл).';
+    } else {
+      alertDiv.style.display = 'none';
+    }
+    document.getElementById('iv_alert_k').innerHTML = '🧪 Целевой K⁺ сыворотки 4.0–4.5 ммоль/л. Контроль каждые 4–6 ч.';
+    document.getElementById('iv_alert_k').style.display = 'block';
+  }
+
+  function updateTransition() {
+    let avg = parseFloat(document.getElementById('avg_hourly').value) || 1;
+    let tdd = avg * 24 * 0.8;
+    tdd = Math.round(tdd);
+    let basal = Math.round(tdd * 0.5);
+    let bolusTotal = tdd - basal;
+    let perMeal = Math.round(bolusTotal / 3);
+    
+    let html = `
+      <div class="result-item accent">
+        <div class="r-label">Суточная доза СДИ (80% от в/в потребности)</div>
+        <div><span class="r-value">${tdd}</span><span class="r-unit">ЕД/сут</span></div>
+      </div>
+      <div class="result-item green-card">
+        <div class="r-label">Базальный инсулин (Гларгин) 1 раз/сут</div>
+        <div><span class="r-value">${basal}</span><span class="r-unit">ЕД</span></div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">Болюсный инсулин (Аспарт) на прием пищи</div>
+        <div><span class="r-value">${perMeal}</span><span class="r-unit">ЕД перед каждым приемом (3 р/сут)</span></div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">Первая подкожная доза</div>
+        <div><span class="r-value">за 30 мин</span><span class="r-unit">до остановки в/в инфузии</span></div>
+      </div>
+    `;
+    document.getElementById('transition_result').innerHTML = html;
+  }
+
+  function calcSC() {
+    const weight  = parseFloat(document.getElementById('sc_weight').value) || 70;
+    const hba1c   = document.getElementById('sc_hba1c').value;
+    const renal   = document.getElementById('sc_renal').value;
+    const control = document.getElementById('sc_control').value;
+    const eating  = document.getElementById('sc_eating').value;
+    const cardsurg = document.getElementById('sc_cardsurg').value;
+
+    let factor = 0.4;
+    if (hba1c === '10.0') factor = 0.5;
+    if (hba1c === '6.5')  factor = 0.3;
+    if (control === 'naive') factor = Math.min(factor, 0.3);
+
+    let renalFactor = 1.0;
+    if (renal === 'mild') renalFactor = 0.85;
+    if (renal === 'moderate') renalFactor = 0.7;
+    if (renal === 'severe') renalFactor = 0.5;
+
+    let tdd = Math.round(weight * factor * renalFactor);
+    let cardiacFactor = 1.0;
+    if (cardsurg === 'preop') cardiacFactor = 0.8;
+    if (cardsurg === 'postop') cardiacFactor = 0.5;
+    tdd = Math.round(tdd * cardiacFactor);
+
+    const basal = Math.round(tdd * 0.5);
+    const bolusTotal = tdd - basal;
+    let meals = (eating === 'npo') ? 0 : 3;
+    const perMeal = (meals > 0) ? Math.round(bolusTotal / meals) : 0;
+    const basalNPO = (eating === 'npo') ? Math.round(basal * 0.75) : basal;
+    const isfMg = Math.round(1800 / tdd);
+
+    let results = `
+      <div class="result-item accent">
+        <div class="r-label">Суточная доза инсулина (СДИ)</div>
+        <div><span class="r-value">${tdd}</span><span class="r-unit">ЕД/сут</span></div>
+      </div>
+      <div class="result-item green-card">
+        <div class="r-label">Базальный${eating === 'npo' ? ' (голод 75%)' : ' (50% СДИ)'}</div>
+        <div><span class="r-value">${basalNPO}</span><span class="r-unit">ЕД/сут</span></div>
+      </div>`;
+    if (eating !== 'npo') {
+      results += `
+        <div class="result-item">
+          <div class="r-label">Болюс на прием пищи</div>
+          <div><span class="r-value">${perMeal}</span><span class="r-unit">ЕД × 3 приема</span></div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">Фактор чувствительности (ФЧИ / ISF)</div>
+          <div><span class="r-value">${isfMg}</span><span class="r-unit">мг/дл на 1 ЕД</span></div>
+        </div>`;
+    }
+    document.getElementById('sc_results').innerHTML = results;
+
+    let note = '';
+    if (eating === 'npo') {
+      note = `<strong>Режим Стол 0 (голод / NPO):</strong> Базальный инсулин ${basalNPO} ЕД 1 раз/сут. Прандиальные болюсы отменены. Гликемический профиль каждые 4 ч.`;
+    } else if (cardsurg === 'postop') {
+      note = `<strong>После операции (хирургическое отделение):</strong> Базальный ${basalNPO} ЕД/сут. Прандиальный болюс ${perMeal} ЕД перед едой. Целевая гликемия 110–180 мг/дл.`;
+    } else {
+      note = `<strong>Рекомендуемый режим:</strong> Базальный ${basalNPO} ЕД/сут. Болюс ${perMeal} ЕД перед каждым приемом пищи.`;
+    }
+    document.getElementById('sc_note').innerHTML = note;
+
+    const corrThresholds = [
+      { label: '146–180 мг/дл', units: 1 },
+      { label: '181–220 мг/дл', units: 2 },
+      { label: '221–260 мг/дл', units: 3 },
+      { label: '261–300 мг/дл', units: 4 },
+      { label: '> 300 мг/дл',    units: 5, note: 'вызвать врача' }
+    ];
+    let corrHtml = '';
+    for (const t of corrThresholds) {
+      corrHtml += `
+        <div class="result-item">
+          <div class="r-label">${t.label}</div>
+          <div><span class="r-value">+${t.units}</span><span class="r-unit">ЕД${t.note ? ' — ' + t.note : ''}</span></div>
+        </div>`;
+    }
+    document.getElementById('sc_correction').innerHTML = corrHtml;
+  }
+
+  const persistentTable = [
+    { min: 141, max: 180, post: 4, fasting: 0 },
+    { min: 181, max: 220, post: 6, fasting: 2 },
+    { min: 221, max: 260, post: 8, fasting: 3 },
+    { min: 261, max: 300, post: 10, fasting: 4 },
+    { min: 301, max: 350, post: 12, fasting: 5 },
+    { min: 351, max: 400, post: 14, fasting: 6 }
+  ];
+
+  function updatePersistentCorrection() {
+    const glucose = parseFloat(document.getElementById('persistent_glucose').value) || 180;
+    const timing = document.getElementById('persistent_timing').value;
+    let correctionUnits = 0;
+    let matched = false;
+    for (let row of persistentTable) {
+      if (glucose >= row.min && glucose <= row.max) {
+        if (timing === 'postprandial') correctionUnits = row.post;
+        else correctionUnits = row.fasting;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched && glucose > 400) {
+      correctionUnits = (timing === 'postprandial') ? 16 : 8;
+    } else if (!matched && glucose < 141) {
+      correctionUnits = 0;
+    }
+    document.getElementById('persistent_units').innerHTML = correctionUnits;
+    let tableHtml = `<h3 style="font-size:13px; margin-bottom:6px;">Таблица принятия решений (после 2 суток базис-болюса)</h3>`;
+    tableHtml += `<div class="divider">`;
+    for (let row of persistentTable) {
+      tableHtml += `
+        <div class="result-item">
+          <div class="r-label">Гликемия ${row.min}–${row.max} мг/дл</div>
+          <div><span class="r-value">+${row.post}</span><span class="r-unit"> (после еды)</span> / <span class="r-value">+${row.fasting}</span><span class="r-unit"> (натощак)</span></div>
+        </div>`;
+    }
+    tableHtml += `</div>`;
+    document.getElementById('persistent_table').innerHTML = tableHtml;
+  }
+
+  updateIV();
+  updateTransition();
+  calcSC();
+  updatePersistentCorrection();
+</script>
+</body>
+</html>

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Педиатрическая неотложная помощь и ОРИТ: Калькулятор дозировок</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f8f9fc;
+            font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+            color: #1e2937;
+            padding: 20px;
+            display: block;
+            min-height: 100vh;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; color: #1e3a8a; }
+        .header p { color: #64748b; font-size: 14px; margin-top: 4px; }
+
+        /* Patient Information Panel */
+        .patient-info {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        .input-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .input-group input {
+            padding: 12px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e2937;
+            background: #f8fafc;
+            width: 100%;
+            transition: border-color 0.15s;
+        }
+        .input-group input:focus { outline: none; border-color: #2563eb; background: white; }
+
+        .meta-calculated {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #16a34a;
+            min-height: 47px;
+            display: flex;
+            align-items: center;
+        }
+        .meta-calculated.et-box {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #2563eb;
+        }
+
+        /* Navigation Tabs */
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .tab-btn {
+            padding: 12px 16px;
+            border: 2px solid transparent;
+            background: #f8fafc;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        /* Color Mapping for Tabs */
+        .tab-btn[data-tab="resus"] { border-color: #fee2e2; color: #991b1b; }
+        .tab-btn[data-tab="resus"].active { background: #dc2626; color: white; border-color: #dc2626; }
+        
+        .tab-btn[data-tab="intub"] { border-color: #f3e8ff; color: #6b21a8; }
+        .tab-btn[data-tab="intub"].active { background: #7c3aed; color: white; border-color: #7c3aed; }
+        
+        .tab-btn[data-tab="sedation"] { border-color: #ccfbf1; color: #115e59; }
+        .tab-btn[data-tab="sedation"].active { background: #0d9488; color: white; border-color: #0d9488; }
+        
+        .tab-btn[data-tab="drips"] { border-color: #dbeafe; color: #1e40af; }
+        .tab-btn[data-tab="drips"].active { background: #2563eb; color: white; border-color: #2563eb; }
+        
+        .tab-btn[data-tab="various"] { border-color: #ffedd5; color: #9a3412; }
+        .tab-btn[data-tab="various"].active { background: #ea580c; color: white; border-color: #ea580c; }
+        
+        .tab-btn[data-tab="abx"] { border-color: #dcfce7; color: #166534; }
+        .tab-btn[data-tab="abx"].active { background: #16a34a; color: white; border-color: #16a34a; }
+
+        .tab-btn:hover:not(.active) {
+            transform: translateY(-2px);
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Data Tables Content */
+        .tab-content { display: none; background: white; border-radius: 16px; box-shadow: 0 4px 25px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 40px; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        
+        /* Category specific header colors */
+        .theme-resus th { background: #fef2f2; color: #991b1b; border-bottom-color: #fecaca; }
+        .theme-intub th { background: #faf5ff; color: #6b21a8; border-bottom-color: #e9d5ff; }
+        .theme-sedation th { background: #f0fdfa; color: #115e59; border-bottom-color: #ccfbf1; }
+        .theme-drips th { background: #eff6ff; color: #1e40af; border-bottom-color: #dbeafe; }
+        .theme-various th { background: #fff7ed; color: #9a3412; border-bottom-color: #ffedd5; }
+        .theme-abx th { background: #f0fdf4; color: #166534; border-bottom-color: #dcfce7; }
+
+        th { padding: 18px 16px; font-weight: 800; border-bottom: 2px solid #e2e8f0; text-transform: uppercase; font-size: 11px; letter-spacing: 0.8px; }
+        td { padding: 18px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; line-height: 1.5; }
+        tr:hover td { background: #f8fafc; }
+        
+        .dose-value {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: 10px;
+            display: inline-block;
+            white-space: nowrap;
+            border: 1px solid;
+        }
+
+        .theme-resus .dose-value { background: #fef2f2; color: #dc2626; border-color: #fee2e2; }
+        .theme-intub .dose-value { background: #faf5ff; color: #7c3aed; border-color: #f3e8ff; }
+        .theme-sedation .dose-value { background: #f0fdfa; color: #0d9488; border-color: #ccfbf1; }
+        .theme-drips .dose-value { background: #eff6ff; color: #2563eb; border-color: #dbeafe; }
+        .theme-various .dose-value { background: #fff7ed; color: #ea580c; border-color: #ffedd5; }
+        .theme-abx .dose-value { background: #f0fdf4; color: #16a34a; border-color: #dcfce7; }
+        
+        .info { color: #64748b; font-size: 13px; font-style: italic; }
+
+        @media (max-width: 640px) {
+            body { padding: 12px; }
+            .patient-info { grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+            .tab-btn { min-width: calc(50% - 5px); font-size: 12px; padding: 14px 8px; }
+            tr { border: 1px solid #e2e8f0; border-radius: 16px; margin-bottom: 20px; padding: 16px; }
+            td:first-child { font-size: 18px; color: #1e3a8a; border-bottom: 2px solid #f1f5f9; margin-bottom: 10px; }
+            .dose-value { width: 100%; text-align: center; font-size: 17px; padding: 12px; margin: 8px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content">
+    <div class="header">
+        <h1>🩺 Неотложная помощь и ОРИТ в педиатрии</h1>
+        <p>Калькулятор прецизионного дозирования лекарственных средств</p>
+    </div>
+    
+    <div class="patient-info">
+        <div class="input-group">
+            <label>Масса тела (кг)</label>
+            <input type="number" id="weight" value="4.995" step="0.001" oninput="updateAll()">
+        </div>
+        <div class="input-group">
+            <label>Рост (см)</label>
+            <input type="number" id="height" value="65" step="0.1" oninput="updateAll()">
+        </div>
+        <div class="input-group">
+            <label>Возраст (лет)</label>
+            <input type="number" id="age" value="0.25" step="0.01" oninput="updateAll()">
+        </div>
+        <div class="input-group">
+            <label>ППТ (BSA, м²)</label>
+            <div id="bsaDisplay" class="meta-calculated">—</div>
+        </div>
+        <div class="input-group">
+            <label>Размер ЭТТ (ID, мм)</label>
+            <div id="etDisplay" class="meta-calculated et-box">—</div>
+        </div>
+    </div>
+
+    <div class="nav-menu">
+        <button class="tab-btn active" data-tab="resus" onclick="selectTab('resus')">Реанимация (СЛР)</button>
+        <button class="tab-btn" data-tab="intub" onclick="selectTab('intub')">Интубация (БИТ)</button>
+        <button class="tab-btn" data-tab="sedation" onclick="selectTab('sedation')">Седация и анальгезия</button>
+        <button class="tab-btn" data-tab="drips" onclick="selectTab('drips')">Инфузии (титрование)</button>
+        <button class="tab-btn" data-tab="various" onclick="selectTab('various')">Разные препараты</button>
+        <button class="tab-btn" data-tab="abx" onclick="selectTab('abx')">Антибиотики</button>
+    </div>
+
+    <div id="tab-resus" class="tab-content active theme-resus"><table id="resus-table"></table></div>
+    <div id="tab-intub" class="tab-content theme-intub"><table id="intub-table"></table></div>
+    <div id="tab-sedation" class="tab-content theme-sedation"><table id="sedation-table"></table></div>
+    <div id="tab-drips" class="tab-content theme-drips"><table id="drip-table"></table></div>
+    <div id="tab-various" class="tab-content theme-various"><table id="various-table"></table></div>
+    <div id="tab-abx" class="tab-content theme-abx"><table id="abx-table"></table></div>
+</div>
+
+<script>
+// Управление вкладками
+function selectTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.toggle('active', content.id === 'tab-' + tabId);
+    });
+}
+
+// Математическое округление
+function excelRound(value, decimals) {
+    if (isNaN(value) || !isFinite(value)) return 0;
+    return Number(Math.round(value + 'e' + decimals) + 'e-' + decimals);
+}
+
+let calcVars = { w: 4.995, height: 65, age: 0.25, bsa: 0, et: 3 };
+
+function updateCalculatedVariables() {
+    calcVars.w = parseFloat(document.getElementById('weight').value) || 0;
+    calcVars.height = parseFloat(document.getElementById('height').value) || 0;
+    calcVars.age = parseFloat(document.getElementById('age').value) || 0;
+
+    let bsaRaw = (calcVars.w + 4) / 30;
+    calcVars.bsa = bsaRaw < 1.75 ? bsaRaw : 1.75;
+    document.getElementById('bsaDisplay').textContent = calcVars.bsa.toFixed(3);
+
+    let etVal = 3;
+    if (calcVars.age < 0.3) { etVal = 3; }
+    else if (calcVars.age < 0.6) { etVal = 4; }
+    else {
+        let calcEt = (calcVars.age / 4) + 4;
+        etVal = calcEt > 8 ? 8 : calcEt;
+    }
+    calcVars.et = etVal;
+    document.getElementById('etDisplay').textContent = calcVars.et.toFixed(2);
+}
+
+const drugDB = {
+    resuscitation: [
+        {
+            name: "Эпинефрин (Адреналин)", conc: "1 мг / 10 мл (1:10 000)", dose: "0,01 мг/кг (0,1 мл/кг)",
+            calc: (v) => {
+                let mg = v.w < 40 ? excelRound(v.w * 0.01, 2) : (v.w < 50 ? 0.5 : 1);
+                let ml = excelRound(mg * 10, 2);
+                return `${mg.toFixed(2)} мг | ${ml.toFixed(2)} мл`;
+            },
+            note: "В/в, в/к каждые 3-5 мин при остановке кровообращения"
+        },
+        {
+            name: "Атропин", conc: "1 мг / 1 мл (0,1%)", dose: "0,02 мг/кг",
+            calc: (v) => {
+                let mg = v.w < 5 ? 0.1 : (v.w < 25 ? excelRound(v.w * 0.02, 2) : (v.w < 50 ? 0.5 : 1));
+                let ml = excelRound(mg / 1, 2);
+                return `${mg.toFixed(2)} мг | ${ml.toFixed(2)} мл`;
+            },
+            note: "Мин. доза 0,1 мг, макс. разовая 0,5 мг (дети) / 1 мг (подростки)"
+        },
+        {
+            name: "Натрия гидрокарбонат 8,4% (1 мэкв/мл)", conc: "1 мэкв/1 мл (8,4%)", dose: "1 мэкв/кг",
+            calc: (v) => {
+                let meq = v.w;
+                let ml = v.w < 100 ? v.w : 100;
+                return `${excelRound(meq, 2).toFixed(2)} мэкв | ${excelRound(ml, 2).toFixed(2)} мл`;
+            },
+            note: "Для периферического введения развести 1:1 стерильной водой для инъекций (до 4,2%)"
+        },
+        {
+            name: "Кальция глюконат 10%", conc: "100 мг / 1 мл", dose: "100 мг/кг (1 мл/кг)",
+            calc: (v) => {
+                let mg = v.w < 10 ? (100 * v.w) : 1000;
+                let ml = excelRound(mg / 100, 2);
+                return `${excelRound(mg, 0).toFixed(0)} мг | ${ml.toFixed(2)} мл`;
+            },
+            note: "Медленно в/в за 5-10 мин. При гиперкалиемии, гипокальциемии"
+        },
+        {
+            name: "Лидокаин 1%", conc: "10 мг / 1 мл (1%)", dose: "1 мг/кг",
+            calc: (v) => {
+                let mg = v.w;
+                let ml = excelRound(mg / 10, 2);
+                return `${excelRound(mg, 2).toFixed(2)} мг | ${ml.toFixed(2)} мл`;
+            },
+            note: "Болюс при рефрактерной ФЖ / ЖТ без пульса"
+        },
+        {
+            name: "Налоксон (Narcan)", conc: "0,4 мг / мл", dose: "0,01 - 0,1 мг/кг",
+            calc: (v) => "По протоколу",
+            note: "Развести 0,4 мг до 20 мл 0,9% NaCl (20 мкг/мл). Титровать болюсами по 1-2 мкг/кг"
+        },
+        {
+            name: "Аденозин", conc: "3 мг / мл", dose: "0,1 мг/кг (1-я доза)",
+            calc: (v) => {
+                let mg = excelRound(0.1 * v.w, 2);
+                let ml = excelRound(mg / 3, 3);
+                return `${mg.toFixed(2)} мг | ${ml.toFixed(3)} мл`;
+            },
+            note: "Быстрый болюс в/в + немедленный промыв 5-10 мл NaCl. Вторая доза 0,2 мг/кг (макс 12 мг)"
+        },
+        {
+            name: "Дефибрилляция (несинхр.)", conc: "—", dose: "2 Дж/кг (1-й разряд)",
+            calc: (v) => `${excelRound(v.w * 2, 1).toFixed(1)} Дж`,
+            note: "ФЖ / ЖТ без пульса; повторный разряд 4 Дж/кг (макс до 10 Дж/кг)"
+        },
+        {
+            name: "Кардиоверсия (синхр.)", conc: "—", dose: "0,5 - 1 Дж/кг",
+            calc: (v) => `${excelRound(v.w * 0.5, 1).toFixed(1)} Дж`,
+            note: "Синхронизированный разряд при нестабильной СВТ / ЖТ с пульсом"
+        }
+    ],
+    intubation: [
+        {
+            name: "Тиопентал натрия (Pentothal)", conc: "100 мг / 1 мл", dose: "4 мг/кг",
+            calc: (v) => `${excelRound(v.w * 4, 2).toFixed(1)} мг | ${excelRound((v.w * 4) / 100, 2).toFixed(2)} мл`,
+            note: "Осторожно при гемодинамической нестабильности"
+        },
+        {
+            name: "Кетамин", conc: "50 мг / 1 мл", dose: "1 - 2 мг/кг",
+            calc: (v) => `${excelRound(v.w, 2).toFixed(1)} мг | ${excelRound(v.w / 50, 2).toFixed(2)} мл`,
+            note: "Препарат выбора при гипотензии, шоке и бронхоспазме"
+        },
+        {
+            name: "Атракурий (Tracrium)", conc: "10 мг / 1 мл", dose: "0,3 - 0,5 мг/кг",
+            calc: (v) => `${excelRound(0.3 * v.w, 2).toFixed(2)} мг | ${excelRound((0.3 * v.w) / 10, 2).toFixed(2)} мл`,
+            note: "Миорелаксант бензилизохинолинового ряда (элиминация Хофмана)"
+        },
+        {
+            name: "Фентанил", conc: "50 мкг / 1 мл (0,005%)", dose: "2 мкг/кг",
+            calc: (v) => `${excelRound(v.w * 2, 2).toFixed(1)} мкг | ${excelRound((v.w * 2) / 50, 2).toFixed(2)} мл`,
+            note: "Вводить медленно во избежание ригидности грудной клетки"
+        },
+        {
+            name: "Мидазолам (Dormicum)", conc: "1 мг / 1 мл", dose: "0,1 мг/кг",
+            calc: (v) => {
+                let mg = (v.w * 0.1) > 3 ? 3 : (v.w * 0.1);
+                return `${excelRound(mg, 2).toFixed(2)} мг | ${excelRound(mg / 1, 2).toFixed(2)} мл`;
+            },
+            note: "Максимальная разовая доза 3 мг"
+        },
+        {
+            name: "Рокуроний (Esmeron)", conc: "10 мг / 1 мл", dose: "1 мг/кг (БИТ)",
+            calc: (v) => `${excelRound(v.w, 2).toFixed(1)} мг | ${excelRound(v.w / 10, 2).toFixed(2)} мл`,
+            note: "Быстрая индукция интубации; антидот Сугаммадекс (Bridion)"
+        }
+    ],
+    sedation: [
+        {
+            name: "Фентанил (неразведённый)", conc: "50 мкг / 1 мл", dose: "1 мкг/кг/ч",
+            calc: (v) => `${excelRound(v.w / 50, 2).toFixed(2)} мл/ч`, note: "Чистый раствор или разведение по протоколу ОРИТ"
+        },
+        {
+            name: "Морфин", conc: "Разведение 1 мг/мл", dose: "0,01 - 0,04 мг/кг/ч",
+            calc: (v) => `Мин: ${excelRound(v.w * 0.01, 2).toFixed(2)} мл/ч<br>Макс: ${excelRound(0.04 * v.w, 1).toFixed(2)} мл/ч`,
+            note: "Постоянная в/в инфузия для продлённой анальгезии"
+        },
+        {
+            name: "Ремифентанил", conc: "Переменная концентрация", dose: "0,1 мкг/кг/мин",
+            calc: (v) => `Развести ${excelRound(0.1 * v.w * 60 * 20 / 1000, 2).toFixed(2)} мг до объёма 20 мл`,
+            note: "Титровать по эффекту +0,3 мл каждые 5 мин. Макс 7,4 мл/ч. Болюсы не вводить!"
+        },
+        {
+            name: "Мидазолам (5 мг/мл)", conc: "5 мг / 1 мл", dose: "0,1 мг/кг/ч",
+            calc: (v) => `${excelRound(0.1 * v.w / 5, 2).toFixed(2)} мл/ч`,
+            note: "Титрование непрерывной инфузии"
+        },
+        {
+            name: "Мидазолам (1 мг/мл)", conc: "1 мг / 1 мл", dose: "0,1 мг/кг/ч",
+            calc: (v) => `${excelRound(0.1 * v.w, 2).toFixed(2)} мл/ч`,
+            note: "Разведение 1:5 физиологическим раствором"
+        },
+        {
+            name: "Пропофол (нагрузка)", conc: "10 мг / 1 мл (1%)", dose: "1 - 2 мг/кг",
+            calc: (v) => {
+                let mgMin = excelRound(v.w * 1, 2);
+                let mgMax = excelRound(v.w * 2, 2);
+                return `Доза: ${mgMin.toFixed(1)} - ${mgMax.toFixed(1)} мг<br>Объём: ${excelRound(mgMin/10, 2).toFixed(2)} - ${excelRound(mgMax/10, 2).toFixed(2)} мл`;
+            },
+            note: "Болюсное введение перед инвазивными процедурами"
+        },
+        {
+            name: "Пропофол (поддержание)", conc: "10 мг / 1 мл (1%)", dose: "100 - 200 мкг/кг/мин",
+            calc: (v) => `Мин: ${excelRound(100 * v.w * 60 / 1000 / 10, 2).toFixed(2)} мл/ч<br>Макс: ${excelRound(200 * v.w * 60 / 1000 / 10, 2).toFixed(2)} мл/ч`,
+            note: "При использовании 2% (20 мг/мл) скорость уменьшить в 2 раза. Контроль риска PRIS!"
+        },
+        {
+            name: "Дексмедетомидин (Precedex)", conc: "200 мкг / 50 мл (4 мкг/мл)", dose: "0,2 - 0,7 мкг/кг/ч",
+            calc: (v) => `Мин: ${excelRound(0.2 * v.w / 4, 3).toFixed(2)} мл/ч<br>Макс: ${excelRound(0.7 * v.w / 4, 3).toFixed(2)} мл/ч`,
+            note: (v) => "Нагрузочная доза 1 мкг/кг за 10-15 мин -> Объём: " + excelRound(1 * v.w / 4, 2).toFixed(2) + " мл"
+        },
+        {
+            name: "Кетамин (инфузия)", conc: "250 мг / 50 мл (5 мг/мл)", dose: "0,5 - 2 мг/кг/ч",
+            calc: (v) => {
+                let min = excelRound(0.5 * v.w / 5, 2);
+                let max = excelRound(2 * v.w / 5, 2); 
+                return `Мин: ${min.toFixed(2)} мл/ч<br>Макс: ${max.toFixed(2)} мл/ч`;
+            },
+            note: "Продлённая анальгезия и седация в ОРИТ"
+        },
+        {
+            name: "Рокуроний (Esmeron чистый)", conc: "10 мг / 1 мл", dose: "1 мг/кг/ч",
+            calc: (v) => `${excelRound(v.w / 10, 2).toFixed(2)} мл/ч`,
+            note: "Продлённая миоплегия при синхронизации с ИВЛ"
+        }
+    ],
+    drips: [
+        { 
+            name: "Эпинефрин (Адреналин инфузия)", conc: "в 50 мл", dose: "1 мл/ч = 0,1 мкг/кг/мин", 
+            calc: (v) => `Развести ${excelRound(0.3 * v.w, 2).toFixed(2)} мг до 50 мл`,
+            note: "Титрование от 0,05 до 0,5+ мкг/кг/мин"
+        },
+        { 
+            name: "Норэпинефрин (Норадреналин)", conc: "в 50 мл", dose: "1 мл/ч = 0,1 мкг/кг/мин", 
+            calc: (v) => `Развести ${excelRound(0.3 * v.w, 2).toFixed(2)} мг до 50 мл`,
+            note: "Вазопрессор первой линии при дистрибутивном шоке"
+        },
+        { 
+            name: "Фенилэфрин (Мезатон)", conc: "в 50 мл", dose: "1 мл/ч = 0,1 мкг/кг/мин", 
+            calc: (v) => `Развести ${excelRound(0.3 * v.w, 2).toFixed(2)} мг до 50 мл`,
+            note: "Чистый альфа-1 агонист"
+        },
+        { 
+            name: "Допамин", conc: "в 50 мл", dose: "1 мл/ч = 1 мкг/кг/мин", 
+            calc: (v) => `Развести ${excelRound(3 * v.w, 2).toFixed(2)} мг до 50 мл`, 
+            note: "Довести до 50 мл раствором 0,9% NaCl или 5% глюкозы" 
+        },
+        { 
+            name: "Добутамин (Dobutrex)", conc: "в 50 мл", dose: "1 мл/ч = 1 мкг/кг/мин", 
+            calc: (v) => `Развести ${excelRound(3 * v.w, 2).toFixed(2)} мг до 50 мл`,
+            note: "Инотропная поддержка при сердечной недостаточности"
+        },
+        { 
+            name: "Вазопрессин", conc: "в 50 мл", dose: "1 мл/ч = 0,0001 ЕД/кг/мин", 
+            calc: (v) => `Развести ${excelRound(0.0001 * v.w * 60 * 50, 4).toFixed(4)} ЕД до 50 мл`,
+            note: "Вторая линия вазопрессоров при рефрактерном шоке"
+        },
+        { 
+            name: "Изопреналин (Isuprel)", conc: "в 50 мл", dose: "0,05 - 2 мкг/кг/мин", 
+            calc: (v) => `Фикс. 400 мкг (0,4 мг) в 50 мл<br>1 мл/ч = ${excelRound(8 / v.w / 60, 3).toFixed(3)} мкг/кг/мин`,
+            note: "Хронотропная стимуляция при АВ-блокадах и брадикардии"
+        },
+        {
+            name: "Левосимендан (Simdax)", conc: "2,5 мг / 50 мл 5% глюкозы", dose: "0,1 мкг/кг/мин (0,1 мг/кг/сут)",
+            calc: (v) => `${excelRound(0.1 * v.w / 24 * 50 / 2.5, 2).toFixed(2)} мл/ч`, 
+            note: "Возможно удвоение дозы до 0,2 мкг/кг/мин на вторые сутки"
+        },
+        {
+            name: "Натрия нитропруссид", conc: "в 50 мл 5% глюкозы", dose: "Макс конц 50 мг / 50 мл",
+            calc: (v) => {
+                let mg = v.w * 3;
+                let finalMg = mg > 50 ? 50 : mg; 
+                return `Развести ${excelRound(finalMg, 2).toFixed(2)} мг до 50 мл`;
+            },
+            note: "До 16,5 кг: 1 мл/ч = 1 мкг/кг/мин. Макс доза 8 мкг/кг/мин. Защищать от света, добавить тиосульфат"
+        },
+        {
+            name: "Нитроглицерин", conc: "в 50 мл", dose: "до 15 кг: 1 мл/ч = 1 мкг/кг/мин | >=15 кг: 1 мл/ч = 0,2 мкг/кг/мин",
+            calc: (v) => {
+                let mg = v.w <= 15 ? (v.w * 3) : (v.w * 3 / 5);
+                return `Развести ${excelRound(mg, 2).toFixed(2)} мг до 50 мл`;
+            },
+            note: "Венозный и коронарный вазодилататор"
+        },
+        {
+            name: "Милринон", conc: "в 50 мл", dose: "1 мл/ч = 0,375 мкг/кг/мин (<50 кг)",
+            calc: (v) => {
+                let mg = v.w <= 50 ? excelRound(1125 * v.w / 1000, 2) : 50;
+                return `Развести ${mg.toFixed(2)} мг до 50 мл`;
+            },
+            note: (v) => "Нагрузочная доза: " + excelRound(v.w * 50, 1).toFixed(0) + " мкг медленно за 15 мин"
+        },
+        {
+            name: "Эсмолол (Brevibloc)", conc: "10 мг / 1 мл", dose: "Нагрузка: 100 мкг/кг за 1 мин | Поддержание: 50-500 мкг/кг/мин",
+            calc: (v) => {
+                let ld = excelRound(v.w * 100, 1);
+                let mdMax = excelRound(500 * v.w * 60 / 1000 / 10, 2);
+                return `Нагрузка: ${ld.toFixed(0)} мкг<br>Макс инфузия (500 мкг): ${mdMax.toFixed(2)} мл/ч`;
+            },
+            note: "Ультракороткий кардиоселективный бета-блокатор"
+        },
+        {
+            name: "Лабеталол", conc: "Разведение до 1 мг/мл", dose: "0,4 - 1 мг/кг/ч (макс 3)",
+            calc: (v) => `Мин: ${excelRound(0.4 * v.w, 1).toFixed(1)} мл/ч<br>Макс: ${excelRound(v.w, 1).toFixed(1)} мл/ч`,
+            note: "Купирование тяжёлой артериальной гипертензии"
+        },
+        {
+            name: "Алпростадил (Простагландин E1)", conc: "в 50 мл", dose: "1 мл/ч = 0,1 мкг/кг/мин",
+            calc: (v) => `Развести ${excelRound(0.3 * v.w, 2).toFixed(2)} мг до 50 мл`,
+            note: "Поддержание открытого артериального протока при ДЗВП"
+        },
+        {
+            name: "Эпопростенол (Flolan)", conc: "250 мкг / 50 мл", dose: "2 - 16 нг/кг/мин",
+            calc: (v) => `Скорость (2 нг): ${excelRound(2 * v.w * 60 / 5000, 3).toFixed(3)} мл/ч`,
+            note: "Ингаляционный или в/в вазодилататор малого круга кровообращения"
+        },
+        {
+            name: "Лидокаин (инфузия)", conc: "в 50 мл 5% глюкозы", dose: "1 мл/ч = 10 мкг/кг/мин",
+            calc: (v) => `Развести ${excelRound(30 * v.w, 2).toFixed(1)} мг до 50 мл`,
+            note: "Поддерживающая инфузия при желудочковых аритмиях (20-50 мкг/кг/мин)"
+        },
+        {
+            name: "Амиодарон (Кордарон)", conc: "в 5% глюкозе", dose: "Нагрузка: 5 мг/кг за 10-60 мин | Поддержание: 5-15 мкг/кг/мин",
+            calc: (v) => {
+                let ld = v.w < 31 ? (v.w * 5) : 150;
+                let md10 = excelRound(10 * v.w * 60 / 1000, 2);
+                return `Нагрузка: ${excelRound(ld, 1).toFixed(1)} мг<br>Инфузия (10 мкг): ${md10.toFixed(2)} мл/ч`;
+            },
+            note: "Разводить строго в 5% растворе глюкозы!"
+        },
+        {
+            name: "Гепарин (инфузия)", conc: "в 50 мл", dose: "Нагрузка: 50 ЕД/кг | Поддержание: 10-25 ЕД/кг/ч",
+            calc: (v) => {
+                let ld = 50 * v.w;
+                let mdMin = excelRound(v.w * 10 / 100, 1);
+                return `Нагрузка: ${excelRound(ld, 0).toFixed(0)} ЕД<br>Мин инфузия: ${mdMin.toFixed(2)} мл/ч`;
+            },
+            note: "Контроль АЧТВ целевой уровень 60-85 сек (или по протоколу)"
+        },
+        { 
+            name: "Фуросемид (Лазикс инфузия)", conc: "1 мг / 1 мл", dose: "0,1 мг/кг/ч", 
+            calc: (v) => `${excelRound(0.1 * v.w, 2).toFixed(2)} мл/ч`,
+            note: "Непрерывная инфузия петлевого диуретика"
+        },
+        { 
+            name: "Эуфиллин (инфузия)", conc: "в 50 мл 0,9% NaCl", dose: "0,25 мг/кг/ч", 
+            calc: (v) => `Развести ${excelRound(0.25 * v.w * 50, 2).toFixed(2)} мг<br>Скорость: 1 мл/ч`,
+            note: "Бронходилататор и стимулятор дыхательного центра"
+        },
+        { 
+            name: "Сальбутамол (Ventolin инфузия)", conc: "1 мг / 1 мл", dose: "1 мкг/кг/мин", 
+            calc: (v) => `${excelRound(v.w * 60 / 1000, 1).toFixed(2)} мл/ч`,
+            note: "Купирование жизнеугрожающего астматического статуса"
+        }
+    ],
+    various: [
+        {
+            name: "Альбумин 20%", conc: "20% р-р", dose: "0,5 - 1 г/кг/доза",
+            calc: (v) => {
+                let gMin = v.w * 0.5; let gMax = v.w * 1;
+                let mlMin = gMin * 100 / 20; let mlMax = gMax * 100 / 20;
+                return `Доза: ${excelRound(gMin, 2).toFixed(2)} - ${excelRound(gMax, 2).toFixed(2)} г<br>Объём: ${excelRound(mlMin, 1).toFixed(1)} - ${excelRound(mlMax, 1).toFixed(1)} мл`;
+            },
+            note: "Коррекция гипоальбуминемии, онкотическая поддержка"
+        },
+        {
+            name: "Спиронолактон (Верошпирон / Aldactone)", conc: "per os", dose: "2 - 4 мг/кг/сут",
+            calc: (v) => {
+                let min = (v.w < 25) ? v.w : 25;
+                let max = (1 * v.w < 50) ? (v.w * 2) : 50;
+                return `Мин: ${excelRound(min, 1).toFixed(1)} мг/сут<br>Макс: ${excelRound(max, 1).toFixed(1)} мг/сут`;
+            },
+            note: "Калийсберегающий диуретик"
+        },
+        { 
+            name: "Эуфиллин (per os)", conc: "per os", dose: "6 мг/кг/сут каждые 8-12 ч", 
+            calc: (v) => `${excelRound(6 * v.w, 1).toFixed(1)} мг/сут`,
+            note: "Пероральная форма теофиллина"
+        },
+        {
+            name: "Ацетилсалициловая кислота (антиагрегант)", conc: "per os", dose: "5 - 10 мг/кг/сут",
+            calc: (v) => `Мин: ${excelRound(5 * v.w, 1).toFixed(1)} мг/сут<br>Макс: ${excelRound(10 * v.w, 1).toFixed(1)} мг/сут`,
+            note: "Профилактика тромбозов шунтов и сосудистых протезов"
+        },
+        {
+            name: "Ацетилсалициловая кислота (противовоспалительная)", conc: "per os", dose: "60 - 100 мг/kg/сут",
+            calc: (v) => {
+                let min = (60 * v.w < 4000) ? (60 * v.w) : 4000;
+                let max = (v.w * 100) ? (v.w * 100) : 4000;
+                if (max > 4000) max = 4000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)} мг/сут<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Болезнь Кавасаки, острая ревматическая лихорадка"
+        },
+        { 
+            name: "Каптоприл (пробная доза)", conc: "per os", dose: "0,1 мг/кг", 
+            calc: (v) => `${excelRound(0.1 * v.w, 2).toFixed(2)} мг`,
+            note: "Контроль АД через 30, 60, 90 мин после приёма"
+        },
+        {
+            name: "Каптоприл (поддержание)", conc: "per os", dose: "0,5 - 6 мг/кг/сут (в 3 приёма)",
+            calc: (v) => {
+                let pMin = (0.5 * v.w < 25) ? (0.5 * v.w) : 25;
+                let pMax = (v.w * 2 < 25) ? (v.w * 2) : 25;
+                return `Мин: ${excelRound(pMin * 3, 2).toFixed(1)} мг/сут<br>Макс: ${excelRound(pMax * 3, 2).toFixed(1)} мг/сут`;
+            },
+            note: "Ингибитор АПФ короткого действия"
+        },
+        {
+            name: "Эноксапарин (Clexane лечебная доза)", conc: "п/к", dose: "2 - 3 мг/кг/сут (разделить на 2 введения)",
+            calc: (v) => {
+                let lim = v.w * 2 < 80 ? v.w * 2 : 80;
+                if (v.age < 0.16) { lim = v.w * 3 < 80 ? v.w * 3 : 80; }
+                return `${excelRound(lim, 1).toFixed(1)} мг/сут`;
+            },
+            note: "Контроль анти-Xa активности через 4 ч после 3-4-й дозы"
+        },
+        {
+            name: "Эноксапарин (Clexane профилактическая)", conc: "п/к", dose: "1 - 1,5 мг/кг/сут (разделить на 2 введения)",
+            calc: (v) => {
+                let lim = v.w < 80 ? v.w : 80;
+                if (v.age < 0.16) { lim = v.w * 1.5 < 80 ? v.w * 1.5 : 80; }
+                return `${excelRound(lim, 1).toFixed(1)} мг/сут`;
+            },
+            note: "Профилактика тромбоэмболических осложнений"
+        },
+        { 
+            name: "Ацетазоламид (Диакарб / Diamox)", conc: "Метаболический алкалоз", dose: "5 мг/кг/доза по потребности", 
+            calc: (v) => `${excelRound(v.w * 5, 1).toFixed(1)} мг/доза`,
+            note: "Ингибитор карбоангидразы"
+        },
+        {
+            name: "Мидазолам (Dormicum болюс)", conc: "в/в", dose: "0,05 - 0,1 мг/кг/доза",
+            calc: (v) => {
+                let min = (0.05 * v.w < 1) ? (0.05 * v.w) : 1;
+                let max = (0.1 * v.w < 1.1) ? (0.1 * v.w) : 1;
+                return `Мин: ${excelRound(min, 2).toFixed(2)} мг<br>Макс: ${excelRound(max, 2).toFixed(2)} мг`;
+            },
+            note: "Седация перед болезненными процедурами"
+        },
+        { 
+            name: "Эритромицин (прокинетик, per os)", conc: "per os", dose: "10 мг/кг/сут", 
+            calc: (v) => `${excelRound(v.w * 10, 1).toFixed(1)} мг/сут`,
+            note: "Стимуляция моторики ЖКТ (агонист рецепторов мотилина)"
+        },
+        { 
+            name: "Гидрохлоротиазид (Esidrex / Гипотиазид)", conc: "per os", dose: "2 мг/кг/сут", 
+            calc: (v) => `${excelRound((v.w * 2 < 100 ? v.w * 2 : 100), 1).toFixed(1)} мг/сут`,
+            note: "Тиазидный диуретик"
+        },
+        { 
+            name: "Фентанил (болюс в/в)", conc: "в/в", dose: "1 - 2 мкг/кг/доза", 
+            calc: (v) => `Мин: ${excelRound(v.w, 1).toFixed(1)}<br>Макс: ${excelRound(v.w * 2, 1).toFixed(1)} мкг/доза`,
+            note: "Купирование острой боли"
+        },
+        {
+            name: "Фуросемид (Лазикс болюс)", conc: "в/в / per os", dose: "0,5 - 1 мг/кг/доза",
+            calc: (v) => {
+                let min = 0.5 * v.w < 40 ? 0.5 * v.w : 40;
+                let max = v.w < 40 ? v.w : 40;
+                return `Мин: ${excelRound(min, 1).toFixed(1)}<br>Макс: ${excelRound(max, 1).toFixed(1)} мг/доза`;
+            },
+            note: "Макс разовая доза 40 мг"
+        },
+        { 
+            name: "Галоперидол", conc: "Макс 0,15 мг/кг/сут", dose: "0,075 - 0,15 мг/кг/сут", 
+            calc: (v) => `Мин: ${excelRound(0.025 * v.w * 3, 2).toFixed(2)}<br>Макс: ${excelRound(0.05 * v.w * 3, 2).toFixed(2)} мг/сут`,
+            note: "Купирование делирия в ОРИТ. Контроль интервала QTc!"
+        },
+        { 
+            name: "Кетамин (болюс в/в)", conc: "в/в", dose: "1 - 2 мг/кг/доза", 
+            calc: (v) => `Мин: ${excelRound(v.w, 1).toFixed(1)}<br>Макс: ${excelRound(v.w * 2, 1).toFixed(1)} мг/доза`,
+            note: "Процедурная седация и аналгезия"
+        },
+        {
+            name: "Лоразепам (Ativan / Lorivan)", conc: "в/в / per os", dose: "0,05 - 0,1 мг/кг/доза",
+            calc: (v) => {
+                let min = 0.05 * v.w < 2 ? 0.05 * v.w : 2;
+                let max = 0.1 * v.w < 2 ? 0.1 * v.w : 2;
+                return `Мин: ${excelRound(min, 2).toFixed(2)}<br>Макс: ${excelRound(max, 2).toFixed(2)} мг/доза`;
+            },
+            note: "Купирование эпилептического статуса / анксиолизис"
+        },
+        {
+            name: "Магния сульфат 25%", conc: "в/в капельно", dose: "25 - 50 мг/кг/доза",
+            calc: (v) => {
+                let min = 25 * v.w < 1000 ? 25 * v.w : 1000;
+                let max = 50 * v.w < 1000 ? 50 * v.w : 1000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/доза`;
+            },
+            note: "Вводить за 20-30 мин при пируэтной тахикардии или бронхоспазме"
+        },
+        { 
+            name: "Морфин (болюс в/в)", conc: "в/в", dose: "0,05 - 0,2 мг/кг/доза", 
+            calc: (v) => `Мин: ${excelRound(0.05 * v.w, 2).toFixed(2)}<br>Макс: ${excelRound(0.2 * v.w, 2).toFixed(2)} мг/доза`,
+            note: "Титровать до купирования болевого синдрома"
+        },
+        { 
+            name: "Оксикодон (Oxycontin / OxyNorm)", conc: "per os", dose: "0,2 мг/кг/доза", 
+            calc: (v) => `${excelRound((0.2 * v.w < 5 ? 0.2 * v.w : 5), 2).toFixed(2)} мг/доза`,
+            note: "Опиоидный анальгетик перорально"
+        },
+        {
+            name: "Метоклопрамид (Церукал / Pramin)", conc: "в/в / per os", dose: "0,1 - 0,2 мг/кг/доза",
+            calc: (v) => {
+                let min = 0.1 * v.w < 10 ? 0.1 * v.w : 10;
+                let max = 0.2 * v.w < 10 ? 0.2 * v.w : 10;
+                return `Мин: ${excelRound(min, 2).toFixed(2)}<br>Макс: ${excelRound(max, 2).toFixed(2)} мг/доза`;
+            },
+            note: "Прокинетик и противорвотный препарат"
+        },
+        {
+            name: "Прометазин (антигистаминное)", conc: "в/в / per os", dose: "0,1 - 0,5 мг/кг/доза",
+            calc: (v) => {
+                let min = 0.1 * v.w < 12.5 ? 0.1 * v.w : 12.5;
+                let max = 0.5 * v.w < 25 ? 0.5 * v.w : 25;
+                return `Мин: ${excelRound(min, 2).toFixed(2)}<br>Макс: ${excelRound(max, 2).toFixed(2)} мг/доза`;
+            },
+            note: "Аллергические реакции"
+        },
+        {
+            name: "Прометазин (противорвотное)", conc: "в/в / per os", dose: "0,25 - 1 мг/кг/доза",
+            calc: (v) => {
+                let min = 0.25 * v.w < 12.5 ? 0.25 * v.w : 12.5;
+                let max = v.w < 25 ? v.w : 25;
+                return `Мин: ${excelRound(min, 2).toFixed(2)}<br>Макс: ${excelRound(max, 2).toFixed(2)} мг/доза`;
+            },
+            note: "Купирование рвоты"
+        },
+        {
+            name: "Ранитидин (Zantac)", conc: "в/в", dose: "2 - 4 мг/кг/сут",
+            calc: (v) => {
+                let min = v.w * 2 < 300 ? v.w * 2 : 300;
+                let max = v.w * 4 < 300 ? v.w * 4 : 300;
+                return `Мин: ${excelRound(min, 1).toFixed(1)}<br>Макс: ${excelRound(max, 1).toFixed(1)} мг/сут`;
+            },
+            note: "Профилактика стрессовых язв"
+        },
+        { 
+            name: "Метолазон (Zaroxolyn)", conc: "per os", dose: "0,1 мг/кг/доза", 
+            calc: (v) => `${excelRound(0.1 * v.w, 2).toFixed(2)} мг/доза`,
+            note: "Тиазидоподобный диуретик при рефрактерных отёках"
+        }
+    ],
+    antibiotics: [
+        {
+            name: "Ацикловир", conc: "в/в", dose: "30 - 45 мг/кг/сут (в 3 инфузии)",
+            calc: (v) => {
+                let min = 30 * v.w < 1200 ? 30 * v.w : 1200;
+                let max = 45 * v.w < 1200 ? 45 * v.w : 1200;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Герпетический энцефалит, генерализованная ВПГ-инфекция"
+        },
+        { 
+            name: "Амикацин", conc: "в/в", dose: "22,5 мг/кг/сут 1 раз/сут", 
+            calc: (v) => `${excelRound((v.w * 22.5 < 1500 ? v.w * 22.5 : 1500), 1).toFixed(1)} мг/сут`,
+            note: "Аминогликозид; мониторинг терапевтической концентрации (TDM)"
+        },
+        {
+            name: "Амфотерицин B (тест-доза)", conc: "в/в тест-доза", dose: "0,1 мг/кг",
+            calc: (v) => `${excelRound(0.1 * v.w, 2).toFixed(2)} мг`, 
+            note: (v) => "Обычная терапевтическая доза: " + excelRound(1.5 * v.w, 1).toFixed(1) + " мг/сут 1 раз/сут"
+        },
+        {
+            name: "Ампициллин (среднетяжёлое течение)", conc: "в/в", dose: "100 - 200 мг/кг/сут",
+            calc: (v) => {
+                let min = 100 * v.w < 12000 ? 100 * v.w : 12000;
+                let max = 200 * v.w < 12000 ? 200 * v.w : 12000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Разделить на 4 введения (каждые 6 ч)"
+        },
+        {
+            name: "Ампициллин (тяжёлое течение / менингит)", conc: "в/в", dose: "200 - 400 мг/кг/сут",
+            calc: (v) => {
+                let min = 200 * v.w < 12000 ? 200 * v.w : 12000;
+                let max = 400 * v.w < 12000 ? 400 * v.w : 12000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Максимальная суточная доза 12 г"
+        },
+        { 
+            name: "Амоксициллин/клавуланат (Augmentin)", conc: "в/в", dose: "75 мг/кг/сут", 
+            calc: (v) => `${excelRound((v.w * 75 < 4000 ? v.w * 75 : 4000), 0).toFixed(0)} мг/сут`,
+            note: "Разделить на 3 введения (каждые 8 ч)"
+        },
+        { 
+            name: "Азитромицин", conc: "в/в", dose: "10 мг/кг/сут 1 раз/сут", 
+            calc: (v) => `${excelRound((v.w * 10 < 500 ? v.w * 10 : 500), 0).toFixed(0)} мг/сут`,
+            note: "Макс 500 мг/сут"
+        },
+        {
+            name: "Цефазолин (Cefazolin / Cefamezine)", conc: "в/в", dose: "50 - 100 мг/кг/сут",
+            calc: (v) => {
+                let min = 50 * v.w < 6000 ? 50 * v.w : 6000;
+                let max = 100 * v.w < 6000 ? 100 * v.w : 6000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Периоперационная антибиотикопрофилактика в кардиохирургии"
+        },
+        {
+            name: "Ципрофлоксацин (Ciproxin)", conc: "в/в", dose: "20 - 30 мг/кг/сут",
+            calc: (v) => {
+                let min = 20 * v.w < 1500 ? 20 * v.w : 1500;
+                let max = 30 * v.w < 1500 ? 30 * v.w : 1500;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Разделить на 2 введения (каждые 12 ч)"
+        },
+        {
+            name: "Цефотаксим (Claforan)", conc: "в/в", dose: "100 - 200 мг/кг/сут",
+            calc: (v) => {
+                let min = 100 * v.w < 12000 ? 100 * v.w : 12000;
+                let max = 200 * v.w < 12000 ? 200 * v.w : 12000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Цефалоспорин III поколения, разделить на 3-4 введения"
+        },
+        {
+            name: "Клиндамицин", conc: "в/в", dose: "25 - 40 мг/кг/сут",
+            calc: (v) => {
+                let min = 25 * v.w < 1800 ? 25 * v.w : 1800;
+                let max = 40 * v.w < 1800 ? 40 * v.w : 1800;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Анаэробная и грамположительная флора, разделить на 3-4 введения"
+        },
+        { 
+            name: "Колистиметат натрия (Колистин / Coliracin)", conc: "в/в", dose: "2,5 - 5 мг/кг/сут", 
+            calc: (v) => `Мин: ${excelRound(2.5 * v.w, 1).toFixed(1)}<br>Макс: ${excelRound(5 * v.w, 1).toFixed(1)} мг/сут`,
+            note: "Панрезистентная грамотрицательная флора (MDR)"
+        },
+        { 
+            name: "Эритромицин (в/в, прокинетик)", conc: "в/в капельно", dose: "10 - 20 мг/кг/сут", 
+            calc: (v) => `Мин: ${excelRound(10 * v.w / 4, 2).toFixed(2)}<br>Макс: ${excelRound(20 * v.w / 4, 2).toFixed(2)} мг/доза`,
+            note: "Разделить на 4 введения"
+        },
+        { 
+            name: "Метронидазол (Flagyl)", conc: "в/в", dose: "30 мг/кг/сут", 
+            calc: (v) => `${excelRound((30 * v.w < 4000 ? 30 * v.w : 4000), 0).toFixed(0)} мг/сут`,
+            note: "Разделить на 3 введения (каждые 8 ч)"
+        },
+        { 
+            name: "Гентамицин (Garamycin)", conc: "в/в", dose: "5 - 7,5 мг/кг/сут", 
+            calc: (v) => `${excelRound(5 * v.w, 1).toFixed(1)} мг/сут`,
+            note: "Введение 1 раз в сутки, контроль остаточной концентрации"
+        },
+        {
+            name: "Меропенем (Meronem)", conc: "в/в", dose: "60 - 120 мг/кг/сут",
+            calc: (v) => {
+                let min = 60 * v.w < 6000 ? 60 * v.w : 6000;
+                let max = 120 * v.w < 6000 ? 120 * v.w : 6000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Продлённая 3-часовая инфузия улучшает бактерицидный эффект. Разделить на 3 введения"
+        },
+        {
+            name: "Оксациллин (Orbenin)", conc: "в/в", dose: "100 - 200 мг/кг/сут",
+            calc: (v) => {
+                let min = 100 * v.w < 12000 ? 100 * v.w : 12000;
+                let max = 200 * v.w < 12000 ? 200 * v.w : 12000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Антистафилококковый пенициллин (MSSA)"
+        },
+        {
+            name: "Ко-тримоксазол (Resprim / Бисептол среднетяж.)", conc: "в/в", dose: "8 - 10 мг/кг/сут (по TMP)",
+            calc: (v) => {
+                let min = v.w < 40 ? (8 * v.w) : 320;
+                let max = v.w < 40 ? (10 * v.w) : 320;
+                return `Мин: ${excelRound(min, 1).toFixed(1)}<br>Макс: ${excelRound(max, 1).toFixed(1)} мг/сут`;
+            },
+            note: "Дозирование рассчитывается по триметоприму (TMP)"
+        },
+        { 
+            name: "Ко-тримоксазол (тяжёлая пневмоцистная пневмония)", conc: "в/в", dose: "20 мг/кг/сут (по TMP)", 
+            calc: (v) => `${excelRound(20 * v.w, 1).toFixed(1)} мг/сут`,
+            note: "Терапия пневмоцистоза (PJP / PCP)"
+        },
+        {
+            name: "Цефтриаксон (Rocephin)", conc: "в/в", dose: "50 - 100 мг/кг/сут",
+            calc: (v) => {
+                let min = (v.w * 50 < 4000) ? (v.w * 50) : 4000;
+                let max = (v.w * 100 < 2000) ? (v.w * 100) : 2000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "1 раз в сутки. Не смешивать с растворами кальция!"
+        },
+        {
+            name: "Пиперациллин/тазобактам (Tazocin)", conc: "в/в", dose: "200 - 400 мг/кг/сут (по пиперациллину)",
+            calc: (v) => {
+                let min = 200 * v.w < 12000 ? 200 * v.w : 12000;
+                let max = 400 * v.w < 18000 ? 400 * v.w : 18000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Разделить на 3-4 введения или вводить продлённой инфузией"
+        },
+        {
+            name: "Ванкомицин", conc: "в/в капельно", dose: "40 - 60 мг/кг/сут",
+            calc: (v) => {
+                let min = 40 * v.w < 4000 ? 40 * v.w : 4000;
+                let max = 60 * v.w < 3000 ? 60 * v.w : 3000;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Терапевтический лекарственный мониторинг (целевой trough 15-20 мкг/мл). Скорость инфузии не более 10 мг/мин во избежание «синдрома красного человека»"
+        },
+        {
+            name: "Цефуроксим (Zinacef)", conc: "в/в", dose: "75 - 150 мг/кг/сут",
+            calc: (v) => {
+                let min = 75 * v.w < 4500 ? 75 * v.w : 4500;
+                let max = 150 * v.w < 4500 ? 150 * v.w : 4500;
+                return `Мин: ${excelRound(min, 0).toFixed(0)}<br>Макс: ${excelRound(max, 0).toFixed(0)} мг/сут`;
+            },
+            note: "Цефалоспорин II поколения, разделить на 3 введения"
+        }
+    ]
+};
+
+function renderTable(tableId, list) {
+    const table = document.getElementById(tableId);
+    let html = `<thead><tr><th>Препарат</th><th>Концентрация и целевая доза</th><th>Расчётная доза / объём</th><th>Клинические указания</th></tr></thead><tbody>`;
+
+    list.forEach(item => {
+        let output = item.calc ? item.calc(calcVars) : '—';
+        let noteText = (typeof item.note === 'function') ? item.note(calcVars) : (item.note || '—');
+        html += `
+            <tr>
+                <td><strong>${item.name}</strong></td>
+                <td><small style="color:#64748b;">${item.conc || ''}</small><br><b>${item.dose || ''}</b></td>
+                <td><span class="dose-value">${output}</span></td>
+                <td class="info">${noteText}</td>
+            </tr>`;
+    });
+    html += '</tbody>';
+    table.innerHTML = html;
+}
+
+function updateAll() {
+    updateCalculatedVariables();
+
+    renderTable('resus-table', drugDB.resuscitation);
+    renderTable('intub-table', drugDB.intubation);
+    renderTable('sedation-table', drugDB.sedation);
+    renderTable('drip-table', drugDB.drips);
+    renderTable('various-table', drugDB.various);
+    renderTable('abx-table', drugDB.antibiotics);
+}
+
+// Первоначальный рендеринг
+updateAll();
+
+// Слушатели событий
+document.addEventListener('DOMContentLoaded', updateAll);
+window.onload = updateAll;
+</script>
+
+</body>
+</html>

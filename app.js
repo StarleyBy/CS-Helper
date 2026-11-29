@@ -1,6 +1,6 @@
 /* ============================================================
    CS HELPER — app.js
-   Auth, routing, manifest loading, content rendering
+   Auth, routing, manifest loading, content rendering & i18n
    ============================================================ */
 
 'use strict';
@@ -10,7 +10,112 @@ const AUTH = {
   admin: { password: '456755', role: 'admin' },
   user:  { password: '0455',   role: 'user'  }
 };
-const MANIFEST_URL = './app-manifest.yml';
+
+// ── I18N DICTIONARY ───────────────────────────────────────
+const I18N = {
+  en: {
+    appTitle: 'CS Helper',
+    appSubtitle: 'Cardiac Surgery Pocket Reference',
+    userRoleAdmin: 'Admin',
+    userRoleUser: 'User',
+    openEditor: 'Open Editor',
+    signOut: 'Sign out',
+    themeTooltip: 'Theme: {theme} (Click to cycle themes)',
+    searchPlaceholder: 'Search…',
+    cmdPlaceholder: 'Quick search calculators, protocols, scales, ICD-9...',
+    cmdQuickAccess: '⚡ Quick Access & Recent',
+    cmdEmpty: 'No medical resources found for "{query}"',
+    cmdNav: 'Navigate',
+    cmdSelect: 'Select',
+    cmdClose: 'Close',
+    dockFast: 'Fast',
+    dockCalcs: 'Calcs',
+    dockLibrary: 'Library',
+    dockIcd: 'ICD-9',
+    dockFastTitle: 'Fast Desk (1)',
+    dockCalcsTitle: 'Calculators & Scales (2)',
+    dockLibraryTitle: 'Library & Protocols (3)',
+    dockIcdTitle: 'ICD-9 Register (4)',
+    home: 'Home',
+    fastDeskTitle: '⚡ Fast Desk',
+    fastDeskSubtitle: 'Emergency ICU & Cardiac Surgery Workspace',
+    pinnedEssentials: '(Pinned Essentials)',
+    noCardsPinned: 'No Emergency Cards Pinned Yet',
+    noCardsPinnedDesc: 'Long press any calculator or protocol to pin it here for 1-tap access.',
+    allCategories: 'All Categories',
+    calcsHubTitle: 'Calculators & Scales',
+    libraryHubTitle: 'Clinical Library',
+    pinTitle: 'Pin to Fast Desk',
+    unpinTitle: 'Unpin from Fast Desk',
+    pinMaxAlert: 'Maximum 8 items can be pinned to Fast Desk. Please unpin an item first.',
+    pinHint: 'Long press / Right click to unpin',
+    loginPlaceholder: 'Enter password',
+    loginBtn: 'Sign In',
+    loginIncorrect: 'Incorrect password',
+    hiddenBadge: 'hidden',
+    contentLoading: 'Loading…',
+    contentInitializing: 'Initializing…',
+    contentUnavailable: 'Content not yet available.',
+    icdPlaceholder: 'Search code or description…',
+    icdEmpty: 'No codes found for "{query}"',
+    langSwitched: '🇬🇧 English version activated',
+    greetingMorning: 'Good morning',
+    greetingAfternoon: 'Good afternoon',
+    greetingEvening: 'Good evening',
+    editBtn: '✏️ Edit'
+  },
+  ru: {
+    appTitle: 'CS Helper',
+    appSubtitle: 'Справочник по сердечно-сосудистой хирургии',
+    userRoleAdmin: 'Администратор',
+    userRoleUser: 'Пользователь',
+    openEditor: 'Открыть редактор',
+    signOut: 'Выйти',
+    themeTooltip: 'Тема: {theme} (нажмите для переключения)',
+    searchPlaceholder: 'Поиск…',
+    cmdPlaceholder: 'Быстрый поиск калькуляторов, протоколов, шкал, МКБ-9...',
+    cmdQuickAccess: '⚡ Быстрый доступ и недавние',
+    cmdEmpty: 'Медицинские ресурсы не найдены для «{query}»',
+    cmdNav: 'Навигация',
+    cmdSelect: 'Выбрать',
+    cmdClose: 'Закрыть',
+    dockFast: 'Срочно',
+    dockCalcs: 'Расчёты',
+    dockLibrary: 'Библиотека',
+    dockIcd: 'МКБ-9',
+    dockFastTitle: 'Быстрый стол (1)',
+    dockCalcsTitle: 'Калькуляторы и шкалы (2)',
+    dockLibraryTitle: 'Клиническая библиотека (3)',
+    dockIcdTitle: 'Регистр МКБ-9 (4)',
+    home: 'Главная',
+    fastDeskTitle: '⚡ Быстрый стол',
+    fastDeskSubtitle: 'Рабочая зона ОРИТ и кардиохирургии',
+    pinnedEssentials: '(Закрепленное)',
+    noCardsPinned: 'Нет закрепленных экстренных карточек',
+    noCardsPinnedDesc: 'Удерживайте любой калькулятор или протокол для быстрого доступа в 1 тап.',
+    allCategories: 'Все категории',
+    calcsHubTitle: 'Калькуляторы и шкалы',
+    libraryHubTitle: 'Клиническая библиотека',
+    pinTitle: 'Закрепить на Быстрый стол',
+    unpinTitle: 'Открепить от Быстрого стола',
+    pinMaxAlert: 'Максимум 8 элементов на Быстром столе. Пожалуйста, открепите один из них.',
+    pinHint: 'Удержание / ПКМ чтобы открепить',
+    loginPlaceholder: 'Введите пароль',
+    loginBtn: 'Войти',
+    loginIncorrect: 'Неверный пароль',
+    hiddenBadge: 'скрыто',
+    contentLoading: 'Загрузка…',
+    contentInitializing: 'Инициализация…',
+    contentUnavailable: 'Раздел временно недоступен.',
+    icdPlaceholder: 'Поиск по коду или описанию…',
+    icdEmpty: 'Коды не найдены для «{query}»',
+    langSwitched: '🇷🇺 Русская версия активирована',
+    greetingMorning: 'Доброе утро',
+    greetingAfternoon: 'Добрый день',
+    greetingEvening: 'Добрый вечер',
+    editBtn: '✏️ Изменить'
+  }
+};
 
 // Base URL — directory where index.html lives
 function getBaseUrl() {
@@ -31,8 +136,23 @@ function resolvePath(file) {
   return new URL(normalized, BASE_URL).href;
 }
 
+// ── CONTENT FALLBACK RESOLVER ────────────────────────────
+async function resolveContentUrl(file) {
+  const primaryUrl = resolvePath(file);
+  if (file.startsWith('books_ru/')) {
+    try {
+      const resp = await fetch(primaryUrl + '?v=' + Date.now(), { method: 'HEAD' });
+      if (resp.ok) return primaryUrl;
+    } catch(e) {}
+    // Fallback to English file if Russian version is not yet created
+    return resolvePath(file.replace('books_ru/', 'books/'));
+  }
+  return primaryUrl;
+}
+
 // ── STATE ────────────────────────────────────────────────
 const State = {
+  lang: localStorage.getItem('cs_lang') || 'en',
   role: null,          // 'admin' | 'user'
   theme: 'dark',
   manifest: null,
@@ -45,6 +165,176 @@ const State = {
 
 // ── DOM REFS ─────────────────────────────────────────────
 const $ = id => document.getElementById(id);
+
+// ── TRANSLATION HELPER ───────────────────────────────────
+function t(key, vars = {}) {
+  const lang = State.lang || 'en';
+  let str = (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || key;
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
+  }
+  return str;
+}
+
+function formatItemsCount(count) {
+  if (State.lang === 'ru') {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    let word = 'записей';
+    if (mod100 < 11 || mod100 > 19) {
+      if (mod10 === 1) word = 'запись';
+      else if (mod10 >= 2 && mod10 <= 4) word = 'записи';
+    }
+    return `${count} ${word}`;
+  }
+  return `${count} item${count !== 1 ? 's' : ''}`;
+}
+
+// ── TOAST NOTIFICATIONS ──────────────────────────────────
+let toastTimeout = null;
+function showToast(msg) {
+  const toast = $('cs-toast');
+  if (!toast) return;
+  toast.innerHTML = msg;
+  toast.classList.add('show');
+  if (toastTimeout) clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 1800);
+}
+
+// ── 3-TAP SECRET LANGUAGE SWITCHER ───────────────────────
+let heartTapCount = 0;
+let heartTapTimer = null;
+
+function handleHeartTap(event) {
+  if (event) {
+    event.stopPropagation();
+  }
+  heartTapCount++;
+  if (heartTapTimer) clearTimeout(heartTapTimer);
+  
+  if (heartTapCount === 3) {
+    heartTapCount = 0;
+    triggerHaptic(30);
+    toggleLanguage();
+    return;
+  }
+  
+  triggerHaptic(10);
+  heartTapTimer = setTimeout(() => {
+    heartTapCount = 0;
+  }, 700);
+}
+
+async function toggleLanguage() {
+  const nextLang = State.lang === 'ru' ? 'en' : 'ru';
+  State.lang = nextLang;
+  localStorage.setItem('cs_lang', nextLang);
+  document.documentElement.setAttribute('lang', nextLang);
+  showToast(t('langSwitched'));
+  updateShellI18n();
+
+  // Reload manifest for active language
+  try {
+    await loadManifest();
+    
+    // Refresh current view in new language
+    if (State.currentItem) {
+      let found = null;
+      for (const section of State.manifest.sections) {
+        const item = section.items.find(i => i.id === State.currentItem.id);
+        if (item) { found = { section, item }; break; }
+      }
+      if (found) {
+        openItem(found.section, found.item, false);
+      } else {
+        showHome(false);
+      }
+    } else if (State.activeTab === 'quick') {
+      renderQuickDesk();
+    } else if (State.activeTab === 'calcs') {
+      renderCombinedHub(['calculators', 'scales'], t('calcsHubTitle'));
+    } else if (State.activeTab === 'library') {
+      renderCombinedHub(['references', 'protocols', 'cheatsheets'], t('libraryHubTitle'));
+    } else if (State.activeTab === 'icd') {
+      openSection('icd', false);
+    }
+  } catch(e) {
+    console.error('Failed to switch language manifest', e);
+  }
+}
+
+function updateShellI18n() {
+  // Document language attribute
+  document.documentElement.setAttribute('lang', State.lang);
+
+  // Login screen
+  const loginSub = $('login-subtext');
+  if (loginSub) loginSub.textContent = t('appSubtitle');
+  const loginPw = $('login-pw');
+  if (loginPw) loginPw.placeholder = t('loginPlaceholder');
+  const loginBtn = $('login-btn');
+  if (loginBtn) loginBtn.textContent = t('loginBtn');
+
+  // Sidebar
+  const sidebarSearch = $('sidebar-search');
+  if (sidebarSearch) sidebarSearch.placeholder = t('searchPlaceholder');
+  const roleLabel = $('user-role-label');
+  if (roleLabel) roleLabel.textContent = State.role === 'admin' ? t('userRoleAdmin') : t('userRoleUser');
+  const editorBtn = $('editor-btn');
+  if (editorBtn) editorBtn.title = t('openEditor');
+  const logoutBtn = $('logout-btn');
+  if (logoutBtn) logoutBtn.title = t('signOut');
+
+  // Topbar
+  const toggleBtn = $('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.title = t('themeTooltip', { theme: THEME_LABELS[State.themeMode || 'dark'] || State.themeMode });
+  }
+
+  // Bottom dock
+  const dock = $('bottom-dock');
+  if (dock) {
+    const quickBtn = dock.querySelector('[data-tab="quick"]');
+    if (quickBtn) {
+      quickBtn.title = t('dockFastTitle');
+      const label = quickBtn.querySelector('.dock-label');
+      if (label) label.textContent = t('dockFast');
+    }
+    const calcsBtn = dock.querySelector('[data-tab="calcs"]');
+    if (calcsBtn) {
+      calcsBtn.title = t('dockCalcsTitle');
+      const label = calcsBtn.querySelector('.dock-label');
+      if (label) label.textContent = t('dockCalcs');
+    }
+    const libBtn = dock.querySelector('[data-tab="library"]');
+    if (libBtn) {
+      libBtn.title = t('dockLibraryTitle');
+      const label = libBtn.querySelector('.dock-label');
+      if (label) label.textContent = t('dockLibrary');
+    }
+    const icdBtn = dock.querySelector('[data-tab="icd"]');
+    if (icdBtn) {
+      icdBtn.title = t('dockIcdTitle');
+      const label = icdBtn.querySelector('.dock-label');
+      if (label) label.textContent = t('dockIcd');
+    }
+  }
+
+  // Spotlight / Command palette
+  const cmdInput = $('cmdInput');
+  if (cmdInput) cmdInput.placeholder = t('cmdPlaceholder');
+  const cmdOverlay = $('cmdOverlay');
+  if (cmdOverlay) {
+    const hints = cmdOverlay.querySelectorAll('.cmd-hint');
+    if (hints.length >= 3) {
+      hints[0].innerHTML = `<kbd>↑</kbd> <kbd>↓</kbd> ${t('cmdNav')}`;
+      hints[1].innerHTML = `<kbd>↵</kbd> ${t('cmdSelect')}`;
+      hints[2].innerHTML = `<kbd>ESC</kbd> ${t('cmdClose')}`;
+    }
+  }
+}
 
 // ── THEME MANAGER ────────────────────────────────────────
 const THEMES = ['light', 'dark', 'oled', 'system'];
@@ -64,30 +354,30 @@ function initTheme() {
   }
 }
 
-function setTheme(t) {
-  if (!THEMES.includes(t)) t = 'dark';
-  State.themeMode = t;
-  localStorage.setItem('cs_theme', t);
-  localStorage.setItem('pmr-theme', t);
-  applyResolvedTheme(t);
+function setTheme(tMode) {
+  if (!THEMES.includes(tMode)) tMode = 'dark';
+  State.themeMode = tMode;
+  localStorage.setItem('cs_theme', tMode);
+  localStorage.setItem('pmr-theme', tMode);
+  applyResolvedTheme(tMode);
 }
 
-function resolveTheme(t) {
-  if (t === 'system') {
+function resolveTheme(tMode) {
+  if (tMode === 'system') {
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
-  return t;
+  return tMode;
 }
 
-function applyResolvedTheme(t) {
-  const activeTheme = resolveTheme(t);
+function applyResolvedTheme(tMode) {
+  const activeTheme = resolveTheme(tMode);
   State.theme = activeTheme;
   document.documentElement.setAttribute('data-theme', activeTheme);
   
   const toggleBtn = $('theme-toggle');
   if (toggleBtn) {
-    toggleBtn.textContent = THEME_ICONS[t] || '🌙';
-    toggleBtn.title = `Theme: ${THEME_LABELS[t] || t} (Click to cycle themes)`;
+    toggleBtn.textContent = THEME_ICONS[tMode] || '🌙';
+    toggleBtn.title = t('themeTooltip', { theme: THEME_LABELS[tMode] || tMode });
   }
 
   updateIframeTheme(activeTheme);
@@ -119,6 +409,7 @@ function initAuth() {
     showApp();
   } else {
     $('login-screen').style.display = 'flex';
+    updateShellI18n();
   }
 }
 
@@ -134,7 +425,7 @@ function tryLogin() {
     $('login-screen').style.display = 'none';
     showApp();
   } else {
-    $('login-error').textContent = 'Incorrect password';
+    $('login-error').textContent = t('loginIncorrect');
     $('login-pw').value = '';
     $('login-pw').focus();
   }
@@ -146,9 +437,47 @@ function logout() {
 }
 
 // ── APP INIT ─────────────────────────────────────────────
+async function loadManifest() {
+  const url = State.lang === 'ru' ? './app-manifest-ru.yml' : './app-manifest.yml';
+  let text = '';
+  try {
+    const response = await fetch(url + '?v=' + Date.now());
+    if (!response.ok) throw new Error(`HTTP ${response.status} while fetching manifest`);
+    text = await response.text();
+  } catch(e) {
+    if (State.lang === 'ru') {
+      console.warn('Falling back to default manifest');
+      const fallbackResponse = await fetch('./app-manifest.yml?v=' + Date.now());
+      text = await fallbackResponse.text();
+    } else {
+      throw e;
+    }
+  }
+
+  const yamlLib = window.jsyaml || window.jsYaml;
+  if (!yamlLib) {
+    throw new Error('js-yaml library not found.');
+  }
+
+  try {
+    State.manifest = yamlLib.load(text);
+  } catch (yamlErr) {
+    throw new Error(`YAML Parse Error: ${yamlErr.message}`);
+  }
+
+  if (!State.manifest || !State.manifest.sections) {
+    throw new Error('Invalid manifest: "sections" field missing');
+  }
+
+  buildNav($('sidebar-search') ? $('sidebar-search').value.trim() : '');
+  buildSearchIndex();
+}
+
 async function showApp() {
+  updateShellI18n();
+
   // Update user indicator
-  $('user-role-label').textContent = State.role === 'admin' ? 'Admin' : 'User';
+  $('user-role-label').textContent = State.role === 'admin' ? t('userRoleAdmin') : t('userRoleUser');
   $('user-dot').style.background = State.role === 'admin' ? '#f5a623' : '#4caf50';
 
   // Admin-only elements
@@ -158,28 +487,7 @@ async function showApp() {
 
   // Load manifest
   try {
-    const response = await fetch(MANIFEST_URL + '?v=' + Date.now());
-    if (!response.ok) throw new Error(`HTTP ${response.status} while fetching manifest`);
-    const text = await response.text();
-    
-    // Check if js-yaml library is loaded
-    const yamlLib = window.jsyaml || window.jsYaml;
-    if (!yamlLib) {
-      throw new Error('js-yaml library not found.');
-    }
-    
-    try {
-      State.manifest = yamlLib.load(text);
-    } catch (yamlErr) {
-      throw new Error(`YAML Parse Error: ${yamlErr.message}`);
-    }
-
-    if (!State.manifest || !State.manifest.sections) {
-      throw new Error('Invalid manifest: "sections" field missing');
-    }
-
-    buildNav();
-    buildSearchIndex();
+    await loadManifest();
     initPinnedItems();
     initCommandPalette();
     initBottomDock();
@@ -200,7 +508,7 @@ async function showApp() {
     console.error('Manifest load failed', e);
     $('content-area').innerHTML = `
       <div style="padding:20px; text-align:center;">
-        <p class="empty-msg">Failed to load app manifest.</p>
+        <p class="empty-msg">${t('contentUnavailable')}</p>
         <p style="color:var(--text-muted); font-size:14px; margin-top:10px;">${e.message}</p>
         <button class="footer-btn" style="margin-top:20px; padding:8px 16px; background:var(--accent); border-radius:4px;" onclick="location.reload()">Retry</button>
       </div>
@@ -242,7 +550,7 @@ function buildNav(filter = '') {
       el.innerHTML = `
         <span class="nav-item-type"></span>
         <span>${item.title}</span>
-        ${!item.visible ? '<span style="margin-left:auto;font-size:10px;opacity:0.5">hidden</span>' : ''}
+        ${!item.visible ? `<span style="margin-left:auto;font-size:10px;opacity:0.5">${t('hiddenBadge')}</span>` : ''}
       `;
       el.addEventListener('click', () => openItem(section, item));
       container.appendChild(el);
@@ -309,7 +617,7 @@ function togglePin(itemId, event) {
     State.pinnedItems = State.pinnedItems.filter(id => id !== itemId);
   } else {
     if (State.pinnedItems.length >= 8) {
-      alert('Maximum 8 items can be pinned to Fast Desk. Please unpin an item first.');
+      alert(t('pinMaxAlert'));
       return;
     }
     State.pinnedItems.push(itemId);
@@ -322,7 +630,7 @@ function togglePin(itemId, event) {
   } else {
     document.querySelectorAll(`[data-pin-item="${itemId}"]`).forEach(btn => {
       btn.textContent = isPinned(itemId) ? '📌' : '📍';
-      btn.title = isPinned(itemId) ? 'Unpin from Fast Desk' : 'Pin to Fast Desk';
+      btn.title = isPinned(itemId) ? t('unpinTitle') : t('pinTitle');
     });
   }
 }
@@ -530,7 +838,7 @@ function renderCommandResults(query) {
       cmdFilteredResults = State.searchIndex.slice(0, 6);
     }
 
-    let html = '<div class="cmd-result-group-title">⚡ Quick Access & Recent</div>';
+    let html = `<div class="cmd-result-group-title">${t('cmdQuickAccess')}</div>`;
     html += cmdFilteredResults.map((item, idx) => `
       <div class="cmd-item ${idx === 0 ? 'selected' : ''}" data-idx="${idx}" onclick="openItemById('${item.sectionId}', '${item.id}'); closeCommandPalette();">
         <span class="cmd-item-icon">${item.sectionIcon}</span>
@@ -553,7 +861,7 @@ function renderCommandResults(query) {
   });
 
   if (!cmdFilteredResults.length) {
-    container.innerHTML = `<div class="cmd-empty-msg">No medical resources found for "${query}"</div>`;
+    container.innerHTML = `<div class="cmd-empty-msg">${t('cmdEmpty', { query })}</div>`;
     return;
   }
 
@@ -650,9 +958,9 @@ function switchDockTab(tabId) {
   if (tabId === 'quick') {
     showHome();
   } else if (tabId === 'calcs') {
-    renderCombinedHub(['calculators', 'scales'], 'Calculators & Scales');
+    renderCombinedHub(['calculators', 'scales'], t('calcsHubTitle'));
   } else if (tabId === 'library') {
-    renderCombinedHub(['references', 'protocols', 'cheatsheets'], 'Clinical Library');
+    renderCombinedHub(['references', 'protocols', 'cheatsheets'], t('libraryHubTitle'));
   } else if (tabId === 'icd') {
     openSection('icd');
   }
@@ -674,7 +982,7 @@ function renderQuickDesk() {
   const area = $('content-area');
   const now = new Date();
   const hour = now.getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const greeting = hour < 12 ? t('greetingMorning') : hour < 18 ? t('greetingAfternoon') : t('greetingEvening');
 
   const pinnedList = [];
   for (const pId of State.pinnedItems) {
@@ -693,19 +1001,19 @@ function renderQuickDesk() {
       <div class="card-pinned" data-item-id="${item.id}" onclick="openItemById('${section.id}', '${item.id}')">
         <div class="card-pinned-top">
           <div class="card-pinned-title">${item.title}</div>
-          <button class="pin-btn" data-pin-item="${item.id}" onclick="togglePin('${item.id}', event)" title="Unpin from Fast Desk">📌</button>
+          <button class="pin-btn" data-pin-item="${item.id}" onclick="togglePin('${item.id}', event)" title="${t('unpinTitle')}">📌</button>
         </div>
         <div class="card-pinned-bottom">
           <span class="page-type-badge type-${item.type}">${item.type}</span>
-          <span class="pinned-hint">Long press / Right click to unpin</span>
+          <span class="pinned-hint">${t('pinHint')}</span>
         </div>
       </div>
     `).join('');
   } else {
     pinnedHtml = `
       <div class="pinned-empty-msg" style="grid-column: 1/-1; text-align:center; padding: 30px 16px; background:var(--bg-panel); border:1px dashed var(--border); border-radius:12px;">
-        <p style="font-size:15px; font-weight:600; margin-bottom:6px;">No Emergency Cards Pinned Yet</p>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Long press any calculator or protocol to pin it here for 1-tap access.</p>
+        <p style="font-size:15px; font-weight:600; margin-bottom:6px;">${t('noCardsPinned')}</p>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">${t('noCardsPinnedDesc')}</p>
       </div>
     `;
   }
@@ -718,7 +1026,7 @@ function renderQuickDesk() {
       <div class="home-card" onclick="openSection('${section.id}')">
         <div class="home-card-icon">${section.icon}</div>
         <div class="home-card-title">${section.title}</div>
-        <div class="home-card-count">${visibleItems.length} item${visibleItems.length !== 1 ? 's' : ''}</div>
+        <div class="home-card-count">${formatItemsCount(visibleItems.length)}</div>
       </div>
     `;
   }
@@ -727,14 +1035,14 @@ function renderQuickDesk() {
     <div id="quick-desk">
       <div class="quick-desk-header">
         <div>
-          <div class="quick-desk-title">⚡ Fast Desk <span style="font-size:12px; font-weight:normal; opacity:0.6;">(Pinned Essentials)</span></div>
-          <div class="quick-desk-subtitle">${greeting} · Emergency ICU & Cardiac Surgery Workspace</div>
+          <div class="quick-desk-title">${t('fastDeskTitle')} <span style="font-size:12px; font-weight:normal; opacity:0.6;">${t('pinnedEssentials')}</span></div>
+          <div class="quick-desk-subtitle">${greeting} · ${t('fastDeskSubtitle')}</div>
         </div>
       </div>
 
       <div class="pinned-grid">${pinnedHtml}</div>
 
-      <div style="margin: 28px 0 14px; font-size:16px; font-weight:600; color:var(--text);">All Categories</div>
+      <div style="margin: 28px 0 14px; font-size:16px; font-weight:600; color:var(--text);">${t('allCategories')}</div>
       <div class="home-grid">${categoryCards}</div>
     </div>
   `;
@@ -750,7 +1058,7 @@ function renderCombinedHub(sectionIds, hubTitle) {
   State.currentItem = null;
   const area = $('content-area');
   
-  $('page-breadcrumb').innerHTML = `<span class="bc-link" onclick="showHome()">Home</span>`;
+  $('page-breadcrumb').innerHTML = `<span class="bc-link" onclick="showHome()">${t('home')}</span>`;
   $('page-title-bar').textContent = hubTitle;
 
   let hubHtml = '';
@@ -827,7 +1135,7 @@ function openItem(section, item, push = true) {
 
   // Breadcrumb - cleaner look
   $('page-breadcrumb').innerHTML = `
-    <span class="bc-link" onclick="showHome()">Home</span>
+    <span class="bc-link" onclick="showHome()">${t('home')}</span>
     <span class="bc-sep">/</span>
     <span class="bc-link" onclick="openSection('${section.id}')">${section.title}</span>
   `;
@@ -867,7 +1175,7 @@ function openItem(section, item, push = true) {
       pinBtn.style.fontSize = '18px';
       pinBtn.style.marginRight = '10px';
       pinBtn.textContent = isPinned(item.id) ? '📌' : '📍';
-      pinBtn.title = isPinned(item.id) ? 'Unpin from Fast Desk' : 'Pin to Fast Desk';
+      pinBtn.title = isPinned(item.id) ? t('unpinTitle') : t('pinTitle');
       pinBtn.addEventListener('click', (e) => togglePin(item.id, e));
       pageHeader.insertBefore(pinBtn, pageHeader.firstChild);
     }
@@ -880,7 +1188,7 @@ function showHome(push = true) {
   if (push) updateUrl({ view: 'home' });
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
   $('page-breadcrumb').innerHTML = '';
-  $('page-title-bar').textContent = 'CS Helper';
+  $('page-title-bar').textContent = t('appTitle');
   renderQuickDesk();
 }
 
@@ -890,7 +1198,8 @@ function renderHome() {
   const area = $('content-area');
   const now = new Date();
   const hour = now.getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const greeting = hour < 12 ? t('greetingMorning') : hour < 18 ? t('greetingAfternoon') : t('greetingEvening');
+  const dateLocale = State.lang === 'ru' ? 'ru-RU' : 'en-GB';
 
   let cards = '';
   for (const section of State.manifest.sections) {
@@ -900,7 +1209,7 @@ function renderHome() {
       <div class="home-card" onclick="openSection('${section.id}')">
         <div class="home-card-icon">${section.icon}</div>
         <div class="home-card-title">${section.title}</div>
-        <div class="home-card-count">${visibleItems.length} item${visibleItems.length !== 1 ? 's' : ''}</div>
+        <div class="home-card-count">${formatItemsCount(visibleItems.length)}</div>
       </div>
     `;
   }
@@ -909,7 +1218,7 @@ function renderHome() {
     <div id="home-screen">
       <div id="home-greeting">
         <h1>${greeting}</h1>
-        <p>Cardiac Surgery Pocket Reference · ${now.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'})}</p>
+        <p>${t('appSubtitle')} · ${now.toLocaleDateString(dateLocale, {weekday:'long', day:'numeric', month:'long', year:'numeric'})}</p>
       </div>
       <div class="home-grid">${cards}</div>
     </div>
@@ -941,7 +1250,7 @@ function renderSectionIndex(section) {
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
 
   $('page-breadcrumb').innerHTML = `
-    <span class="bc-link" onclick="showHome()">Home</span>
+    <span class="bc-link" onclick="showHome()">${t('home')}</span>
   `;
   $('page-title-bar').textContent = section.title;
 
@@ -974,9 +1283,10 @@ function openItemById(sectionId, itemId, push = true) {
 
 // ── RENDER: MARKDOWN ─────────────────────────────────────
 async function renderMarkdown(item, area, section) {
-  area.innerHTML = '<p class="loading-msg">Loading…</p>';
+  area.innerHTML = `<p class="loading-msg">${t('contentLoading')}</p>`;
   try {
-    const text = await fetch(resolvePath(item.file) + '?v=' + Date.now()).then(r => {
+    const fileUrl = await resolveContentUrl(item.file);
+    const text = await fetch(fileUrl + '?v=' + Date.now()).then(r => {
       if (!r.ok) throw new Error(r.status);
       return r.text();
     });
@@ -989,26 +1299,27 @@ async function renderMarkdown(item, area, section) {
             <span class="page-type-badge type-${item.type}">${item.type}</span>
           </div>
           <div style="flex:1"></div>
-          ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link">✏️ Edit</a>` : ''}
+          ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link">${t('editBtn')}</a>` : ''}
         </div>
         <div class="md-body">${responsiveHtml}</div>
       </div>
     `;
   } catch(e) {
     console.error('Error loading markdown:', e, 'Path:', resolvePath(item.file));
-    area.innerHTML = `<p class="empty-msg">Content not yet available.<br><small style="opacity:0.5">${item.file}</small><br><small style="opacity:0.3; font-size: 10px">${e.message || e}</small></p>`;
+    area.innerHTML = `<p class="empty-msg">${t('contentUnavailable')}<br><small style="opacity:0.5">${item.file}</small><br><small style="opacity:0.3; font-size: 10px">${e.message || e}</small></p>`;
   }
 }
 
 // ── RENDER: HTML (Iframe) ─────────────────────────────
-function renderHTML(item, area) {
+async function renderHTML(item, area) {
+  const fileUrl = await resolveContentUrl(item.file);
   area.innerHTML = `
     <div id="page-view" class="wide">
       <div class="page-header" style="margin-bottom: 8px;">
         <span class="page-type-badge type-${item.type}">${item.type}</span>
-        ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link" style="margin-left:auto">✏️ Edit</a>` : ''}
+        ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link" style="margin-left:auto">${t('editBtn')}</a>` : ''}
       </div>
-      <iframe id="calc-frame" src="${resolvePath(item.file)}" title="${item.title}" style="opacity:0; transition:opacity 0.2s;"></iframe>
+      <iframe id="calc-frame" src="${fileUrl}" title="${item.title}" style="opacity:0; transition:opacity 0.2s;"></iframe>
     </div>
   `;
 
@@ -1144,12 +1455,13 @@ function renderHTML(item, area) {
 
 // ── RENDER: ICD ──────────────────────────────────────────
 async function renderICD(item, area) {
-  area.innerHTML = '<p class="loading-msg">Loading codes…</p>';
+  area.innerHTML = `<p class="loading-msg">${t('contentLoading')}</p>`;
   let data;
   try {
-    data = await fetch(resolvePath(item.file) + '?v=' + Date.now()).then(r => r.json());
+    const fileUrl = await resolveContentUrl(item.file);
+    data = await fetch(fileUrl + '?v=' + Date.now()).then(r => r.json());
   } catch(e) {
-    area.innerHTML = '<p class="empty-msg">ICD database not yet available.</p>';
+    area.innerHTML = `<p class="empty-msg">${t('contentUnavailable')}</p>`;
     return;
   }
 
@@ -1158,10 +1470,10 @@ async function renderICD(item, area) {
       <div class="page-header">
         <span class="page-type-badge type-icd">ICD-9</span>
         <h2 style="font-size:18px;font-weight:600;margin:0">${item.title}</h2>
-        ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link" style="margin-left:auto">✏️ Edit</a>` : ''}
+        ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link" style="margin-left:auto">${t('editBtn')}</a>` : ''}
       </div>
       <div id="icd-search-bar">
-        <input id="icd-search-input" type="text" placeholder="Search code or description…" autocomplete="off">
+        <input id="icd-search-input" type="text" placeholder="${t('icdPlaceholder')}" autocomplete="off">
       </div>
       <div class="icd-results" id="icd-results"></div>
     </div>
@@ -1192,7 +1504,7 @@ function renderICDResults(data, query) {
   }
 
   if (!html) {
-    html = `<div class="icd-no-results">No codes found for "${query}"</div>`;
+    html = `<div class="icd-no-results">${t('icdEmpty', { query })}</div>`;
   }
   container.innerHTML = html;
 }
@@ -1223,6 +1535,14 @@ $('login-pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin
 
 // ── THEME ────────────────────────────────────────────────
 $('theme-toggle').addEventListener('click', toggleTheme);
+
+// ── 3-TAP SECRET LISTENER ────────────────────────────────
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('.secret-lang-trigger');
+  if (trigger) {
+    handleHeartTap(e);
+  }
+});
 
 // ── BOOT ─────────────────────────────────────────────────
 initTheme();

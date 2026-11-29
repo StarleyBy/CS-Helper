@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Стадии клапанных пороков сердца и коронарных синдромов | AHA/ACC • ESC • РКО</title>
+    <style>
+        :root {
+            --bg-main: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-tip: #fffbeb;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --primary: #1d4ed8;
+            --primary-light: #dbeafe;
+            --danger: #b91c1c;
+            --danger-light: #fee2e2;
+            --success: #15803d;
+            --success-light: #dcfce7;
+            --warning: #b45309;
+            --border: #cbd5e1;
+            --accent: #0f766e;
+            --mono-bg: #f1f5f9;
+            --nav-bg: #1e293b;
+            --nav-text: #94a3b8;
+            --nav-active: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-tip: #2d2613;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-light: #1e3a8a;
+            --danger: #ef4444;
+            --danger-light: #7f1d1d;
+            --success: #22c55e;
+            --success-light: #14532d;
+            --warning: #f59e0b;
+            --border: #334155;
+            --accent: #14b8a6;
+            --mono-bg: #334155;
+            --nav-bg: #020617;
+            --nav-text: #64748b;
+            --nav-active: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .top-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+        .title p {
+            font-size: 11px;
+            color: var(--nav-text);
+        }
+
+        .btn-toggle {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            border-radius: 30px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .top-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 2px;
+            padding: 0 8px;
+            scrollbar-width: thin;
+            background: var(--nav-bg);
+        }
+        .top-nav a {
+            flex: 0 0 auto;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--nav-text);
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        .top-nav a.active, .top-nav a:hover {
+            color: var(--nav-active);
+            border-bottom-color: var(--primary);
+        }
+
+        .main-content {
+            padding: 24px 28px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fade 0.2s;
+        }
+        .section-panel.active {
+            display: block;
+        }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        h2 {
+            font-size: 24px;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 14px;
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin: 14px 0;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: var(--mono-bg);
+            font-weight: 700;
+        }
+
+        ul, ol { margin-left: 24px; margin-bottom: 12px; }
+        li { margin-bottom: 4px; font-size: 13px; line-height: 1.4; }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .badge-stage { background: var(--primary-light); color: var(--primary); }
+        .badge-recommend { background: var(--success-light); color: var(--success); }
+
+        .tip {
+            background: var(--bg-tip);
+            border-left: 4px solid var(--warning);
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            font-size: 13px;
+            margin: 16px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .main-content { padding: 16px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            h2 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="top-header">
+    <div class="top-header-row">
+        <div class="title">
+            <h1>📋 Стадии клапанных пороков сердца и коронарных синдромов</h1>
+            <p>Клинические рекомендации AHA/ACC • ESC • РКО / АССХ</p>
+        </div>
+        <button class="btn-toggle" onclick="toggleTheme()">🌓 Тема</button>
+    </div>
+    <div class="top-nav" id="topNav">
+        <a href="#" onclick="switchTab(event,'tabAS')" class="active">🔴 Аортальный стеноз</a>
+        <a href="#" onclick="switchTab(event,'tabAR')">🔵 Аортальная регургитация</a>
+        <a href="#" onclick="switchTab(event,'tabMR')">🟢 Митральная регургитация</a>
+        <a href="#" onclick="switchTab(event,'tabMS')">🟡 Митральный стеноз</a>
+        <a href="#" onclick="switchTab(event,'tabCAD')">❤️ Хронические коронарные синдромы</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <!-- AORTIC STENOSIS -->
+    <div id="tabAS" class="section-panel active">
+        <h2>Аортальный стеноз (АС) – Стадии по AHA/ACC / ESC</h2>
+        <div class="card">
+            <h3>📊 Стадия A → В группе риска (At risk)</h3>
+            <ul>
+                <li>Двустворчатый аортальный клапан (ДАК), склероз створок аортального клапана или иные врождённые аномалии.</li>
+                <li>Гемодинамически значимая обструкция отсутствует (пиковая скорость потока Vmax &lt; 2,0 м/с, средний градиент давления ΔP &lt; 10 мм рт. ст.).</li>
+                <li><span class="badge badge-recommend">Тактика:</span> Коррекция факторов сердечно-сосудистого риска, ЭхоКГ каждые 3–5 лет.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>📈 Стадия B → Прогрессирующий стеноз (Progressive AS)</h3>
+            <ul>
+                <li>Лёгкий или умеренный кальциноз створок с ограничением раскрытия; Vmax 2,0–3,9 м/с; средний градиент ΔP &lt; 40 мм рт. ст.; площадь отверстия АК (AVA) &gt; 1,0–1,5 см².</li>
+                <li>Клинические симптомы отсутствуют, систолическая функция ЛЖ сохранена (ФВ ЛЖ ≥ 50%).</li>
+                <li><span class="badge badge-recommend">Тактика:</span> Динамический ЭхоКГ-контроль каждые 1–2 года, избегать дегидратации.</li>
+            </ul>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>⚠️ Стадия C → Бессимптомный тяжёлый АС</h3>
+                <ul>
+                    <li><strong>Подстадия C1:</strong> Vmax ≥ 4,0 м/с или средний ΔP ≥ 40 мм рт. ст., AVA ≤ 1,0 см² (индекс площади iAVA ≤ 0,6 см²/м²); ФВ ЛЖ ≥ 50%.</li>
+                    <li><strong>Подстадия C2:</strong> Те же гемодинамические критерии тяжёлого стеноза + систолическая дисфункция ЛЖ (ФВ ЛЖ &lt; 50%) ИЛИ патологическая реакция на нагрузочный тест (снижение толерантности, падение АД при ВЭМ/тредмиле).</li>
+                    <li><span class="badge badge-recommend">Показания к вмешательству:</span> Протезирование АК (ПАК / TAVI) строго показано при C2; при C1 — рассмотрение операции при критическом стенозе (Vmax ≥ 5,0 м/с, средний ΔP ≥ 60 мм рт. ст., быстрый прирост градиента или выраженный кальциноз створок по данным КТ).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🚨 Стадия D → Симптомный тяжёлый АС</h3>
+                <ul>
+                    <li><strong>D1 (классический высокоградиентный):</strong> Симптомы (одышка, стенокардия, синкопе) + Vmax ≥ 4,0 м/с, средний ΔP ≥ 40 мм рт. ст., AVA ≤ 1,0 см².</li>
+                    <li><strong>D2 (низкопотоковый низкоградиентный со сниженной ФВ):</strong> ФВ ЛЖ &lt; 50%, AVA ≤ 1,0 см², средний ΔP &lt; 40 мм рт. ст.; проведение стресс-ЭхоКГ с добутамином для подтверждения истинного стеноза и оценки сократительного резерва миокарда.</li>
+                    <li><strong>D3 (парадоксальный низкопотоковый с сохранной ФВ):</strong> ФВ ЛЖ ≥ 50%, ударный объём iSVI &lt; 35 мл/м², средний ΔP &lt; 40 мм рт. ст., iAVA ≤ 0,6 см²/м²; оценка кальциевого индекса АК по МСКТ (пороги &gt;2000 у мужчин, &gt;1200 у женщин).</li>
+                    <li><span class="badge badge-danger">Хирургическое ПАК (SAVR) или TAVI — Класс рекомендаций I</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="tip">💡 Диагностические пороги тяжёлого АС: Пиковая скорость Vmax ≥ 4,0 м/с; средний градиент ΔP ≥ 40 мм рт. ст.; площадь аортального отверстия AVA ≤ 1,0 см² (индекс iAVA ≤ 0,6 см²/м²). Низкопотоковые формы требуют дифференциальной диагностики со стресс-ЭхоКГ или МСКТ кальциноза.</div>
+    </div>
+
+    <!-- AORTIC REGURGITATION -->
+    <div id="tabAR" class="section-panel">
+        <h2>Аортальная регургитация (АР) – Стадии по AHA/ACC</h2>
+        <div class="card">
+            <h3>Стадия A: В группе риска</h3>
+            <ul>
+                <li>Двустворчатый АК, дилатация корня или восходящего отдела аорты, синдром Марфана, системная артериальная гипертензия.</li>
+                <li>Аортальная недостаточность отсутствует или следовая, размеры и функция ЛЖ в норме.</li>
+                <li>Контроль ЭхоКГ каждые 3–5 лет.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Стадия B: Лёгкая или умеренная АР</h3>
+            <ul>
+                <li>Ширина струи регургитации 25–64% выходного тракта ЛЖ (ВТЛЖ), vena contracta 0,3–0,6 см, объём регургитации 30–59 мл/удар.</li>
+                <li>Размеры ЛЖ в пределах нормы, ФВ ЛЖ сохранена, клиническая симптоматика отсутствует.</li>
+                <li>Ежегодное ЭхоКГ, строгий контроль артериального давления (целевое САД &lt; 130–140 мм рт. ст., избегать выраженной брадикардии).</li>
+            </ul>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Стадия C: Тяжёлая бессимптомная АР</h3>
+                <ul>
+                    <li><strong>C1:</strong> ФВ ЛЖ ≥ 50%, конечно-диастолический размер (КДР) ЛЖ &lt; 65 мм (или &lt; 35 мм/м²), конечно-систолический размер (КСР) &lt; 50 мм (или &lt; 25 мм/м²).</li>
+                    <li><strong>C2:</strong> Систолическая дисфункция ЛЖ (ФВ ЛЖ &lt; 50%) ИЛИ выраженная дилатация ЛЖ (КСР ≥ 50 мм или &gt; 25 мм/м², либо КДР ≥ 65 мм).</li>
+                    <li><span class="badge badge-recommend">Операция показана при C2; при C1 — рассмотрение хирургии при прогрессирующем расширении ЛЖ или расширении аорты ≥ 50–55 мм.</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Стадия D: Тяжёлая симптомная АР</h3>
+                <ul>
+                    <li>Клинические проявления (одышка NYHA II–IV, приступы стенокардии, обмороки).</li>
+                    <li>ЭхоКГ-критерии тяжёлой регургитации: vena contracta ≥ 0,6 см, фракция регургитации ≥ 50%, объём регургитации ≥ 60 мл/удар, время полуспада давления (PHT) &lt; 200 мс, голодиастолический реверсивный кровоток в брюшной аорте.</li>
+                    <li><span class="badge badge-danger">Протезирование аортального клапана (ПАК / SAVR) — Класс рекомендаций I</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="tip">📌 Ключевые маркеры тяжёлой АР: Vena contracta ≥ 0,6 см, PHT &lt; 200 мс, КСР ЛЖ ≥ 50 мм (или &gt; 25 мм/м² поверхности тела).</div>
+    </div>
+
+    <!-- MITRAL REGURGITATION (primary) -->
+    <div id="tabMR" class="section-panel">
+        <h2>Первичная (органическая) митральная регургитация (МР)</h2>
+        <div class="card">
+            <h3>Стадия A: В группе риска</h3>
+            <ul>
+                <li>Пролапс митрального клапана (ПМК) без регургитации, миксоматозная дегенерация, утолщение створок.</li>
+                <li>Бессимптомное течение, размеры ЛЖ в норме. Контроль ЭхоКГ каждые 3–5 лет.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Стадия B: Умеренная МР</h3>
+            <ul>
+                <li>Эффективная площадь отверстия регургитации (EROA / ЭПО) 0,20–0,39 см², объём регургитации (RVol) 30–59 мл/удар, vena contracta 0,3–0,69 см.</li>
+                <li>ФВ ЛЖ ≥ 60%, КСР ЛЖ &lt; 40 мм, жалобы отсутствуют. Ежегодный ЭхоКГ-мониторинг.</li>
+            </ul>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Стадия C: Тяжёлая бессимптомная МР</h3>
+                <ul>
+                    <li><strong>C1:</strong> ФВ ЛЖ ≥ 60%, конечно-систолический размер (КСР) ЛЖ &lt; 40 мм (сохранная функция).</li>
+                    <li><strong>C2:</strong> Снижение ФВ ЛЖ &lt; 60% ИЛИ расширение КСР ЛЖ ≥ 40 мм (доклиническая дисфункция миокарда ЛЖ).</li>
+                    <li><span class="badge badge-recommend">Реконструктивная операция (пластика МК) рекомендована при C2; при C1 — показана при впервые возникшей фибрилляции предсердий или сДЛА в покое &gt; 50 мм рт. ст.</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Стадия D: Тяжёлая симптомная МР</h3>
+                <ul>
+                    <li>Симптомы острой или хронической сердечной недостаточности (NYHA II–IV), разрыв сухожильных хорд с острым отёком лёгких.</li>
+                    <li>EROA ≥ 0,40 см², RVol ≥ 60 мл/удар, vena contracta ≥ 0,7 см.</li>
+                    <li><span class="badge badge-danger">Реконструкция (пластика) митрального клапана (предпочтительно) или протезирование МК — Класс рекомендаций I</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="tip">🔧 При органической (дегенеративной) митральной недостаточности пластика клапана имеет доказанное преимущество перед протезированием: сохранение геометрии ЛЖ, отсутствие потребности в пожизненной антикоагуляции и меньшая госпитальная летальность.</div>
+    </div>
+
+    <!-- MITRAL STENOSIS -->
+    <div id="tabMS" class="section-panel">
+        <h2>Митральный стеноз (МС) – Стадии по AHA/ACC / ESC</h2>
+        <div class="card">
+            <h3>Стадия A: В группе риска</h3>
+            <ul>
+                <li>Ревматический анамнез, утолщение и фиброз створок без признаков диастолического градиента.</li>
+                <li>Симптомы отсутствуют, давление в лёгочной артерии в норме. ЭхоКГ 1 раз в 3–5 лет.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Стадия B: Умеренный МС</h3>
+            <ul>
+                <li>Площадь митрального отверстия (MVA) 1,6–2,0 см², средний диастолический градиент 5–10 мм рт. ст., нормальное давление в ЛА в покое.</li>
+                <li>Бессимптомное течение. ЭхоКГ каждые 1–2 года, избегать пароксизмов тахикардии (сокращение времени диастолы резко увеличивает застой в ЛП).</li>
+            </ul>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Стадия C: Тяжёлый бессимптомный МС</h3>
+                <ul>
+                    <li>MVA ≤ 1,5 см² (при критическом ≤ 1,0 см²), средний градиент &gt; 10 мм рт. ст., сДЛА &gt; 50 мм рт. ст. в покое (или &gt; 60 мм рт. ст. при нагрузке).</li>
+                    <li>Рассмотрение чрескожной митральной комиссуротомии (ЧМК) при благоприятной морфологии клапана.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Стадия D: Тяжёлый симптомный МС</h3>
+                <ul>
+                    <li>Симптоматика NYHA II–IV (одышка, кровохарканье, ортопноэ) при площади MVA ≤ 1,5 см².</li>
+                    <li>При благоприятной анатомии клапана (оценка по шкале Wilkins ≤ 8, отсутствие кальциноза комиссур и тромбоза ЛП) → <strong>Чрескожная митральная комиссуротомия (ЧМК / PMC)</strong>.</li>
+                    <li>При неблагоприятной анатомии или сопутствующей выраженной регургитации → протезирование митрального клапана.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="tip">🩺 Оценка морфологии по шкале Wilkins (подвижность, утолщение створок, кальциноз, подклапанный аппарат, 0–16 баллов): балл ≤ 8 указывает на превосходные результаты чрескожной баллонной комиссуротомии.</div>
+    </div>
+
+    <!-- CHRONIC CORONARY SYNDROMES -->
+    <div id="tabCAD" class="section-panel">
+        <h2>Хронические коронарные синдромы (ХКС / ИБС) – Рекомендации ESC / РКО</h2>
+        <div class="card">
+            <h3>📋 6 клинических сценариев ХКС (ESC 2019)</h3>
+            <ul>
+                <li><strong>Сценарий 1:</strong> Пациенты с подозрением на ИБС со стабильными симптомами стенокардии и/или одышкой.</li>
+                <li><strong>Сценарий 2:</strong> Пациенты с впервые возникшей сердечной недостаточностью или дисфункцией ЛЖ при подозрении на ИБС.</li>
+                <li><strong>Сценарий 3:</strong> Бессимптомные или стабильные пациенты в срок &lt; 1 года после ОКС или недавней реваскуляризации.</li>
+                <li><strong>Сценарий 4:</strong> Бессимптомные или стабильные пациенты более чем через 1 год после первоначального диагноза или реваскуляризации.</li>
+                <li><strong>Сценарий 5:</strong> Пациенты со стенокардией при подозрении на вазоспастический или микрососудистый генез (ИБС без обструктивного поражения — INOCA).</li>
+                <li><strong>Сценарий 6:</strong> Бессимптомные лица, у которых ИБС выявлена случайно при скрининге (кальциноз коронарных артерий по КТ).</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🫀 Функциональные классы стенокардии напряжения по CCS (Канадское кардиологическое общество)</h3>
+            <table>
+                <thead>
+                    <tr><th>ФК</th><th>Клиническое описание</th><th>Диагностическая и лечебная тактика</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>0 ФК</strong></td>
+                        <td>Бессимптомное течение («немая» ишемия миокарда)</td>
+                        <td>Контроль факторов риска, статины, аспирин по показаниям</td>
+                    </tr>
+                    <tr>
+                        <td><strong>I ФК</strong></td>
+                        <td>Обычная физическая нагрузка не вызывает приступов. Стенокардия возникает только при экстремальной, быстрой или длительной нагрузке.</td>
+                        <td>Бета-адреноблокаторы или антагонисты кальция, модификация образа жизни</td>
+                    </tr>
+                    <tr>
+                        <td><strong>II ФК</strong></td>
+                        <td>Незначительное ограничение привычной физической активности. Стенокардия при быстрой ходьбе или подъёме по лестнице, в холодную погоду, после еды (ходьба &gt; 2 кварталов или подъем &gt; 1 этажа).</td>
+                        <td>Оптимизация антиангинальной терапии (нитраты короткого действия, триметазидин/ранолазин), неинвазивное стресс-тестирование</td>
+                    </tr>
+                    <tr>
+                        <td><strong>III ФК</strong></td>
+                        <td>Заметное ограничение обычной физической активности. Стенокардия возникает при спокойной ходьбе на 1–2 квартала (100–200 м) или подъёме на 1 этаж в нормальном темпе.</td>
+                        <td>Интенсивная медикаментозная терапия; рассмотрение инвазивной коронарографии (КАГ)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IV ФК</strong></td>
+                        <td>Неспособность выполнять любую физическую нагрузку без возникновения стенокардии. Приступы возникают в покое при минимальных движениях.</td>
+                        <td>Высокий риск неблагоприятных событий; экстренная или срочная госпитализация, КАГ и реваскуляризация (ЧКВ / АКШ)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3>📊 Стратификация риска и претестовая вероятность (PTP) ИБС</h3>
+            <ul>
+                <li><strong>Низкая вероятность (&lt; 15%):</strong> Проведение КТ-коронарографии или определение индекса коронарного кальция (Agatston score) для надёжного исключения гемодинамически значимых стенозов.</li>
+                <li><strong>Промежуточная вероятность (15–50%):</strong> Проведение неинвазивной функциональной стресс-визуализации (стресс-ЭхоКГ, стресс-МРТ миокарда, перфузионная сцинтиграфия миокарда ОФЭКТ/ПЭТ).</li>
+                <li><strong>Высокая вероятность (&gt; 50%):</strong> Прямое направление на инвазивную селективную коронарографию (КАГ), особенно при рефрактерной стенокардии или высокой клинической вероятности поражения ствола ЛКА.</li>
+            </ul>
+            <div class="tip">💊 Оптимальная медикаментозная терапия (ОМТ): Ацетилсалициловая кислота (или клопидогрел), высокоинтенсивная статиновая терапия (целевой ХС-ЛПНП &lt; 1,4 ммоль/л), бета-блокаторы, иАПФ/БРА при сопутствующей АГ/ХСН. Коронарная реваскуляризация (ЧКВ со стентированием или операция АКШ) показана при стенозе ствола ЛКА &gt; 50%, трёхсосудистом поражении со снижением ФВ ЛЖ, проксимальном стенозе ПМЖВ или резистентной стенокардии.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(event, tabId) {
+        event.preventDefault();
+        document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        document.querySelectorAll('.top-nav a').forEach(a => a.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+        const root = document.documentElement;
+        if (root.getAttribute('data-theme') === 'dark')
+            root.removeAttribute('data-theme');
+        else
+            root.setAttribute('data-theme', 'dark');
+    }
+
+    if (window.location.hash) {
+        let hash = window.location.hash.substring(1);
+        let target = document.getElementById(hash);
+        if (target && target.classList.contains('section-panel')) {
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            target.classList.add('active');
+            let link = Array.from(document.querySelectorAll('.top-nav a')).find(a => a.getAttribute('onclick')?.includes(hash));
+            if (link) {
+                document.querySelectorAll('.top-nav a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            }
+        }
+    }
+</script>
+</body>
+</html>

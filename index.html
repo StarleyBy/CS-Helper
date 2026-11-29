@@ -24,9 +24,9 @@
 <!-- ── LOGIN SCREEN ──────────────────────────────────── -->
 <div id="login-screen" style="display:none">
   <div id="login-box">
-    <div id="login-logo">🫀</div>
+    <div id="login-logo" class="secret-lang-trigger" title="🫀">🫀</div>
     <h2>CS Helper</h2>
-    <p>Cardiac Surgery Pocket Reference</p>
+    <p id="login-subtext">Cardiac Surgery Pocket Reference</p>
     <input type="password" id="login-pw" class="login-field" placeholder="Enter password" autocomplete="off">
     <button id="login-btn">Sign In</button>
     <div id="login-error"></div>
@@ -42,7 +42,7 @@
   <!-- SIDEBAR -->
   <nav id="sidebar">
     <div id="sidebar-header">
-      <div id="sidebar-logo">🫀</div>
+      <div id="sidebar-logo" class="secret-lang-trigger" title="🫀">🫀</div>
       <span id="sidebar-title">CS Helper</span>
       <span id="sidebar-badge">v1</span>
     </div>
@@ -59,8 +59,8 @@
         <span id="user-role-label">User</span>
       </div>
       <div id="sidebar-footer-actions">
-        <button class="footer-btn admin-only" onclick="window.open('redact.html','_blank')" title="Open Editor">✏️</button>
-        <button class="footer-btn" onclick="logout()" title="Sign out">⏻</button>
+        <button class="footer-btn admin-only" id="editor-btn" onclick="window.open('redact.html','_blank')" title="Open Editor">✏️</button>
+        <button class="footer-btn" id="logout-btn" onclick="logout()" title="Sign out">⏻</button>
       </div>
     </div>
   </nav>
@@ -70,6 +70,7 @@
     <div id="topbar">
       <button id="menu-toggle">☰</button>
       <div id="page-breadcrumb"></div>
+      <span id="topbar-logo" class="secret-lang-trigger" title="🫀">🫀</span>
       <span id="page-title-bar">CS Helper</span>
       <div id="topbar-actions">
         <button class="topbar-btn" id="theme-toggle">🌙</button>
@@ -80,6 +81,9 @@
     </div>
   </div>
 </div>
+
+<!-- ── TOAST CONTAINER ───────────────────────────────── -->
+<div id="cs-toast" aria-live="polite"></div>
 
 <!-- ── BOTTOM DOCK NAVIGATION ────────────────────────── -->
 <nav class="bottom-dock" id="bottom-dock" aria-label="Main Navigation">

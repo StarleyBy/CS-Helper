@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скорость инфузии и дозирование</title>
+<style>
+  :root{--bg:#f5f6f8;--bg-panel:#fff;--text:#1c2333;--text-muted:#6b7a99;--accent:#3b6ff5;--accent-light:#e8effe;--border:#dde1ec;--bg-hover:#eef0f5;--green:#2d6a2d;--green-bg:#e8f4e8;--orange:#8a5a00;--orange-bg:#fff4e0;--font:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;}
+  [data-theme="dark"]{--bg:#0f1117;--bg-panel:#181c27;--text:#e0e4f0;--text-muted:#6b7a99;--accent:#4d7fff;--accent-light:#1a2a4a;--border:#252b3d;--bg-hover:#1e2233;--green:#5aaa5a;--green-bg:#1a2e1a;--orange:#ddaa33;--orange-bg:#2a2000;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;padding:20px;}
+  h1{font-size:20px;font-weight:600;margin-bottom:4px;}
+  .subtitle{color:var(--text-muted);font-size:13px;margin-bottom:20px;}
+  .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;}
+  .card h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  label{font-size:13px;min-width:200px;}
+  input[type=number],select{background:var(--bg-hover);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:7px 10px;outline:none;transition:border-color .15s;}
+  input[type=number]{width:120px;}
+  select{width:auto;}
+  input:focus,select:focus{border-color:var(--accent);}
+  .unit{color:var(--text-muted);font-size:12px;}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));}
+  .ritem{background:var(--bg-hover);border:1px solid var(--border);border-radius:6px;padding:12px;}
+  .ritem .rl{font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
+  .ritem .rv{font-size:22px;font-weight:600;font-family:var(--mono);}
+  .ritem .ru{font-size:12px;color:var(--text-muted);margin-left:3px;}
+  .ritem.ac{background:var(--accent-light);border-color:var(--accent);}
+  .ritem.ac .rv{color:var(--accent);}
+  .ritem.gr{background:var(--green-bg);border-color:var(--green);}
+  .ritem.gr .rv{color:var(--green);}
+  .note{font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.7;}
+  .note strong{color:var(--text);}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
+  th{background:var(--bg-hover);padding:8px 10px;text-align:left;border:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.04em;}
+  td{padding:7px 10px;border:1px solid var(--border);}
+  tr:nth-child(even) td{background:var(--bg-hover);}
+  .drug-select-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .drug-btn{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--bg-hover);cursor:pointer;font-size:13px;font-family:var(--font);color:var(--text);transition:all .12s;}
+  .drug-btn.active,.drug-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+</style>
+</head>
+<body>
+<script>
+  const theme=(window.parent?.document.documentElement.getAttribute('data-theme'))||localStorage.getItem('pmr-theme')||'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+</script>
+
+<h1>Скорость инфузии и дозирование</h1>
+<p class="subtitle">Вазоактивные, инотропные и кардиологические препараты — калькулятор титрации дозы</p>
+
+<!-- Выбор препарата -->
+<div class="card">
+  <h2>Выберите препарат</h2>
+  <div class="drug-select-row" id="drug-btns"></div>
+  <div class="row">
+    <label>Масса тела пациента</label>
+    <input type="number" id="weight" min="30" max="200" value="70" step="0.5" oninput="calc()">
+    <span class="unit">кг</span>
+  </div>
+</div>
+
+<!-- Параметры препарата -->
+<div class="card" id="drug-card">
+  <h2 id="drug-title">—</h2>
+  <div id="drug-params"></div>
+</div>
+
+<!-- Результат -->
+<div class="card">
+  <h2>Результат расчета</h2>
+  <div class="grid" id="results"></div>
+  <p class="note" id="result-note"></p>
+</div>
+
+<!-- Справочная таблица -->
+<div class="card">
+  <h2>Справочник — Основные вазоактивные препараты</h2>
+  <table>
+    <tr><th>Препарат</th><th>Стандартное разведение</th><th>Терапевтический диапазон</th><th>Клиническая группа</th></tr>
+    <tr><td>Норадреналин</td><td>4 мг / 250 мл (или 8 мг / 50 мл)</td><td>0.01–3 мкг/кг/мин</td><td>Вазопрессор</td></tr>
+    <tr><td>Адреналин</td><td>1 мг / 250 мл (или 4 мг / 50 мл)</td><td>0.01–1 мкг/кг/мин</td><td>Вазопрессор / инотроп</td></tr>
+    <tr><td>Допамин</td><td>200 мг / 250 мл (или 200 мг / 50 мл)</td><td>2–20 мкг/кг/мин</td><td>Инотроп / вазопрессор</td></tr>
+    <tr><td>Добутамин</td><td>250 мг / 250 мл (или 250 мг / 50 мл)</td><td>2–20 мкг/кг/мин</td><td>Инотроп</td></tr>
+    <tr><td>Милринон</td><td>20 мг / 100 мл (или 10 мг / 50 мл)</td><td>0.375–0.75 мкг/кг/мин</td><td>Инодилататор (ФДЭ-3)</td></tr>
+    <tr><td>Вазопрессин</td><td>20 ЕД / 100 мл (или 40 ЕД / 40 мл)</td><td>0.01–0.04 ЕД/мин</td><td>Вазопрессор (V1)</td></tr>
+    <tr><td>Нитроглицерин</td><td>50 мг / 250 мл</td><td>5–200 мкг/мин</td><td>Венозный вазодилататор</td></tr>
+    <tr><td>Нитропруссид натрия</td><td>50 мг / 250 мл</td><td>0.25–10 мкг/кг/мин</td><td>Артериовенозный вазодилататор</td></tr>
+    <tr><td>Амиодарон</td><td>150 мг / 100 мл → 900 мг / 500 мл</td><td>Болюс 150–300 мг за 10–20 мин, затем 1 мг/мин × 6 ч, 0.5 мг/мин × 18 ч</td><td>Антиаритмик (III класс)</td></tr>
+    <tr><td>Лидокаин</td><td>1 г / 250 мл (4 мг/мл)</td><td>1–4 мг/мин (болюс 1–1.5 мг/кг)</td><td>Антиаритмик (Ib класс)</td></tr>
+  </table>
+</div>
+
+<script>
+const DRUGS = [
+  {
+    id:'norepi', name:'Норадреналин (Norepinephrine)',
+    conc_mg:4, vol_ml:250,
+    unit:'мкг/кг/мин', perkg:true,
+    defaultDose:0.1, min:0.01, max:3, step:0.01,
+    note:'Титровать до достижения целевого СрАД > 65 мм рт. ст. Строго через центральный венозный катетер.'
+  },
+  {
+    id:'epi', name:'Адреналин (Epinephrine)',
+    conc_mg:1, vol_ml:250,
+    unit:'мкг/кг/мин', perkg:true,
+    defaultDose:0.05, min:0.01, max:1, step:0.01,
+    note:'Титровать по гемодинамическому эффекту. Мониторинг тахикардии, аритмий и лактата плазмы.'
+  },
+  {
+    id:'dopa', name:'Допамин (Dopamine)',
+    conc_mg:200, vol_ml:250,
+    unit:'мкг/кг/мин', perkg:true,
+    defaultDose:5, min:1, max:20, step:0.5,
+    note:'Низкие дозы (1–3 мкг/кг/мин) — дофаминергические; средние (3–10) — инотропные (β1); высокие (>10) — вазопрессорные (α1).'
+  },
+  {
+    id:'dobu', name:'Добутамин (Dobutamine)',
+    conc_mg:250, vol_ml:250,
+    unit:'мкг/кг/мин', perkg:true,
+    defaultDose:5, min:2, max:20, step:0.5,
+    note:'Инотропный агент (β1-стимулятор). Возможна артериальная гипотензия из-за периферической β2-вазодилатации.'
+  },
+  {
+    id:'milri', name:'Милринон (Milrinone)',
+    conc_mg:20, vol_ml:100,
+    unit:'мкг/кг/мин', perkg:true,
+    defaultDose:0.375, min:0.1, max:0.75, step:0.025,
+    note:'Ингибитор ФДЭ-3, инодилататор. Снижает ДЗЛА и постнагрузку правого желудочка. При ХПН дозу редуцируют.'
+  },
+  {
+    id:'vasop', name:'Вазопрессин (Vasopressin)',
+    conc_u:20, vol_ml:100, isUnits:true,
+    unit:'ЕД/мин', perkg:false,
+    defaultDose:0.03, min:0.01, max:0.04, step:0.005,
+    note:'Фиксированная доза 0.03–0.04 ЕД/мин (не титруется ступенчато). Препарат выбора при вазоплегии после ИК.'
+  },
+  {
+    id:'ntg', name:'Нитроглицерин (Nitroglycerin)',
+    conc_mg:50, vol_ml:250,
+    unit:'мкг/мин', perkg:false,
+    defaultDose:20, min:5, max:200, step:5,
+    note:'Использовать инфузионные системы без поливинилхлорида (ПВХ). Титровать под контролем САД/СрАД.'
+  },
+  {
+    id:'snp', name:'Нитропруссид натрия (Nitroprusside)',
+    conc_mg:50, vol_ml:250,
+    unit:'мкг/кг/мин', perkg:true,
+    defaultDose:1, min:0.25, max:10, step:0.25,
+    note:'Светозащитный чехол. Мощный вазодилататор. Ограничение длительности до 72 ч (риск накопления тиоцианатов).'
+  },
+  {
+    id:'lido', name:'Лидокаин (Lidocaine)',
+    conc_mg:1000, vol_ml:250,
+    unit:'мг/мин', perkg:false,
+    defaultDose:2, min:1, max:4, step:0.5,
+    note:'Стартовый болюс 1–1.5 мг/кг в/в медленно. Снижать поддерживающую скорость при печеночной недостаточности.'
+  }
+];
+
+let currentDrug = DRUGS[0];
+
+function buildButtons() {
+  const div = document.getElementById('drug-btns');
+  div.innerHTML = DRUGS.map(d =>
+    `<button class="drug-btn${d.id===currentDrug.id?' active':''}" onclick="selectDrug('${d.id}')">${d.name.split(' (')[0]}</button>`
+  ).join('');
+}
+
+function selectDrug(id) {
+  currentDrug = DRUGS.find(d => d.id === id);
+  buildButtons();
+  buildParams();
+  calc();
+}
+
+function buildParams() {
+  const d = currentDrug;
+  document.getElementById('drug-title').textContent = d.name;
+  const concLabel = d.isUnits
+    ? `${d.conc_u} ЕД / ${d.vol_ml} мл = ${(d.conc_u/d.vol_ml).toFixed(3)} ЕД/мл`
+    : `${d.conc_mg} мг / ${d.vol_ml} мл = ${(d.conc_mg/d.vol_ml*1000).toFixed(1)} мкг/мл`;
+  document.getElementById('drug-params').innerHTML = `
+    <div class="row"><label>Стандартное разведение</label><span style="font-size:13px">${concLabel}</span></div>
+    <div class="row">
+      <label>Требуемая доза</label>
+      <input type="number" id="dose" min="${d.min}" max="${d.max}" value="${d.defaultDose}" step="${d.step}" oninput="calc()">
+      <span class="unit">${d.unit}</span>
+    </div>
+  `;
+}
+
+function calc() {
+  const d = currentDrug;
+  const w = parseFloat(document.getElementById('weight').value) || 70;
+  const dose = parseFloat(document.getElementById('dose')?.value) || d.defaultDose;
+
+  let rate_ml_h;
+  if (d.isUnits) {
+    const conc_u_ml = d.conc_u / d.vol_ml;
+    rate_ml_h = (dose * 60) / conc_u_ml;
+  } else {
+    const conc_mcg_ml = (d.conc_mg * 1000) / d.vol_ml;
+    if (d.unit === 'мкг/кг/мин') {
+      rate_ml_h = (dose * w * 60) / conc_mcg_ml;
+    } else if (d.unit === 'мкг/мин') {
+      rate_ml_h = (dose * 60) / conc_mcg_ml;
+    } else if (d.unit === 'мг/мин') {
+      rate_ml_h = (dose * 60 * 1000) / conc_mcg_ml;
+    }
+  }
+
+  const rate_ml_min = rate_ml_h / 60;
+
+  document.getElementById('results').innerHTML = `
+    <div class="ritem ac">
+      <div class="rl">Скорость инфузомата</div>
+      <div><span class="rv">${rate_ml_h.toFixed(2)}</span><span class="ru">мл/ч</span></div>
+    </div>
+    <div class="ritem gr">
+      <div class="rl">Скорость в минуту</div>
+      <div><span class="rv">${rate_ml_min.toFixed(3)}</span><span class="ru">мл/мин</span></div>
+    </div>
+    <div class="ritem">
+      <div class="rl">Доза с учетом массы тела</div>
+      <div><span class="rv">${d.perkg ? (dose * w).toFixed(2) : dose}</span><span class="ru">${d.unit.replace('/кг','')}</span></div>
+    </div>
+  `;
+
+  document.getElementById('result-note').innerHTML =
+    `<strong>${d.name}:</strong> ${d.note}`;
+}
+
+buildButtons();
+buildParams();
+calc();
+</script>
+</body>
+</html>

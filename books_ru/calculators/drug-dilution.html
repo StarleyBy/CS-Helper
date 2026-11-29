@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор разведения препаратов</title>
+<style>
+  :root{--bg:#f5f6f8;--bg-panel:#fff;--text:#1c2333;--text-muted:#6b7a99;--accent:#3b6ff5;--accent-light:#e8effe;--border:#dde1ec;--bg-hover:#eef0f5;--green:#2d6a2d;--green-bg:#e8f4e8;--font:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;}
+  [data-theme="dark"]{--bg:#0f1117;--bg-panel:#181c27;--text:#e0e4f0;--text-muted:#6b7a99;--accent:#4d7fff;--accent-light:#1a2a4a;--border:#252b3d;--bg-hover:#1e2233;--green:#5aaa5a;--green-bg:#1a2e1a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;padding:20px;}
+  h1{font-size:20px;font-weight:600;margin-bottom:4px;}
+  .subtitle{color:var(--text-muted);font-size:13px;margin-bottom:20px;}
+  .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;}
+  .card h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  label{font-size:13px;min-width:200px;}
+  input[type=number],select{background:var(--bg-hover);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:7px 10px;outline:none;transition:border-color .15s;}
+  input[type=number]{width:120px;}
+  select{width:auto;}
+  input:focus,select:focus{border-color:var(--accent);}
+  .unit{color:var(--text-muted);font-size:12px;}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));}
+  .ritem{background:var(--bg-hover);border:1px solid var(--border);border-radius:6px;padding:12px;}
+  .ritem .rl{font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
+  .ritem .rv{font-size:20px;font-weight:600;font-family:var(--mono);}
+  .ritem .ru{font-size:12px;color:var(--text-muted);margin-left:3px;}
+  .ritem.ac{background:var(--accent-light);border-color:var(--accent);}
+  .ritem.ac .rv{color:var(--accent);}
+  .ritem.gr{background:var(--green-bg);border-color:var(--green);}
+  .ritem.gr .rv{color:var(--green);}
+  .note{font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.7;}
+  .note strong{color:var(--text);}
+  .tabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap;}
+  .tab{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--bg-hover);cursor:pointer;font-size:13px;transition:all .12s;}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .mode{display:none;}
+  .mode.active{display:block;}
+</style>
+</head>
+<body>
+<script>
+  const theme=(window.parent?.document.documentElement.getAttribute('data-theme'))||localStorage.getItem('pmr-theme')||'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+</script>
+
+<h1>Калькулятор разведения препаратов</h1>
+<p class="subtitle">Расчет концентрации, объема раствора, скорости инфузии и дозирования</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="setMode('conc')">Препарат → Концентрация</div>
+  <div class="tab" onclick="setMode('dose')">Доза → Скорость инфузии</div>
+  <div class="tab" onclick="setMode('rate')">Скорость → Получаемая доза</div>
+</div>
+
+<!-- MODE 1: Препарат в растворе → концентрация -->
+<div class="mode active" id="mode-conc">
+  <div class="card">
+    <h2>Количество препарата в растворе</h2>
+    <div class="row">
+      <label>Доза препарата</label>
+      <input type="number" id="c-drug" min="0" value="50" step="0.5" oninput="calcConc()">
+      <select id="c-drug-unit" onchange="calcConc()">
+        <option>мг</option><option>мкг</option><option>г</option><option>мэкв</option><option>ЕД</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Общий объем раствора</label>
+      <input type="number" id="c-vol" min="1" value="50" step="1" oninput="calcConc()">
+      <span class="unit">мл</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Результат</h2>
+    <div class="grid" id="conc-results"></div>
+  </div>
+</div>
+
+<!-- MODE 2: Доза → Скорость -->
+<div class="mode" id="mode-dose">
+  <div class="card">
+    <h2>Расчет скорости инфузии по требуемой дозе</h2>
+    <div class="row">
+      <label>Требуемая доза</label>
+      <input type="number" id="d-dose" min="0" value="5" step="0.1" oninput="calcDose()">
+      <select id="d-dose-unit" onchange="calcDose()">
+        <option value="mcg/kg/min">мкг/кг/мин</option>
+        <option value="mcg/min">мкг/мин</option>
+        <option value="mg/kg/h">мг/кг/ч</option>
+        <option value="mg/h">мг/ч</option>
+        <option value="U/h">ЕД/ч</option>
+        <option value="mEq/h">мэкв/ч</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Масса тела пациента</label>
+      <input type="number" id="d-weight" min="30" max="200" value="70" step="0.5" oninput="calcDose()">
+      <span class="unit">кг</span>
+    </div>
+    <div class="row">
+      <label>Концентрация в шприце / флаконе</label>
+      <input type="number" id="d-conc" min="0.001" value="1" step="0.1" oninput="calcDose()">
+      <select id="d-conc-unit" onchange="calcDose()">
+        <option value="mg/mL">мг/мл</option>
+        <option value="mcg/mL">мкг/мл</option>
+        <option value="U/mL">ЕД/мл</option>
+        <option value="mEq/mL">мэкв/мл</option>
+      </select>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Результат</h2>
+    <div class="grid" id="dose-results"></div>
+  </div>
+</div>
+
+<!-- MODE 3: Скорость → Доза -->
+<div class="mode" id="mode-rate">
+  <div class="card">
+    <h2>Расчет получаемой дозы по скорости инфузии</h2>
+    <div class="row">
+      <label>Скорость инфузомата</label>
+      <input type="number" id="r-rate" min="0" value="5" step="0.1" oninput="calcRate()">
+      <span class="unit">мл/ч</span>
+    </div>
+    <div class="row">
+      <label>Масса тела пациента</label>
+      <input type="number" id="r-weight" min="30" max="200" value="70" step="0.5" oninput="calcRate()">
+      <span class="unit">кг</span>
+    </div>
+    <div class="row">
+      <label>Концентрация в шприце / флаконе</label>
+      <input type="number" id="r-conc" min="0.001" value="1" step="0.1" oninput="calcRate()">
+      <select id="r-conc-unit" onchange="calcRate()">
+        <option value="mg/mL">мг/мл</option>
+        <option value="mcg/mL">мкг/мл</option>
+        <option value="U/mL">ЕД/мл</option>
+      </select>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Результат</h2>
+    <div class="grid" id="rate-results"></div>
+  </div>
+</div>
+
+<script>
+function setMode(m) {
+  document.querySelectorAll('.mode').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('mode-'+m).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function ri(cls, label, value, unit, note='') {
+  return `<div class="ritem ${cls}">
+    <div class="rl">${label}</div>
+    <div><span class="rv">${value}</span><span class="ru">${unit}</span></div>
+    ${note ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px">${note}</div>` : ''}
+  </div>`;
+}
+
+function calcConc() {
+  const drug = parseFloat(document.getElementById('c-drug').value) || 0;
+  const dunit = document.getElementById('c-drug-unit').value;
+  const vol = parseFloat(document.getElementById('c-vol').value) || 1;
+  const conc = drug / vol;
+  document.getElementById('conc-results').innerHTML =
+    ri('ac','Концентрация', conc.toFixed(3), `${dunit}/мл`, `= ${(conc*1000).toFixed(1)} ${dunit === 'мг' ? 'мкг' : dunit}/мл` ) +
+    ri('','Всего вещества', drug.toFixed(2), dunit) +
+    ri('','Общий объем', vol.toFixed(0), 'мл');
+}
+
+function calcDose() {
+  const dose = parseFloat(document.getElementById('d-dose').value) || 0;
+  const dunit = document.getElementById('d-dose-unit').value;
+  const w = parseFloat(document.getElementById('d-weight').value) || 70;
+  const conc = parseFloat(document.getElementById('d-conc').value) || 1;
+  const cunit = document.getElementById('d-conc-unit').value;
+
+  let dose_per_h;
+  if (dunit === 'mcg/kg/min') dose_per_h = dose * w * 60 / 1000;
+  else if (dunit === 'mcg/min') dose_per_h = dose * 60 / 1000;
+  else if (dunit === 'mg/kg/h') dose_per_h = dose * w;
+  else dose_per_h = dose;
+
+  const rate_ml_h = dose_per_h / conc;
+
+  let unitDisplay = cunit.replace('mg/mL','мг/ч').replace('mcg/mL','мкг/ч').replace('U/mL','ЕД/ч').replace('mEq/mL','мэкв/ч');
+
+  document.getElementById('dose-results').innerHTML =
+    ri('ac','Скорость инфузомата', rate_ml_h.toFixed(2), 'мл/ч') +
+    ri('gr','Поступление в час', dose_per_h.toFixed(3), unitDisplay);
+}
+
+function calcRate() {
+  const rate = parseFloat(document.getElementById('r-rate').value) || 0;
+  const w = parseFloat(document.getElementById('r-weight').value) || 70;
+  const conc = parseFloat(document.getElementById('r-conc').value) || 1;
+  const cunit = document.getElementById('r-conc-unit').value;
+
+  const dose_per_h = rate * conc;
+  const dose_per_min = dose_per_h / 60;
+  const dose_per_kg_min = dose_per_min / w;
+  const baseRu = cunit.includes('mg') ? 'мг' : cunit.includes('mcg') ? 'мкг' : 'ЕД';
+
+  document.getElementById('rate-results').innerHTML =
+    ri('ac','Скорость дозы', dose_per_h.toFixed(3), `${baseRu}/ч`) +
+    ri('','На кг в час', (dose_per_h/w).toFixed(4), `${baseRu}/кг/ч`) +
+    ri('','На кг в мин', (dose_per_kg_min*1000).toFixed(3), `${baseRu==='мг'?'мкг':baseRu}/кг/мин`);
+}
+
+calcConc(); calcDose(); calcRate();
+</script>
+</body>
+</html>
