@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Антиагреганты и антитромботическая терапия после АКШ | Кардиохирургия</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080f1a;--bg2:#0d1826;--bg3:#111f30;--bg4:#162438;
+  --rim:rgba(255,255,255,.07);--text:#d8e8f8;--muted:#6a88a8;--dim:#3a5068;
+  --cyan:#00c8e0;--cyan-d:rgba(0,200,224,.12);--cyan-b:rgba(0,200,224,.25);
+  --red:#f05060;--red-d:rgba(240,80,96,.13);
+  --blue:#4090f0;--blue-d:rgba(64,144,240,.13);
+  --green:#30c880;--green-d:rgba(48,200,128,.12);
+  --amber:#f0a030;--amber-d:rgba(240,160,48,.13);
+  --purple:#a060f0;--purple-d:rgba(160,96,240,.13);
+  --mono:'Space Mono',monospace;--sans:'Space Grotesk',sans-serif;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(0,200,224,.3)}
+
+.hdr{background:linear-gradient(135deg,#060d18 0%,#0a1830 50%,#0d2040 100%);border-bottom:1px solid var(--rim);padding:20px 18px 16px;text-align:center;position:relative}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(0,200,224,.15) 0%,transparent 70%);pointer-events:none}
+.hdr-title{font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:.05em;color:var(--cyan);text-shadow:0 0 30px rgba(0,200,224,.4)}
+.hdr-title span{color:var(--text);opacity:.7}
+.hdr-sub{font-size:12px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+.hdr-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.hdr-bdg{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.03em}
+.hdr-bdg-c{background:var(--cyan-d);color:var(--cyan);border:1px solid var(--cyan-b)}
+.hdr-bdg-r{background:var(--red-d);color:var(--red);border:1px solid rgba(240,80,96,.25)}
+.hdr-bdg-g{background:var(--green-d);color:var(--green);border:1px solid rgba(48,200,128,.25)}
+.hdr-bdg-a{background:var(--amber-d);color:var(--amber);border:1px solid rgba(240,160,48,.25)}
+.hdr-bdg-p{background:var(--purple-d);color:var(--purple);border:1px solid rgba(160,96,240,.25)}
+
+.tab-grid-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:10px 14px;position:sticky;top:0;z-index:200}
+.tab-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:900px;margin:0 auto}
+.tg{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:8px 3px 6px;cursor:pointer;transition:all .16s}
+.tg:hover{border-color:var(--cyan-b);background:var(--cyan-d)}
+.tg.active{background:var(--cyan-d);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.tg-icon{font-size:16px;line-height:1}
+.tg-lbl{font-size:9px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.tg.active .tg-lbl{color:var(--cyan)}.tg:hover .tg-lbl{color:var(--text)}
+
+.page{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:16px}
+.sh h2{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--cyan);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.sh p{color:var(--muted);font-size:12.5px;margin-top:4px}
+
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:14px}
+.card h3{font-size:13.5px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.65}
+.card ul,.card ol{padding-left:16px}.card li{margin-bottom:5px}.card li strong{color:var(--text)}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-cyan{background:var(--cyan-d);border-left:3px solid var(--cyan)}
+.box-red{background:var(--red-d);border-left:3px solid var(--red)}
+.box-blue{background:var(--blue-d);border-left:3px solid var(--blue)}
+.box-green{background:var(--green-d);border-left:3px solid var(--green)}
+.box-amber{background:var(--amber-d);border-left:3px solid var(--amber)}
+.box-purple{background:var(--purple-d);border-left:3px solid var(--purple)}
+.box strong{font-weight:700}
+.box-cyan strong{color:var(--cyan)}.box-red strong{color:var(--red)}
+.box-blue strong{color:var(--blue)}.box-green strong{color:var(--green)}
+.box-amber strong{color:var(--amber)}.box-purple strong{color:var(--purple)}
+
+.drug-table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:550px}
+th{background:var(--bg3);color:var(--cyan);font-weight:700;padding:9px 10px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,200,224,.04)}
+td strong{color:var(--text)}
+.row-class td{background:var(--bg3);padding:5px 10px}
+.row-class td span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+.td-continue{color:var(--green)!important;font-weight:700}
+.td-caution{color:var(--amber)!important;font-weight:700}
+.td-delay{color:var(--red)!important;font-weight:700}
+.td-urgent{color:var(--cyan)!important;font-weight:700}
+
+.tl{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;margin:1px 0}
+.tl-green{background:var(--green-d);color:var(--green)}
+.tl-amber{background:var(--amber-d);color:var(--amber)}
+.tl-red{background:var(--red-d);color:var(--red)}
+.tl-cyan{background:var(--cyan-d);color:var(--cyan)}
+
+.assay-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
+.assay-card h4{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.04em;margin-bottom:7px}
+.assay-card p,.assay-card li{font-size:12.5px;color:var(--muted);line-height:1.6}
+.assay-card ul{padding-left:15px}.assay-card li{margin-bottom:3px}.assay-card li strong{color:var(--text)}
+
+.stitle{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.stitle::after{content:'';flex:1;height:1px;background:var(--rim)}
+
+.crit-note{background:rgba(240,80,96,.08);border:1px solid rgba(240,80,96,.25);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--text)}
+
+/* Calc styles */
+.calc-wrap{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:16px;margin-bottom:14px}
+.calc-wrap h3{font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-bottom:12px}
+.calc-item{display:flex;align-items:flex-start;gap:8px;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;cursor:pointer;user-select:none;transition:background .12s}
+.calc-item:hover{background:rgba(0,200,224,.06)}
+.calc-item input{margin-top:2px;cursor:pointer}
+.calc-item label{font-size:12px;color:var(--muted);cursor:pointer;flex:1;line-height:1.4}
+.calc-item .pts{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cyan);margin-left:auto;white-space:nowrap}
+.calc-btn{background:var(--cyan-d);border:1px solid var(--cyan);color:var(--cyan);font-family:var(--mono);font-size:12px;font-weight:700;border-radius:8px;padding:9px 16px;cursor:pointer;transition:all .14s;letter-spacing:.04em;width:100%}
+.calc-btn:hover{background:var(--cyan);color:#080f1a}
+.calc-result{background:var(--bg3);border:1px solid var(--cyan-b);border-radius:var(--r);padding:12px 14px;margin-top:10px;text-align:center}
+.score-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--cyan)}
+.score-label{font-size:11px;color:var(--muted);margin-top:2px}
+.score-risk{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-top:6px}
+.risk-low{background:var(--green-d);color:var(--green);border:1px solid rgba(48,200,128,.3)}
+.risk-mod{background:var(--amber-d);color:var(--amber);border:1px solid rgba(240,160,48,.3)}
+.risk-high{background:var(--red-d);color:var(--red);border:1px solid rgba(240,80,96,.3)}
+.num-input,.select-input{width:100%;background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:13px;outline:none}
+.num-input:focus,.select-input:focus{border-color:var(--cyan)}
+.calc-sub{font-size:10.5px;color:var(--dim);margin-top:6px;line-height:1.4}
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:24px 0 0;border-top:1px solid var(--rim);margin-top:32px}
+
+@media(max-width:600px){
+  .tab-grid{grid-template-columns:repeat(5,1fr);gap:3px}
+  .tg-lbl{display:none}
+  .tg{padding:8px 6px}
+  .hdr-title{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">АНТИАГРЕГАНТЫ <span>/</span> ТЕРАПИЯ ПОСЛЕ АКШ</div>
+  <div class="hdr-sub">Справочник антиагрегантов · Алгоритмы после АКШ · Экстренная хирургия и реверсия · Оценка тромбоцитов</div>
+  <div class="hdr-badges">
+    <span class="hdr-bdg hdr-bdg-c">ESC 2023 ОКС</span>
+    <span class="hdr-bdg hdr-bdg-g">ACC/AHA 2021 Реваскуляризация</span>
+    <span class="hdr-bdg hdr-bdg-a">ESC 2024 ХКС</span>
+    <span class="hdr-bdg hdr-bdg-p">Консенсус EACTS / STS</span>
+    <span class="hdr-bdg hdr-bdg-r">Клинические рекомендации РКО</span>
+  </div>
+</div>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid">
+    <button class="tg active" onclick="gt(0,this)"><span class="tg-icon">💊</span><span class="tg-lbl">Препараты</span></button>
+    <button class="tg" onclick="gt(1,this)"><span class="tg-icon">🏥</span><span class="tg-lbl">После АКШ</span></button>
+    <button class="tg" onclick="gt(2,this)"><span class="tg-icon">🚨</span><span class="tg-lbl">Реверсия / Экстренно</span></button>
+    <button class="tg" onclick="gt(3,this)"><span class="tg-icon">🧮</span><span class="tg-lbl">Шкалы риска</span></button>
+    <button class="tg" onclick="gt(4,this)"><span class="tg-icon">🔬</span><span class="tg-lbl">Функция тромбоцитов</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ════ TAB 0: DRUG REFERENCE ════ -->
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>💊 Клинический справочник антиагрегантов</h2>
+    <p>Механизмы действия, фармакодинамика, периоперационные сроки отмены перед АКШ и дозировки.</p>
+  </div>
+
+  <div class="crit-note">
+    ⚠️ <strong>Критическое правило дозирования:</strong> Нагрузочный болюс Абциксимаба (ReoPro) составляет <strong>0,25 мг/кг в/в</strong> (не мкг!). Поддерживающая инфузия — 0,125 <em>мкг</em>/кг/мин. Единицы измерения болюса и инфузии принципиально различаются — проверяйте назначения перед введением!
+  </div>
+
+  <div class="stitle">Ингибиторы ЦОГ-1 (Циклооксигеназы-1)</div>
+  <div class="drug-table-wrap"><table>
+    <thead><tr><th>Препарат</th><th>Механизм</th><th>Длительность эффекта</th><th>Отмена до АКШ</th><th>Дозирование</th><th>Тактика при АКШ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Ацетилсалициловая кислота (Аспирин)</strong><br><span style="font-size:11px;color:var(--dim)">ASA · 75–100 мг</span></td>
+        <td>Необратимое ингибирование ЦОГ-1 → блокада синтеза Тромбоксана A₂ (TXA₂) → подавление агрегации тромбоцитов на весь срок их жизни (7–10 суток).</td>
+        <td>7–10 дней (ежесуточно обновляется ~10% пула тромбоцитов)</td>
+        <td>
+          <span class="tl tl-green">✓ Не отменять</span> в подавляющем большинстве случаев АКШ<br>
+          <span class="tl tl-amber">Отмена за 3–5 дн.</span> только при сверхвысоком риске коагулопатического кровотечения<br>
+          <span style="font-size:11px;color:var(--muted)">Рекомендации РКО/EACTS: продолжать приём аспирина вплоть до дня операции АКШ</span>
+        </td>
+        <td>75–100 мг 1 раз/сут (в кардиохирургии 100 мг предпочтительно)</td>
+        <td class="td-continue">Продолжать приём</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="stitle">Блокаторы рецепторов P2Y₁₂ (АДФ-рецепторов)</div>
+  <div class="drug-table-wrap"><table>
+    <thead><tr><th>Препарат</th><th>Механизм</th><th>Длительность эффекта</th><th>Отмена до АКШ</th><th>Дозирование</th><th>Тактика при АКШ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Клопидогрел</strong><br><span style="font-size:11px;color:var(--dim)">Plavix</span></td>
+        <td>Пролекарство → активация через изофермент CYP2C19. Необратимая блокада рецепторов P2Y₁₂. Вариабельный ответ (резистентность у носителей аллелей CYP2C19*2/*3 у ~30% популяции).</td>
+        <td>5–7 дней (необратимое ингибирование)</td>
+        <td><span class="tl tl-amber">За 5 дней</span> до планового АКШ<br><span style="font-size:11px;color:var(--muted)">При высоком ишемическом риске: 3 дня; ориентироваться на тест VerifyNow PRU</span></td>
+        <td>75 мг 1 раз/сут<br>Нагрузка: 300–600 мг</td>
+        <td class="td-caution">Отмена за 5 дней</td>
+      </tr>
+      <tr>
+        <td><strong>Тикагрелор</strong><br><span style="font-size:11px;color:var(--dim)">Brilinta</span></td>
+        <td>Прямой обратимый антагонист рецепторов P2Y₁₂ (не требует печёночной биоактивации). Быстрое начало и окончание действия.</td>
+        <td>3–5 дней (обратимое связывание)</td>
+        <td><span class="tl tl-amber">За 3 дня</span> (по рекомендациям EACTS 2024 / ESC 2023) перед плановым АКШ</td>
+        <td>90 мг 2 раза/сут<br>Нагрузка: 180 мг</td>
+        <td class="td-caution">Отмена за 3 дня</td>
+      </tr>
+      <tr>
+        <td><strong>Прасугрел</strong><br><span style="font-size:11px;color:var(--dim)">Efient</span></td>
+        <td>Пролекарство. Мощное необратимое ингибирование P2Y₁₂ с высокой биодоступностью. Противопоказан при ОНМК/ТИА в анамнезе!</td>
+        <td>7 дней</td>
+        <td><span class="tl tl-red">За 7 дней</span> до планового АКШ (высокая потентность)</td>
+        <td>10 мг 1 раз/сут (5 мг при массе &lt;60 кг или возрасте ≥75 лет)<br>Нагрузка: 60 мг</td>
+        <td class="td-delay">Отмена за 7 дней</td>
+      </tr>
+      <tr>
+        <td><strong>Кангрелор</strong><br><span style="font-size:11px;color:var(--dim)">Kengreal</span></td>
+        <td>Внутривенный прямой обратимый антагонист P2Y₁₂ ультракороткого действия. Период полувыведения 3–6 минут. Восстановление функции тромбоцитов за 60 минут.</td>
+        <td>1–2 часа</td>
+        <td><span class="tl tl-green">Остановить инфузию за 1 час</span> до стернотомии</td>
+        <td>Болюс 30 мкг/кг в/в, затем инфузия 4 мкг/кг/мин. Идеален для «мост-терапии» перед АКШ</td>
+        <td class="td-urgent">Остановить за 1 час</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="stitle">Внутривенные блокаторы гликопротеиновых рецепторов IIb/IIIa</div>
+  <div class="drug-table-wrap"><table>
+    <thead><tr><th>Препарат</th><th>Тип молекулы</th><th>Клиренс и T½</th><th>Срок отмены до операции</th><th>Дозирование</th><th>Особенности</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Тирофибан</strong><br><span style="font-size:11px;color:var(--dim)">Aggrastat</span></td>
+        <td>Непептидный обратимый блокатор GP IIb/IIIa</td>
+        <td>Почечный клиренс. T½ 1,5–2 ч (удлиняется при ХБП)</td>
+        <td><span class="tl tl-amber">За 4–6 часов</span> до разреза кожи</td>
+        <td>Нагрузка 25 мкг/кг за 3 мин, затем 0,15 мкг/кг/мин</td>
+        <td>При СКФ &lt; 30 мл/мин дозу снизить на 50%</td>
+      </tr>
+      <tr>
+        <td><strong>Эптифибатид</strong><br><span style="font-size:11px;color:var(--dim)">Integrilin</span></td>
+        <td>Циклический гептапептид</td>
+        <td>Почечный клиренс. T½ 2,5 ч</td>
+        <td><span class="tl tl-amber">За 4–6 часов</span> до разреза кожи</td>
+        <td>180 мкг/кг болюс × 2 с интервалом 10 мин, инфузия 2 мкг/кг/мин</td>
+        <td>При СКФ &lt; 50 мл/мин инфузия 1 мкг/кг/мин</td>
+      </tr>
+      <tr>
+        <td><strong>Абциксимаб</strong><br><span style="font-size:11px;color:var(--dim)">ReoPro</span></td>
+        <td>Химерное моноклональное антитело (Fab-фрагмент)</td>
+        <td>T½ в плазме 30 мин, но необратимо связан с тромбоцитами до 48 ч</td>
+        <td><span class="tl tl-red">За 24–48 часов</span> до АКШ</td>
+        <td>0,25 мг/кг болюс, затем 0,125 мкг/кг/мин</td>
+        <td>При экстренной операции требуется трансфузия тромбоконцентрата</td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ════ TAB 1: POST-CABG GUIDELINES ════ -->
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🏥 Антитромботическая терапия после АКШ (ESC / EACTS / РКО)</h2>
+    <p>Доказательные схемы монотерапии и ДАТТ после коронарного шунтирования.</p>
+  </div>
+
+  <div class="box box-cyan" style="margin-bottom:16px">
+    <strong>Фундаментальный принцип:</strong> Показания к ДАТТ после АКШ определяются <em>клинической картиной заболевания</em> (ОКС против стабильной ИБС / ХКС), а не самим фактом хирургического вмешательства. Операция АКШ не отменяет необходимость защиты коронарного русла от атеротромбоза.
+  </div>
+
+  <div class="stitle">1. Аспирин — основа вторичной профилактики на всю жизнь</div>
+  <div class="card">
+    <h3 style="color:var(--green)">✅ Монотерапия аспирином — Класс рекомендаций I, уровень А</h3>
+    <div class="g2">
+      <div>
+        <div class="box box-green">
+          <strong>«Золотое окно 6 часов»:</strong> Аспирин следует назначить как можно раньше после операции — <strong>в первые 6 часов</strong> (не позднее 24 ч) при условии остановленного хирургического кровотечения.<br><br>
+          Ранний приём аспирина снижает частоту ранней окклюзии венозных шунтов на 50% и снижает госпитальную летальность.
+        </div>
+        <ul style="margin-top:8px">
+          <li><strong>Нагрузочная доза:</strong> 150–325 мг (при невозможности глотать: ректально 150–300 мг или в/в 100–250 мг)</li>
+          <li><strong>Поддерживающая доза:</strong> 75–100 мг 1 раз в сутки</li>
+          <li><strong>Длительность:</strong> Пожизненно всем пациентам после АКШ</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box box-blue">
+          <strong>Гастропротекция (Класс I, B):</strong> Назначение ингибиторов протонной помпы (ИПП) обязательно всем пациентам, получающим ДАТТ или комбинацию антикоагулянта с антиагрегантом. Предпочтительны <strong>пантопразол или рабепразол</strong> (минимальное угнетение CYP2C19 по сравнению с омепразолом).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">2. АКШ при ОКС (Инфаркт миокарда / Нестабильная стенокардия)</div>
+  <div class="card">
+    <h3 style="color:var(--red)">🔴 ДАТТ после АКШ при ОКС: Аспирин + Ингибитор P2Y₁₂ на 12 месяцев (Класс I, A)</h3>
+    <p>Перенесённый острый коронарный синдром требует мощной дезагрегации независимо от типа реваскуляризации:</p>
+    <ul>
+      <li><strong>Стандартный режим (низкий риск кровотечения):</strong> Аспирин 100 мг + <strong>Тикагрелор 90 мг 2 раза/сут</strong> (или Клопидогрел 75 мг) в течение <strong>12 месяцев</strong>.</li>
+      <li><strong>Высокий риск кровотечений (HBR / PRECISE-DAPT ≥ 25):</strong> ДАТТ сокращается до <strong>6 месяцев</strong> (или 3 месяцев), затем переход на монотерапию аспирином.</li>
+      <li>Возобновление P2Y₁₂ после операции: как только подтверждён надёжный гемостаз (обычно через 24–48 ч после операции).</li>
+    </ul>
+  </div>
+
+  <div class="stitle">3. АКШ при стабильной ИБС (Хронический коронарный синдром)</div>
+  <div class="card">
+    <h3 style="color:var(--blue)">🔵 Стабильная ИБС: Аспирин против ДАТТ</h3>
+    <ul>
+      <li><strong>Рутинная практика:</strong> Монотерапия аспирином 75–100 мг/сут пожизненно (Класс I, A).</li>
+      <li><strong>Двойная терапия (Аспирин + Клопидогрел 75 мг) на 12 месяцев (Класс IIa/IIb):</strong> Рекомендуется при высоком риске тромбоза венозных шунтов (множественные аутовенозные шунты, диаметр вены &lt; 2 мм, низкий кровоток по шунту &lt; 30 мл/мин, выраженная диффузная дистальная окклюзия русла).</li>
+    </ul>
+  </div>
+
+  <div class="stitle">4. Сочетание АКШ и фибрилляции предсердий (ФП)</div>
+  <div class="card">
+    <h3 style="color:var(--purple)">🟣 Пациенты с показаниями к антикоагулянтам (ОАК + антиагреганты)</h3>
+    <div class="box box-purple">
+      <strong>Принцип минимизации кровотечений:</strong> Тройная терапия (ОАК + Аспирин + Клопидогрел) ассоциирована с 3-4-кратным ростом фатальных кровотечений.
+    </div>
+    <ul>
+      <li><strong>Тройная терапия (ПОАК + Аспирин + Клопидогрел):</strong> Ограничивается <strong>периодом госпитализации (до 7 суток)</strong>.</li>
+      <li><strong>Двойная терапия (ПОАК + Клопидогрел 75 мг):</strong> До 6–12 месяцев в зависимости от риска ишемии и кровотечений.</li>
+      <li>Через 12 месяцев: переход на <strong>изолированную монотерапию ПОАК пожизненно</strong> (аспирин и клопидогрел отменяются).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════ TAB 2: EMERGENCY & REVERSAL ════ -->
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>🚨 Экстренная кардиохирургия и стратегии реверсии антиагрегантов</h2>
+    <p>Протоколы ведения экстренного АКШ на фоне недавнего приёма антиагрегантов.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--red)">🩸 Реверсия и трансфузионная тактика при экстренной операции</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Препарат</th><th>Остаточный эффект</th><th>Первичная мера нейтрализации</th><th>Вспомогательные средства</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Аспирин</strong></td>
+          <td>Необратимый</td>
+          <td>Трансфузия тромбоконцентрата требуется крайне редко (риск умеренный). Продолжать операцию.</td>
+          <td>Транексамовая кислота (ТХА); Десмопрессин (DDAVP) 0,3 мкг/кг</td>
+        </tr>
+        <tr>
+          <td><strong>Клопидогрел / Прасугрел</strong></td>
+          <td>Необратимый</td>
+          <td>Трансфузия тромбоконцентрата (1–2 терапевтические дозы) эффективна: свежие тромбоциты сохраняют функцию.</td>
+          <td>Транексам, аппаратная реинфузия крови (Cell Saver), фибриноген</td>
+        </tr>
+        <tr>
+          <td><strong>Тикагрелор</strong></td>
+          <td>Обратимый, циркулирует в плазме</td>
+          <td>Трансфузия тромбоцитов менее эффективна (свободный тикагрелор связывает перелитые тромбоциты). Специфический антидот — <strong>Бентрацимаб</strong> (PB2452, нейтрализация за минуты).</td>
+          <td>При недоступности антидота: повторные трансфузии тромбоцитов + Cell Saver + диализный клиренс</td>
+        </tr>
+        <tr>
+          <td><strong>Кангрелор</strong></td>
+          <td>T½ 3–6 мин</td>
+          <td>Остановить инфузию. Функция восстанавливается через 30–60 минут самостоятельно. Трансфузия тромбоцитов не требуется.</td>
+          <td>Не требуется</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="stitle">Интерактивный калькулятор экстренной тактики (Urgent CABG Algorithm)</div>
+  <div class="calc-wrap">
+    <h3>ОЦЕНКА ГЕМОСТАТИЧЕСКОГО РИСКА ПРИ СРОЧНОМ АКШ</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px">Принимаемый антиагрегант</label>
+        <select class="select-input" id="uca-drug">
+          <option value="aspirin">Аспирин (монотерапия)</option>
+          <option value="clopidogrel">Клопидогрел (Плавикс)</option>
+          <option value="ticagrelor">Тикагрелор (Брилинта)</option>
+          <option value="prasugrel">Прасугрел (Эфиент)</option>
+          <option value="cangrelor">Кангрелор (в/в инфузия)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px">Время от последней дозы (часов)</label>
+        <input type="number" class="num-input" id="uca-hours" min="0" max="240" placeholder="например, 12">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px">Клиническая срочность АКШ</label>
+        <select class="select-input" id="uca-urgency">
+          <option value="emergent">Экстренная (шок, рефрактерная ишемия, отек легких)</option>
+          <option value="urgent">Срочная (ОКС, стеноз ствола ЛКА, стабилен)</option>
+          <option value="elective">Плановая</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="runUCA()">▶ ОЦЕНИТЬ ТАКТИКУ И РИСК КРОВОТЕЧЕНИЯ</button>
+    <div id="uca-result" style="display:none;margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ════ TAB 3: RISK CALCULATORS ════ -->
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>🧮 Клинические шкалы риска кровотечений и ишемии</h2>
+    <p>Индивидуализация длительности ДАТТ с помощью валидированных шкал.</p>
+  </div>
+
+  <!-- ARC-HBR -->
+  <div class="stitle">1. Критерии ARC-HBR (Консорциум высокого геморрагического риска)</div>
+  <div class="calc-wrap">
+    <h3>КАЛЬКУЛЯТОР ARC-HBR (High Bleeding Risk)</h3>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:12px">Статус высокого риска кровотечений (HBR) устанавливается при наличии <strong>≥ 1 Большого критерия</strong> ИЛИ <strong>≥ 2 Малых критериев</strong>. Статус HBR диктует сокращение сроков ДАТТ.</p>
+
+    <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red);letter-spacing:.08em;margin-bottom:6px">БОЛЬШИЕ КРИТЕРИИ (1 критерий = Высокий риск HBR)</div>
+    <div class="calc-grid">
+      <div class="calc-item"><input type="checkbox" id="arc-m1"><label for="arc-m1">Планируемый постоянный приём ОАК (фибрилляция предсердий, мех. клапан)</label><span class="pts" style="color:var(--red)">БОЛЬШОЙ</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-m2"><label for="arc-m2">Тяжёлая терминальная почечная недостаточность (СКФ &lt; 30 мл/мин или диализ)</label><span class="pts" style="color:var(--red)">БОЛЬШОЙ</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-m3"><label for="arc-m3">Анемия: уровень гемоглобина &lt; 110 г/л (&lt; 11 г/дл)</label><span class="pts" style="color:var(--red)">БОЛЬШОЙ</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-m4"><label for="arc-m4">Спонтанное кровотечение с госпитализацией за последние 6 мес или любое ВЧК в анамнезе</label><span class="pts" style="color:var(--red)">БОЛЬШОЙ</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-m5"><label for="arc-m5">Тромбоцитопения средней/тяжёлой степени (&lt; 100 × 10⁹/л)</label><span class="pts" style="color:var(--red)">БОЛЬШОЙ</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-m6"><label for="arc-m6">Цирроз печени с портальной гипертензией</label><span class="pts" style="color:var(--red)">БОЛЬШОЙ</span></div>
+    </div>
+
+    <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--amber);letter-spacing:.08em;margin:10px 0 6px">МАЛЫЕ КРИТЕРИИ (2 критерия = Высокий риск HBR)</div>
+    <div class="calc-grid">
+      <div class="calc-item"><input type="checkbox" id="arc-n1"><label for="arc-n1">Возраст ≥ 75 лет</label><span class="pts" style="color:var(--amber)">малый</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-n2"><label for="arc-n2">Умеренная ХБП (СКФ 30–59 мл/мин)</label><span class="pts" style="color:var(--amber)">малый</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-n3"><label for="arc-n3">Умеренная анемия: Hb 110–129 г/л (♂) или 110–119 г/л (♀)</label><span class="pts" style="color:var(--amber)">малый</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-n4"><label for="arc-n4">Спонтанное кровотечение с госпитализацией за последние 12 мес</label><span class="pts" style="color:var(--amber)">малый</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-n5"><label for="arc-n5">Хронический приём НПВП или системных глюкокортикоидов</label><span class="pts" style="color:var(--amber)">малый</span></div>
+      <div class="calc-item"><input type="checkbox" id="arc-n6"><label for="arc-n6">Ишемический инсульт в анамнезе (&gt; 6 мес)</label><span class="pts" style="color:var(--amber)">малый</span></div>
+    </div>
+
+    <button class="calc-btn" onclick="calcARC()" style="margin-top:10px">▶ ОЦЕНИТЬ СТАТУС ARC-HBR</button>
+    <div id="arc-result" style="display:none" class="calc-result"></div>
+  </div>
+
+  <!-- PRECISE-DAPT -->
+  <div class="stitle">2. Шкала PRECISE-DAPT — Риск кровотечений на фоне ДАТТ</div>
+  <div class="calc-wrap">
+    <h3>КАЛЬКУЛЯТОР PRECISE-DAPT</h3>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:12px">Оценивает риск внегоспитальных кровотечений. Балл ≥ 25 указывает на высокий геморрагический риск → показано сокращение ДАТТ до 3–6 месяцев.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px">
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">Возраст (лет)</label>
+        <input type="number" class="num-input" id="pd-age" min="18" max="100" placeholder="например, 68">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">Клиренс креатинина (мл/мин)</label>
+        <input type="number" class="num-input" id="pd-crcl" min="5" max="180" placeholder="например, 65">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">Гемоглобин (г/дл)</label>
+        <input type="number" class="num-input" id="pd-hb" step="0.1" min="5" max="20" placeholder="12.5 г/дл (125 г/л)">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">Лейкоциты крови (×10⁹/л)</label>
+        <input type="number" class="num-input" id="pd-wbc" step="0.1" min="1" max="50" placeholder="например, 8.5">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">Кровотечения в анамнезе?</label>
+        <select class="select-input" id="pd-bleed">
+          <option value="0">Нет</option>
+          <option value="1">Да</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcPRECISE()">▶ РАССЧИТАТЬ БАЛЛ PRECISE-DAPT</button>
+    <div id="pd-result" style="display:none" class="calc-result"></div>
+  </div>
+</section>
+
+<!-- ════ TAB 4: PLATELET FUNCTION TESTING ════ -->
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>🔬 Оценка функции тромбоцитов</h2>
+    <p>Лабораторные и прикроватные тесты (POC) для мониторинга антиагрегантной терапии перед операцией.</p>
+  </div>
+
+  <div class="box box-cyan" style="margin-bottom:16px">
+    <strong>Зачем нужно тестирование функции тромбоцитов:</strong> Фиксированные сроки отмены (3–5–7 дней) являются усреднёнными популяционными величинами. У конкретного пациента скорость восстановления функции зависит от метаболизма печени (полиморфизмы CYP2C19), функции почек и скорости обновления тромбоцитарного пула. Тесты VerifyNow или Multiplate позволяют объективно доказать безопасность ранней операции без неоправданного ожидания.
+  </div>
+
+  <div class="g2">
+    <div class="assay-card">
+      <h4>VerifyNow PRUTest</h4>
+      <p>Оптическая турбидиметрическая агрегометрия цельной крови с стимуляцией АДФ. Результат выдаётся в <strong>единицах реакции P2Y₁₂ (PRU)</strong> и % подавления.</p>
+      <ul style="margin-top:6px">
+        <li><strong>PRU &gt; 208 (&lt; 20% ингибирования):</strong> Функция тромбоцитов восстановлена → операция безопасна без трансфузий тромбоцитов</li>
+        <li><strong>PRU 85–208 (20–50% ингибирования):</strong> Умеренный гемостатический риск</li>
+        <li><strong>PRU &lt; 85 (&gt; 50% ингибирования):</strong> Выраженная блокада рецепторов → высокий риск периоперационной кровопотери</li>
+      </ul>
+    </div>
+
+    <div class="assay-card">
+      <h4>Тромбоэластометрия (ROTEM / TEG PlateletMapping)</h4>
+      <p>Вискоэластометрический мониторинг свертывания крови у постели больного. Оценивает не только тромбоциты, но и кинетику фибринолиза и вклад фибриногена (FIBTEM).</p>
+      <ul style="margin-top:6px">
+        <li>Дифференцирует тромбоцитопатию от гиперфибринолиза и дефицита факторов</li>
+        <li>Позволяет проводить целенаправленную таргетную терапию (криопреципитат / фибриноген / тромбоциты) вместо эмпирической плазмотрансфузии</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// Навигация по вкладкам
+const tabs = document.querySelectorAll('.tab');
+const tgs  = document.querySelectorAll('.tg');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  tgs.forEach(n => n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARC-HBR
+function calcARC() {
+  const majors = ['arc-m1','arc-m2','arc-m3','arc-m4','arc-m5','arc-m6'];
+  const minors = ['arc-n1','arc-n2','arc-n3','arc-n4','arc-n5','arc-n6'];
+  let majCount = 0;
+  let minCount = 0;
+  majors.forEach(id => { if (document.getElementById(id).checked) majCount++; });
+  minors.forEach(id => { if (document.getElementById(id).checked) minCount++; });
+
+  const isHBR = (majCount >= 1) || (minCount >= 2);
+  const r = document.getElementById('arc-result');
+  r.innerHTML = `
+    <div class="score-val">${isHBR ? 'HBR (+)' : 'Не HBR'}</div>
+    <div class="score-label">Больших критериев: ${majCount} · Малых критериев: ${minCount}</div>
+    <div class="score-risk ${isHBR ? 'risk-high' : 'risk-low'}">
+      ${isHBR ? 'ВЫСОКИЙ РИСК КРОВОТЕЧЕНИЙ (HBR)' : 'СТАНДАРТНЫЙ / НИЗКИЙ РИСК'}
+    </div>
+    <p style="margin-top:8px;font-size:12.5px;color:var(--text)">
+      ${isHBR ? 'Рекомендовано сокращение курса ДАТТ (до 3–6 месяцев при ОКС или до 1–3 месяцев при ХКС) с последующей монотерапией.' : 'Стандартная длительность ДАТТ (12 месяцев при ОКС).'}
+    </p>
+  `;
+  r.style.display = 'block';
+}
+
+// PRECISE-DAPT
+function calcPRECISE() {
+  const age   = parseFloat(document.getElementById('pd-age').value);
+  const crcl  = parseFloat(document.getElementById('pd-crcl').value);
+  const hb    = parseFloat(document.getElementById('pd-hb').value);
+  const wbc   = parseFloat(document.getElementById('pd-wbc').value);
+  const bleed = parseInt(document.getElementById('pd-bleed').value);
+
+  if ([age,crcl,hb,wbc].some(isNaN)) {
+    alert('Пожалуйста, заполните все поля калькулятора');
+    return;
+  }
+
+  let pts = 0;
+  if (age >= 75) pts += 6; else if (age >= 65) pts += 3; else if (age >= 55) pts += 1;
+  if (crcl < 30) pts += 10; else if (crcl < 60) pts += 5; else if (crcl < 90) pts += 2;
+  if (hb < 10) pts += 8; else if (hb < 12) pts += 4; else if (hb < 13) pts += 2;
+  if (wbc > 10) pts += 3;
+  if (bleed) pts += 8;
+
+  let risk = pts >= 25 ? 'Высокий риск кровотечений' : 'Низкий / умеренный риск';
+  let cls = pts >= 25 ? 'risk-high' : 'risk-low';
+  let rec = pts >= 25 ? 'Рассмотреть сокращение курса ДАТТ до 3–6 месяцев.' : 'Стандартный курс ДАТТ 12 месяцев безопасен.';
+
+  const r = document.getElementById('pd-result');
+  r.innerHTML = `
+    <div class="score-val">${pts}</div>
+    <div class="score-label">Балл PRECISE-DAPT</div>
+    <div class="score-risk ${cls}">${risk}</div>
+    <div style="margin-top:8px;font-size:12.5px;color:var(--text)">${rec}</div>
+  `;
+  r.style.display = 'block';
+}
+
+// Urgent CABG Algorithm
+function runUCA() {
+  const drug = document.getElementById('uca-drug').value;
+  const hours = parseFloat(document.getElementById('uca-hours').value) || 0;
+  const urgency = document.getElementById('uca-urgency').value;
+
+  const r = document.getElementById('uca-result');
+  r.style.display = 'block';
+
+  let risk = 'Умеренный риск';
+  let badgeCls = 'risk-mod';
+  let text = '';
+
+  if (urgency === 'emergent') {
+    risk = 'ЭКСТРЕННАЯ ОПЕРАЦИЯ: Оперировать немедленно';
+    badgeCls = 'risk-high';
+    text = 'Оперировать независимо от приёма антиагрегантов. Транексамовая кислота до разреза кожи. Подготовить 2 дозы тромбоконцентрата, развернуть Cell Saver.';
+  } else if (drug === 'aspirin') {
+    risk = 'Низкий гемостатический риск';
+    badgeCls = 'risk-low';
+    text = 'Аспирин не требует отсрочки операции АКШ. Риск геморрагических осложнений приемлем.';
+  } else if (drug === 'cangrelor') {
+    risk = 'Минимальный риск после паузы';
+    badgeCls = 'risk-low';
+    text = 'Остановить инфузию за 1 час до разреза кожи. Тромбоциты восстанавливаются самостоятельно.';
+  } else if (hours < 48) {
+    risk = 'Высокий риск интраоперационной кровопотери';
+    badgeCls = 'risk-high';
+    text = `С момента приёма прошло всего ${hours} ч. Если пациент клинически стабилен — отложить вмешательство до 72 ч (для тикагрелора) или 120 ч (для клопидогрела). При невозможности отсрочки — заказ тромбоконцентрата в операционную.`;
+  } else {
+    risk = 'Приемлемый умеренный риск';
+    badgeCls = 'risk-mod';
+    text = `Прошло ${hours} ч. Частичное восстановление пула тромбоцитов. При стабильной гемодинамике предпочтительно дождаться полных 3–5 суток отмывания.`;
+  }
+
+  r.innerHTML = `
+    <div class="calc-result">
+      <div class="score-risk ${badgeCls}">${risk}</div>
+      <p style="margin-top:8px;font-size:13px;color:var(--text);line-height:1.6">${text}</p>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>

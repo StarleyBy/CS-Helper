@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клиническая электрокардиография в кардиохирургии и ОРИТ – Экспертное руководство</title>
+    <style>
+        :root {
+            --bg-main: #f4f6f9;
+            --bg-sidebar: #1e293b;
+            --bg-card: #ffffff;
+            --bg-tip: #fffbeb;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-sidebar: #94a3b8;
+            --primary: #1d4ed8;
+            --primary-light: #dbeafe;
+            --danger: #b91c1c;
+            --danger-light: #fee2e2;
+            --success: #15803d;
+            --success-light: #dcfce7;
+            --warning: #b45309;
+            --border: #cbd5e1;
+            --accent: #0f766e;
+            --mono-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-sidebar: #020617;
+            --bg-card: #1e293b;
+            --bg-tip: #2d2613;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-sidebar: #64748b;
+            --primary: #3b82f6;
+            --primary-light: #1e3a8a;
+            --danger: #ef4444;
+            --danger-light: #7f1d1d;
+            --success: #22c55e;
+            --success-light: #14532d;
+            --warning: #f59e0b;
+            --border: #334155;
+            --accent: #14b8a6;
+            --mono-bg: #334155;
+        }
+
+        [data-theme="oled"] {
+            --bg-main: #000000;
+            --bg-sidebar: #000000;
+            --bg-card: #0a0a0a;
+            --bg-tip: #1a1608;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --text-sidebar: #71717a;
+            --primary: #60a5fa;
+            --primary-light: #1e3a8a;
+            --danger: #f87171;
+            --danger-light: #450a0a;
+            --success: #4ade80;
+            --success-light: #052e16;
+            --warning: #fbbf24;
+            --border: #27272a;
+            --accent: #2dd4bf;
+            --mono-bg: #18181b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .transition-enabled * {
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        body {
+            background: var(--bg-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* ── TOP HEADER BAR (always visible) ── */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: var(--bg-sidebar);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        .top-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .top-header-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: 0.4px;
+        }
+
+        .top-header-subtitle {
+            font-size: 11px;
+            color: var(--text-sidebar);
+            margin-top: 1px;
+        }
+
+        .btn-toggle {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #ffffff;
+            border-radius: 6px;
+            padding: 7px 14px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-toggle:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* ── SECTION TABS (always visible, horizontally scrollable) ── */
+        .top-nav {
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            background: var(--bg-sidebar);
+            padding: 0 8px;
+        }
+
+        .top-nav::-webkit-scrollbar { display: none; }
+
+        .top-nav a {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 13px;
+            color: var(--text-sidebar);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+            gap: 2px;
+        }
+
+        .top-nav a .nav-num {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .top-nav a.active,
+        .top-nav a:hover {
+            color: #ffffff;
+            border-bottom-color: var(--primary);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Sidebar hidden */
+        .sidebar { display: none !important; }
+
+        /* Main Content Container */
+        .main-content {
+            margin-left: 0;
+            padding: 32px 40px;
+            max-width: 1400px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out forwards;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        /* Typography & elements */
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .bold { font-weight: 700; }
+        .red { color: var(--danger); font-weight: 600; }
+        .green { color: var(--success); font-weight: 600; }
+        .blue { color: var(--primary); font-weight: 600; }
+        .orange { color: var(--warning); font-weight: 600; }
+
+        .mono {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--mono-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .art-block {
+            font-family: monospace;
+            background: var(--mono-bg);
+            padding: 12px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-size: 13px;
+            line-height: 1.3;
+            margin: 12px 0;
+            border-left: 4px solid var(--border);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--mono-bg);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        td {
+            background-color: var(--bg-card);
+        }
+
+        /* Alerts & Callouts */
+        .tip {
+            background: var(--bg-tip);
+            border-left: 4px solid var(--warning);
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin: 14px 0;
+            font-size: 13.5px;
+        }
+
+        .info {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin: 14px 0;
+            font-size: 13.5px;
+        }
+
+        /* Interactive Calculators & Tools */
+        .tool-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .tool-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .tool-field label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .tool-field input, .tool-field select {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .tool-field input:focus, .tool-field select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+        }
+
+        .btn-calc {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            align-self: flex-start;
+        }
+
+        .btn-calc:hover {
+            background: #1e40af;
+        }
+
+        .calc-results {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--mono-bg);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success { background: var(--success-light); color: var(--success); }
+        .badge-primary { background: var(--primary-light); color: var(--primary); }
+        .badge-danger { background: var(--danger-light); color: var(--danger); }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            cursor: pointer;
+            user-select: none;
+            margin-bottom: 8px;
+        }
+
+        .checkbox-row input {
+            margin-top: 3px;
+        }
+
+        /* ── IMAGE CAROUSEL ── */
+        .img-carousel {
+            position: relative;
+            margin: 20px 0;
+            background: var(--mono-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 12px;
+        }
+
+        .carousel-viewport {
+            overflow: hidden;
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+            width: 100%;
+        }
+
+        .carousel-track img {
+            width: 100%;
+            flex-shrink: 0;
+            display: block;
+            object-fit: contain;
+            max-height: 380px;
+            background: #fff;
+            border-radius: 4px;
+        }
+
+        [data-theme="dark"] .carousel-track img,
+        [data-theme="oled"] .carousel-track img {
+            background: #1e293b;
+            filter: brightness(0.92) contrast(1.05);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15,23,42,0.65);
+            color: #fff;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.15s;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+        }
+
+        .carousel-btn.prev { left: 18px; }
+        .carousel-btn.next { right: 18px; }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .carousel-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .carousel-dots span.active {
+            background: var(--primary);
+        }
+
+        .carousel-label {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted, #888);
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified top header + tab navigation -->
+    <div class="top-header">
+        <div class="top-header-row">
+            <div>
+                <div class="top-header-title">📊 ЭКГ В КАРДИОХИРУРГИИ И ОРИТ</div>
+                <div class="top-header-subtitle">Клиническое руководство и интерактивный инструментарий</div>
+            </div>
+            <button class="btn-toggle" onclick="toggleTheme()">🌓 Тема</button>
+        </div>
+        <nav class="top-nav" id="topNav">
+            <a href="#sec1" onclick="switchTab(event,'sec1')" class="active"><span class="nav-num">①</span>Основы</a>
+            <a href="#sec2" onclick="switchTab(event,'sec2')"><span class="nav-num">②</span>ЭОС</a>
+            <a href="#sec3" onclick="switchTab(event,'sec3')"><span class="nav-num">③</span>Камеры</a>
+            <a href="#sec4" onclick="switchTab(event,'sec4')"><span class="nav-num">④</span>СА / Предсердия</a>
+            <a href="#sec5" onclick="switchTab(event,'sec5')"><span class="nav-num">⑤</span>АВ-блокады</a>
+            <a href="#sec6" onclick="switchTab(event,'sec6')"><span class="nav-num">⑥</span>Предвозбуждение</a>
+            <a href="#sec7" onclick="switchTab(event,'sec7')"><span class="nav-num">⑦</span>НЖТ</a>
+            <a href="#sec8" onclick="switchTab(event,'sec8')"><span class="nav-num">⑧</span>Широкие QRS</a>
+            <a href="#sec9" onclick="switchTab(event,'sec9')"><span class="nav-num">⑨</span>Желудочковые</a>
+            <a href="#sec10" onclick="switchTab(event,'sec10')"><span class="nav-num">⑩</span>ОИМ / ОКС</a>
+            <a href="#sec11" onclick="switchTab(event,'sec11')"><span class="nav-num">⑪</span>Зубцы Q</a>
+            <a href="#sec12" onclick="switchTab(event,'sec12')"><span class="nav-num">⑫</span>Каналопатии</a>
+            <a href="#sec13" onclick="switchTab(event,'sec13')"><span class="nav-num">⑬</span>Электролиты</a>
+            <a href="#sec14" onclick="switchTab(event,'sec14')"><span class="nav-num">⑭</span>Системные</a>
+            <a href="#sec15" onclick="switchTab(event,'sec15')"><span class="nav-num">⑮</span>ЭКС</a>
+            <a href="#sec16" onclick="switchTab(event,'sec16')"><span class="nav-num">⑯</span>Педиатрия</a>
+            <a href="#sectools" onclick="switchTab(event,'sectools')"><span class="nav-num">🛠️</span>Калькуляторы</a>
+        </nav>
+    </div>
+
+    <!-- Legacy sidebar kept empty for JS compatibility -->
+    <div class="sidebar"></div>
+
+    <div class="main-content">
+
+        <div id="sec1" class="section-panel active">
+            <h2>1. Электрофизиологические основы: зубцы, интервалы, сегменты и нормативы</h2>
+            <div class="section-desc">Параметры калибровки, физиологические нормативы и морфологические характеристики элементов ЭКГ.</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>⚙️ Технические параметры и калибровка</h3>
+                    <ul>
+                        <li><span class="bold">Скорость движения бумаги:</span>
+                            <ul>
+                                <li><span class="mono">25 мм/с</span>: 1 маленький квадрат (1 мм) = <span class="blue">40 мс (0,04 с)</span>; 1 большой квадрат (5 мм) = <span class="blue">200 мс (0,20 с)</span>.</li>
+                                <li><span class="mono">50 мм/с</span>: 1 маленький квадрат (1 мм) = <span class="blue">20 мс (0,02 с)</span>; 1 большой квадрат (5 мм) = <span class="blue">100 мс (0,10 с)</span>.</li>
+                            </ul>
+                        </li>
+                        <li><span class="bold">Калибровка вольтажа (усиление):</span> Стандартный калибровочный импульс составляет <span class="mono">10 мм/мВ</span> (1 мВ = 10 мм). Половинное (<span class="mono">5 мм/мВ</span>) или удвоенное (<span class="mono">20 мм/мВ</span>) усиление кардинально меняет видимую амплитуду. Обязательно проверяйте контрольный милливольт перед диагностикой синдромов низкого или высокого вольтажа.</li>
+                        <li><span class="bold">Параметры фильтрации:</span> Диагностический режим фильтра (<span class="mono">0,05–150 Гц</span>) строго обязателен для адекватной оценки сегмента ST и зубца T. Мониторный фильтр (<span class="mono">0,5–40 Гц</span>) искусственно искажает сегмент ST (создавая ложную элевацию или депрессию) и сглаживает высокочастотные низкоамплитудные феномены (спайки стимулятора, эпсилон-волны).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📐 Матрица зубцов, интервалов и сегментов</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Элемент</th><th>Норма</th><th>Критерии патологии</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="bold">Зубец P</span></td><td>Длит: &lt;120 мс<br>Ампл: &lt;2,5 мм</td><td>Двугорбый/уширенный (ГЛП / P-mitrale), высокий остроконечный (ГПП / P-pulmonale), отрицательный в II, III, aVF (эктопический предсердный или узловой ритм).</td></tr>
+                            <tr><td><span class="bold">Интервал PR (PQ)</span></td><td>120 – 200 мс</td><td>&gt;200 мс (АВ-блокада I степени / внутриузловая или инфранодальная задержка); &lt;120 мс (синдром предвозбуждения / дополнительные пути Кента / ритм из АВ-соединения).</td></tr>
+                            <tr><td><span class="bold">Комплекс QRS</span></td><td>Длит: &lt;100 мс</td><td>100–119 мс (неполная блокада ножек, внутрижелудочковая задержка); &ge;120 мс (полные блокады ножек пучка Гиса, желудочковые ритмы, гиперкалиемия, токсические блокады).</td></tr>
+                            <tr><td><span class="bold">Зубец T</span></td><td>Конкордантен QRS</td><td>Гиперострый (асимметричный с широким основанием — острейшая ишемия); глубокий симметричный отрицательный (ишемия, перегрузка); двухфазный (синдром Велленса).</td></tr>
+                            <tr><td><span class="bold">Зубец U</span></td><td>Максимум в V2–V3</td><td>Выраженный &gt;1 мм или &gt;T (тяжелая гипокалиемия); отрицательный зубец U (ишемия миокарда или перегрузка ЛЖ объемом).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📈 Методы клинического расчета частоты сердечных сокращений (ЧСС)</h3>
+                <p class="section-desc" style="margin-bottom: 15px;">Выбор оптимальной методики в зависимости от регулярности и частоты сердечного ритма.</p>
+                <div class="grid-2" style="margin-bottom: 0;">
+                    <div>
+                        <p style="margin-bottom: 8px;"><span class="bold">1. Метод больших квадратов</span> <span class="badge badge-primary">Правильный ритм</span></p>
+                        <p style="font-size: 13px; line-height: 1.4;">При скорости 25 мм/с 1 минута соответствует 300 большим квадратам (по 5 мм). Разделите 300 на количество больших квадратов между соседними зубцами R-R.</p>
+                        <div class="art-block" style="text-align: center; font-weight: 800; font-size: 16px; color: var(--primary);">
+                            ЧСС = 300 / Число больших квадратов
+                        </div>
+                        <p class="info" style="margin-top: 4px;">Стандартный экспресс-метод у постели больного при правильном синусовом или эктопическом ритме.</p>
+                    </div>
+                    <div>
+                        <p style="margin-bottom: 8px;"><span class="bold">2. Метод малых квадратов</span> <span class="badge badge-success">Высокая точность</span></p>
+                        <p style="font-size: 13px; line-height: 1.4;">Более точный расчет: разделите 1500 (число 1-мм квадратов за 1 минуту при 25 мм/с) на число малых квадратов между соседними зубцами R.</p>
+                        <div class="art-block" style="text-align: center; font-weight: 800; font-size: 16px; color: var(--success);">
+                            ЧСС = 1500 / Число малых квадратов
+                        </div>
+                        <p class="info" style="margin-top: 4px;">Обеспечивает прецизионную точность, особенно при выраженной тахикардии с регулярным ритмом.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+                    <p style="margin-bottom: 8px;"><span class="bold">3. 10-секундный метод подсчета зубцов R (метод полосы ритма)</span> <span class="badge badge-danger">Нерегулярный ритм / Брадикардия</span></p>
+                    <p style="font-size: 13px; line-height: 1.4;">Подсчитайте общее количество комплексов QRS на 10-секундной полосе ритма (50 больших квадратов при 25 мм/с) и умножьте на 6 (10 с × 6 = 60 с = 1 минута).</p>
+                    <div class="art-block" style="text-align: center; font-weight: 800; font-size: 16px; color: var(--danger);">
+                        ЧСС = (Количество комплексов QRS за 10 с) × 6
+                    </div>
+                    <p class="info" style="margin-top: 4px;">Обязательный золотой стандарт при фибрилляции предсердий (ФП), частой экстрасистолии или критической брадикардии, где расчет по интервалам некорректен.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⏱️ Динамика интервалов QT и корригированного QT (QTc)</h3>
+                <p>Верхняя граница физиологической нормы: <span class="mono">♂ &le; 450 мс</span> и <span class="mono">♀ &le; 460 мс</span>. Превышение порога <span class="red">&gt; 500 мс</span> маркирует критическую зону опасности с резким нарастанием риска ранних постдеполяризаций и фатальной пируэтной желудочковой тахикардии (*Torsades de Pointes*, TdP).</p>
+                
+                <div style="margin: 20px 0; padding: 16px; background: #fffcf0; border: 1px solid #fde68a; border-radius: 12px;">
+                    <p class="bold" style="color: #b45309; margin-bottom: 10px;"><span class="badge" style="background:#fef3c7; color:#b45309; border: 1px solid #fcd34d;">ЭТИОЛОГИЯ</span> Причины удлинения интервала QTc (&gt;440–450 мс)</p>
+                    <div class="grid-2" style="margin-bottom: 0;">
+                        <ul style="font-size: 13px; margin-bottom: 0;">
+                            <li><span class="bold">Электролитные нарушения:</span> <span class="red">Гипокалиемия</span>, <span class="red">Гипомагниемия</span>, Гипокальциемия</li>
+                            <li><span class="bold">Терморегуляция:</span> Системная гипотермия (зубцы Осборна)</li>
+                            <li><span class="bold">Структурные и ишемические:</span> Ишемия и инфаркт миокарда, <span class="blue">постреанимационная болезнь (после СЛР)</span></li>
+                        </ul>
+                        <ul style="font-size: 13px; margin-bottom: 0;">
+                            <li><span class="bold">Неврологические:</span> Внутричерепная гипертензия, САК, тяжелый инсульт («мозговые» зубцы T)</li>
+                            <li><span class="bold">Генетические:</span> Врожденные синдромы удлиненного QT (LQTS: Романо–Уорда, Джервелла–Ланге-Нильсена)</li>
+                            <li><span class="bold">Ятрогенные:</span> <span class="orange">Лекарственные препараты</span> (антиаритмики IA, III классов, антипсихотики, макролиды, фторхинолоны)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    ⚠️ <span class="bold">Ограничения математических формул расчета QTc:</span><br>
+                    • <span class="bold">Формула Базетта (Bazett):</span> <span class="mono">QTc = QT / &radic;RR</span>. Клинически нестабильна при выраженных отклонениях ЧСС: чрезмерно завышает QTc (гиперкоррекция) при тахикардии и занижает при выраженной брадикардии.<br>
+                    • <span class="bold">Формула Фредеричия (Fridericia):</span> <span class="mono">QTc = QT / &#8731;RR</span>. Высокостабильна и статистически предпочтительна для клинической практики в кардиологии, кардиохирургии и интенсивной терапии.
+                </div>
+
+                <div class="img-carousel" data-idx="0">
+                    <button class="carousel-btn prev" onclick="carouselNav(this,-1)">&#8249;</button>
+                    <div class="carousel-viewport"><div class="carousel-track">
+                        <img src="../assets/Rate1.svg" alt="Метод больших квадратов">
+                        <img src="../assets/Rate2.svg" alt="Метод малых квадратов">
+                        <img src="../assets/Rate3.svg" alt="Расчет частоты сердечных сокращений">
+                        <img src="../assets/QT.svg" alt="Интервал QT">
+                        <img src="../assets/Vave1.svg" alt="Зубцы и интервалы ЭКГ">
+                    </div></div>
+                    <button class="carousel-btn next" onclick="carouselNav(this,1)">&#8250;</button>
+                    <div class="carousel-dots"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="sec2" class="section-panel">
+            <h2>2. Геометрия фронтальной и горизонтальной плоскостей: электрическая ось сердца (ЭОС) и векторкардиография</h2>
+            <div class="section-desc">Векторный анализ и топическое картирование деполяризации миокарда во фронтальной плоскости.</div>
+            <div class="card">
+                <h3>🧭 Шестиосевая система координат во фронтальной плоскости (круг Кабрера)</h3>
+                <p>Базовое определение положения ЭОС основано на сопоставлении полярности комплекса QRS в отведениях I и aVF:</p>
+                <table>
+                    <thead>
+                        <tr><th>Отведение I</th><th>Отведение aVF</th><th>Определяемый квадрант ЭОС</th><th>Основные клинические причины и дифференциальный диагноз</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="green">Положительный (↑)</td><td class="green">Положительный (↑)</td><td class="green">Нормальная ЭОС (от -30° до +90°)</td><td>Физиологическое нормальное направление суммарного вектора деполяризации.</td></tr>
+                        <tr><td class="green">Положительный (↑)</td><td class="red">Отрицательный (↓)</td><td class="orange">Отклонение ЭОС влево (LAD, от -30° до -90°)</td><td>Блокада передне-верхней ветви ЛНПГ (БПВЛНПГ), ГЛЖ, нижний (заднедиафрагмальный) ИМ, верхушечная желудочковая стимуляция (ЭКС).</td></tr>
+                        <tr><td class="red">Отрицательный (↓)</td><td class="green">Положительный (↑)</td><td class="orange">Отклонение ЭОС вправо (RAD, от +90° до +180°)</td><td>Блокада задне-нижней ветви ЛНПГ (БЗВЛНПГ), ГПЖ, острая перегрузка ПЖ при ТЭЛА, тяжелая ХОБЛ / легочное сердце.</td></tr>
+                        <tr><td class="red">Отрицательный (↓)</td><td class="red">Отрицательный (↓)</td><td class="red">Резкое отклонение / Северо-западная ЭОС (от -90° до 180°)</td><td>Желудочковая тахикардия (ЖТ), тяжелая гиперкалиемия, декстрокардия, эктопический желудочковый ритм.</td></tr>
+                    </tbody>
+                </table>
+                <div class="tip">
+                    💡 <span class="bold">Точный расчет угла альфа (&alpha;) по изоэлектрическому отведению:</span> Найдите во фронтальных отведениях от конечностей наиболее эквифазное (изоэлектричное) отведение, где алгебраическая сумма зубцов R и S равна нулю. Истинный вектор ЭОС перпендикулярен (под углом 90°) оси этого отведения. Направленность вектора сверяется по отведениям с максимальным положительным зубцом R.<br>
+                    • <span class="bold">Феномен S1-S2-S3:</span> Выраженные зубцы S регистрируются одновременно в отведениях I, II и III. Встречается как физиологический вариант у молодых людей и спортсменов, так и при перегрузке/гипертрофии правого желудочка или ХОБЛ.
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h3>📋 Клиническая этиология отклонений электрической оси сердца</h3>
+                    <div class="grid-2">
+                        <div>
+                            <p class="orange bold" style="margin-bottom: 8px;"><span class="badge" style="background:#ffedd5; color:#9a3412;">RAD</span> Отклонение ЭОС вправо (+90° до +180°)</p>
+                            <ul style="font-size: 13px;">
+                                <li><span class="bold">Гипертрофия правого желудочка (ГПЖ)</span></li>
+                                <li>Острая перегрузка правого желудочка (например, <span class="blue">ТЭЛА — синдром МакГинна–Уайта</span>)</li>
+                                <li>Боковой инфаркт миокарда (ИМпST боковой стенки)</li>
+                                <li>Хронические болезни легких (<span class="bold">ХОБЛ</span>, легочное сердце)</li>
+                                <li>Тяжелая гиперкалиемия (вызывает диффузные осевые сдвиги)</li>
+                                <li>Блокада натриевых каналов (например, <span class="red">отравление ТЦА</span>)</li>
+                                <li>Синдром Вольфа–Паркинсона–Уайта (WPW-синдром)</li>
+                                <li>Декстрокардия</li>
+                                <li>Желудочковая эктопия (источник в ЛЖ)</li>
+                                <li>Вторичный ДМПП (паттерн rSR' в V1)</li>
+                                <li>Физиологическая норма у новорожденных и детей</li>
+                                <li>Блокада задне-нижней ветви ЛНПГ (БЗВЛНПГ) — <span class="info">диагноз исключения</span></li>
+                                <li>Вертикальная позиция сердца (астенический тип конституции)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="orange bold" style="margin-bottom: 8px;"><span class="badge" style="background:#dbeafe; color:#1e40af;">LAD</span> Отклонение ЭОС влево (-30° до -90°)</p>
+                            <ul style="font-size: 13px;">
+                                <li><span class="bold">Гипертрофия левого желудочка (ГЛЖ)</span></li>
+                                <li>Полная блокада левой ножки пучка Гиса (БЛНПГ)</li>
+                                <li>Нижний (заднедиафрагмальный) инфаркт миокарда</li>
+                                <li>Желудочковая стимуляция (ЭКС в верхушке ПЖ) / эктопия из ПЖ</li>
+                                <li>Синдром Вольфа–Паркинсона–Уайта (WPW-синдром)</li>
+                                <li>Первичный ДМПП (паттерн rSR' с резким отклонением влево)</li>
+                                <li>Блокада передне-верхней ветви ЛНПГ (БПВЛНПГ) — <span class="info">диагноз исключения</span></li>
+                                <li>Горизонтальная позиция сердца (гиперстеники, высокое стояние диафрагмы)</li>
+                            </ul>
+                            
+                            <p class="red bold" style="margin-top: 16px; margin-bottom: 8px;"><span class="badge" style="background:#fee2e2; color:#b91c1c;">РЕЗКОЕ</span> Резкое отклонение ЭОС / «Северо-западная» ось (-90° до 180°)</p>
+                            <ul style="font-size: 13px;">
+                                <li>Желудочковые эктопические ритмы (<span class="red">ЖТ</span>, ускоренный идиовентрикулярный ритм, ЖЭ)</li>
+                                <li>Тяжелая угрожающая гиперкалиемия</li>
+                                <li>Экстремальная гипертрофия правого желудочка</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="img-carousel" data-idx="0">
+                    <button class="carousel-btn prev" onclick="carouselNav(this,-1)">&#8249;</button>
+                    <div class="carousel-viewport"><div class="carousel-track">
+                        <img src="../assets/Axis.svg" alt="Электрическая ось сердца">
+                        <img src="../assets/Axis2.svg" alt="Расчет угла альфа ЭОС">
+                    </div></div>
+                    <button class="carousel-btn next" onclick="carouselNav(this,1)">&#8250;</button>
+                    <div class="carousel-dots"></div>
+                </div>
+        
+            </div>
+        </div>
+
+
+        <div id="sec3" class="section-panel">
+            <h2>3. Гипертрофия и дилатация камер сердца, динамика перегрузки желудочков</h2>
+            <div class="section-desc">Вольтажные индексы, диагностические критерии и вторичные феномены реполяризации (strain).</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🫀 Критерии гипертрофии левого желудочка (ГЛЖ)</h3>
+                    <ul>
+                        <li><span class="bold">Индекс Соколова–Лайона (Sokolow-Lyon):</span> <span class="mono">S(V1) + R(V5 или V6) &ge; 35 мм</span> или <span class="mono">R(aVL) &ge; 11 мм</span>.</li>
+                        <li><span class="bold">Корнелльский вольтажный критерий (Cornell):</span> <span class="mono">R(aVL) + S(V3) &gt; 28 мм</span> у мужчин или <span class="mono">&gt; 20 мм</span> у женщин. Обладает значительно более высокой специфичностью, чем вольтажные индексы Соколова–Лайона. Корнелльское произведение: (R(aVL) + S(V3)) × длительность QRS (&gt;2440 мм·мс).</li>
+                        <li><span class="bold">Индекс Пегеро–Ло Прести (Peguero-Lo Presti, наивысшая чувствительность):</span> Самый глубокий зубец S в любом одном отведении (<span class="mono">S_SD</span>) + <span class="mono">S(V4) &ge; 28 мм</span> (мужчины) / <span class="mono">&ge; 23 мм</span> (женщины).</li>
+                        <li><span class="bold">Балльная шкала Ромхильта–Эстеса (Romhilt-Estes):</span> Комплексная 13-балльная шкала (&ge;5 баллов — достоверная ГЛЖ, 4 балла — вероятная ГЛЖ), оценивающая амплитуду зубцов, изменения ST-T («strain»), гипертрофию ЛП, отклонение ЭОС влево, уширение QRS и задержку времени внутреннего отклонения.</li>
+                        <li><span class="bold">Паттерн систолической перегрузки ЛЖ (LV strain):</span> Асимметричная косонисходящая депрессия сегмента ST с выпуклостью кверху и глубокими асимметричными отрицательными зубцами T в боковых отведениях (I, aVL, V5, V6). Отражает вторичное ремоделирование и субэндокардиальную ишемию гипертрофированного миокарда, а не острую коронарную окклюзию.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Критерии гипертрофии правого желудочка и предсердий</h3>
+                    <ul>
+                        <li><span class="bold">Гипертрофия правого желудочка (ГПЖ):</span>
+                            <ul>
+                                <li>Индекс Соколова–Лайона для ПЖ: <span class="mono">R(V1) + S(V5/V6) &gt; 10,5 мм</span>.</li>
+                                <li class="tip" style="background:var(--bg-tip);border-left:3px solid var(--warning);padding:6px 10px;border-radius:0 6px 6px 0;font-size:13px;"><strong>Клиническое примечание:</strong> Ни один изолированный ЭКГ-критерий не обладает 100% точностью при ГПЖ. Достоверность диагноза резко возрастает при триаде: R/S &gt; 1 в V1, зубец R &gt; 7 мм в V1, отклонение ЭОС вправо (&gt;+90°), комплекс qR в V1 и перегрузка ПЖ (депрессия ST и инверсия T в V1–V3). Для верификации показана трансторакальная ЭхоКГ.</li>
+                                <li>Доминантный зубец R в отведении V1 с соотношением <span class="mono">R/S &gt; 1,0</span>; отклонение ЭОС вправо.</li>
+                                <li>Паттерн перегрузки ПЖ (RV strain): косонисходящая депрессия ST и отрицательный зубец T в отведениях V1–V3 и нижних отведениях (II, III, aVF).</li>
+                            </ul>
+                        </li>
+                        <li><span class="bold">Дилатация / гипертрофия левого предсердия (P-mitrale):</span> Двугорбый уширенный зубец P в отведениях I, II, aVL с расстоянием между вершинами <span class="mono">&gt; 40 мс</span>; общая длительность P <span class="mono">&gt; 120 мс</span>. Двухфазный зубец P в V1 с глубокой терминальной отрицательной фазой (индекс Морриса: глубина <span class="mono">&ge; 1 мм</span> и ширина <span class="mono">&ge; 40 мс</span>, то есть произведение &ge; 0,04 мм·с).</li>
+                        <li><span class="bold">Дилатация / гипертрофия правого предсердия (P-pulmonale):</span> Высокий, заостренный «шатрообразный» зубец P амплитудой <span class="mono">&gt; 2,5 мм</span> во II, III, aVF или <span class="mono">&gt; 1,5 мм</span> в отведениях V1–V2 при нормальной продолжительности (&lt;120 мс).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="sec4" class="section-panel">
+            <h2>4. Дисфункция синоатриального узла и предсердные аритмии</h2>
+            <div class="section-desc">Блокады выхода, циркуляторные макро-риентри тахиаритмии и эктопические предсердные ритмы.</div>
+            <div class="card">
+                <h3>⏳ Синоатриальные (СА) блокады выхода</h3>
+                <ul>
+                    <li><span class="bold">СА-блокада I степени:</span> Замедление проведения импульса от клеток синусового узла к окружающей ткани предсердий; на стандартной поверхностной 12-канальной ЭКГ не визуализируется (требует инвазивного ЭФИ).</li>
+                    <li><span class="bold">СА-блокада II степени I типа (Мобитц I / периодика Самойлова–Венкебаха):</span> Прогрессирующее укорочение интервалов P-P с последующим выпадением очередного зубца P и комплекса QRS. Возникающая пауза меньше удвоенного предшествующего интервала P-P.</li>
+                    <li><span class="bold">СА-блокада II степени II типа (Мобитц II):</span> Внезапное периодическое выпадение зубца P и связанного комплекса QRS без предшествующих изменений интервалов P-P. Длительность паузы строго кратна нормальному базовому интервалу P-P (удвоенный или утроенный цикл).</li>
+                    <li><span class="bold">СА-блокада III степени (полная) / Остановка синусового узла (Sinus Arrest):</span> Полное отсутствие синусовых зубцов P на ЭКГ. Ритм поддерживается медленными выскальзывающими эктопическими центрами из АВ-соединения (узловой ритм) или желудочков (идиовентрикулярный ритм).</li>
+                </ul>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🦅 Предсердные макро-риентри тахиаритмии</h3>
+                    <p><span class="bold">Трепетание предсердий (ТП):</span></p>
+                    <ul>
+                        <li><span class="bold">Типичное ТП (зависимое от кавотрикуспидального перешейка / CTI):</span> Движение волны макро-риентри против часовой стрелки (counter-clockwise) формирует глубокие отрицательные «пилообразные» волны F в отведениях II, III, aVF и положительные волны в V1. При обратном направлении (по часовой стрелке) полярность пилообразных волн меняется на противоположную. Частота предсердных волн обычно 250–350 в мин.</li>
+                        <li><span class="bold">Коэффициенты АВ-проведения:</span> Наиболее типично фиксированное проведение (2:1 с ЧСС ~150 уд/мин, 3:1, 4:1), однако при переменном АВ-блоке возникает нерегулярность желудочкового ответа, симулирующая фибрилляцию предсердий. Критическая опасность возникает при проведении 1:1 (ЧСС ~300 уд/мин), вызывающем острейший гемодинамический коллапс, а при сопутствующей блокаде ножки или WPW — симулирующем желудочковую тахикардию.</li>
+                    </ul>
+                    <p><span class="bold">Фибрилляция предсердий (ФП):</span> Полностью хаотичная деполяризация множественных микро-риентри цепей миокарда предсердий с частотой 350–600 в мин. Абсолютная аритмия (нерегулярность интервалов R-R). Крупноволновая ФП нередко указывает на дилатацию предсердий, но может возникать при ваготонии, острой ишемии или электролитных сдвигах.</p>
+                </div>
+                <div class="card">
+                    <h3>⚡ Фокусные и хаотические эктопические аритмии</h3>
+                    <ul>
+                        <li><span class="bold">Многофокусная (мультифокальная) предсердная тахикардия (МПТ):</span> Частота сокращений желудочков <span class="mono">&gt;100 уд/мин</span> при наличии <span class="bold">&ge; 3 различных по морфологии зубцов P</span> в одном отведении с непрерывно меняющимися интервалами P-P, PR и R-R. Высокоассоциирована с тяжелым обострением ХОБЛ, выраженной гипоксемией, ацидозом и тяжелой гипомагниемией.</li>
+                        <li><span class="bold">Феномен Ашмана (Ashman):</span> Возникает, когда за длинным предшествующим циклом R-R следует короткий интервал («длинный–короткий цикл»). Преждевременный наджелудочковый импульс застает правую ножку пучка Гиса в состоянии рефрактерности (из-за физиологически большей длительности рефрактерного периода), что приводит к аберрантному проведению с морфологией БПНПГ. Чаще всего наблюдается при фибрилляции предсердий и нередко ошибочно принимается за желудочковую экстрасистолию.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec5" class="section-panel">
+            <h2>5. Нарушения атриовентрикулярного и внутрижелудочкового проведения</h2>
+            <div class="section-desc">Топическая диагностика АВ-блокад, блокад ножек пучка Гиса и фасцикулярных блокад.</div>
+            <div class="card">
+                <h3>🚦 Архитектура и топика атриовентрикулярных (АВ) блокад</h3>
+                <table>
+                    <thead>
+                        <tr><th>Тип АВ-блокады</th><th>Анатомический уровень</th><th>ЭКГ-критерии</th><th>Прогноз и клиническая тактика</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="bold">I степень</span></td><td>АВ-узел (как правило)</td><td>Постоянное стойкое удлинение интервала PR (PQ) <span class="mono">&gt;200 мс</span>. Каждый зубец P проводится на желудочки.</td><td>Доброкачественное течение. Контроль медикаментозной терапии (бета-блокаторы, дигоксин, амиодарон).</td></tr>
+                        <tr><td><span class="bold">II степень, Мобитц I</span></td><td>АВ-узел</td><td>Прогрессирующее удлинение интервала PR в каждом цикле до полного выпадения очередного комплекса QRS (периодика Самойлова–Венкебаха). Групповой ритм.</td><td>Обычно преходящая, гемодинамически стабильная. Часто связана с обратимыми причинами (ваготония, нижний ИМ, токсичность препаратов).</td></tr>
+                        <tr><td><span class="bold">II степень, Мобитц II</span></td><td>Инфранодальный (система Гиса–Пуркинье)</td><td>Периодическое внезапное выпадение комплексов QRS при строго постоянном, фиксированном интервале PR проведенных импульсов.</td><td><span class="red">Крайне нестабильна</span>. Высокий риск внезапного перехода в полную поперечную блокаду. Показана имплантация постоянного ЭКС, за исключением доказанных обратимых причин (болезнь Лайма, острый ИМ, токсичность, гиперкалиемия).</td></tr>
+                        <tr><td><span class="bold">III степень (полная)</span></td><td>Узловой или инфранодальный</td><td>Полная АВ-диссоциация. Предсердия и желудочки сокращаются независимо. Интервалы P-P и R-R строго регулярны.</td><td>Гемодинамическая стабильность зависит от замещающего ритма: узловой с узким QRS (40–60 уд/мин, относительно стабилен) против идиовентрикулярного с широким QRS (20–40 уд/мин, гемодинамически нестабилен, риск МАС, синкопе и асистолии). Экстренная временная или постоянная ЭКС.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🔱 Однопучковые внутрижелудочковые блокады</h3>
+                    <ul>
+                        <li><span class="bold">Полная БЛНПГ:</span> Длительность QRS <span class="mono">&ge; 120 мс</span>. Широкие, зазубренные или уплощенные монофазные зубцы R в боковых отведениях (I, aVL, V5, V6). Полное отсутствие начальных септальных зубцов q в I, aVL, V5, V6. Глубокие зубцы S (типа QS или rS) в отведениях V1–V3. Время внутреннего отклонения в V5–V6 &gt;60 мс.</li>
+                        <li><span class="bold">Полная БПНПГ:</span> Длительность QRS <span class="mono">&ge; 120 мс</span>. Трехфазные комплексы типа <span class="mono">rsr', rsR' или rSR'</span> в правых грудных отведениях V1–V2 («М-образный» вид, «заячьи уши»). Широкий, уплощенный зубец S в левых боковых отведениях (I, aVL, V5, V6). Время внутреннего отклонения в V1 &gt;50 мс.</li>
+                        <li><span class="bold">Блокада передне-верхней ветви ЛНПГ (БПВЛНПГ):</span> Резкое отклонение ЭОС влево (<span class="mono">от -30° до -90°</span>). Комплексы типа <span class="mono">qR</span> в I и aVL (малый q, высокий R); комплексы типа <span class="mono">rS</span> во II, III, aVF (малый r, глубокий S). Длительность QRS &lt;120 мс. Диагноз исключения (при отсутствии ГЛЖ и нижнего ИМ).</li>
+                        <li><span class="bold">Блокада задне-нижней ветви ЛНПГ (БЗВЛНПГ):</span> Резкое отклонение ЭОС вправо (<span class="mono">от +90° до +180°</span>) при строгом исключении других причин (ГПЖ, боковой ИМ, ТЭЛА). Комплексы типа <span class="mono">rS</span> в I и aVL; комплексы типа <span class="mono">qR</span> во II, III, aVF. Длительность QRS &lt;120 мс.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>⚠️ Двухпучковые, трехпучковые и маскированные блокады</h3>
+                    <ul>
+                        <li><span class="bold">Двухпучковая блокада:</span> Сочетание БПНПГ + БПВЛНПГ (наиболее частая форма) либо БПНПГ + БЗВЛНПГ (крайне неблагоприятный индикатор обширного диффузного склероза проводящей системы).</li>
+                        <li><span class="bold">Варианты трехпучковой (трифасцикулярной) блокады:</span>
+                            <ul>
+                                <li>Неполная: двухпучковая блокада в сочетании с удлинением интервала PR (АВ-блокада I степени).</li>
+                                <li>Альтернирующая блокада ножек пучка Гиса: чередование блокады правой и левой ножки на последовательных ЭКГ — критический признак тотального разрушения обоих пучков с неизбежным развитием полной АВ-блокады.</li>
+                            </ul>
+                        </li>
+                        <li><span class="bold">Маскированная блокада ножек пучка Гиса:</span> В грудных отведениях регистрируется типичная морфология БПНПГ, тогда как в отведениях от конечностей картина имитирует БЛНПГ. Указывает на тяжелое бивентрикулярное повреждение проводящей системы.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec6" class="section-panel">
+            <h2>6. Синдромы предвозбуждения желудочков и дополнительные пути проведения</h2>
+            <div class="section-desc">Электрофизиология дельта-волны, локализация ДПЖС и жизнеопасные аритмии при WPW.</div>
+            <div class="card">
+                <h3>⚡ Синдром Вольфа–Паркинсона–Уайта (WPW-синдром)</h3>
+                <p>Классическая электрокардиографическая триада: укорочение интервала PR (PQ) <span class="mono">&lt;120 мс</span>, пологая зазубрина начальной части комплекса QRS (<span class="bold">дельта-волна / &Delta;-волна</span>) и расширение комплекса QRS <span class="mono">&gt;110–120 мс</span> с вторичными дискордантными изменениями сегмента ST и зубца T.</p>
+                <div class="art-block">
+     /\
+    /  \    &lt;-- Нормальный комплекс QRS
+   /    \
+ _/\
+/   \   &lt;-- Дельта-волна предвозбуждения при синдроме WPW (пучок Кента)
+/     \
+                </div>
+                <p><span class="bold">Топическая диагностика дополнительных проводящих путей (алгоритмы Arruda и Gallagher):</span> Оценка полярности дельта-волны и комплекса QRS в отведении V1: доминантный положительный зубец R/&Delta; (тип A WPW) подтверждает левостороннюю локализацию дополнительного пути (проведение к ЛЖ); отрицательный комплекс QRS/дельта-волна в V1 (тип B WPW) отражает правостороннюю локализацию пути через кольцо трикуспидального клапана.</p>
+            </div>
+            <div class="card">
+                <h3>🚨 Фибрилляция предсердий на фоне предвозбуждения (синдром FBI)</h3>
+                <p>При возникновении ФП импульсы проводятся антеградно напрямую через дополнительный путь, минуя физиологический фильтр АВ-узла. Формируется смертельно опасный <span class="red">синдром FBI (Fast, Broad, Irregular — тахикардия с высокой ЧСС, широкими полиморфными комплексами QRS и нерегулярным ритмом)</span>.</p>
+                <ul>
+                    <li>Частота сокращений желудочков нередко превышает <span class="mono">250–300 уд/мин</span> из-за крайне короткого эффективного рефрактерного периода дополнительного пути.</li>
+                    <li>Морфология комплексов QRS непрерывно меняется от сокращения к сокращению в зависимости от пропорции импульсов, прошедших через дополнительный путь и АВ-узел (сливные комплексы).</li>
+                    <li><span class="badge badge-danger">Абсолютное противопоказание</span>: <span class="bold">КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО вводить препараты, блокирующие АВ-узел (аденозин / АТФ, бета-блокаторы, верапамил, дилтиазем, дигоксин)</span>. Блокада АВ-узла устраняет конкурентное физиологическое проведение и направляет 100% импульсов через дополнительный путь, вызывая мгновенную трансформацию в фатальную <span class="red">фибрилляцию желудочков (ФЖ)</span>. Препарат выбора — прокаинамид (новокаинамид) либо экстренная синхронизированная электроимпульсная терапия (ЭИТ / кардиоверсия).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="sec7" class="section-panel">
+            <h2>7. Пароксизмальные наджелудочковые тахикардии (ПНЖТ)</h2>
+            <div class="section-desc">Продольная диссоциация АВ-узла, макро-риентри и диагностическая парадигма интервала RP.</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🔄 Атриовентрикулярная узловая реципрокная тахикардия (АВУРТ / AVNRT)</h3>
+                    <ul>
+                        <li><span class="bold">Типичная форма (slow-fast / частая, ~90%):</span> Циркуляция импульса по двум функциональным путям АВ-узла. Антеградное проведение идет по медленному (slow) пути; ретроградное возбуждение предсердий — по быстрому (fast) пути. Ретроградный зубец P скрыт внутри комплекса QRS или формирует <span class="bold">псевдо-зубец r' в V1</span> или <span class="bold">псевдо-зубец s в нижних отведениях (II, III, aVF)</span>.</li>
+                        <li><span class="bold">Атипичная форма (fast-slow / редкая, ~5–10%):</span> Обратная циркуляция импульса. Антеградное проведение осуществляется по быстрому пути, ретроградное к предсердиям — по медленному пути. Это формирует тахикардию с длинным интервалом RP (long-RP), где отрицательный зубец P предшествует следующему комплексу QRS.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>⏱️ Диагностическая парадигма интервала RP</h3>
+                    <p>Дифференциальная диагностика регулярных наджелудочковых тахикардий с узкими комплексами QRS по положению ретроградного зубца P относительно предшествующего зубца R:</p>
+                    <ul>
+                        <li><span class="bold">Тахикардии с коротким RP (<span class="mono">RP &lt; PR</span> или <span class="mono">RP &lt; 90–100 мс</span>):</span> Типичная АВУРТ (зубец P сливается с QRS или деформирует его терминальную часть), ортодромная АВРТ при синдроме WPW (зубец P четко виден на сегменте ST, RP &gt; 70 мс).</li>
+                        <li><span class="bold">Тахикардии с длинным RP (<span class="mono">RP &gt; PR</span>):</span> Атипичная АВУРТ, фокусная предсердная тахикардия (ФПТ), хроническая персистирующая реципрокная узловая тахикардия (PJRT / тахикардия Кумеля).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec8" class="section-panel">
+            <h2>8. Тахикардии с широкими комплексами QRS: ЖТ против НЖТ с аберрантным проведением</h2>
+            <div class="section-desc">Пошаговые алгоритмические критерии дифференциальной диагностики регулярных ритмов с широким QRS.</div>
+            <div class="card">
+                <h3>⚖️ Базовые диагностические алгоритмы</h3>
+                <p>Фундаментальное клиническое правило интенсивной терапии: <span class="red">Любая регулярная тахикардия с широкими комплексами QRS считается желудочковой тахикардией (ЖТ), пока убедительно не доказано обратное.</span> (В ~80% случаев это ЖТ, у пациентов с перенесенным инфарктом миокарда — &gt;95%).</p>
+                <div class="grid-2">
+                    <div>
+                        <p><span class="bold">1. Диагностический алгоритм Бругада (Brugada):</span></p>
+                        <ol>
+                            <li>Отсутствие комплексов RS во всех грудных отведениях ($V_1$–$V_6$)? &rarr; <span class="red">ЖТ</span></li>
+                            <li>Длительность интервала RS превышает <span class="mono">&gt;100 мс</span> хотя бы в одном грудном отведении? &rarr; <span class="red">ЖТ</span></li>
+                            <li>Выявлены признаки атриовентрикулярной (АВ) диссоциации? &rarr; <span class="red">ЖТ</span></li>
+                            <li>Соответствие морфологическим критериям ЖТ в отведениях $V_1$–$V_2$ и $V_6$? &rarr; <span class="red">ЖТ</span> (если нет всех критериев — НЖТ с аберрацией)</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <p><span class="bold">2. Алгоритм Верекея (Vereckei / анализ отведения aVR):</span></p>
+                        <ol>
+                            <li>Наличие начального доминантного зубца R в отведении $aVR$? &rarr; <span class="red">ЖТ</span></li>
+                            <li>Ширина начального зубца r или q превышает <span class="mono">&gt;40 мс</span>? &rarr; <span class="red">ЖТ</span></li>
+                            <li>Зазубренность на начальном нисходящем колене отрицательного комплекса QRS? &rarr; <span class="red">ЖТ</span></li>
+                            <li>Отношение скорости начальной/терминальной активации ($V_i/V_t \le 1$)? &rarr; <span class="red">ЖТ</span></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🕵️‍♂️ Морфологические маркеры и эпонимические признаки</h3>
+                <ul>
+                    <li><span class="bold">Признаки АВ-диссоциации:</span> Поиск независимых зубцов P, <span class="blue">захваченных сокращений (Capture beats)</span> — одиночных узких нормальных синусовых комплексов, и <span class="blue">сливных сокращений (Fusion beats)</span> — гибридных комплексов промежуточной морфологии от совместной активации из синуса и желудочка.</li>
+                    <li><span class="bold">Признак Джозефсона (Josephson's sign):</span> Зазубренность или фрагментация в области вершины (надира) глубокого зубца S. Отражает замедленное проведение импульса ЖТ по пограничной зоне постинфарктного рубца.</li>
+                    <li><span class="bold">Признак Кабрера (Cabrera's sign):</span> Зазубренность или ступенька на восходящем колене зубца S в отведениях V1–V4. Высокоспецифичный маркер рубцовых изменений миокарда после перенесенного инфаркта.</li>
+                    <li><span class="bold">Грудная конкордантность:</span> Одинаковая направленность комплексов QRS во всех грудных отведениях V1–V6 — полностью положительная (все R) или полностью отрицательная (все QS). Достоверный признак желудочкового происхождения аритмии.</li>
+                </ul>
+            </div>
+
+
+            <div class="card">
+                <h3>📊 ЖТ против НЖТ с аберрацией: экспресс-матрица дифференциального диагноза</h3>
+                <table>
+                    <thead>
+                        <tr><th>Критерий</th><th>В пользу ЖТ</th><th>В пользу НЖТ с аберрацией</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>АВ-диссоциация</strong></td><td class="green">Патогномонична для ЖТ (при ее выявлении)</td><td class="red">Отсутствует — зубцы P связаны с QRS (1:1 или АВ-блок)</td></tr>
+                        <tr><td><strong>Захваченные сокращения (Capture)</strong></td><td class="green">Одиночный узкий QRS подтверждает ЖТ</td><td class="red">Не наблюдаются</td></tr>
+                        <tr><td><strong>Сливные комплексы (Fusion)</strong></td><td class="green">Гибридная морфология подтверждает ЖТ</td><td class="red">Не наблюдаются</td></tr>
+                        <tr><td><strong>Начальный зубец R в aVR</strong></td><td class="green">Доминантный монофазный R в aVR &rarr; ЖТ</td><td class="red">Обычно отрицательный (rS или QS)</td></tr>
+                        <tr><td><strong>Соотношение R/S &gt;0,7 в aVR</strong></td><td class="green">Убедительно свидетельствует о ЖТ (Vereckei)</td><td class="red">Не характерно (&lt;0,7)</td></tr>
+                        <tr><td><strong>Конкордантность в V1–V6</strong></td><td class="green">Все положительные или все отрицательные &rarr; ЖТ</td><td class="red">Нормальная эволюция зубца R в грудных отведениях</td></tr>
+                        <tr><td><strong>Ширина комплекса QRS</strong></td><td class="green">&gt;160 мс (особенно при морфологии БЛНПГ)</td><td class="red">Обычно &lt;140 мс при аберрации</td></tr>
+                        <tr><td><strong>Ответ на аденозин (АТФ)</strong></td><td class="red">Обычно не купирует (диагностический тест: истинная ЖТ не прекращается)</td><td class="green">Купирует тахикардию, если контур включает АВ-узел (АВУРТ, АВРТ)</td></tr>
+                        <tr><td><strong>Клинический анамнез</strong></td><td class="green">Структурная патология сердца, перенесенный ИМ, низкая ФВ ЛЖ</td><td class="red">Молодой возраст, отсутствие пороков и ИБС, пароксизмы НЖТ в анамнезе</td></tr>
+                    </tbody>
+                </table>
+                <div class="tip">
+                    💡 <span class="bold">Клиническое правило:</span> Любая регулярная тахикардия с широкими комплексами должна вестись как ЖТ, пока не доказано обратное. Гемодинамическая стабильность НЕ является критерием дифференциальной диагностики — пациент с ЖТ может быть в ясном сознании со стабильным АД, а НЖТ способна вызвать кардиогенный шок. Введение аденозина (6–12 мг в/в болюсом) допустимо только при гемодинамически стабильной тахикардии неясного генеза и при полной готовности к немедленной дефибрилляции!
+                </div>
+            </div>
+        </div>
+
+        <div id="sec9" class="section-panel">
+            <h2>9. Желудочковые аритмии и топическое картирование эктопии</h2>
+            <div class="section-desc">Топика желудочковых эктопических очагов, идиопатические аритмии и каналопатии.</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🗺️ Топическое картирование аритмий из выводных трактов</h3>
+                    <ul>
+                        <li><span class="bold">Очаг из выводного отдела правого желудочка (ВОПЖ / RVOT):</span> Комплексы имеют морфологию блокады левой ножки пучка Гиса (БЛНПГ) с резким вертикальным или нижним направлением оси (высокие положительные зубцы R в отведениях II, III, aVF) и поздним переходным периодом (в V4 или позже). Аритмия обусловлена триггерной активностью (перегрузка кальцием); часто купируется аденозином или бета-блокаторами.</li>
+                        <li><span class="bold">Очаг из выводного отдела левого желудочка (ВОЛЖ / LVOT):</span> Морфология БЛНПГ с ранней переходной зоной (в отведении V2 или V3) либо морфология БПНПГ с резкой нижней ЭОС.</li>
+                        <li><span class="bold">Идиопатическая фасцикулярная ЖТ Бельхассена (Belhassen):</span> Риентри-контур локализован в области задне-нижней ветви левой ножки. Морфологическая картина: комплекс БПНПГ в сочетании с резким отклонением ЭОС влево. Высокочувствительна к верапамилу («верапамил-чувствительная ЖТ»). Не путать с ишемической ЖТ!</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🌀 Полиморфные варианты и двунаправленная ЖТ</h3>
+                    <ul>
+                        <li><span class="bold">Двунаправленная желудочковая тахикардия (Bidirectional VT):</span> Поочередное изменение направления оси QRS во фронтальной плоскости от сокращения к сокращению (чередование резкого отклонения влево и вправо). Патогномоничный признак <span class="red">дигиталисной интоксикации (отравления сердечными гликозидами)</span> либо генетической катехоламинергической полиморфной ЖТ (КПЖТ / CPVT).</li>
+                        <li><span class="bold">Пируэтная желудочковая тахикардия (Torsades de Pointes, TdP):</span> Полиморфная ЖТ с характерным веретенообразным волнообразным изменением полярности и амплитуды комплексов QRS вокруг изолинии. Обязательное условие — исходно удлиненный интервал QT/QTc. Запускается характерной последовательностью интервалов R-R <span class="mono">«короткий–длинный–короткий цикл»</span> с желудочковой экстрасистолой в фазу уязвимости («R на T»). Терапия: в/в сульфат магния 2 г, временная стимуляция, коррекция электролитов.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec10" class="section-panel">
+            <h2>10. Ишемическая болезнь сердца: парадигма ОИМ (окклюзионный инфаркт миокарда) и ОКС</h2>
+            <div class="section-desc">Коронарные бассейны, векторный анализ локализации и тонкие эквиваленты окклюзии (NSTEMI-OMI).</div>
+            <div class="card">
+                <h3>🗺️ Анатомическая матрица: векторы и реципрокные зоны</h3>
+                <table>
+                    <thead>
+                        <tr><th>Анатомическая локализация</th><th>Прямые отведения ЭКГ</th><th>Инфаркт-зависимая артерия</th><th>Реципрокные отведения</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="bold">Перегородочный</span></td><td>$V_1, V_2$</td><td>Проксимальный отдел ПМЖВ (LAD)</td><td>Отсутствуют</td></tr>
+                        <tr><td><span class="bold">Передний</span></td><td>$V_3, V_4$</td><td>Средний и дистальный отдел ПМЖВ (LAD)</td><td>Отсутствуют</td></tr>
+                        <tr><td><span class="bold">Передне-перегородочный</span></td><td>$V_1 – V_4$</td><td>Проксимальный / средний отдел ПМЖВ (LAD)</td><td>II, III, aVF</td></tr>
+                        <tr><td><span class="bold">Высокий боковой</span></td><td>I, aVL</td><td>Первая диагональная ветвь ($D_1$ ПМЖВ) или ветвь тупого края ($OM_1$ ОВ ЛКА)</td><td>II, III, aVF (высокоспецифичный маркер острой окклюзии)</td></tr>
+                        <tr><td><span class="bold">Нижний (заднедиафрагмальный)</span></td><td>II, III, aVF</td><td>Правая коронарная артерия (ПКА ~85%) или огибающая ветвь (ОВ ~15%)</td><td>I, aVL (ранний и важнейший валидирующий признак окклюзии)</td></tr>
+                        <tr><td><span class="bold">Задний (базальный / заднебазальный)</span></td><td>$V_7 – V_9$ (подъем ST &ge; 0,5 мм)</td><td>Дистальная ПКА или заднебоковые ветви ОВ ЛКА</td><td>$V_1 – V_3$ (горизонтальная депрессия ST, высокий R, положительный T)</td></tr>
+                        <tr><td><span class="bold">Правый желудочек</span></td><td>$V_3R, V_4R$ (подъем ST &ge; 0,5 – 1 мм)</td><td>Проксимальный отдел ПКА</td><td>I, aVL</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>⚠️ Жизнеугрожающие ЭКГ-эквиваленты ОИМ (без классических критериев STEMI)</h3>
+                    <ul>
+                        <li><span class="bold">Синдром Велленса (Wellens, критический стеноз ПМЖВ):</span> Регистрируется исключительно в *межприступный (безболевой)* период.
+                            <ul>
+                                <li>Тип A (25%): двухфазные (+/-) зубцы T в отведениях V2 и V3.</li>
+                                <li>Тип B (75%): глубокие, строго симметричные отрицательные зубцы T в V2 и V3.</li>
+                                <li><span class="red">Проведение нагрузочных тестов категорически противопоказано</span> из-за риска развития фатального трансмурального переднего инфаркта. Показана экстренная коронароангиография.</li>
+                            </ul>
+                        </li>
+                        <li><span class="bold">Паттерн де Винтера (de Winter, острейшая окклюзия проксимального отдела ПМЖВ):</span> Депрессия сегмента ST в точке J (&gt;1 мм) в грудных отведениях V1–V6 с косовосходящим переходом в высокие, широкие, симметричные «гиперострые» зубцы T в сочетании с умеренной элевацией ST в отведении aVR (0,5–1 мм). Наблюдается примерно у 2% пациентов с острой окклюзией ПМЖВ без классического подъема ST.</li>
+                        <li><span class="bold">Паттерн Аслангера (Aslanger):</span> Элевация сегмента ST изолированно *только* в отведении III при отсутствии подъема в II и aVF, сопровождающаяся депрессией ST в отведениях I, aVL, V4–V6 и подъемом ST в aVR. Указывает на острый нижний инфаркт миокарда, маскированный многососудистым поражением коронарного русла или сопутствующей ишемией правого желудочка.</li>
+                        <li><span class="bold">Признак южноафриканского флага (South African Flag sign):</span> Локализованная элевация сегмента ST в отведениях I, aVL и V2 в сочетании с реципрокной депрессией ST в отведении III. Подтверждает изолированную острую окклюзию первой диагональной ветви ПМЖВ (D1).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🛡️ Диагностика ишемии на фоне исходных нарушений проводимости</h3>
+                    <p><span class="bold">Модифицированные критерии Смита–Сгарбосса (при БЛНПГ и ритме кардиостимулятора):</span> Верификация острой окклюзии на фоне исходно расширенного QRS. Наличие хотя бы одного критерия указывает на ОИМ:</p>
+                    <ol>
+                        <li><span class="bold">Конкордантная элевация сегмента ST:</span> Подъем ST $\ge 1$ мм в любом отведении с преимущественно положительным комплексом QRS (наивысшая специфичность, &gt;98%).</li>
+                        <li><span class="bold">Конкордантная депрессия сегмента ST:</span> Снижение ST $\ge 1$ мм в отведениях V1, V2 или V3.</li>
+                        <li><span class="bold">Модифицированный критерий Смита:</span> Чрезмерно выраженная дискордантная элевация ST в точке J с отношением <span class="mono">ST/S &le; -0,25</span> (величина подъема ST составляет $\ge 25\%$ от амплитуды предшествующего отрицательного зубца S в отведениях с QS/rS). Обладает значительно большей чувствительностью, чем исходный абсолютный критерий Сгарбосса (&ge;5 мм).</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec11" class="section-panel">
+            <h2>11. Рубцовые изменения миокарда, перенесенный инфаркт и неишемические зубцы Q</h2>
+            <div class="section-desc">Критерии трансмурального некроза миокарда, векторные выпадения и псевдоинфарктные паттерны.</div>
+            <div class="card">
+                <h3>🪦 Патологический зубец Q: критерии рубца</h3>
+                <p>Подтверждает локальную утрату жизнеспособного миокарда и формирование соединительнотканного рубца. Критерии:</p>
+                <ul>
+                    <li>Любой зубец Q в правых грудных отведениях $V_1$–$V_3$.</li>
+                    <li>Ширина зубца Q <span class="mono">&ge; 30 мс (0,03 с)</span> в сочетании с глубиной <span class="mono">&ge; 1 мм</span> либо глубиной <span class="mono">&ge; 25%</span> от амплитуды последующего зубца R в отведениях I, II, aVL, aVF или V4–V6. Должен регистрироваться как минимум в двух анатомически смежных отведениях.</li>
+                    <li><span class="bold">Признак Экуале (Equale's sign):</span> Стабильное уплощение или отрицательный зубец T в отведениях с патологическими зубцами Q при отсутствии смещения сегмента ST. Подтверждает сформировавшийся постинфарктный рубец.</li>
+                </ul>
+                <div class="tip">
+                    🔍 <span class="bold">Неишемические псевдоинфарктные изменения:</span> Гипертрофическая кардиомиопатия (глубокие узкие перегородочные зубцы Q в боковых отведениях), синдром WPW (отрицательная дельта-волна, симулирующая патологический зубец Q в нижних отведениях), выраженные комплексы QS в V1–V3 при БЛНПГ, пневмоторакс, эмфизема легких, амилоидоз сердца.
+                </div>
+            </div>
+        </div>
+
+        <div id="sec12" class="section-panel">
+            <h2>12. Каналопатии, кардиомиопатии и синдромы внезапной сердечной смерти (ВСС)</h2>
+            <div class="section-desc">Генетические дефекты ионных каналов и кардиомиопатии с высоким риском фатальных аритмий.</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🇧 Синдром Бругада (Brugada)</h3>
+                    <ul>
+                        <li><span class="bold">1 тип (диагностический паттерн):</span> Сводообразная (куполообразная, coved) элевация сегмента ST <span class="mono">&ge; 2 мм</span> в одном или нескольких правых грудных отведениях ($V_1$ или $V_2$), расположенных в стандартной позиции или в высоком 2–3-м межреберье, с последующим переходом в отрицательный симметричный зубец T.</li>
+                        <li><span class="bold">2 тип («седловидный» паттерн):</span> Элевация сегмента ST в точке J $\ge 2$ мм с последующим седловидным снижением сегмента ST ($\ge 1$ мм над изолинией) и положительным или двухфазным зубцом T.</li>
+                        <li>Провоцируется лихорадкой, гипертермией или блокаторами натриевых каналов I класса. Полный реестр противопоказанных препаратов: <span class="mono">brugadadrugs.org</span>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🧬 Врожденные синдромы удлиненного (LQTS) и укороченного (SQTS) интервала QT</h3>
+                    <ul>
+                        <li><span class="bold">Фенотип LQT1 (~60%):</span> Мутация гена *KCNQ1* ($I_{Ks}$). Триггер аритмии — физическая нагрузка, плавание, эмоциональный стресс. ЭКГ: широкие зубцы T с ранним началом без четкого сегмента ST.</li>
+                        <li><span class="bold">Фенотип LQT2 (~35%):</span> Мутация гена *KCNH2* ($I_{Kr}$). Триггеры — внезапные резкие звуковые раздражители (будильник, телефонный звонок), испуг. ЭКГ: низкоамплитудные двухвершинные (двугорбые, notched) зубцы T.</li>
+                        <li><span class="bold">Фенотип LQT3 (~5%):</span> Мутация гена *SCN5A* (поздний ток $I_{Na}$). Аритмии возникают на фоне брадикардии, в покое или во сне. ЭКГ: удлиненный изоэлектричный сегмент ST с поздним началом заостренного зубца T.</li>
+                        <li><span class="bold">Синдром укороченного интервала QT (SQTS):</span> Диагностируется при значении <span class="mono">QTc &le; 340 мс</span> (или &le;360 мс при отягощенном анамнезе). Характеризуется практически полным отсутствием сегмента ST и высокими узкими симметричными зубцами T. Высокий риск фибрилляции предсердий и ФЖ.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🫀 Кардиомиопатии — субстраты внезапной сердечной смерти</h3>
+                <ul>
+                    <li><span class="bold">Гипертрофическая кардиомиопатия (ГКМП):</span> Высокий вольтаж QRS в грудных отведениях. Глубокие, узкие («кинжалообразные») зубцы Q в боковых и нижних отведениях (отражают гипертрофию МЖП). При верхушечной форме ГКМП (<span class="bold">синдром Сакакибары / Ямагучи / Yamaguchi</span>) — гигантские отрицательные зубцы T (глубиной более 10 мм) в отведениях V3–V6.</li>
+                    <li><span class="bold">Аритмогенная дисплазия / кардиомиопатия правого желудочка (АКПЖ / АРВЖ / ARVC):</span>
+                        <ul>
+                            <li><span class="bold">Эпсилон-волна (&epsilon;-волна):</span> Низкоамплитудная зазубрина или потенциал поздней деполяризации между окончанием комплекса QRS и началом сегмента ST в правых грудных отведениях V1–V3 (патогномоничный маркер замедленного проведения).</li>
+                            <li>Инверсия зубцов T в отведениях V1–V4 у лиц старше 14 лет (при отсутствии полной БПНПГ).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="sec13" class="section-panel">
+            <h2>13. Электролитные нарушения, метаболические сдвиги и токсикологические паттерны</h2>
+            <div class="section-desc">Нарушения мембранного потенциала действия и токсические блокады ионных каналов.</div>
+            <div class="card">
+                <h3>🧪 Матрица электролитных нарушений и токсических синдромов</h3>
+                <table>
+                    <thead>
+                        <tr><th>Патология / Препарат</th><th>Ранние и умеренные признаки на ЭКГ</th><th>Терминальные и критические проявления</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="bold">Гиперкалиемия</span></td><td>Узкие, симметричные, высокие «палаткообразные» зубцы T с узким основанием (лучше всего видны в $V_2$–$V_4$). <em>Классическая стадийность (остроконечный T &rarr; удлинение PR &rarr; уплощение и исчезновение P &rarr; расширение QRS) встречается часто, но не обязательна.</em></td><td>Уплощение и исчезновение зубца P, удлинение PR, диффузное расширение QRS с трансформацией в смертоносную <span class="red">синусоидальную кривую (Sine Wave)</span> с последующей асистолией или ФЖ. <strong>Важно:</strong> проявления на ЭКГ не всегда строго коррелируют с уровнем калия сыворотки — тяжелая гиперкалиемия может протекать со стертой картиной, нормальная ЭКГ не исключает критической гиперкалиемии.</td></tr>
+                        <tr><td><span class="bold">Гипокалиемия</span></td><td>Депрессия сегмента ST, уплощение или инверсия зубца T, появление выраженного <span class="bold">зубца U ($U &gt; 1 	ext{ мм}$ или амплитуда $U &gt; T$)</span>.</td><td>Слияние волн T и U формирует кажущееся удлинение интервала QT (псевдо-удлинение QT / интервал QU). Высокий риск желудочковой эктопии и пируэтной тахикардии (TdP).</td></tr>
+                        <tr><td><span class="bold">Гиперкальциемия</span></td><td>Выраженное укорочение сегмента ST с приближением зубца T непосредственно к комплексу QRS; укорочение QTc.</td><td>Высокий риск жизнеугрожающих желудочковых аритмий и фибрилляции желудочков.</td></tr>
+                        <tr><td><span class="bold">Гипокальциемия</span></td><td>Изолированное удлинение сегмента ST, приводящее к истинному удлинению интервала QTc при сохранении нормальной формы и длительности самого зубца T.</td><td>Повышает уязвимость миокарда к развитию желудочковых тахиаритмий.</td></tr>
+                        <tr><td><span class="bold">Действие дигоксина</span></td><td>Корытообразная (ложкообразная) депрессия сегмента ST в виде «усов Сальвадора Дали», укорочение интервала QT, умеренное уплощение зубца T.</td><td>Отражает терапевтическую концентрацию гликозида в крови, <span class="green">а не гликозидную интоксикацию</span>.</td></tr>
+                        <tr><td><span class="bold">Гликозидная интоксикация</span></td><td>Сочетание эктопической гипервозбудимости и угнетения проводимости. Частая желудочковая бигеминия, желудочковая аллоритмия.</td><td>Высокоспецифично: <span class="red">предсердная тахикардия с АВ-блокадой (ПТ с АВ-блоком)</span>, медленный узловой ритм, двунаправленная желудочковая тахикардия.</td></tr>
+                        <tr><td><span class="bold">Передозировка ТЦА</span></td><td>Расширение комплекса QRS ($&gt;100 	ext{ мс}$ — предиктор судорог, $&gt;160 	ext{ мс}$ — высокий риск ЖТ/ФЖ), удлинение интервала QTc, синусовая тахикардия.</td><td>Высокоспецифичный маркер блокады Na-каналов: <span class="red">терминальный зубец R &gt; 3 мм в отведении aVR</span> с соотношением $R/S &gt; 0,7$ в aVR (показано в/в введение гидрокарбоната натрия 8,4%).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="sec14" class="section-panel">
+            <h2>14. Системные, легочные и экстракардиальные состояния</h2>
+            <div class="section-desc">ТЭЛА, перикардиальные выпоты, церебро-кардиальные синдромы и гипотермия.</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🫁 Тромбоэмболия легочной артерии (ТЭЛА) и острое легочное сердце</h3>
+                    <ul>
+                        <li><span class="bold">Синусовая тахикардия:</span> Наиболее частое, но неспецифическое проявление острой легочной окклюзии.</li>
+                        <li><span class="bold">Одновременная инверсия зубцов T (высокоспецифичный маркер):</span> Синхронное появление отрицательных зубцов T в *нижних отведениях* (II, III, aVF) И *правых грудных отведениях* (V1–V4). Достоверно отражает острую гемодинамическую перегрузку правого желудочка давлением.</li>
+                        <li><span class="bold">Синдром МакГинна–Уайта (паттерн S1-Q3-T3):</span> Глубокий зубец S в отведении I, патологический зубец Q в отведении III и отрицательный зубец T в отведении III. Регистрируется лишь у 15–20% пациентов с массивной ТЭЛА (высокая специфичность при умеренной чувствительности).</li>
+                        <li>Впервые возникшая полная или неполная БПНПГ, отклонение ЭОС вправо, смещение переходной зоны влево к V5–V6 (поворот сердца по часовой стрелке вокруг продольной оси).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🕊️ Острый перикардит и тампонада сердца</h3>
+                    <ul>
+                        <li><span class="bold">Острый перикардит (I стадия):</span> Диффузная конкордантная вогнутая (направленная вогнутостью кверху) элевация сегмента ST практически во всех отведениях (кроме aVR и V1) в сочетании с <span class="bold">диффузной депрессией сегмента PR (PQ)</span>. В отведении aVR регистрируется реципрокная депрессия ST и подъем сегмента PR.</li>
+                        <li><span class="bold">Признак Сподика (Spodick's sign):</span> Косонисходящий наклон сегмента TP (линии между зубцом T и зубцом P), регистрируемый у 80% пациентов с острым перикардитом.</li>
+                        <li><span class="bold">Массивный гидроперикард и тампонада сердца:</span> Низкий вольтаж комплексов QRS во всех отведениях в сочетании с <span class="bold">электрической альтернацией</span> (чередование амплитуды, оси и полярности QRS от сокращения к сокращению из-за маятникообразного движения сердца в свободной жидкости полости перикарда).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🧠 Острые церебральные катастрофы (церебро-кардиальный синдром)</h3>
+                <p><span class="bold">Церебральные зубцы T (синдром нейрогенного сердца):</span> Характерны для субарахноидального кровоизлияния (САК), массивного ишемического или геморрагического инсульта, тяжелой ЧМТ. Проявляются гигантскими, широкооснованными, глубоко отрицательными «мозговыми» зубцами T в грудных отведениях в сочетании со значительным удлинением QTc. Симулируют острую ишемию миокарда на фоне массивного симпатического криза («катехоламиновый шторм»).</p>
+            </div>
+        </div>
+
+        <div id="sec15" class="section-panel">
+            <h2>15. Электрокардиостимуляция (ЭКС) и дисфункции имплантируемых устройств</h2>
+            <div class="section-desc">Векторы стимуляции, нарушения детекции, захвата и тахикардии пейсмекера.</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🩻 Архитектура стимуляции и векторы активации</h3>
+                    <ul>
+                        <li><span class="bold">Верхушечная стимуляция правого желудочка (RV apex):</span> Спайк стимулятора с последующим широким комплексом QRS, имитирующим полную БЛНПГ с резким отклонением ЭОС влево.</li>
+                        <li><span class="bold">Бивентрикулярная стимуляция (СРТ / CRT):</span> Доминантный положительный зубец R в отведении $V_1$ (симулирует паттерн БПНПГ). Подтверждает эффективный захват миокарда левого желудочка электродом из коронарного синуса по боковой стенке ЛЖ.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>⚠️ Нарушения функции и дисфункции ЭКС</h3>
+                    <ul>
+                        <li><span class="bold">Нарушение нанесения стимулов (Failure to Pace):</span> Полное отсутствие спайков стимулятора на ЭКГ, несмотря на падение собственной ЧСС пациента ниже базовой запрограммированной частоты (истощение батареи, перелом электрода, гиперсенсинг).</li>
+                        <li><span class="bold">Нарушение захвата (Failure to Capture):</span> Спайки стимуляции наносятся регулярно, но не вызывают деполяризации миокарда (после спайка отсутствует зубец P или комплекс QRS). Причины: дислокация электрода, локальный отек, фиброз, гиперкалиемия, действие антиаритмиков.</li>
+                        <li><span class="bold">Недодетекция (Undersensing / гипосенсинг):</span> Аппарат не воспринимает собственные электрические потенциалы сердца и наносит спайки асинхронно. Смертельно опасен феномен нанесения спайка в уязвимый период зубца T (<span class="red">феномен «R на T» / Spike-on-T</span>), провоцирующий ФЖ.</li>
+                        <li><span class="bold">Пейсмекер-опосредованная тахикардия (PMT):</span> Тахикардия по типу бесконечной петли (endless-loop) при двухкамерной стимуляции (DDD), когда стимулятор воспринимает ретроградно проведенный зубец P и наносит желудочковый спайк на максимальной частоте трекинга. Купируется наложением магнита (перевод в асинхронный режим VOO/DOO).</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="card" style="margin-top: 16px;">
+                <h3 style="color: var(--danger);">❤️‍🩹 Ранний послеоперационный период в кардиохирургии: временная эпикардиальная электрокардиостимуляция</h3>
+                <p style="font-size: 13.5px; margin-bottom: 12px;">Временные эпикардиальные электроды рутинно подшиваются в конце кардиохирургических операций (АКШ, протезирование клапанов). Предсердные электроды фиксируются к правому предсердию, желудочковые — к передней стенке правого желудочка. Управление требует понимания режимов стимуляции, порогов захвата и чувствительности.</p>
+                <div class="grid-2">
+                    <div>
+                        <p><span class="bold">Стандартные режимы временной стимуляции (код NBG):</span></p>
+                        <table>
+                            <thead><tr><th>Режим</th><th>Стимуляция</th><th>Детекция</th><th>Типичное применение в кардиохирургии</th></tr></thead>
+                            <tbody>
+                                <tr><td><span class="mono">AAI</span></td><td>Предсердие</td><td>Предсердие</td><td>Синусовая брадикардия при интактном АВ-проведении; сохраняет предсердный вклад</td></tr>
+                                <tr><td><span class="mono">VVI</span></td><td>Желудочек</td><td>Желудочек</td><td>ФП с брадисистолией желудочков; базовый резервный режим; утрата АВ-синхронии</td></tr>
+                                <tr><td><span class="mono">DDD</span></td><td>Оба</td><td>Оба</td><td>Полная АВ-блокада; АВ-последовательная стимуляция; требует наличия двух пар электродов</td></tr>
+                                <tr><td><span class="mono">DOO</span></td><td>Оба</td><td>Нет</td><td>Асинхронный аварийный режим при электропомехах/гиперсенсинге; режим при наложении магнита</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><span class="bold">Оптимизация АВ-задержки (интервала AV):</span></p>
+                        <ul style="font-size: 13px;">
+                            <li>Стандартная АВ-задержка: <span class="mono">150–200 мс</span> (короче нативного интервала PR для исключения псевдосливных сокращений)</li>
+                            <li>Короткая АВ-задержка (100–120 мс): используется при нестабильной детекции предсердий</li>
+                            <li>Оптимальная АВ-задержка подбирается под контролем ЭхоКГ (максимизация интеграла линейной скорости VTI на аортальном клапане, предотвращение усечения трансмитральной волны A)</li>
+                        </ul>
+                        <p style="margin-top: 12px;"><span class="bold">Ведение эпикардиальных электродов:</span></p>
+                        <ul style="font-size: 13px;">
+                            <li>Ежедневный контроль порога стимуляции (захвата): запас безопасности <span class="mono">&ge; 2–3-кратного превышения порога</span> (по силе тока в мА)</li>
+                            <li>Порог чувствительности: устанавливается на уровне <span class="mono">50–70%</span> от измеренной амплитуды сигнала (R- или P-волны)</li>
+                            <li>Удаление электродов: предсердные удаляются раньше желудочковых (меньший риск массивного кровотечения)</li>
+                            <li>Удаление противопоказано на фоне терапевтической антикоагуляции (МНО &gt;1,5, терапевтические дозы гепарина) или двойной антиагрегантной терапии</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tip">
+                    ⚠️ <span class="bold">Нарушение захвата после кардиохирургических вмешательств:</span> Частые причины: дислокация электрода, локальный отек в зоне контакта миокарда (наиболее выражен в первые 24–48 ч), электролитные сдвиги (гипокалиемия, ацидоз), действие амиодарона (&uarr; порога захвата), тампонада сердца. Первоочередное действие: увеличить выходной ток стимулятора до максимума (20 мА); проверить целостность контактов и кабеля; при неэффективности — экстренно вызвать хирурга.
+                </div>
+                <div class="tip" style="border-left-color: var(--danger);">
+                    🚨 <span class="bold">Пароксизм тахисистолической ФП после АКШ (наиболее частая аритмия, пик на 2–3 сутки):</span> Переключить ЭКС в режим VVI (контроль частоты) или DDD с автоматическим переключением режимов (mode-switching). Препарат выбора для фармакологической кардиоверсии и контроля ритма — амиодарон в/в. Не полагайтесь только на стимуляцию при неконтролируемой тахисистолии — оцените гемодинамику и при нестабильности выполните экстренную электроимпульсную терапию (ЭИТ).
+                </div>
+            </div>
+        </div>
+
+        <div id="sec16" class="section-panel">
+            <h2>16. Особенности педиатрической электрокардиограммы</h2>
+            <div class="section-desc">Возрастная эволюция нормативов и структурные маркеры врожденных пороков.</div>
+            <div class="card">
+                <h3>👶 Возрастная эволюция и маркеры патологии</h3>
+                <ul>
+                    <li><span class="bold">Физиологическое преобладание правого желудочка у новорожденных:</span> Является абсолютной физиологической нормой у новорожденных и грудных детей вследствие особенностей фетального кровообращения. Проявляется отклонением ЭОС вправо ($&gt;110^{\circ}$), высоким доминантным зубцом R в отведении $V_1$ и глубоким зубцом S в $V_6$. В течение первых лет жизни происходит постепенная физиологическая инволюция с переходом к левожелудочковому преобладанию.</li>
+                    <li><span class="bold">Ювенильный тип зубца T:</span> Отрицательные зубцы T в правых грудных отведениях от $V_1$ до $V_3$ (иногда до $V_4$) являются нормальной физиологической находкой у детей и подростков вплоть до периода полового созревания. Их нельзя ошибочно трактовать как признак ишемии миокарда или патологической перегрузки желудочков.</li>
+                    <li><span class="bold">Феномен Катца–Вахтеля (Katz-Wachtel):</span> Гигантские изодифазные (двухфазные) комплексы QRS с огромной суммарной амплитудой зубцов R и S во фронтальных и средних грудных отведениях ($V_2$–$V_4$). Патогномоничен для тяжелой бивентрикулярной гипертрофии при врожденных пороках сердца с большим сбросом крови слева направо (большой дефект межжелудочковой перегородки / ДМЖП, открытый атриовентрикулярный канал / АВК).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="sectools" class="section-panel">
+            <h2>🛠️ Интерактивный клинический комплекс калькуляторов</h2>
+            <div class="section-desc">Валидированные расчетные алгоритмы для оперативной экспресс-диагностики у постели больного.</div>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>⏱️ Прецизионный калькулятор интервала QTc</h3>
+                    <div class="tool-group">
+                        <div class="tool-field">
+                            <label>Измеренный интервал QT (мс):</label>
+                            <input type="number" id="qtInput" placeholder="например, 420">
+                        </div>
+                        <div class="tool-field">
+                            <label>Частота сердечных сокращений (уд/мин):</label>
+                            <input type="number" id="hrInput" placeholder="например, 75">
+                        </div>
+                        <div class="tool-field">
+                            <label>Пол пациента (для верхней границы нормы):</label>
+                            <select id="qtSex">
+                                <option value="male">Мужской</option>
+                                <option value="female">Женский</option>
+                            </select>
+                        </div>
+                        <button class="btn-calc" onclick="calculateQTc()">Рассчитать профили QTc</button>
+                    </div>
+                    <div id="qtcResults" class="calc-results" style="display:none;"></div>
+                </div>
+
+                <div class="card">
+                    <h3>🧭 Определение квадранта электрической оси сердца</h3>
+                    <div class="tool-group">
+                        <div class="tool-field">
+                            <label>Результирующая полярность QRS в отведении I:</label>
+                            <select id="leadI">
+                                <option value="positive">Положительная (преобладает зубец R ↑)</option>
+                                <option value="negative">Отрицательная (преобладает зубец S ↓)</option>
+                            </select>
+                        </div>
+                        <div class="tool-field">
+                            <label>Результирующая полярность QRS в отведении aVF:</label>
+                            <select id="leadaVF">
+                                <option value="positive">Положительная (преобладает зубец R ↑)</option>
+                                <option value="negative">Отрицательная (преобладает зубец S ↓)</option>
+                            </select>
+                        </div>
+                        <button class="btn-calc" onclick="resolveAxis()">Определить квадрант ЭОС</button>
+                    </div>
+                    <div id="axisResults" class="calc-results" style="display:none;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🛡️ Интерактивный калькулятор критериев Сгарбосса–Смита для диагностики ОИМ (при БЛНПГ / ритме ЭКС)</h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Оценка вероятности острого окклюзионного инфаркта миокарда при исходно деформированном или расширенном комплексе QRS.</p>
+                <div class="tool-group">
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="sg1" value="5">
+                        <span><strong>Конкордантная элевация сегмента ST &ge; 1 мм:</strong> Элевация ST, направленная в ту же сторону, что и комплекс QRS, в любом одном отведении с преимущественно положительным вектором. <span class="red">(Оценка: 5 баллов)</span></span>
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="sg2" value="3">
+                        <span><strong>Конкордантная депрессия сегмента ST &ge; 1 мм в V1, V2 или V3:</strong> Депрессия сегмента ST в правых прекардиальных отведениях. <span class="red">(Оценка: 3 балла)</span></span>
+                    </label>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="sg3" value="0">
+                        <span><strong>Выраженная дискордантная элевация ST с соотношением ST/S &le; -0,25:</strong> Амплитуда элевации ST в точке J составляет &ge; 25% от глубины предшествующего зубца S. <span class="orange">(Модифицированный критерий Смита)</span></span>
+                    </label>
+                    <button class="btn-calc" onclick="evaluateSgarbossa()">Оценить вероятность ОИМ (OMI)</button>
+                </div>
+                <div id="sgResults" class="calc-results" style="display:none;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Navigation Handler
+        function switchTab(event, targetId) {
+            event.preventDefault();
+
+            // Sync top-nav tabs
+            const navLinks = document.querySelectorAll('.top-nav a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if ((link.getAttribute('onclick')||'').includes("'" + targetId + "'")) {
+                    link.classList.add('active');
+                    link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+
+            // Show target panel
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(targetId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Dark Mode / Theme Handler
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // TOOL 1 Engine: QTc Formula Arrays
+        function calculateQTc() {
+            const qt = parseFloat(document.getElementById('qtInput').value);
+            const hr = parseFloat(document.getElementById('hrInput').value);
+            const resultsDiv = document.getElementById('qtcResults');
+
+            if (!qt || !hr || qt <= 0 || hr <= 0) {
+                resultsDiv.style.display = 'block';
+                resultsDiv.innerHTML = '<span class="red">Ошибка: укажите корректные положительные числовые значения.</span>';
+                return;
+            }
+
+            const rrSeconds = 60 / hr;
+            const qtSeconds = qt / 1000;
+
+            // Bazett Equation Calculations
+            const qtcBazett = Math.round((qtSeconds / Math.sqrt(rrSeconds)) * 1000);
+            // Fridericia Equation Calculations
+            const qtcFridericia = Math.round((qtSeconds / Math.cbrt(rrSeconds)) * 1000);
+            // Framingham Linear Model Calculations
+            const qtcFramingham = Math.round((qt + 154 * (1 - rrSeconds)));
+            // Hodges Linear Model Calculations
+            const qtcHodges = Math.round((qt + 1.75 * (hr - 60)));
+
+            const sex = document.getElementById('qtSex') ? document.getElementById('qtSex').value : 'male';
+            const upperNormal = sex === 'female' ? 460 : 450;
+            const prolonged = sex === 'female' ? 470 : 460;
+            const sexLabel = sex === 'female' ? 'Женский (ВГН: 460 мс)' : 'Мужской (ВГН: 450 мс)';
+
+            let normalStatus = qtcFridericia <= upperNormal
+                ? '<span class="badge badge-success">✓ В пределах нормы</span>'
+                : qtcFridericia <= 500
+                    ? '<span class="badge badge-primary">⚠️ Пограничное удлинение — мониторинг и пересмотр препаратов, удлиняющих QT</span>'
+                    : '<span class="badge badge-danger">🚨 КРИТИЧЕСКИЙ QTc &gt;500 мс — Высокий риск TdP</span>';
+
+            let highRiskWarning = (qtcBazett > 500 || qtcFridericia > 500) ?
+                '<br><span class="badge badge-danger" style="margin-top:8px;">⚠️ КРИТИЧЕСКИЙ РИСК TORSADES DE POINTES: QTc &gt; 500 мс — Коррекция электролитов, отмена препаратов, удлиняющих QT, непрерывный кардиомониторинг</span>' : '';
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = `
+                <strong>Расчетные профили коррекции интервала QT по ЧСС:</strong><br>
+                • <strong>Формула Базетта (Bazett):</strong> <span class="mono">${qtcBazett} мс</span> (Примечание: гиперкоррекция при тахикардии; не надежна при экстремальной ЧСС)<br>
+                • <strong>Формула Фредеричия (Fridericia):</strong> <span class="mono" style="color:var(--primary); font-weight:bold;">${qtcFridericia} мс</span> (Предпочтительный клинический стандарт)<br>
+                • <strong>Формула Фрамингема (Framingham):</strong> <span class="mono">${qtcFramingham} мс</span><br>
+                • <strong>Формула Ходжеса (Hodges):</strong> <span class="mono">${qtcHodges} мс</span><br>
+                <br>
+                <strong>Интерпретация с учетом пола (${sexLabel}):</strong> ${normalStatus}
+                <br><small style="color:var(--text-muted)">Верхняя граница нормы: Мужчины ≤450 мс; Женщины ≤460 мс. QTc &gt;500 мс = высокий риск TdP независимо от пола (AHA/ACC, ESC 2022, РКО).</small>
+                ${highRiskWarning}
+            `;
+        }
+
+        // TOOL 2 Engine: Frontal Plane Axis Decoder
+        function resolveAxis() {
+            const leadI = document.getElementById('leadI').value;
+            const leadaVF = document.getElementById('leadaVF').value;
+            const resultsDiv = document.getElementById('axisResults');
+            
+            resultsDiv.style.display = 'block';
+
+            if (leadI === 'positive' && leadaVF === 'positive') {
+                resultsDiv.innerHTML = `
+                    🎯 Квадрант вектора: <span class="green" style="font-weight:bold;">НОРМАЛЬНАЯ ЭОС (-30° до +90°)</span><br>
+                    • <strong>Клинический контекст:</strong> Стандартное физиологическое направление вектора деполяризации сердца. Данных за острую осевую патологию нет.
+                `;
+            } else if (leadI === 'positive' && leadaVF === 'negative') {
+                resultsDiv.innerHTML = `
+                    🎯 Квадрант вектора: <span class="orange" style="font-weight:bold;">ОТКЛОНЕНИЕ ЭОС ВЛЕВО (LAD, -30° до -90°)</span><br>
+                    • <strong>Основной дифференциальный диагноз:</strong> Блокада передне-верхней ветви ЛНПГ (БПВЛНПГ), гипертрофия левого желудочка (ГЛЖ), нижний (заднедиафрагмальный) инфаркт миокарда, верхушечная желудочковая стимуляция.
+                `;
+            } else if (leadI === 'negative' && leadaVF === 'positive') {
+                resultsDiv.innerHTML = `
+                    🎯 Квадрант вектора: <span class="orange" style="font-weight:bold;">ОТКЛОНЕНИЕ ЭОС ВПРАВО (RAD, +90° до +180°)</span><br>
+                    • <strong>Основной дифференциальный диагноз:</strong> Блокада задне-нижней ветви ЛНПГ (БЗВЛНПГ), гипертрофия правого желудочка (ГПЖ), острая перегрузка ПЖ / ТЭЛА, ХОБЛ / легочное сердце.
+                `;
+            } else if (leadI === 'negative' && leadaVF === 'negative') {
+                resultsDiv.innerHTML = `
+                    🎯 Квадрант вектора: <span class="red" style="font-weight:bold;">РЕЗКОЕ ОТКЛОНЕНИЕ / СЕВЕРО-ЗАПАДНАЯ ЭОС (-90° до 180°)</span><br>
+                    • <strong>Основной дифференциальный диагноз:</strong> <span class="red">Желудочковая тахикардия (ЖТ), пока не доказано обратное</span>, тяжелая угрожающая жизни гиперкалиемия, декстрокардия.
+                `;
+            }
+        }
+
+        // TOOL 3 Engine: Sgarbossa Classifier
+        function evaluateSgarbossa() {
+            const sg1Checked = document.getElementById('sg1').checked;
+            const sg2Checked = document.getElementById('sg2').checked;
+            const sg3Checked = document.getElementById('sg3').checked;
+            const resultsDiv = document.getElementById('sgResults');
+
+            resultsDiv.style.display = 'block';
+            let score = 0;
+            if (sg1Checked) score += 5;
+            if (sg2Checked) score += 3;
+
+            let isSmithPositive = sg3Checked;
+
+            let diagnosisText = "";
+            if (score >= 3 || isSmithPositive) {
+                diagnosisText = `
+                    <span class="badge badge-danger">🚨 ТРЕВОГА: ВЫСОКАЯ ВЕРОЯТНОСТЬ ОСТРОГО ОККЛЮЗИОННОГО ИМ (OMI)</span><br><br>
+                    • <strong>Сумма баллов по шкале Сгарбосса (Sgarbossa):</strong> <span class="mono">${score}</span><br>
+                    • <strong>Модифицированный критерий Смита (Smith-modified):</strong> ${isSmithPositive ? '<span class="red bold">ПОЛОЖИТЕЛЬНЫЙ (соотношение ST/S выполнено)</span>' : 'Отрицательный / не отмечен'}<br>
+                    • <strong>Клиническая интерпретация:</strong> Высокая диагностическая специфичность в отношении острой коронарной окклюзии на фоне нарушения проводимости (БЛНПГ / ЭКС). <span class="red bold">Немедленно активируйте протокол экстренной реваскуляризации (рентгеноперационная / ангиография).</span>
+                `;
+            } else {
+                diagnosisText = `
+                    <span class="badge badge-success">✓ КРИТЕРИИ СГАРБОССА НЕ ДОСТИГНУТЫ</span><br><br>
+                    • <strong>Сумма баллов:</strong> <span class="mono">${score}</span><br>
+                    • <strong>Клиническая интерпретация:</strong> Не достигнуты диагностические пороги окклюзии по шкале Сгарбосса/Смита. Внимание: это НЕ исключает ОКС полностью; клиническое решение должно основываться на клинической картине, динамике тропонина, серийных ЭКГ и ЭхоКГ.
+                `;
+            }
+            resultsDiv.innerHTML = diagnosisText;
+        }
+
+        // ── IMAGE CAROUSEL ──
+        function carouselGoTo(carousel, idx) {
+            const imgs = carousel.querySelectorAll('.carousel-track img');
+            const dots = carousel.querySelectorAll('.carousel-dots span');
+            if (idx < 0) idx = imgs.length - 1;
+            if (idx >= imgs.length) idx = 0;
+            carousel.dataset.idx = idx;
+            carousel.querySelector('.carousel-track').style.transform = 'translateX(-' + (idx * 100) + '%)';
+            dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+
+        function carouselNav(btn, dir) {
+            const carousel = btn.closest('.img-carousel');
+            const idx = parseInt(carousel.dataset.idx || 0) + dir;
+            carouselGoTo(carousel, idx);
+        }
+
+        function initCarousels() {
+            document.querySelectorAll('.img-carousel').forEach(carousel => {
+                const imgs = carousel.querySelectorAll('.carousel-track img');
+                const dotsEl = carousel.querySelector('.carousel-dots');
+                dotsEl.innerHTML = '';
+                imgs.forEach((img, i) => {
+                    const dot = document.createElement('span');
+                    if (i === 0) dot.classList.add('active');
+                    dot.onclick = function() { carouselGoTo(carousel, i); };
+                    dotsEl.appendChild(dot);
+                });
+                carouselGoTo(carousel, 0);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initCarousels);
+    </script>
+</body>
+</html>

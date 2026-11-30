@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamilton C1 · Искусственная вентиляция легких (ИВЛ) — Клиническое руководство</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080f0e;--bg2:#0d1917;--bg3:#122019;--bg4:#182b22;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.03);
+  --text:#e2ede8;--muted:#6b8c7e;--dim:#304a3f;
+  --vent:#2ab89a;--vent-l:#5dd4bc;--vent-d:rgba(42,184,154,0.13);--vent-b:rgba(42,184,154,0.30);
+  --prot:#3ec870;--prot-l:#74e896;--prot-d:rgba(62,200,112,0.13);--prot-b:rgba(62,200,112,0.28);
+  --warn:#e8a830;--warn-l:#f5c85a;--warn-d:rgba(232,168,48,0.13);--warn-b:rgba(232,168,48,0.30);
+  --dang:#e85050;--dang-l:#f87878;--dang-d:rgba(232,80,80,0.13);--dang-b:rgba(232,80,80,0.28);
+  --adv:#9060d4;--adv-l:#b890f8;--adv-d:rgba(144,96,212,0.13);--adv-b:rgba(144,96,212,0.28);
+  --blu:#4898e0;--blu-l:#82baf5;--blu-d:rgba(72,152,224,0.13);--blu-b:rgba(72,152,224,0.28);
+  --display:'Playfair Display',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65;overflow-x:hidden}
+::selection{background:rgba(42,184,154,.25)}
+
+/* HDR */
+.hdr{background:linear-gradient(160deg,#050d0b 0%,#0a1814 55%,#0d1e18 100%);border-bottom:1px solid var(--rim);padding:28px 22px 24px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 10% 50%,rgba(42,184,154,.12) 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 90% 30%,rgba(72,152,224,.08) 0%,transparent 60%);pointer-events:none}
+.hdr-inner{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.hdr-eyebrow{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hdr-title{font-family:var(--display);font-size:clamp(22px,5vw,36px);font-weight:800;line-height:1.15;letter-spacing:-.01em;color:var(--text)}
+.hdr-title .accent{color:var(--vent-l)}
+.hdr-title .model{color:var(--muted);font-style:italic;font-weight:600;font-size:.72em}
+.hdr-sub{font-size:13px;color:var(--muted);margin-top:10px;max-width:700px;line-height:1.55}
+.hdr-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hdr-pill{font-size:11px;font-weight:600;padding:4px 12px;border-radius:30px;letter-spacing:.03em}
+.pill-v{background:var(--vent-d);color:var(--vent-l);border:1px solid var(--vent-b)}
+.pill-p{background:var(--prot-d);color:var(--prot-l);border:1px solid var(--prot-b)}
+.pill-w{background:var(--warn-d);color:var(--warn-l);border:1px solid var(--warn-b)}
+.pill-a{background:var(--adv-d);color:var(--adv-l);border:1px solid var(--adv-b)}
+
+/* NAV */
+.nav-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:11px 16px;position:sticky;top:0;z-index:200}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:960px;margin:0 auto}
+.nb{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 4px 7px;cursor:pointer;transition:all .16s;font-family:inherit}
+.nb:hover{border-color:rgba(42,184,154,.4);background:rgba(42,184,154,.06)}
+.nb.active{background:rgba(42,184,154,.14);border-color:var(--vent)}
+.nb-icon{font-size:17px;line-height:1}
+.nb-lbl{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.nb.active .nb-lbl{color:var(--vent-l)}.nb:hover .nb-lbl{color:var(--text)}
+
+/* LAYOUT */
+.page{max-width:960px;margin:0 auto;padding:22px 18px 70px}
+.tab{display:none}.tab.active{display:block}
+.sh{margin-bottom:20px}
+.sh h2{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.sh p{color:var(--muted);font-size:13px;margin-top:5px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:16px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.6}
+.card ul,.card ol{padding-left:16px}.card li{margin-bottom:4px}.card li strong{color:var(--text)}
+.card-vent{border-top:3px solid var(--vent)}.card-vent h3{color:var(--vent-l)}
+.card-prot{border-top:3px solid var(--prot)}.card-prot h3{color:var(--prot-l)}
+.card-warn{border-top:3px solid var(--warn)}.card-warn h3{color:var(--warn-l)}
+.card-dang{border-top:3px solid var(--dang)}.card-dang h3{color:var(--dang-l)}
+.card-adv{border-top:3px solid var(--adv)}.card-adv h3{color:var(--adv-l)}
+.card-blu{border-top:3px solid var(--blu)}.card-blu h3{color:var(--blu-l)}
+
+/* BOXES */
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-vent{background:var(--vent-d);border-left:3px solid var(--vent)}
+.box-prot{background:var(--prot-d);border-left:3px solid var(--prot)}
+.box-warn{background:var(--warn-d);border-left:3px solid var(--warn)}
+.box-dang{background:var(--dang-d);border-left:3px solid var(--dang)}
+.box-adv{background:var(--adv-d);border-left:3px solid var(--adv)}
+.box-blu{background:var(--blu-d);border-left:3px solid var(--blu)}
+.box strong{font-weight:700}
+.box-vent strong{color:var(--vent-l)}.box-prot strong{color:var(--prot-l)}.box-warn strong{color:var(--warn-l)}
+.box-dang strong{color:var(--dang-l)}.box-adv strong{color:var(--adv-l)}.box-blu strong{color:var(--blu-l)}
+
+/* TABLES */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);font-weight:700;padding:8px 11px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em;white-space:nowrap}
+th.th-v{color:var(--vent-l)}th.th-p{color:var(--prot-l)}th.th-w{color:var(--warn-l)}th.th-n{color:var(--muted)}th.th-d{color:var(--dang-l)}
+td{padding:7px 11px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,255,255,.02)}td strong{color:var(--text)}
+td.v-val{color:var(--vent-l);font-weight:600}td.p-val{color:var(--prot-l);font-weight:600}
+td.w-val{color:var(--warn-l);font-weight:600}td.d-val{color:var(--dang-l);font-weight:600}
+
+/* MISC */
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:30px;margin:1px;letter-spacing:.04em}
+.bdg-v{background:var(--vent-d);color:var(--vent-l)}.bdg-p{background:var(--prot-d);color:var(--prot-l)}
+.bdg-w{background:var(--warn-d);color:var(--warn-l)}.bdg-d{background:var(--dang-d);color:var(--dang-l)}
+.bdg-a{background:var(--adv-d);color:var(--adv-l)}.bdg-b{background:var(--blu-d);color:var(--blu-l)}
+.fm{font-family:var(--mono);font-size:12.5px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 13px;margin:8px 0;color:var(--vent-l);display:block}
+.dv{height:1px;background:var(--rim);margin:22px 0}
+.stitle{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 12px;padding-left:10px;border-left:2px solid var(--vent)}
+.trace-wrap{background:#020806;border-radius:var(--r);border:1px solid var(--rim);padding:14px 16px;margin:12px 0;font-family:var(--mono);font-size:12px}
+.trace-wrap .trace-label{font-size:9.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:24px 0 0;border-top:1px solid var(--rim);margin-top:36px}
+
+/* DUEL */
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border-radius:var(--r2);overflow:hidden;border:1px solid var(--rim);margin-bottom:18px}
+.duel-a{background:linear-gradient(160deg,var(--bg3) 0%,var(--bg2) 100%);padding:18px;border-right:1px solid var(--rim)}
+.duel-b{background:linear-gradient(160deg,var(--bg2) 0%,var(--bg3) 100%);padding:18px}
+.duel-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;background:var(--bg4);border-left:1px solid var(--rim);border-right:1px solid var(--rim)}
+.duel-mid-lbl{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+.duel-mid-dot{width:4px;height:4px;border-radius:50%;background:var(--dim);margin:6px 0}
+.duel-label{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:var(--muted)}
+.duel-a h3{font-size:15px;font-weight:700;color:var(--prot-l);margin-bottom:8px}
+.duel-b h3{font-size:15px;font-weight:700;color:var(--dang-l);margin-bottom:8px}
+.duel-a p,.duel-a li,.duel-b p,.duel-b li{font-size:13px;color:var(--muted);line-height:1.6}
+.duel ul{padding-left:15px}.duel li{margin-bottom:4px}.duel li strong{color:var(--text)}
+@media(max-width:640px){
+  .duel{grid-template-columns:1fr}.duel-mid{flex-direction:row;width:100%;height:30px;padding:0 10px}
+  .duel-mid-lbl{writing-mode:horizontal-tb;transform:none}
+  .duel-a{border-right:none;border-bottom:1px solid var(--rim)}.duel-b{border-left:none}
+}
+
+[data-tip]{cursor:help;border-bottom:1px dashed var(--vent);position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#050d0b;border:1px solid var(--rim);color:var(--text);padding:7px 11px;border-radius:8px;font-size:12px;line-height:1.4;min-width:160px;max-width:260px;white-space:normal;pointer-events:none;opacity:0;transition:opacity .15s;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+[data-tip]:hover::after{opacity:1}
+
+@media(max-width:500px){.nav-grid{grid-template-columns:repeat(5,1fr)}.nb-lbl{font-size:8.5px}.hdr{padding:20px 14px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-eyebrow">Кардиохирургия · Реанимация и интенсивная терапия · Анестезиология</div>
+    <h1 class="hdr-title">
+      <span class="accent">Искусственная вентиляция легких</span> &mdash; <span class="model">Hamilton C1</span>
+    </h1>
+    <div class="hdr-sub">Клиническое руководство на основе доказательной медицины: режимы ИВЛ, протективная вентиляция, ОРДС, пациент-вентиляторная асинхрония, ауто-ПДКВ, механическая мощность, особенности в кардиохирургии и протоколы прекращения ИВЛ (вининга). Все дыхательные объемы рассчитываются на <strong style="color:var(--warn-l)">должную массу тела (ДМТ / PBW)</strong>, а не на фактическую массу.</div>
+    <div class="hdr-pills">
+      <span class="hdr-pill pill-v">Режимы ИВЛ</span>
+      <span class="hdr-pill pill-p">Протективная ИВЛ &middot; ОРДС</span>
+      <span class="hdr-pill pill-w">Асинхрония &middot; Ауто-ПДКВ</span>
+      <span class="hdr-pill pill-a">Кардиохирургия &middot; Отлучение от ИВЛ</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-grid">
+    <button class="nb active" onclick="gt(0,this)"><span class="nb-icon">🔄</span><span class="nb-lbl">Режимы и параметры</span></button>
+    <button class="nb" onclick="gt(1,this)"><span class="nb-icon">🛡️</span><span class="nb-lbl">Протективная ИВЛ и ОРДС</span></button>
+    <button class="nb" onclick="gt(2,this)"><span class="nb-icon">⚡</span><span class="nb-lbl">Асинхрония и ауто-ПДКВ</span></button>
+    <button class="nb" onclick="gt(3,this)"><span class="nb-icon">❤️</span><span class="nb-lbl">Кардиохирургия и ОРИТ</span></button>
+    <button class="nb" onclick="gt(4,this)"><span class="nb-icon">⚙️</span><span class="nb-lbl">Клиническая практика и отлучение</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ══ PBW CENTRAL BOX ══════════════════════════════════════════ -->
+<div style="background:linear-gradient(135deg,rgba(42,184,154,.10) 0%,rgba(72,152,224,.08) 100%);border:1px solid rgba(42,184,154,.25);border-radius:var(--r2);padding:18px 22px;margin-bottom:22px">
+  <div style="font-family:var(--display);font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:.01em">⚖️ Базовое правило: Должная масса тела (ДМТ / PBW)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="background:var(--prot-d);border:1px solid var(--prot-b);border-radius:var(--r);padding:13px 16px">
+      <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--prot-l);letter-spacing:.08em;margin-bottom:6px">ФОРМУЛА ДМТ (PBW)</div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--prot-l)">Мужчины: 50 + 0,91 &times; (рост<sub>см</sub> &minus; 152,4)</div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--prot-l);margin-top:3px">Женщины: 45,5 + 0,91 &times; (рост<sub>см</sub> &minus; 152,4)</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px">Расчет строго по росту, а не по массе тела. В дюймах: рост<sub>in</sub> = рост<sub>см</sub> / 2,54.</div>
+    </div>
+    <div style="background:var(--dang-d);border:1px solid var(--dang-b);border-radius:var(--r);padding:13px 16px">
+      <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--dang-l);letter-spacing:.08em;margin-bottom:6px">ПОЧЕМУ ЭТО КРИТИЧЕСКИ ВАЖНО</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Использование фактической массы тела у пациентов с ожирением приводит к <strong style="color:var(--dang-l)">тяжелой волюмотравме</strong>. Пациент массой 140 кг должен получать 6 мл/кг на <em>должную</em> тощую массу тела (например, ~420 мл при ДМТ 70 кг) &mdash; а не 840 мл на вдох.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TAB 0: MODES & PARAMETERS ═══════════════════════════ -->
+<section class="tab active" id="t0">
+  <div class="sh"><h2>🔄 Режимы и параметры вентиляции</h2><p>Классификация режимов Hamilton C1, физиологические цели и принципы титрации. Все значения ДО (Vt) приводятся на ДМТ (PBW).</p></div>
+
+  <div class="stitle">Принудительные режимы &mdash; с контролем по объему и по давлению</div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th class="th-v">Режим</th><th class="th-v">Полное название</th><th class="th-n">Механизм</th><th class="th-n">Основное применение</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><strong>VC-CMV</strong></td><td>Вентиляция с контролем по объему (Volume-controlled CMV)</td><td>Фиксированный ДО подается на каждый вдох; пациент не может инициировать дополнительные вдохи сверх установленной ЧД</td><td>Глубокая седация / миоплегия; ОРДС; постреанимационный период</td></tr>
+      <tr><td><strong>VC-AC</strong></td><td>Вспомогательно-контролируемая по объему (Volume-controlled Assist-Control)</td><td>Фиксированный ДО на вдох; пациент может инициировать дополнительные ассистируемые вдохи с тем же ДО</td><td>Спонтанное дыхание с гарантированным дыхательным объемом</td></tr>
+      <tr><td><strong>PC-CMV / PC-AC</strong></td><td>Вентиляция с контролем по давлению (Pressure-controlled CMV / AC)</td><td>Вдохи с ограничением по давлению; ДО варьирует в зависимости от комплаенса и сопротивления</td><td>Обструктивная патология; ограничение давления плато (Pplat); утечка в контуре</td></tr>
+      <tr><td><strong>VSIMV</strong> <span class="bdg bdg-v">ЧАСТО ИСПОЛЬЗУЕТСЯ</span></td><td>Синхронизированная перемежающаяся принудительная вентиляция с контролем по объему (Volume-controlled SIMV)</td><td>Принудительные вдохи с фиксированным ДО синхронизированы с попытками пациента; между ними возможны спонтанные вдохи с поддержкой давлением (PS). Гарантирует минимальную минутную вентиляцию.</td><td>Частичная респираторная поддержка; подготовка к отлучению; нейромышечные заболевания; когда критически необходим гарантированный ДО</td></tr>
+      <tr><td><strong>PSIMV</strong> <span class="bdg bdg-v">ЧАСТО ИСПОЛЬЗУЕТСЯ</span></td><td>Синхронизированная перемежающаяся принудительная вентиляция с контролем по давлению (Pressure-controlled SIMV)</td><td>Принудительные вдохи ограничены по давлению (ДО варьирует); окно синхронизации предотвращает двойной триггер и накопление объема (breath stacking)</td><td>ХОБЛ / бронхиальная астма; состояние после пневмонэктомии; риск превышения Pplat; наличие утечки в контуре</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="stitle">Интеллектуальные режимы с двойным контуром и специальные режимы</div>
+  <div class="g2">
+    <div class="card card-adv">
+      <h3>🤖 INTELLiVENT-ASV &mdash; Замкнутый контур (Closed-loop)</h3>
+      <p>Интегрирует <strong>ДМТ (IBW/PBW)</strong>, целевую минутную вентиляцию и обратную связь по <strong>SpO&sub2; / EtCO&sub2;</strong> в реальном времени для автоматической межинспираторной регулировки ЧД, PS, ПДКВ (PEEP) и FiO&sub2;. Флагманский интеллектуальный режим Hamilton C1.</p>
+      <div class="box box-adv" style="margin-top:10px"><strong>Целевые диапазоны:</strong> EtCO&sub2; 35&ndash;45 мм рт. ст. &middot; SpO&sub2; 88&ndash;96% &middot; Границы безопасности: Pmax 40, макс. ПДКВ 20, макс. ЧД 40/мин</div>
+      <div class="box box-warn"><strong>Предостережение:</strong> Избегать при тяжелом метаболическом ацидозе с компенсаторным тахипноэ &mdash; алгоритм может недовентилировать пациента, ошибочно расценив высокую ЧД как уже удовлетворенную метаболическую потребность.</div>
+    </div>
+    <div class="card card-vent">
+      <h3>⏱️ DuoLevel / APRV</h3>
+      <p>Два уровня давления (P_high / P_low) с возможностью <strong>неограниченного спонтанного дыхания</strong> на обоих уровнях. Длительное поддержание P_high обеспечивает непрерывный рекрутмент; элиминация CO&sub2; происходит за счет коротких сбросов давления на T_low.</p>
+      <div class="box box-vent"><strong>Типичные параметры:</strong> P_high 20&ndash;30 смH&sub2;O &middot; T_high 4&ndash;6 с &middot; P_low 0&ndash;5 смH&sub2;O &middot; T_low 0,2&ndash;0,8 с (настраивается так, чтобы экспираторный поток в конце сброса составлял &asymp;75% от пикового)</div>
+      <div class="box box-warn"><strong>Относительные ограничения (не абсолютные противопоказания):</strong> Тяжелая обструктивная патология / астма &mdash; риск динамического перераздувания легких; применять только в тщательно отобранных случаях под контролем эксперта &middot; Массивная утечка воздуха (относительное) &middot; <strong>Повышенное ВЧД: применять с осторожностью</strong> &mdash; высокое среднее давление в дыхательных путях может нарушать венозный отток от головного мозга; не является абсолютным противопоказанием.</div>
+    </div>
+    <div class="card card-blu">
+      <h3>🌬️ НИВЛ (NIV) и VS</h3>
+      <ul>
+        <li><strong>НИВЛ (NIV):</strong> Неинвазивная вентиляция легких с турбинной компенсацией утечек до 40 л/мин. Обострение ХОБЛ, кардиогенный отек легких. Противопоказана при травмах лица, обструкции верхних дыхательных путей, нарушении сознания и защитных рефлексов гортани.</li>
+        <li><strong>VS (Volume Support, поддержка объемом):</strong> Спонтанные вдохи с сервоконтролем давления для достижения заданного ДО. Нет принудительных вдохов. Используется для отлучения от ИВЛ и теста спонтанного дыхания (ТСД).</li>
+        <li><strong>PRVC (вентиляция с управлением по давлению и целевым объемом):</strong> Двойной контур управления: ограничение по давлению, ориентация на целевой объем. <em>Фирменные названия различаются у производителей</em> (AutoFlow &mdash; Dr&auml;ger, VC+ &mdash; Puritan Bennett, PRVC &mdash; Maquet/Servo).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stitle">Основные параметры &mdash; Целевые значения и титрация</div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th class="th-v">Параметр</th><th class="th-v">Единицы / Определение</th><th class="th-n">Физиологическое значение</th><th class="th-v">Целевой диапазон и титрация</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Дыхательный объем (ДО / Vt)</strong></td>
+        <td>мл/кг ДМТ (PBW)</td>
+        <td>Первичный фактор риска волюмотравмы. Не использовать фактическую массу!</td>
+        <td class="v-val"><strong>6 мл/кг ДМТ (ОРДС)</strong><br>6&ndash;8 мл/кг ДМТ (кардиохирургия / легкие без ОРДС)<br>Снижать до 4&ndash;5 мл/кг, если Pplat &gt;30 или &Delta;P &gt;15 смH&sub2;O</td>
+      </tr>
+      <tr>
+        <td><strong>Частота дыхания (ЧД / RR)</strong></td>
+        <td>вдохов/мин</td>
+        <td>Минутная вентиляция (MV) = ДО &times; ЧД. Влияет на выведение CO&sub2; и время выдоха (Te).</td>
+        <td>12&ndash;20/мин &middot; При ХОБЛ: снижать до 10&ndash;14/мин для удлинения выдоха и предотвращения ауто-ПДКВ</td>
+      </tr>
+      <tr>
+        <td><strong>ПДКВ (PEEP)</strong></td>
+        <td>смH&sub2;O</td>
+        <td>Предотвращает экспираторный коллапс альвеол (ателектотравму); увеличивает ФОЕ и оксигенацию.</td>
+        <td class="p-val">Стандарт: 5&ndash;8 смH&sub2;O &middot; Легкий ОРДС: 8&ndash;12 &middot; Умеренный/тяжелый ОРДС: 12&ndash;20 смH&sub2;O (титровать по таблице PEEP/FiO&sub2; или макс. статическому комплаенсу Cst)</td>
+      </tr>
+      <tr>
+        <td><strong>FiO&sub2;</strong></td>
+        <td>Фракция кислорода (0,21&ndash;1,0)</td>
+        <td>Оксигенация. Риск гипероксического повреждения и резорбционных ателектазов при длительном FiO&sub2; &gt;0,60.</td>
+        <td>Титровать до SpO&sub2; 92&ndash;96% (при ХОБЛ / риске гиперкапнии 88&ndash;92%) &middot; Если требуется FiO&sub2; &gt;0,60 &rarr; &uarr; ПДКВ + маневр рекрутмента + прон-позиция перед дальнейшим ростом FiO&sub2;</td>
+      </tr>
+      <tr>
+        <td><strong>Давление плато (<span data-tip="Давление в конце вдоха при нулевом потоке. Измеряется при инспираторной паузе 0,5–3 с. Отражает альвеолярное растягивающее давление, а не сопротивление дыхательных путей.">Pplat</span>)</strong></td>
+        <td>Давление в конце вдоха при нулевом потоке (смH&sub2;O)</td>
+        <td>Отражает альвеолярное перерастяжение. Pplat &ne; Ppeak (Ppeak включает сопротивление дыхательных путей)</td>
+        <td class="p-val"><strong>Цель &le;30 смH&sub2;O</strong><br>Всегда измерять с помощью инспираторной паузы &mdash; одного пикового давления (Ppeak) недостаточно</td>
+      </tr>
+      <tr style="background:rgba(42,184,154,.04)">
+        <td><strong><span data-tip="ΔP = Pplat − PEEP. Сильнейший предиктор летальности при ОРДС независимо от ДО. Отражает циклическую механическую нагрузку на функционально сохранную аэрированную ткань легких.">Движущее давление (Driving Pressure, ΔP)</span></strong> <span class="bdg bdg-v">КЛЮЧЕВОЙ</span></td>
+        <td>Pplat &minus; PEEP (смH&sub2;O) &mdash; нагрузка на аэрируемую ткань легких</td>
+        <td>Сильнейший предиктор ВИПЛ и летальности при ОРДС независимо от ДО. Отражает циклическую деформацию функционального объема легких («baby lung»).</td>
+        <td class="v-val"><strong>Цель &le;15 смH&sub2;O (оптимально &le;13)</strong><br>Измерение: инспираторная пауза &rarr; Pplat; &Delta;P = Pplat &minus; PEEP<br>Если &Delta;P &gt;15: &darr; ДО шагами по 1 мл/кг ДМТ или оптимизировать ПДКВ для улучшения комплаенса<br><em>(Amato et al., NEJM 2015)</em></td>
+      </tr>
+      <tr>
+        <td><strong>Отношение I:E</strong></td>
+        <td>Отношение времени вдоха к времени выдоха</td>
+        <td>Влияет на среднее давление в дыхательных путях (Paw) и динамическую задержку газа (ауто-ПДКВ)</td>
+        <td>Норма 1:2 &middot; ОРДС: инверсию вдоха (до 1:1) рассматривать только при рефрактерной гипоксемии на фоне протективной ИВЛ &mdash; не универсальная мера &middot; Обструктивные состояния: 1:3&ndash;1:4 для предотвращения ауто-ПДКВ</td>
+      </tr>
+      <tr>
+        <td><strong>Инспираторный поток</strong></td>
+        <td>Пиковая скорость потока на вдохе (л/мин)</td>
+        <td>Выше поток &rarr; короче Ti &rarr; длиннее Te; влияет на комфорт пациента и синхронизацию</td>
+        <td>Стандарт: 40&ndash;60 л/мин &middot; Обструктивные состояния: 60&ndash;80 л/мин</td>
+      </tr>
+      <tr>
+        <td><strong>Чувствительность триггера</strong></td>
+        <td>Усилие пациента для инициации аппаратного вдоха</td>
+        <td>Слишком чувствительный &rarr; автотриггирование; слишком грубый &rarr; &uarr; работа дыхания, неэффективные попытки</td>
+        <td>По потоку: 2&ndash;5 л/мин &middot; По давлению: от &minus;1 до &minus;2 смH&sub2;O</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="stitle">Специальные параметры Hamilton C1</div>
+  <div class="g2">
+    <div class="card card-vent">
+      <h3>📡 P0.1 &mdash; Индекс респираторного драйва</h3>
+      <p>Окклюзионное давление в дыхательных путях за первые 100 мс инспираторного усилия. Отражает активность дыхательного центра независимо от настроек ДО или режима вентиляции.</p>
+      <div class="tw"><table>
+        <tr><th class="th-n">P0.1 (смH&sub2;O)</th><th class="th-n">Клиническая интерпретация</th></tr>
+        <tr><td>&lt;1</td><td class="p-val">Избыточная вентиляционная поддержка / гиперседация</td></tr>
+        <tr><td>1,5&ndash;3,5</td><td class="v-val">Адекватный дыхательный драйв &mdash; целевой диапазон</td></tr>
+        <tr><td>&gt;4&ndash;6</td><td class="d-val">Высокий респираторный драйв; риск P-SILI и утомления мускулатуры</td></tr>
+      </table></div>
+    </div>
+    <div class="box box-warn" style="margin-bottom:14px">
+      <strong>Мультииндексный подход к оценке респираторного драйва:</strong> Ни один показатель не должен использоваться изолированно. Интерпретируйте P0.1 в комплексе с: <strong>RSBI</strong> (f/Vt &mdash; готовность к отлучению; &lt;105 прогнозирует успех), <strong>&Delta;Pocc</strong> (давление окклюзии, отражает мышечное усилие Pmus &mdash; норма от &minus;15 до &minus;3 смH&sub2;O), <strong>индексом ROX</strong> (SpO&sub2;/FiO&sub2; &divide; ЧД &mdash; при высокопоточной оксигенотерапии / НИВЛ; &gt;4,88 через 2 ч прогнозирует успех), а также клинической картиной.
+    </div>
+    <div class="card card-blu">
+      <h3>📐 RCexp, Pmax и целевые параметры INTELLiVENT</h3>
+      <ul>
+        <li><strong>RCexp (постоянная времени выдоха):</strong> Ориентир для подбора продолжительности выдоха. Универсального фиксированного порога нет &mdash; удлинение RCexp при ХОБЛ/астме указывает на необходимость более длительного Te. Оценивайте динамику тренда, а не абсолютные цифры.</li>
+        <li><strong>Pmax / Верхний предел давления:</strong> Индивидуализируется &mdash; устанавливается выше рабочего Ppeak, но достаточно низко для выявления опасного подъема давления. Универсального безопасного фиксированного порога не существует.</li>
+        <li><strong>Целевые параметры INTELLiVENT-ASV:</strong> Установка целевого EtCO&sub2; 35&ndash;45 мм рт. ст., SpO&sub2; 88&ndash;96%, %MinVol. Автоматическая подстройка &mdash; избегать при тяжелом метаболическом ацидозе с компенсаторным тахипноэ.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 1: PROTECTIVE & ARDS ════════════════════════════ -->
+<section class="tab" id="t1">
+  <div class="sh"><h2>🛡️ Протективная вентиляция легких и ОРДС</h2><p>Минимизация вентилятор-индуцированного повреждения легких (ВИПЛ / VILI) за счет ограничения объема, давления и движущей силы. Берлинские критерии и протокол ARDSnet.</p></div>
+
+  <div style="background:linear-gradient(135deg,rgba(62,200,112,.10) 0%,rgba(42,184,154,.08) 100%);border:1px solid rgba(62,200,112,.25);border-radius:var(--r2);padding:18px 22px;margin-bottom:20px">
+    <div style="font-family:var(--display);font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px">Четыре механизма развития ВИПЛ (VILI)</div>
+    <div class="g3" style="gap:10px">
+      <div style="background:var(--dang-d);border:1px solid var(--dang-b);border-radius:var(--r);padding:11px 14px">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--dang-l);letter-spacing:.06em;font-weight:700;margin-bottom:5px">ВОЛЮМОТРАВМА</div>
+        <div style="font-size:12.5px;color:var(--muted)">Избыточный дыхательный объем перерастягивает альвеолы &rarr; повреждение альвеолярно-капиллярной мембраны</div>
+      </div>
+      <div style="background:var(--warn-d);border:1px solid var(--warn-b);border-radius:var(--r);padding:11px 14px">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--warn-l);letter-spacing:.06em;font-weight:700;margin-bottom:5px">БАРОТРАВМА</div>
+        <div style="font-size:12.5px;color:var(--muted)">Чрезмерное альвеолярное давление (Pplat) &rarr; пневмоторакс, пневмомедиастинум, интерстициальная эмфизема</div>
+      </div>
+      <div style="background:var(--adv-d);border:1px solid var(--adv-b);border-radius:var(--r);padding:11px 14px">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--adv-l);letter-spacing:.06em;font-weight:700;margin-bottom:5px">АТЕЛЕКТОТРАВМА</div>
+        <div style="font-size:12.5px;color:var(--muted)">Циклическое спадение и раскрытие нестабильных альвеол &rarr; повреждение сдвиговыми силами (shear stress)</div>
+      </div>
+      <div style="background:var(--blu-d);border:1px solid var(--blu-b);border-radius:var(--r);padding:11px 14px">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--blu-l);letter-spacing:.06em;font-weight:700;margin-bottom:5px">БИОТРАВМА</div>
+        <div style="font-size:12.5px;color:var(--muted)">Механическое повреждение запускает выброс медиаторов воспаления &rarr; системный воспалительный ответ и ПОН</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Целевые ориентиры протективной ИВЛ</div>
+  <div class="duel">
+    <div class="duel-a">
+      <div class="duel-label">Целевые ориентиры &mdash; Стремиться к ним</div>
+      <h3>✅ Параметры протективной вентиляции</h3>
+      <ul>
+        <li><strong>Дыхательный объем (ДО):</strong> 6 мл/кг ДМТ (ОРДС) &middot; 6&ndash;8 мл/кг ДМТ (остальные)</li>
+        <li><strong>Давление плато (Pplat):</strong> &le;30 смH&sub2;O</li>
+        <li><strong>Движущее давление (&Delta;P = Pplat &minus; PEEP):</strong> &le;15 смH&sub2;O (оптимально &le;13)</li>
+        <li><strong>ПДКВ (PEEP):</strong> Достаточный для предотвращения дерекрутмента &mdash; титровать по комплаенсу или таблице FiO&sub2;/PEEP</li>
+        <li><strong>FiO&sub2;:</strong> Минимальная для поддержания SpO&sub2; 92&ndash;96%; избегать значений &gt;0,60 длительно</li>
+        <li><strong>PaCO&sub2;:</strong> Допустима пермиссивная гиперкапния (pH &ge;7,20) ради удержания безопасных давлений</li>
+        <li><strong>Прон-позиция:</strong> При PaO&sub2;/FiO&sub2; &lt;150 после 12&ndash;24 ч оптимизации параметров &rarr; &ge;16 ч/сутки</li>
+        <li><strong>Рестриктивная инфузия:</strong> В фазе после стабилизации гемодинамики &mdash; избегать гипергидратации</li>
+      </ul>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">vs</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-b">
+      <div class="duel-label">Факторы риска &mdash; Избегать повреждения</div>
+      <h3>🚫 Факторы риска ВИПЛ (VILI)</h3>
+      <ul>
+        <li><strong>ДО &gt;8 мл/кг ДМТ</strong> при ОРДС или высоком риске повреждения легких</li>
+        <li><strong>Pplat &gt;30 смH&sub2;O</strong></li>
+        <li><strong>Движущее давление (&Delta;P) &gt;15 смH&sub2;O</strong></li>
+        <li><strong>FiO&sub2; &gt;0,60</strong> без эскалации ПДКВ и рекрутмента</li>
+        <li><strong>Дерекрутмент:</strong> необоснованное снижение ПДКВ, разгерметизация дыхательного контура</li>
+        <li><strong>Гипероксия</strong> (PaO&sub2; &gt;100 мм рт. ст. без четких показаний)</li>
+        <li><strong>Высокая механическая мощность</strong> (вклад вносят ЧД, ДО и движущее давление)</li>
+        <li><strong>Некорригированная пациент-вентиляторная асинхрония</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stitle">Измерение движущего давления (Driving Pressure)</div>
+  <div class="card card-vent">
+    <h3>🔢 Пошаговый протокол: измерение &Delta;P на Hamilton C1</h3>
+    <div class="g2" style="margin-top:10px">
+      <ol style="padding-left:18px;font-size:13.5px;color:var(--muted);line-height:2">
+        <li>Переведите пациента в полностью принудительный режим с пассивным дыханием (без активных попыток вдоха).</li>
+        <li>Нажмите и удерживайте кнопку <strong>Inspiratory Hold</strong> (инспираторная пауза) на 2&ndash;3 секунды.</li>
+        <li>Зафиксируйте плато давления при нулевом потоке &mdash; это <strong>Pplat</strong>.</li>
+        <li>Проверьте фактическое общее ПДКВ (Total PEEP = установленный PEEP + ауто-ПДКВ).</li>
+        <li>Рассчитайте: <span class="fm">&Delta;P = Pplat &minus; PEEP</span></li>
+        <li>Если &Delta;P &gt;15 смH&sub2;O: уменьшите ДО на 1 мл/кг ДМТ либо титруйте ПДКВ для улучшения Cst.</li>
+      </ol>
+      <div>
+        <div class="box box-vent"><strong>Почему &Delta;P информативнее одного ДО:</strong> Движущее давление отражает ДО, отнесенный к реальному комплаенсу функциональной легочной ткани (Cst = ДО / &Delta;P). ДО 6 мл/кг может быть безопасным для нормальных легких, но разрушительным для тяжело пораженного «baby lung» с комплаенсом 15 мл/смH&sub2;O.</div>
+        <div class="box box-prot"><strong>Доказательная база:</strong> Amato et al. (NEJM 2015, n=3562) продемонстрировали, что снижение &Delta;P жестко коррелирует с выживаемостью при ОРДС, тогда как изменения ДО сами по себе не влияли на исход, если не сопровождались снижением &Delta;P.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Берлинское определение ОРДС (Berlin Definition, JAMA 2012)</div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th class="th-v">Критерий</th><th class="th-n">Определение</th><th class="th-p">Клинические примечания</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Время возникновения</strong></td>
+        <td>В пределах 1 недели от известного клинического триггера или появления новых / ухудшения респираторных симптомов</td>
+        <td>Острое начало; исключает хронические интерстициальные процессы</td>
+      </tr>
+      <tr>
+        <td><strong>Рентгенография / КТ</strong></td>
+        <td>Двусторонние инфильтраты, не объяснимые полностью плевральным выпотом, долевым ателектазом или очаговыми тенями</td>
+        <td>КТ органов грудной клетки более чувствительна; «матовое стекло» + консолидация</td>
+      </tr>
+      <tr>
+        <td><strong>Происхождение отека</strong></td>
+        <td>Дыхательная недостаточность, не объяснимая сердечной недостаточностью или гиперволемией</td>
+        <td>Необходимо объективное исключение гидростатического отека (ЭхоКГ, мониторинг PiCCO с оценкой EVLWI), если нет очевидного первичного фактора риска</td>
+      </tr>
+      <tr>
+        <td><strong>Легкий ОРДС</strong></td>
+        <td class="p-val"><strong>200 &lt; PaO&sub2;/FiO&sub2; &le; 300</strong> при ПДКВ &ge;5 смH&sub2;O</td>
+        <td>Летальность &asymp;27%. Рассмотреть НИВЛ или HFNO у тщательно отобранных пациентов; низкий порог для интубации</td>
+      </tr>
+      <tr>
+        <td><strong>Умеренный ОРДС</strong></td>
+        <td class="w-val"><strong>100 &lt; PaO&sub2;/FiO&sub2; &le; 200</strong> при ПДКВ &ge;5 смH&sub2;O</td>
+        <td>Летальность &asymp;32%. Обязательна интубация; протокол ARDSnet; при PaO&sub2;/FiO&sub2; &lt;150 &rarr; прон-позиция</td>
+      </tr>
+      <tr>
+        <td><strong>Тяжелый ОРДС</strong></td>
+        <td class="d-val"><strong>PaO&sub2;/FiO&sub2; &le; 100</strong> при ПДКВ &ge;5 смH&sub2;O</td>
+        <td>Летальность &asymp;45%. Обязательная прон-позиция &ge;16 ч/сут; миорелаксанты; оценка показаний к ЭКМО (ВВ-ЭКМО)</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="stitle">Протокол вентиляции легких при ОРДС (ARDSnet)</div>
+  <div class="card card-prot">
+    <h3>📋 Протокол протективной ИВЛ (ARDSnet)</h3>
+    <div class="g2">
+      <ol style="padding-left:18px;font-size:13px;color:var(--muted);line-height:1.9">
+        <li><strong>Рассчитайте ДМТ (PBW)</strong> по росту и полу. Начните с ДО 6 мл/кг ДМТ.</li>
+        <li>Установите начальную ЧД &le;35/мин для поддержания минутной вентиляции.</li>
+        <li><strong>Измерьте Pplat:</strong> если &gt;30 смH&sub2;O &rarr; снижайте ДО шагами по 1 мл/кг ДМТ до 5 или 4 мл/кг.</li>
+        <li><strong>Целевое PaO&sub2;:</strong> 55&ndash;80 мм рт. ст. или SpO&sub2; 88&ndash;95%.</li>
+        <li><strong>Титруйте PEEP / FiO&sub2;</strong> синхронно по шкале PEEP/FiO&sub2;.</li>
+        <li><strong>Допускайте пермиссивную гиперкапнию:</strong> pH 7,20&ndash;7,35 приемлем.</li>
+      </ol>
+      <ul style="font-size:13px;color:var(--muted);line-height:1.9">
+        <li><strong>Миорелаксанты (цисатракурий) в первые 48 ч</strong> при PaO&sub2;/FiO&sub2; &lt;150 и выраженной асинхронии</li>
+        <li>Рестриктивная инфузионная терапия после стабилизации гемодинамики</li>
+        <li><strong>Прон-позиция &ge;16 ч/сутки</strong> при PaO&sub2;/FiO&sub2; &lt;150 после 12&ndash;24 ч оптимизации параметров</li>
+        <li>Рассмотреть APRV или INTELLiVENT-ASV при рефрактерной гипоксемии</li>
+        <li>Оценка показаний к ЭКМО при стойком PaO&sub2;/FiO&sub2; &lt;80 несмотря на весь комплекс оптимизированной терапии</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stitle">Алгоритм купирования стойкой гипоксемии</div>
+  <div class="trace-wrap">
+    <div class="trace-label">Пошаговая эскалация терапии при персистирующей гипоксемии</div>
+    <svg viewBox="0 0 860 200" style="width:100%;display:block;max-height:220px">
+      <defs>
+        <marker id="ar" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#3a5048"/>
+        </marker>
+      </defs>
+
+      <rect x="8" y="70" width="120" height="60" rx="10" fill="rgba(42,184,154,.15)" stroke="#2ab89a" stroke-width="1.5"/>
+      <text x="68" y="94" text-anchor="middle" font-weight="700" fill="#5dd4bc" font-size="12" font-family="IBM Plex Sans">Гипоксемия</text>
+      <text x="68" y="112" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">SpO&#8322; ниже цели</text>
+
+      <rect x="176" y="70" width="120" height="60" rx="10" fill="rgba(42,184,154,.10)" stroke="#2ab89a" stroke-width="1.5"/>
+      <text x="236" y="94" text-anchor="middle" font-weight="700" fill="#5dd4bc" font-size="12" font-family="IBM Plex Sans">&#8593; FiO&#8322;</text>
+      <text x="236" y="112" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">Титрование до цели</text>
+
+      <rect x="344" y="55" width="140" height="90" rx="10" fill="rgba(232,168,48,.13)" stroke="#e8a830" stroke-width="1.5"/>
+      <text x="414" y="78" text-anchor="middle" font-weight="700" fill="#f5c85a" font-size="12" font-family="IBM Plex Sans">FiO&#8322; &gt; 0,60?</text>
+      <text x="414" y="96" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">&#8593; ПДКВ (PEEP)</text>
+      <text x="414" y="112" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">Маневр</text>
+      <text x="414" y="128" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">рекрутмента</text>
+
+      <rect x="532" y="55" width="130" height="90" rx="10" fill="rgba(232,80,80,.12)" stroke="#e85050" stroke-width="1.5"/>
+      <text x="597" y="78" text-anchor="middle" font-weight="700" fill="#f87878" font-size="12" font-family="IBM Plex Sans">P/F &lt; 150?</text>
+      <text x="597" y="96" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">Прон-позиция</text>
+      <text x="597" y="112" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">&#8805;16 ч/сут</text>
+      <text x="597" y="128" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">Миоплегия 48 ч</text>
+
+      <rect x="710" y="55" width="140" height="90" rx="10" fill="rgba(144,96,212,.12)" stroke="#9060d4" stroke-width="1.5"/>
+      <text x="780" y="78" text-anchor="middle" font-weight="700" fill="#b890f8" font-size="12" font-family="IBM Plex Sans">Рефрактерная</text>
+      <text x="780" y="94" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">APRV / iNO</text>
+      <text x="780" y="110" text-anchor="middle" fill="#6b8c7e" font-size="11" font-family="IBM Plex Sans">Оценка ЭКМО</text>
+      <text x="780" y="126" text-anchor="middle" fill="#9060d4" font-size="10" font-family="IBM Plex Sans">P/F &lt;80 + макс. терапия</text>
+
+      <line x1="128" y1="100" x2="174" y2="100" stroke="#3a5048" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="296" y1="100" x2="342" y2="100" stroke="#3a5048" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="484" y1="100" x2="530" y2="100" stroke="#3a5048" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="662" y1="100" x2="708" y2="100" stroke="#3a5048" stroke-width="1.5" marker-end="url(#ar)"/>
+
+      <text x="68" y="172" text-anchor="middle" fill="#3a5048" font-size="10" font-family="IBM Plex Mono">ЭТАП 1</text>
+      <text x="236" y="172" text-anchor="middle" fill="#3a5048" font-size="10" font-family="IBM Plex Mono">ЭТАП 2</text>
+      <text x="414" y="172" text-anchor="middle" fill="#3a5048" font-size="10" font-family="IBM Plex Mono">ЭТАП 3</text>
+      <text x="597" y="172" text-anchor="middle" fill="#3a5048" font-size="10" font-family="IBM Plex Mono">ЭТАП 4</text>
+      <text x="780" y="172" text-anchor="middle" fill="#3a5048" font-size="10" font-family="IBM Plex Mono">ЭТАП 5</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ════ TAB 2: ASYNCHRONY & AUTO-PEEP ════════════════════════ -->
+<section class="tab" id="t2">
+  <div class="sh"><h2>⚡ Пациент-вентиляторная асинхрония и ауто-ПДКВ</h2><p>Диагностика и устранение несоответствия между нейрореспираторным драйвом пациента и подачей газовой смеси аппаратом. Асинхрония удлиняет время ИВЛ и ухудшает клинические исходы.</p></div>
+
+  <div class="box box-warn" style="margin-bottom:18px"><strong>Ключевой принцип:</strong> Всегда идентифицируйте паттерн асинхронии по графическим кривым до углубления седации. Седация подавляет внешние проявления, не устраняя причину, и может усиливать P-SILI (пациент-индуцированное повреждение легких).</div>
+
+  <div class="stitle">Пациент-вентиляторная асинхрония (PVA) &mdash; Семь основных паттернов</div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th class="th-v">Паттерн</th><th class="th-n">Графические признаки (Waveform)</th><th class="th-n">Механизм развития</th><th class="th-v">Тактика устранения</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Двойной триггер (Double triggering)</strong></td>
+        <td>Два последовательных дыхательных объема в пределах одного нервного вдоха; второй вдох виден на кривой поток-время с ранним пиком потока</td>
+        <td>Ti аппарата &lt; нейронального Ti; высокий дыхательный драйв вызывает повторное срабатывание триггера до окончания выдоха</td>
+        <td class="v-val">&#8593; Ti; перевод в режим вентиляции по давлению (PC); при сохранении и тяжелом ОРДС &rarr; углубление седации / миоплегия</td>
+      </tr>
+      <tr>
+        <td><strong>Недостаток потока (Flow starvation)</strong></td>
+        <td>Вогнутая («проваленная») кривая давление-время в режиме VC &mdash; пациент буквально «засасывает» поток, снижая давление в контуре</td>
+        <td>Установленный пиковый поток недостаточен для удовлетворения инспираторного запроса пациента; дыхательная мускулатура борется с аппаратом</td>
+        <td class="v-val">&#8593; Инспираторный поток (до 60&ndash;80 л/мин); переключить на режим PC или PSV</td>
+      </tr>
+      <tr>
+        <td><strong>Неэффективная попытка (Ineffective triggering)</strong></td>
+        <td>Отклонение на кривой потока или давления без аппаратного ответа; видно в виде «зубцов» на экспираторной части кривой потока</td>
+        <td>Ауто-ПДКВ превышает чувствительность триггера; либо гиперседация. Пациент делает усилие, но не может преодолеть внутреннее давление для открытия триггера.</td>
+        <td class="v-val">&#8595; Ауто-ПДКВ (&#8595; ЧД, &#8593; Te, бронходилататоры); установка внешнего ПДКВ на уровне ~70&ndash;85% от измеренного ауто-ПДКВ; уменьшение седации</td>
+      </tr>
+      <tr>
+        <td><strong>Автотриггирование (Auto-triggering)</strong></td>
+        <td>Вентилятор подает вдохи без реального усилия пациента; на экране отображается нерегулярно высокая ЧД без клиники одышки</td>
+        <td>Утечка в контуре, кардиогенные осцилляции, скопление конденсата в дыхательных трубках, избыточная чувствительность триггера</td>
+        <td class="v-val">Слить конденсат; &#8595; чувствительность триггера; устранить утечки; предпочесть триггер по потоку триггеру по давлению</td>
+      </tr>
+      <tr>
+        <td><strong>Преждевременное переключение (Premature cycling)</strong></td>
+        <td>Инспираторный поток все еще положителен в момент окончания аппаратного вдоха; пациент продолжает вдох, когда аппарат уже переключился на выдох</td>
+        <td>Ti аппарата &lt; нейронального Ti; слишком высокий порог экспираторного триггера в PSV (вдох обрывается раньше времени)</td>
+        <td class="v-val">&#8593; Ti; &#8595; порог экспираторного триггера (настройка ETS &mdash; Expiratory Trigger Sensitivity в Hamilton)</td>
+      </tr>
+      <tr>
+        <td><strong>Запоздалое переключение (Delayed cycling)</strong></td>
+        <td>Активное экспираторное усилие мускулатуры в конце аппаратного вдоха; всплеск давления на восходящем колене кривой давление-время</td>
+        <td>Ti аппарата &gt; нейронального Ti; аппарат продолжает подавать вдох, когда пациент уже пытается выдохнуть</td>
+        <td class="v-val">&#8595; Ti; &#8593; порог экспираторного переключения (ETS); избегать необоснованного инверсионного отношения I:E</td>
+      </tr>
+      <tr>
+        <td><strong>Обратный триггер (Reverse triggering)</strong></td>
+        <td>Сокращение диафрагмы, вызванное механической подачей аппаратного вдоха (феномен увлечения / entrainment); напоминает двойной триггер</td>
+        <td>Глубокая седация или неврологическое поражение &mdash; аппаратный вдох рефлекторно стимулирует диафрагмальный спазм; ДО возрастает за счет наслоения усилия пациента</td>
+        <td class="v-val">Пересмотр и оптимизация седационной тактики; миорелаксанты могут рассматриваться только в рефрактерных тяжелых случаях при ОРДС после коррекции параметров &mdash; не первая линия; часто разрешается при снижении седации</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="stitle">Ауто-ПДКВ (Auto-PEEP) &mdash; Внутреннее ПДКВ и динамическое перераздувание легких</div>
+  <div class="g2">
+    <div class="card card-dang">
+      <h3>💨 Патофизиология и последствия</h3>
+      <p><strong>Ауто-ПДКВ</strong> (iPEEP) возникает, когда экспираторный поток не успевает снизиться до нуля к началу следующего вдоха &mdash; воздух задерживается в альвеолах (gas trapping), повышая конечно-экспираторное альвеолярное давление выше установленного ПДКВ.</p>
+      <div class="box box-warn" style="margin-top:12px"><strong>Причины:</strong> ХОБЛ &middot; Бронхиальная астма &middot; Высокая ЧД &middot; Короткое время выдоха (Te) &middot; Высокий ДО &middot; Малый диаметр трубки &middot; Секрет в дыхательных путях &middot; Динамический коллапс бронхиол</div>
+      <div class="box box-dang"><strong>Последствия:</strong><br>
+        &bull; &#8593; Внутригрудного давления &rarr; &#8595; венозного возврата &rarr; <strong>артериальная гипотензия / обструктивный шок</strong><br>
+        &bull; Неэффективные попытки триггирования (пациенту необходимо преодолеть iPEEP, чтобы сработал триггер)<br>
+        &bull; Динамическое перераздувание &rarr; высокий риск баротравмы (пневмоторакса)<br>
+        &bull; &#8593; Работа дыхания и утомление мускулатуры
+      </div>
+      <div class="box box-vent"><strong>Тест у постели больного:</strong> Внезапная необъяснимая гипотензия у пациента с ХОБЛ/астмой на ИВЛ &rarr; кратковременно отсоедините эндотрахеальную трубку от контура. Если гемодинамика восстанавливается и слышен продолжительный шум выходящего воздуха &rarr; диагноз ауто-ПДКВ подтвержден.</div>
+    </div>
+    <div class="card card-vent">
+      <h3>📏 Измерение и коррекция</h3>
+      <p style="margin-bottom:10px"><strong>Методика измерения:</strong> Выполните маневр <em>экспираторной паузы</em> (Expiratory Hold на 0,5&ndash;2 с; требует синхронности с аппаратом или достаточной седации) &rarr; считайте показатель общего ПДКВ (Total PEEP) на дисплее. <strong>Всегда подтверждайте экспираторной паузой</strong> &mdash; одной оценки графиков недостаточно для точного количественного измерения.<br>
+      <span class="fm">ауто-ПДКВ = Total PEEP &minus; установленный PEEP</span></p>
+      <p style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Лестница терапевтических мер</p>
+      <ul>
+        <li>&#8595; ЧД &rarr; &#8593; время выдоха (Te)</li>
+        <li>&#8595; ДО (меньший объем для выдоха)</li>
+        <li>&#8593; Соотношение I:E до 1:3&ndash;1:4 при обструктивном синдроме</li>
+        <li>&#8593; Пиковый инспираторный поток (укорачивает Ti &rarr; удлиняет Te)</li>
+        <li>Бронходилататоры + санация трахеобронхиального дерева</li>
+        <li>Установить внешнее ПДКВ на уровне &asymp; <strong>70&ndash;85% от измеренного iPEEP</strong> для шинирования дыхательных путей и снижения порога срабатывания триггера</li>
+      </ul>
+      <div class="box box-dang" style="margin-top:12px"><strong>Кардиохирургия:</strong> Ауто-ПДКВ критически снижает наполнение правого желудочка (ПЖ) у преднагрузочно-зависимого оперированного сердца. Проактивно контролируйте ауто-ПДКВ у любых пациентов с ХОБЛ или бронхоспазмом после стернотомии.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 3: CARDIAC SURGERY & ICU ════════════════════════ -->
+<section class="tab" id="t3">
+  <div class="sh"><h2>❤️ Кардиохирургия и особенности в ОРИТ</h2><p>Пермиссивная гиперкапния, механическая мощность, цели вентиляции в послеоперационном периоде, гемодинамические взаимодействия положительного давления в дыхательных путях и сердца после кардиохирургических вмешательств.</p></div>
+
+  <div class="stitle">Пермиссивная гиперкапния</div>
+  <div class="g2">
+    <div class="card card-adv">
+      <h3>♾️ Концепция и обоснование</h3>
+      <p><strong>Пермиссивная гиперкапния</strong> &mdash; осознанный допуск повышенного PaCO&sub2; ради достижения меньших дыхательных объемов и движущего давления, отдавая приоритет защите легочной ткани перед нормокапнией.</p>
+      <div class="box box-adv" style="margin-top:10px">
+        <strong>Допустимые параметры:</strong><br>
+        &bull; PaCO&sub2; до <strong>60&ndash;80 мм рт. ст.</strong> при гемодинамической стабильности<br>
+        &bull; Минимально допустимый pH: <strong>&ge;7,20&ndash;7,25</strong><br>
+        &bull; Избегать резких колебаний CO&sub2; (риск нарушений ритма)<br>
+        &bull; Введение NaHCO&sub3; допустимо лишь кратковременно при pH &lt;7,20 (дискутабельно; частичная коррекция)
+      </div>
+      <div class="box box-prot"><strong>Органопротективный эффект:</strong> Умеренный гиперкапнический ацидоз оказывает прямое противовоспалительное действие на легкие. При адекватной гемодинамике хорошо переносится при ОРДС.</div>
+    </div>
+    <div class="card card-dang">
+      <h3>🚫 Противопоказания и предостережения</h3>
+      <ul>
+        <li><strong>Внутричерепная гипертензия (ЧМТ, состояние после нейрохирургических вмешательств):</strong> CO&sub2; &mdash; мощный церебральный вазодилататор; гиперкапния катастрофически повышает ВЧД. <em>Пермиссивная гиперкапния строго противопоказана.</em></li>
+        <li><strong>Легочная гипертензия:</strong> Гиперкапния и ацидоз вызывают вазоконстрикцию сосудов легких (&uarr; ЛСС) &rarr; декомпенсация правожелудочковой недостаточности.</li>
+        <li><strong>Правожелудочковая недостаточность после кардиохирургических операций:</strong> Строго поддерживать нормокапнию; гиперкапния резко увеличивает постнагрузку на ПЖ.</li>
+        <li><strong>Тяжелый сопутствующий метаболический ацидоз</strong> (pH &lt;7,20): наслоение респираторного ацидоза крайне опасно.</li>
+        <li><strong>Аритмии сердца</strong>, индуцированные ацидозом.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stitle">Механическая мощность (Mechanical Power) &mdash; Энергетическое измерение ВИПЛ</div>
+  <div class="card card-vent">
+    <h3>⚙️ Единая метрика ВИПЛ: энергия, передаваемая легким за минуту</h3>
+    <div class="box box-vent" style="margin-bottom:12px"><strong>Почему механическая мощность критически важна:</strong> Механическая мощность объединяет дыхательный объем, частоту дыхания, движущее давление и поток в единый показатель энергии (Дж/мин). Принципиально важно: <strong>снижение только дыхательного объема не гарантирует уменьшения общей повреждающей энергии</strong>, если при этом компенсаторно возрастают ЧД или движущее давление. Значение MP &gt;17 Дж/мин сопряжено с высоким риском ВИПЛ независимо от значений отдельных параметров.</div>
+    <div class="g2">
+      <div>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px"><strong style="color:var(--text)">Механическая мощность (Mechanical Power, MP)</strong> интегрирует объем, давление, поток и частоту дыхания &mdash; отражая кумулятивную повреждающую механическую энергию, передаваемую дыхательной системе. Она устраняет ограничения анализа изолированных параметров.</p>
+        <div class="trace-label" style="font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Упрощенная формула (для режима VC-CMV)</div>
+        <span class="fm">MP (Дж/мин) = 0,098 &times; ЧД &times; ДО<sub>(л)</sub> &times; (P<sub>peak</sub> &minus; &Delta;P/2)</span>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Давления в смH&sub2;O &middot; ДО в литрах</p>
+        <div class="tw"><table>
+          <tr><th class="th-n">MP (Дж/мин)</th><th class="th-v">Клиническое значение</th></tr>
+          <tr><td>&lt;12</td><td class="p-val">Безопасная зона</td></tr>
+          <tr><td>12&ndash;17</td><td class="w-val">Промежуточная зона &mdash; минимизировать другие факторы риска</td></tr>
+          <tr><td>&gt;17&ndash;20</td><td class="d-val">Ассоциирована с ВИПЛ и повышенной летальностью (ОРДС)</td></tr>
+        </table></div>
+      </div>
+      <div>
+        <div class="box box-warn"><strong>Основные факторы роста MP:</strong><br>
+          &bull; Высокий ДО (доминирующий фактор)<br>
+          &bull; Высокая частота дыхания<br>
+          &bull; Высокое движущее давление (&Delta;P)<br>
+          &bull; Высокое ПДКВ (статический компонент)<br>
+          &bull; Высокое сопротивление дыхательных путей (&#8593; Ppeak)
+        </div>
+        <div class="box box-vent"><strong>Hamilton C1:</strong> INTELLiVENT-ASV может отображать расчетную MP. Одновременное снижение ЧД и ДО синергично уменьшает MP &mdash; даже когда каждый отдельный параметр изолированно кажется приемлемым.</div>
+        <div class="box box-adv"><strong>Статус доказательности:</strong> Перспективная интегральная метрика &mdash; ценный инструмент комплексного анализа, особенно когда стандартные параметры вступают в конфликт (например, низкий ДО, но высокая ЧД + высокое ПДКВ). (Gattinoni et al., Intensive Care Med 2016)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">ИВЛ после кардиохирургических вмешательств</div>
+  <div class="g2">
+    <div class="card card-vent">
+      <h3>🏥 Послеоперационные цели и ранняя активизация (Fast-Track)</h3>
+      <ul>
+        <li><strong>Ранняя экстубация (fast-track):</strong> Целевое время 4&ndash;8 ч после АКШ / коррекции клапанов при неосложненном течении. Снижает частоту ВАП, длительность нахождения в ОРИТ и затраты. <strong style="color:var(--warn-l)">Временные ориентиры никогда не должны преобладать над физиологической готовностью</strong> &mdash; экстубируйте, когда пациент готов, а не по часам.</li>
+        <li>Протективная вентиляция даже в раннем послеоперационном периоде: <strong>ДО 6&ndash;8 мл/кг ДМТ (PBW)</strong></li>
+        <li>SpO&sub2; 94&ndash;98% (либеральный целевой уровень допустим при адекватном сердечном выбросе)</li>
+        <li>EtCO&sub2; 35&ndash;42 мм рт. ст.; избегать гиперкапнии при риске легочной гипертензии</li>
+        <li>ПДКВ 5&ndash;8 смH&sub2;O для предотвращения ателектазирования после стернотомии и ИК</li>
+        <li>Пропофол или дексмедетомидин предпочтительнее бензодиазепинов при fast-track тактике</li>
+      </ul>
+      <div class="box box-prot"><strong>Парез диафрагмального нерва</strong> (после забора внутренней грудной артерии, гипотермического воздействия): оценивать с помощью УЗИ диафрагмы. Односторонний парез обычно позволяет выполнить экстубацию; двусторонний требует продленной респираторной поддержки.</div>
+    </div>
+    <div class="card card-warn">
+      <h3>⚠️ Гемодинамические взаимодействия с положительным давлением (PPV)</h3>
+      <ul>
+        <li><strong>Высокое ПДКВ &rarr; &#8595; преднагрузки правого желудочка:</strong> При недостаточности ПЖ (после пластики/протезирования трикуспидального клапана, легочной гипертензии, инфаркта ПЖ) &mdash; используйте минимально эффективное ПДКВ, чтобы не спровоцировать обвал сердечного выброса.</li>
+        <li><strong>Гиперкапния и гипоксия &rarr; &#8593; ЛСС &rarr; &#8593; постнагрузки ПЖ:</strong> Строго поддерживать нормокапнию и нормоксию при компрометированном ПЖ. Избегать пермиссивной гиперкапнии в этой ситуации.</li>
+        <li><strong>Вариабельность пульсового давления (PPV) для оценки инфузионной чувствительности:</strong> Валидна только при полностью принудительной ИВЛ без спонтанных попыток, отсутствии аритмий и ДО &ge;8 мл/кг &mdash; что напрямую конфликтует с протективной ИВЛ при ОРДС. При ДО &lt;8 мл/кг применяйте: <strong>Тест с временным увеличением ДО (Tidal Volume Challenge)</strong> (кратковременное повышение ДО до 8 мл/кг ДМТ на 1 минуту &rarr; изменение &Delta;PP &ge;3,5% указывает на чувствительность к инфузии) или <strong>Тест с пассивным подъемом ног (Passive Leg Raising, PLR)</strong> (обратимая аутотрансфузия преднагрузки, не зависящая от ритма и ДО &rarr; прирост СВ &gt;10% указывает на волюмореспонсивность) &mdash; предпочтительные динамические пробы при протективной ИВЛ.</li>
+        <li><strong>Состояние после пневмонэктомии:</strong> ПДКВ 3&ndash;5 смH&sub2;O на единственное легкое; минимизировать FiO&sub2;; избегать высоких средних давлений.</li>
+      </ul>
+    </div>
+    <div class="card card-prot">
+      <h3>✅ Критерии готовности к экстубации</h3>
+      <ul>
+        <li>Ясное сознание, способность выполнять простые команды</li>
+        <li>Спонтанный ДО &gt;5 мл/кг ДМТ &middot; ЧД &lt;30/мин</li>
+        <li>SpO&sub2; &gt;92% при PS &le;8 смH&sub2;O + ПДКВ 5 смH&sub2;O</li>
+        <li>FiO&sub2; &le;0,40 &middot; ПДКВ &le;8 смH&sub2;O</li>
+        <li>Стабильная гемодинамика без эскалации вазопрессоров</li>
+        <li>Сохранный кашлевой толчок / эффективная санация трахеобронхиального дерева</li>
+        <li>P0.1 &lt;4&ndash;6 смH&sub2;O (адекватный драйв без истощения)</li>
+      </ul>
+      <div class="box box-vent">После экстубации у пациентов группы риска: превентивная высокопоточная назальная оксигенация (HFNO) для снижения риска реинтубации. НИВЛ при риске кардиогенного отека легких.</div>
+    </div>
+    <div class="card card-dang">
+      <h3>🚨 Отложить экстубацию, если:</h3>
+      <ul>
+        <li>Гемодинамическая нестабильность / потребность в нарастающих дозах вазопрессоров</li>
+        <li>Значимое кровотечение по дренажам, требующее рестернотомии</li>
+        <li>Некупированные аритмии (тахисистолическая ФП, желудочковая тахикардия)</li>
+        <li>Стойкая выраженная гипоксемия (FiO&sub2; &gt;0,50, ПДКВ &gt;8 смH&sub2;O)</li>
+        <li>Неврологический дефицит, глубокое угнетение сознания</li>
+        <li>Тяжелый метаболический ацидоз / гипотермия</li>
+        <li>Двусторонний парез диафрагмы или травма диафрагмальных нервов</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 4: CLINICAL & WEANING ════════════════════════════ -->
+<section class="tab" id="t4">
+  <div class="sh"><h2>⚙️ Клиническая практика, отлучение и расширенные режимы</h2><p>Быстрая настройка, управление тревогами, устранение неполадок, научно обоснованное отлучение (вининг) и подробный разбор INTELLiVENT-ASV и APRV.</p></div>
+
+  <div class="stitle">Быстрая стартовая настройка &mdash; Взрослый, ДМТ 70 кг</div>
+  <div class="g2">
+    <div class="card card-vent">
+      <h3>💨 Настройка VSIMV (по объему)</h3>
+      <div class="tw"><table>
+        <tr><th class="th-n">Параметр</th><th class="th-v">Значение</th></tr>
+        <tr><td>Принудительный ДО</td><td class="v-val"><strong>420 мл (6 мл/кг ДМТ)</strong></td></tr>
+        <tr><td>Частота SIMV</td><td>10&ndash;12/мин (резервная)</td></tr>
+        <tr><td>Поддержка давлением (PS)</td><td>10&ndash;15 смH&sub2;O (для спонтанных вдохов)</td></tr>
+        <tr><td>ПДКВ (PEEP)</td><td>5 смH&sub2;O (титровать по клинической картине)</td></tr>
+        <tr><td>FiO&sub2;</td><td>1,0 &rarr; титровать до SpO&sub2; 92&ndash;96%</td></tr>
+        <tr><td>Поток</td><td>50 л/мин (прямоугольная форма)</td></tr>
+        <tr><td>Триггер</td><td>По потоку 3 л/мин</td></tr>
+      </table></div>
+    </div>
+    <div class="card card-blu">
+      <h3>🫁 Настройка PSIMV (по давлению)</h3>
+      <div class="tw"><table>
+        <tr><th class="th-n">Параметр</th><th class="th-v">Значение</th></tr>
+        <tr><td>Управляющее давление (&Delta;P)</td><td class="v-val">12&ndash;15 смH&sub2;O выше ПДКВ &rarr; ДО 6&ndash;8 мл/кг ДМТ</td></tr>
+        <tr><td>Частота SIMV</td><td>10&ndash;12/мин</td></tr>
+        <tr><td>Поддержка давлением (PS)</td><td>10&ndash;15 смH&sub2;O</td></tr>
+        <tr><td>ПДКВ (PEEP)</td><td>5&ndash;8 смH&sub2;O</td></tr>
+        <tr><td>Время вдоха (Ti)</td><td>1,0&ndash;1,2 с</td></tr>
+        <tr><td>FiO&sub2;</td><td>Титровать до SpO&sub2; 92&ndash;96%</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="box box-warn"><strong>После начала ИВЛ:</strong> Обязательно измерьте Pplat (инспираторная пауза) и рассчитайте &Delta;P = Pplat &minus; PEEP. Уменьшите ДО, если Pplat &gt;30 смH&sub2;O или &Delta;P &gt;15 смH&sub2;O. При ХОБЛ: увеличьте инспираторный поток до 60&ndash;80 л/мин, уменьшите частоту SIMV до 6&ndash;8/мин для обеспечения достаточного времени выдоха.</div>
+
+  <div class="stitle">Границы тревог &mdash; Индивидуализированные пороги</div>
+  <div class="tw"><table>
+    <thead><tr><th class="th-n">Тревога</th><th class="th-n">Нижний предел</th><th class="th-n">Верхний предел</th><th class="th-v">Причина и действия</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Высокое давление (Ppeak)</strong></td>
+        <td>&mdash;</td>
+        <td><strong>Индивидуально:</strong> выше рабочего Ppeak, но достаточно низко для выявления критического подъема. Старт: 35&ndash;40 смH&sub2;O (ОРДС); до 45 (тяжелая обструкция). Пересматривать при смене режима или состояния.</td>
+        <td class="v-val">Бронхоспазм, мокрота, перегиб трубки, прикусывание &rarr; санация ТБД, бронходилататоры, проверка контура</td>
+      </tr>
+      <tr><td><strong>Низкое давление</strong></td><td>На 5 смH&sub2;O ниже базового Ppeak</td><td>&mdash;</td><td>Разгерметизация, утечка из манжеты &rarr; восстановить соединение, проверить давление в манжете</td></tr>
+      <tr><td><strong>Низкий минутный объем (MV)</strong></td><td>3 л/мин (взрослый)</td><td>&mdash;</td><td>Гиповентиляция, апноэ, утечка &rarr; оценка состояния, &uarr; ЧД</td></tr>
+      <tr><td><strong>Высокая ЧД</strong></td><td>&mdash;</td><td>35/мин</td><td>Боль, тревога, отек легких, асинхрония &rarr; оценка седации и вентиляции</td></tr>
+      <tr><td><strong>Низкая SpO&sub2;</strong></td><td>88% (ХОБЛ) / 92% (остальные)</td><td>&mdash;</td><td>Гипоксемия &rarr; &uarr; FiO&sub2;/ПДКВ, проверить датчик, санация</td></tr>
+      <tr><td><strong>Высокий EtCO&sub2;</strong></td><td>&mdash;</td><td>45&ndash;50 мм рт. ст. (корректировать при пермиссивной гиперкапнии)</td><td>Гиповентиляция, рост мертвого пространства &rarr; &uarr; ЧД/ДО, проверить контур</td></tr>
+      <tr><td><strong>Апноэ</strong></td><td>Отсутствие вдоха 15&ndash;20 с</td><td>&mdash;</td><td>Установить резервную ЧД (backup RR), настроить триггер, при необходимости вентиляция мешком Амбу</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box-blu"><strong>Всегда индивидуализируйте:</strong> Фиксированные универсальные пределы тревог недостаточны. Пациент с ОРДС на ПДКВ 14 имеет совершенно другие целевые границы Ppeak, чем кардиохирургический пациент на ПДКВ 5. Пересматривайте границы при каждой смене режима или динамике статуса.</div>
+
+  <div class="stitle">Устранение неполадок &mdash; Системные ошибки и предупреждения Hamilton C1</div>
+  <div class="g2">
+    <div class="card card-dang">
+      <h3>🚫 Системные ошибки аппарата (Device errors)</h3>
+      <ul>
+        <li><strong>«High PEEP leak»</strong> &mdash; утечка в контуре или неисправность клапана выдоха &rarr; проверить клапан выдоха, восстановить соединения, выполнить SST</li>
+        <li><strong>«Check patient circuit»</strong> &mdash; рассоединение или окклюзия &rarr; осмотреть контур, заменить влажный фильтр</li>
+        <li><strong>«Occlusion / high pressure»</strong> &mdash; скопление секрета, перегиб трубки, прикусывание &rarr; санация ТБД, проверить положение трубки, установить роторасширитель</li>
+        <li><strong>«Power failure»</strong> &mdash; разряд батареи &rarr; подключить внешнее питание; C1 оснащен 4-часовой батареей с возможностью горячей замены</li>
+        <li><strong>«Sensor error»</strong> &mdash; загрязнение датчика потока/давления &rarr; выполнить калибровку, тест на утечку, заменить датчик потока</li>
+      </ul>
+      <div class="box box-dang"><strong>Вентилятор неисправен (Ventilator inoperative):</strong> Немедленно отключите пациента от аппарата и начните ручную вентиляцию мешком Амбу. Мешок для ручной ИВЛ всегда должен находиться у постели больного.</div>
+    </div>
+    <div class="card card-warn">
+      <h3>⚠️ Клинические предупреждения (Clinical warnings)</h3>
+      <ul>
+        <li><strong>«Low compliance»</strong> &mdash; динамический комплаенс &lt;30 мл/смH&sub2;O: ателектаз, ОРДС, пневмоторакс &rarr; рекрутмент, рентгенография ОГК</li>
+        <li><strong>«Auto-PEEP high»</strong> &mdash; ХОБЛ/астма &rarr; &#8595; ЧД, &#8593; Te, бронходилататоры, установить внешнее ПДКВ ~70&ndash;85% от iPEEP</li>
+        <li><strong>«Asynchrony detected»</strong> &mdash; выявлен двойной триггер или неэффективные попытки &rarr; анализ графических кривых, подбор триггера или смена режима</li>
+        <li><strong>«High FiO&sub2; demand»</strong> &mdash; длительная потребность в FiO&sub2; &gt;0,60 &rarr; оптимизировать ПДКВ, рекрутмент, прон-позиция, устранение причины</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stitle">Научно обоснованный протокол отлучения (вининга)</div>
+  <div class="card card-prot">
+    <h3>🏁 Протокол SAT + SBT (ACCCM/ERS 2017)</h3>
+    <div class="g2">
+      <div>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Ежедневное проведение <strong style="color:var(--text)">теста спонтанного пробуждения (SAT)</strong> + <strong style="color:var(--text)">теста спонтанного дыхания (SBT / ТСД)</strong> &mdash; рекомендованный золотой стандарт, превосходящий ступенчатое снижение частоты SIMV (Girard 2008; ACCCM/ERS 2017).</p>
+        <div class="box box-prot"><strong>SAT (тест спонтанного пробуждения):</strong> Ежедневное прекращение/снижение седации до пробуждения или контакта. Коррекция дозы до минимально эффективной.</div>
+        <div class="box box-prot"><strong>SBT / ТСД (тест спонтанного дыхания):</strong> PSV 5&ndash;8 смH&sub2;O + ПДКВ 5 смH&sub2;O <em>или</em> CPAP/Т-трубка на 30&ndash;120 минут.<br>
+          Критерии успеха: ЧД &lt;35/мин, SpO&sub2; &gt;92%, спонтанный ДО &gt;5 мл/кг ДМТ, отсутствие дистресса, гемодинамическая стабильность.<br>
+          <strong>Тест пройден &rarr; экстубация. Тест не пройден &rarr; возврат на полную поддержку; повтор через 24 ч.</strong>
+        </div>
+      </div>
+      <div>
+        <div class="box box-warn"><strong>Ступенчатое снижение частоты в режиме SIMV НЕ рекомендуется</strong> в качестве основной стратегии вининга &mdash; это затягивает процесс и сопряжено с худшими исходами по сравнению с ежедневными ТСД (SBT). Используйте SIMV как частичную поддержку перед ТСД, а не как метод отлучения.</div>
+        <p style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px">Чек-лист готовности к ТСД</p>
+        <ul>
+          <li>Разрешение / устойчивый регресс причины ОДН</li>
+          <li>FiO&sub2; &le;0,40 &middot; ПДКВ &le;8 смH&sub2;O</li>
+          <li>Гемодинамическая стабильность (минимальные дозы или отсутствие вазопрессоров)</li>
+          <li>Эффективный кашлевой толчок / эвакуация секрета</li>
+          <li>Ясное сознание, способность выполнять простые команды</li>
+          <li>P0.1 &lt;4&ndash;6 смH&sub2;O</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Подробный разбор расширенных режимов ИВЛ</div>
+  <div class="g2">
+    <div class="card card-adv">
+      <h3>🤖 INTELLiVENT-ASV &mdash; Вентиляция с замкнутым контуром</h3>
+      <p>INTELLiVENT-ASV использует <strong>должную массу тела (IBW/PBW)</strong>, <strong>целевой %MinVol</strong> и непрерывную обратную связь по <strong>SpO&sub2; / EtCO&sub2;</strong> для автоматической межинспираторной подстройки ЧД, PS, ПДКВ и FiO&sub2;. Снижает нагрузку на персонал в стабильные периоды &mdash; регулярный клинический контроль со стороны врача остается обязательным.</p>
+      <div class="box box-adv"><strong>Оптимально для:</strong> Стабильная фаза ОРДС &middot; послеоперационные кардиохирургические пациенты &middot; неврологические больные &middot; мониторинг в ночные часы</div>
+      <div class="box box-warn"><strong>Избегать при:</strong> Тяжелый метаболический ацидоз с компенсаторной гипервентиляцией (алгоритм воспринимает высокую ЧД как достигнутую цель и может недовентилировать) &middot; Острая гемодинамическая нестабильность со скачками механики дыхания</div>
+    </div>
+    <div class="card card-vent">
+      <h3>⏱️ APRV &mdash; Вентиляция со сбросом давления в дыхательных путях</h3>
+      <div class="tw"><table>
+        <tr><th class="th-n">Параметр</th><th class="th-v">Типичное значение</th><th class="th-n">Клиническое назначение</th></tr>
+        <tr><td>P_high</td><td class="v-val">20&ndash;30 смH&sub2;O</td><td>Давление длительного рекрутмента</td></tr>
+        <tr><td>T_high</td><td class="v-val">4&ndash;6 с</td><td>Длительное время удержания объема &rarr; максимальное раскрытие альвеол; спонтанное дыхание сохранено</td></tr>
+        <tr><td>P_low</td><td class="v-val">0&ndash;5 смH&sub2;O</td><td>Уровень давления сброса для элиминации CO&sub2;</td></tr>
+        <tr><td>T_low</td><td class="v-val">0,2&ndash;0,8 с</td><td>Настраивается так, чтобы экспираторный поток в конце сброса составлял &asymp;75% от пикового &rarr; предотвращает дерекрутмент</td></tr>
+      </table></div>
+      <div class="box box-dang"><strong>Противопоказания:</strong> Тяжелая ХОБЛ/астма (динамическое перераздувание) &middot; Массивная утечка воздуха<br><strong>Повышение ВЧД: с осторожностью</strong> (не абсолютное противопоказание) &mdash; высокое среднее Paw может ухудшать венозный отток от головного мозга; мониторинг ВЧД обязателен.</div>
+    </div>
+  </div>
+
+  <!-- STITLE -->
+  <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 14px;padding-left:10px;border-left:2px solid var(--vent)">
+    🆕 Интерактивные клинические инструменты
+  </div>
+
+  <!-- TOOL 1: ARDS / PBW Calculator -->
+  <div style="background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:16px">
+    <h3 style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--prot-l);margin-bottom:12px">🫁 Калькулятор протективной ИВЛ и ОРДС</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Введите параметры пациента для расчета должной массы тела (ДМТ / PBW), целевого дыхательного объема (ДО), оценки движущего давления (&Delta;P), механической мощности (MP) и Берлинской классификации ОРДС.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:14px">
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Пол</label>
+        <select id="ards-sex" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none">
+          <option value="m">Мужской</option>
+          <option value="f">Женский</option>
+        </select>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Рост (см)</label>
+        <input type="number" id="ards-ht" min="140" max="220" placeholder="175" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">PaO₂ (мм рт. ст.)</label>
+        <input type="number" id="ards-pao2" min="30" max="600" placeholder="80" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">FiO₂ (0,21–1,0)</label>
+        <input type="number" id="ards-fio2" min="0.21" max="1" step="0.01" placeholder="0.50" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Установленное ПДКВ (PEEP, смH₂O)</label>
+        <input type="number" id="ards-peep" min="0" max="30" placeholder="8" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Давление плато (Pplat, смH₂O)</label>
+        <input type="number" id="ards-pplat" min="10" max="60" placeholder="25" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Частота дыхания (вдохов/мин)</label>
+        <input type="number" id="ards-rr" min="5" max="50" placeholder="16" onchange="calcARDS()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+      </div>
+    </div>
+    <button onclick="calcARDS()" style="width:100%;background:var(--prot-d);border:1px solid var(--prot);border-radius:var(--r);padding:11px;color:var(--prot-l);font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.06em">▶ РАССЧИТАТЬ ПАРАМЕТРЫ ПРОТЕКТИВНОЙ ИВЛ</button>
+    <div id="ards-result" style="display:none;margin-top:14px"></div>
+  </div>
+
+  <!-- TOOL 2: Weaning Advisor -->
+  <div style="background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:16px">
+    <h3 style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--warn-l);margin-bottom:12px">🏁 Советник по готовности к отлучению от ИВЛ</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Комплексная оценка физиологических критериев готовности к тесту спонтанного дыхания (ТСД / SBT) согласно рекомендациям ACCCM/ERS 2017.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:14px">
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">RSBI (Индекс Тобина, ЧД/ДО)</label>
+        <input type="number" id="w-rsbi" min="20" max="200" placeholder="65" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        <span style="font-size:10px;color:var(--dim);display:block;margin-top:3px">&lt;105 = норма; &lt;80 = отлично</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">P0.1 (смH₂O)</label>
+        <input type="number" id="w-p01" min="0" max="15" step="0.1" placeholder="2.2" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        <span style="font-size:10px;color:var(--dim);display:block;margin-top:3px">Норма: 1,5&ndash;3,5</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Текущая FiO₂</label>
+        <input type="number" id="w-fio2" min="0.21" max="1" step="0.01" placeholder="0.35" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        <span style="font-size:10px;color:var(--dim);display:block;margin-top:3px">Требуется &le;0,40</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Текущее ПДКВ (смH₂O)</label>
+        <input type="number" id="w-peep" min="0" max="25" placeholder="5" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        <span style="font-size:10px;color:var(--dim);display:block;margin-top:3px">Требуется &le;8 (оптимально &le;5)</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">SpO₂ (%)</label>
+        <input type="number" id="w-spo2" min="70" max="100" placeholder="96" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none">
+        <span style="font-size:10px;color:var(--dim);display:block;margin-top:3px">Требуется &ge;90% (цель &ge;94%)</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Гемодинамическая стабильность</label>
+        <select id="w-hemo" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none">
+          <option value="stable">Стабильная (АДср ≥65 без вазопрессоров или минимальные дозы)</option>
+          <option value="mod">Умеренная поддержка (норадреналин ≤0,1 мкг/кг/мин)</option>
+          <option value="unstable">Нестабильная (высокие дозы вазопрессоров или активный шок)</option>
+        </select>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Кашлевой толчок</label>
+        <select id="w-cough" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none">
+          <option value="strong">Адекватный / сильный кашель</option>
+          <option value="weak">Ослабленный — риск микроаспирации</option>
+          <option value="absent">Отсутствует / грубо угнетен</option>
+        </select>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:11px">
+        <label style="font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase">Неврологический статус</label>
+        <select id="w-neuro" onchange="calcWean()" style="width:100%;background:var(--bg2);border:1px solid var(--rim);border-radius:8px;padding:7px 9px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none">
+          <option value="ok">Контактен, выполняет команды, ШКГ ≥8</option>
+          <option value="border">Пограничный — интермиттирующее пробуждение</option>
+          <option value="fail">Сопор / кома / ШКГ &lt;8</option>
+        </select>
+      </div>
+    </div>
+    <button onclick="calcWean()" style="width:100%;background:var(--warn-d);border:1px solid var(--warn);border-radius:var(--r);padding:11px;color:var(--warn-l);font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.06em">▶ ОЦЕНИТЬ ГОТОВНОСТЬ К ТЕСТУ СПОНТАННОГО ДЫХАНИЯ (ТСД)</button>
+    <div id="wean-result" style="display:none;margin-top:14px"></div>
+  </div>
+
+  <!-- TOOL 3: Waveform Atlas -->
+  <div style="background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:16px">
+    <h3 style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--adv-l);margin-bottom:12px">📡 Атлас кривых ИВЛ &mdash; Распознавание асинхроний и артефактов</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Выберите паттерн кривой для просмотра SVG-иллюстрации и клинического пояснения.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px">
+      <button onclick="showWave('normal')"   class="wave-btn" id="wb-normal">Норма (PCV)</button>
+      <button onclick="showWave('autoPEEP')" class="wave-btn" id="wb-autoPEEP">Ауто-ПДКВ (Auto-PEEP)</button>
+      <button onclick="showWave('double')"   class="wave-btn" id="wb-double">Двойной триггер</button>
+      <button onclick="showWave('ineff')"    class="wave-btn" id="wb-ineff">Неэффективная попытка</button>
+      <button onclick="showWave('flowStarv')"class="wave-btn" id="wb-flowStarv">Недостаток потока (Flow Starvation)</button>
+      <button onclick="showWave('reverse')"  class="wave-btn" id="wb-reverse">Обратный триггер</button>
+    </div>
+    <div id="wave-display" style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r2);padding:16px;min-height:200px"></div>
+  </div>
+
+  <div class="footnote">
+    Источники: Протокол ARDSnet (NHLBI 2000) &middot; Amato MB et al. &mdash; Driving Pressure and Survival in ARDS, NEJM 2015 &middot; Gattinoni L et al. &mdash; Mechanical Power, Intensive Care Med 2016 &middot; Girard TD et al. &mdash; Awakening and Breathing Trial, Lancet 2008 &middot; Клинические рекомендации по прекращению ИВЛ ACCCM/ERS 2017 &middot; Клинические рекомендации ФАР по проведению ИВЛ при ОРДС &middot; Руководство по эксплуатации Hamilton Medical C1 v6.0 &middot; Клиническое руководство по INTELLiVENT-ASV &middot; Bojar RM &mdash; Manual of Perioperative Care in Adult Cardiac Surgery &middot; Marino PL &mdash; The ICU Book. Исключительно в образовательных целях &mdash; всегда сопоставляйте с клиническим суждением.
+    <br><br>Клиническое образование по кардиохирургии &middot; StarleyBy &middot; 2025
+  </div>
+</section>
+
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const nbs  = document.querySelectorAll('.nb');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  nbs.forEach(n => n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── WAVE BTN STYLE ────────────────────────────────────────────────
+document.querySelectorAll('.wave-btn').forEach(b => {
+  b.style.cssText = 'background:var(--bg3);border:1px solid var(--rim);border-radius:8px;padding:7px 14px;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:all .15s';
+});
+
+// ── ARDS CALCULATOR ───────────────────────────────────────────────
+function calcARDS() {
+  const sex   = document.getElementById('ards-sex').value;
+  const ht    = parseFloat(document.getElementById('ards-ht').value)   || null;
+  const pao2  = parseFloat(document.getElementById('ards-pao2').value) || null;
+  const fio2  = parseFloat(document.getElementById('ards-fio2').value) || null;
+  const peep  = parseFloat(document.getElementById('ards-peep').value) || null;
+  const pplat = parseFloat(document.getElementById('ards-pplat').value)|| null;
+  const rr    = parseFloat(document.getElementById('ards-rr').value)   || null;
+  if (!ht) { alert('Введите рост пациента для расчета ДМТ.'); return; }
+
+  // PBW (ДМТ)
+  const pbw = sex === 'm' ? 50 + 0.91*(ht - 152.4) : 45.5 + 0.91*(ht - 152.4);
+  const pbwR = Math.round(pbw * 10) / 10;
+
+  // Vt targets (ДО)
+  const vt6  = Math.round(pbwR * 6);
+  const vt8  = Math.round(pbwR * 8);
+  const vt4  = Math.round(pbwR * 4);
+
+  // P/F ratio and Berlin classification
+  let pf = null, berlin = '', berlinColor = '', berlinRecs = '';
+  if (pao2 && fio2) {
+    pf = Math.round(pao2 / fio2);
+    if (pf > 300) { berlin = 'Нет ОРДС (PaO₂/FiO₂ >300)'; berlinColor = 'var(--prot-l)'; }
+    else if (pf > 200) {
+      berlin = 'Легкий ОРДС (PaO₂/FiO₂ 200–300)';
+      berlinColor = 'var(--warn-l)';
+      berlinRecs = 'ПДКВ ≥5 смH₂O · Рассмотреть НИВЛ/HFNO · Прон-позиция при неэффективности';
+    } else if (pf > 100) {
+      berlin = 'Умеренный ОРДС (PaO₂/FiO₂ 100–200)';
+      berlinColor = 'var(--dang-l)';
+      berlinRecs = 'ПДКВ ≥8 смH₂O · Прон-позиция (при PaO₂/FiO₂ <150) · Миоплегия при диссинхронии';
+    } else {
+      berlin = 'Тяжелый ОРДС (PaO₂/FiO₂ <100)';
+      berlinColor = 'var(--dang-l)';
+      berlinRecs = 'ПДКВ ≥10 смH₂O · Обязательная прон-позиция (≥16 ч/сут) · Оценка показаний к ЭКМО при рефрактерности';
+    }
+  }
+
+  // Driving pressure (Движущее давление)
+  let dp = null, dpColor = '', dpNote = '';
+  if (pplat !== null && peep !== null) {
+    dp = Math.round((pplat - peep) * 10) / 10;
+    dpColor = dp <= 14 ? 'var(--prot-l)' : dp <= 17 ? 'var(--warn-l)' : 'var(--dang-l)';
+    dpNote  = dp <= 14 ? 'Оптимальное (≤14 смH₂O)' : dp <= 17 ? 'Пограничное — снизить ДО при возможности' : 'Повышенное — ассоциировано с ↑ летальностью от ВИПЛ. Снизьте ДО или ПДКВ.';
+  }
+
+  // Pplat assessment (Давление плато)
+  let pplatNote = '', pplatColor = '';
+  if (pplat) {
+    pplatColor = pplat <= 28 ? 'var(--prot-l)' : pplat <= 30 ? 'var(--warn-l)' : 'var(--dang-l)';
+    pplatNote  = pplat <= 28 ? 'Безопасное' : pplat <= 30 ? 'На пределе — снизьте ДО' : 'Превышает предел (>30 смH₂O) — немедленно уменьшите ДО';
+  }
+
+  // Mechanical power estimate (Механическая мощность)
+  let mp = null, mpNote = '', mpColor = '';
+  if (rr && vt6 && pplat && peep) {
+    const vtL = vt6 / 1000;
+    mp = Math.round(0.098 * rr * vtL * (pplat + PEEP_value(peep)) * 10) / 10;
+    mpColor = mp < 12 ? 'var(--prot-l)' : mp < 17 ? 'var(--warn-l)' : 'var(--dang-l)';
+    mpNote  = mp < 12 ? 'Низкая — благоприятно' : mp < 17 ? 'Умеренная — мониторинг' : 'Высокая (>17 Дж/мин) — высокий риск ВИПЛ; уменьшите ЧД, ДО или Pplat';
+  }
+
+  const r = document.getElementById('ards-result');
+  r.style.display = 'block';
+  r.innerHTML = `
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+    <div style="background:var(--bg3);border-radius:var(--r);padding:14px">
+      <div style="font-family:var(--mono);font-size:9px;font-weight:700;color:var(--vent-l);letter-spacing:.1em;margin-bottom:10px">ДМТ И ЦЕЛЕВЫЕ ДЫХАТЕЛЬНЫЕ ОБЪЕМЫ</div>
+      <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--vent-l)">${pbwR} кг</div>
+      <div style="font-size:12px;color:var(--muted)">Должная масса тела (PBW)</div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;background:var(--bg2);padding:5px 9px;border-radius:7px">
+          <span style="color:var(--muted)">ARDSnet (6 мл/кг):</span>
+          <strong style="color:var(--prot-l)">${vt6} мл</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;background:var(--bg2);padding:5px 9px;border-radius:7px">
+          <span style="color:var(--muted)">Максимум (8 мл/кг):</span>
+          <strong style="color:var(--warn-l)">${vt8} мл</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;background:var(--bg2);padding:5px 9px;border-radius:7px">
+          <span style="color:var(--muted)">Тяжелый ОРДС (4 мл/кг):</span>
+          <strong style="color:var(--dang-l)">${vt4} мл</strong>
+        </div>
+      </div>
+    </div>
+    ${pf !== null ? `
+    <div style="background:var(--bg3);border-radius:var(--r);padding:14px">
+      <div style="font-family:var(--mono);font-size:9px;font-weight:700;color:${berlinColor};letter-spacing:.1em;margin-bottom:10px">БЕРЛИНСКАЯ КЛАССИФИКАЦИЯ ОРДС</div>
+      <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:${berlinColor}">${pf}</div>
+      <div style="font-size:12px;color:var(--muted)">Индекс оксигенации (PaO₂/FiO₂)</div>
+      <div style="font-size:12.5px;color:${berlinColor};font-weight:700;margin-top:6px">${berlin}</div>
+      ${berlinRecs ? `<div style="font-size:11.5px;color:var(--muted);margin-top:8px">${berlinRecs}</div>` : ''}
+    </div>` : ''}
+    ${dp !== null ? `
+    <div style="background:var(--bg3);border-radius:var(--r);padding:14px">
+      <div style="font-family:var(--mono);font-size:9px;font-weight:700;color:${dpColor};letter-spacing:.1em;margin-bottom:10px">ДВИЖУЩЕЕ ДАВЛЕНИЕ (DRIVING PRESSURE)</div>
+      <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:${dpColor}">${dp} смH₂O</div>
+      <div style="font-size:12px;color:var(--muted)">&Delta;P = Pplat &minus; PEEP</div>
+      <div style="font-size:12.5px;color:${dpColor};font-weight:700;margin-top:6px">${dpNote}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Pplat ${pplat} смH₂O: <span style="color:${pplatColor}">${pplatNote}</span></div>
+    </div>` : ''}
+  </div>
+  <div style="margin-top:12px;background:var(--bg3);border-radius:var(--r);padding:12px;font-size:12.5px;color:var(--muted)">
+    ⚠️ Данный калькулятор предоставляет ориентировочные расчеты для клинической поддержки принятия решений. Всегда сопоставляйте результаты с клинической картиной у постели больного, рентгенографией легких и газами артериальной крови. Измерение движущего давления и давления плато требует пассивной вентиляции без дыхательных усилий пациента.
+  </div>`;
+}
+
+function PEEP_value(p) { return p || 0; }
+
+// ── WEANING ADVISOR ───────────────────────────────────────────────
+function calcWean() {
+  const rsbi  = parseFloat(document.getElementById('w-rsbi').value)  || null;
+  const p01   = parseFloat(document.getElementById('w-p01').value)   || null;
+  const fio2  = parseFloat(document.getElementById('w-fio2').value)  || null;
+  const peep  = parseFloat(document.getElementById('w-peep').value)  || null;
+  const spo2  = parseFloat(document.getElementById('w-spo2').value)  || null;
+  const hemo  = document.getElementById('w-hemo').value;
+  const cough = document.getElementById('w-cough').value;
+  const neuro = document.getElementById('w-neuro').value;
+
+  const criteria = [];
+  let failCount = 0;
+
+  if (rsbi !== null) {
+    const s = rsbi < 80 ? 'pass' : rsbi < 105 ? 'border' : 'fail';
+    criteria.push({ label:'RSBI (Индекс Тобина, f/Vt)', status:s, text: rsbi < 80 ? `${rsbi} — отлично (<80)` : rsbi < 105 ? `${rsbi} — пограничный (80–105)` : `${rsbi} — высокий риск неудачи (≥105)` });
+    if (s === 'fail') failCount++;
+    if (s === 'border') failCount += 0.5;
+  }
+  if (p01 !== null) {
+    const s = p01 < 1 ? 'border' : p01 <= 3.5 ? 'pass' : 'fail';
+    criteria.push({ label:'P0.1 (смH₂O)', status:s, text: p01 < 1 ? `${p01} — недостаточный драйв / гипервентиляция (<1)` : p01 <= 3.5 ? `${p01} — адекватный драйв (1–3,5)` : `${p01} — высокий респираторный драйв (>3,5)` });
+    if (s === 'fail') failCount++;
+    if (s === 'border') failCount += 0.5;
+  }
+  if (fio2 !== null) {
+    const s = fio2 <= 0.4 ? 'pass' : fio2 <= 0.5 ? 'border' : 'fail';
+    criteria.push({ label:'FiO₂', status:s, text: fio2 <= 0.4 ? `${fio2} — приемлемо (≤0,40)` : fio2 <= 0.5 ? `${fio2} — погранично (0,41–0,50)` : `${fio2} — слишком высокая (>0,50)` });
+    if (s === 'fail') failCount++;
+    if (s === 'border') failCount += 0.5;
+  }
+  if (peep !== null) {
+    const s = peep <= 5 ? 'pass' : peep <= 8 ? 'border' : 'fail';
+    criteria.push({ label:'ПДКВ (PEEP, смH₂O)', status:s, text: peep <= 5 ? `${peep} — приемлемо (≤5)` : peep <= 8 ? `${peep} — погранично (6–8)` : `${peep} — высокое ПДКВ (>8)` });
+    if (s === 'fail') failCount++;
+    if (s === 'border') failCount += 0.5;
+  }
+  if (spo2 !== null) {
+    const s = spo2 >= 94 ? 'pass' : spo2 >= 90 ? 'border' : 'fail';
+    criteria.push({ label:'SpO₂', status:s, text: `${spo2}% — ${s === 'pass' ? 'адекватная' : s === 'border' ? 'пограничная (90–93%)' : 'критическая (<90%)'}` });
+    if (s === 'fail') failCount++;
+    if (s === 'border') failCount += 0.5;
+  }
+
+  const hemoMap = { stable: {s:'pass', t:'Гемодинамически стабилен'}, mod:{s:'border',t:'Умеренная вазопрессорная поддержка'}, unstable:{s:'fail',t:'Гемодинамическая нестабильность — отложить отлучение'} };
+  const hemoR = hemoMap[hemo] || {s:'pass',t:''};
+  criteria.push({ label:'Гемодинамика', status:hemoR.s, text:hemoR.t });
+  if (hemoR.s === 'fail') failCount++;
+  if (hemoR.s === 'border') failCount += 0.5;
+
+  const coughMap = { strong:{s:'pass',t:'Адекватный кашлевой рефлекс'}, weak:{s:'border',t:'Слабый кашель — риск аспирации'}, absent:{s:'fail',t:'Кашлевой толчок отсутствует — высокий риск аспирации; отложить экстубацию'} };
+  const coughR = coughMap[cough];
+  criteria.push({ label:'Кашлевой толчок', status:coughR.s, text:coughR.t });
+  if (coughR.s === 'fail') failCount++;
+  if (coughR.s === 'border') failCount += 0.5;
+
+  const neuroMap = { ok:{s:'pass',t:'Контактен, выполняет команды — готов'}, border:{s:'border',t:'Неустойчивый уровень бодрствования — повторить оценку после SAT'}, fail:{s:'fail',t:'Неадекватный неврологический статус — отложить'} };
+  const neuroR = neuroMap[neuro];
+  criteria.push({ label:'Неврологический статус', status:neuroR.s, text:neuroR.t });
+  if (neuroR.s === 'fail') failCount++;
+  if (neuroR.s === 'border') failCount += 0.5;
+
+  const verdict = failCount === 0 ? 'pass' : failCount <= 1 ? 'border' : 'fail';
+  const verdictText = verdict === 'pass' ? '✅ ВЫСОКАЯ ГОТОВНОСТЬ К ТСД — Начните тест спонтанного дыхания на 30–120 минут' :
+                      verdict === 'border' ? '⚡ ПОГРАНИЧНЫЙ СТАТУС — Оптимизируйте несоответствующие критерии, повторите оценку в течение 24 ч' :
+                      '🔴 НЕ ГОТОВ К ОТЛУЧЕНИЮ — Устраните выявленные нарушения; не переходите к экстубации в настоящее время';
+  const verdictColor = verdict === 'pass' ? 'var(--prot-l)' : verdict === 'border' ? 'var(--warn-l)' : 'var(--dang-l)';
+  const verdictBg = verdict === 'pass' ? 'var(--prot-d)' : verdict === 'border' ? 'var(--warn-d)' : 'var(--dang-d)';
+
+  const icons = { pass:'✓', border:'⚡', fail:'✗', unknown:'?' };
+  const colors = { pass:'var(--prot-l)', border:'var(--warn-l)', fail:'var(--dang-l)', unknown:'var(--muted)' };
+
+  const r = document.getElementById('wean-result');
+  r.style.display = 'block';
+  r.innerHTML = `
+    <div style="background:${verdictBg};border:1px solid ${verdictColor};border-radius:var(--r2);padding:14px 16px;margin-bottom:12px;text-align:center">
+      <div style="font-size:15px;font-weight:700;color:${verdictColor}">${verdictText}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+      ${criteria.map(cr => `
+        <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 12px;display:flex;gap:8px;align-items:flex-start">
+          <span style="font-size:14px;color:${colors[cr.status]};flex-shrink:0;margin-top:1px">${icons[cr.status]}</span>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:2px">${cr.label}</div>
+            <div style="font-size:12.5px;color:${colors[cr.status]}">${cr.text}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--dim)">
+      Временные рамки никогда не должны преобладать над физиологической готовностью. ТСД (SBT) = 30–120 мин на CPAP 5 смH₂O или Т-трубке. Обязательно повторите оценку, если тест спонтанного пробуждения (SAT) еще не проводился.
+    </div>`;
+}
+
+// ── WAVEFORM ATLAS ────────────────────────────────────────────────
+const waveData = {
+  normal: {
+    title: 'Нормальная вентиляция с контролем по давлению (PCV)',
+    desc: 'Правильная, регулярная кривая давления. Экспираторный поток возвращается к изолинии до начала следующего вдоха. Артефакты мышечных усилий пациента отсутствуют.',
+    color: 'var(--prot-l)',
+    svg: `<svg viewBox="0 0 400 120" style="width:100%;max-height:140px">
+      <rect width="400" height="120" fill="#020806"/>
+      <text x="6" y="13" fill="#3ec870" font-size="9" font-family="IBM Plex Mono" font-weight="700">ДАВЛЕНИЕ (смH₂O)</text>
+      <line x1="0" y1="90" x2="400" y2="90" stroke="#1a3020" stroke-width="0.5"/>
+      <line x1="0" y1="50" x2="400" y2="50" stroke="#1a3020" stroke-width="0.5"/>
+      <path d="M20,90 L20,35 L70,35 L70,90 L120,90 L120,35 L170,35 L170,90 L220,90 L220,35 L270,35 L270,90 L320,90 L320,35 L370,35 L370,90" fill="none" stroke="#3ec870" stroke-width="2"/>
+      <text x="6" y="116" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Вдох</text>
+      <text x="70" y="116" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Выдох</text>
+    </svg>`
+  },
+  autoPEEP: {
+    title: 'Ауто-ПДКВ (Auto-PEEP / Внутреннее ПДКВ) — Кривая потока',
+    desc: 'Экспираторный поток не достигает нуля к моменту начала следующего вдоха → задержка воздуха (gas trapping) → динамическое перераздувание легких. Подтвердите экспираторной паузой.',
+    color: 'var(--dang-l)',
+    svg: `<svg viewBox="0 0 400 130" style="width:100%;max-height:150px">
+      <rect width="400" height="130" fill="#020806"/>
+      <text x="6" y="13" fill="#f87878" font-size="9" font-family="IBM Plex Mono" font-weight="700">ПОТОК (л/мин)</text>
+      <line x1="0" y1="65" x2="400" y2="65" stroke="#2a1010" stroke-width="1"/>
+      <text x="3" y="63" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">0</text>
+      <path d="M20,65 L20,20 Q35,20 40,65 Q50,110 80,85 L95,65 L95,20 Q110,20 115,65 Q125,110 155,88 L170,65 L170,20 Q185,20 190,65 Q200,110 230,90 L245,65 L245,20 Q260,20 265,65 Q275,110 305,91 L320,65 L320,20 Q335,20 340,65 Q350,110 380,92" fill="none" stroke="#f87878" stroke-width="2"/>
+      <text x="80" y="80" fill="#f87878" font-size="8" font-family="IBM Plex Mono">↑ поток не доходит до 0</text>
+      <text x="6" y="125" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Ауто-ПДКВ: экспираторный поток прерывается до достижения изолинии → задержка воздуха</text>
+    </svg>`
+  },
+  double: {
+    title: 'Двойной триггер (Double Triggering)',
+    desc: 'Одно нервное инспираторное усилие пациента инициирует два последовательных аппаратных вдоха. Приводит к феномену breath stacking и резкому ↑ ДО. Причины: слишком короткое установленное время вдоха по сравнению с нейрональным Ti, высокий респираторный драйв.',
+    color: 'var(--warn-l)',
+    svg: `<svg viewBox="0 0 400 130" style="width:100%;max-height:150px">
+      <rect width="400" height="130" fill="#020806"/>
+      <text x="6" y="13" fill="#f5c85a" font-size="9" font-family="IBM Plex Mono" font-weight="700">ДАВЛЕНИЕ (смH₂O)</text>
+      <line x1="0" y1="90" x2="400" y2="90" stroke="#2a2010" stroke-width="0.5"/>
+      <path d="M20,90 L20,35 L55,35 L55,90 L60,90 L60,35 L95,35 L95,90 L160,90 L160,35 L195,35 L195,90 L200,90 L200,35 L235,35 L235,90 L300,90 L300,35 L335,35 L335,90 L340,90 L340,35 L375,35 L375,90" fill="none" stroke="#f5c85a" stroke-width="2"/>
+      <text x="45" y="25" fill="#f5c85a" font-size="8" font-family="IBM Plex Mono">Двойной</text>
+      <text x="190" y="25" fill="#f5c85a" font-size="8" font-family="IBM Plex Mono">Двойной</text>
+      <text x="6" y="125" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Устранение: ↑ время вдоха · ↓ ЧД · скорректировать триггер · оптимизировать седацию</text>
+    </svg>`
+  },
+  ineff: {
+    title: 'Неэффективная попытка вдоха (Ineffective Triggering / Effort)',
+    desc: 'Инспираторное усилие пациента видно на кривой потока или давления, но аппаратный вдох не запускается. Типично при высоком ауто-ПДКВ или когда усилие пациента ниже порога триггера.',
+    color: 'var(--adv-l)',
+    svg: `<svg viewBox="0 0 400 130" style="width:100%;max-height:150px">
+      <rect width="400" height="130" fill="#020806"/>
+      <text x="6" y="13" fill="#b890f8" font-size="9" font-family="IBM Plex Mono" font-weight="700">ПОТОК (л/мин)</text>
+      <line x1="0" y1="65" x2="400" y2="65" stroke="#1a1030" stroke-width="0.5"/>
+      <path d="M20,65 L20,20 Q35,20 50,65 L65,65 L65,20 Q80,20 95,65 L110,65 L110,20 Q125,20 140,65 L155,65 L155,20 Q170,20 185,65 L200,65 L200,20 Q215,20 230,65 L245,65" fill="none" stroke="#b890f8" stroke-width="2"/>
+      <path d="M50,65 Q55,75 60,65" fill="none" stroke="#e85050" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <path d="M110,65 Q115,75 120,65" fill="none" stroke="#e85050" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <path d="M170,65 Q175,75 180,65" fill="none" stroke="#e85050" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="45" y="85" fill="#e85050" font-size="7" font-family="IBM Plex Mono">усилие</text>
+      <text x="6" y="125" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Устранение: ↓ ауто-ПДКВ (↑ Te, ↓ ЧД) · облегчить триггер · оптимизировать уровень PS</text>
+    </svg>`
+  },
+  flowStarv: {
+    title: 'Недостаток потока (Flow Starvation, вентиляция по объему)',
+    desc: 'В режиме VCV: потребность пациента превышает установленный поток → вогнутая кривая давление-время («провал» давления). Пациент активно втягивает воздух сильнее, чем подает аппарат. Свидетельствует о высоком респираторном драйве или заниженном потоке.',
+    color: 'var(--blu-l)',
+    svg: `<svg viewBox="0 0 400 130" style="width:100%;max-height:150px">
+      <rect width="400" height="130" fill="#020806"/>
+      <text x="6" y="13" fill="#82baf5" font-size="9" font-family="IBM Plex Mono" font-weight="700">ДАВЛЕНИЕ (смH₂O) — режим VCV</text>
+      <line x1="0" y1="90" x2="400" y2="90" stroke="#0a1525" stroke-width="0.5"/>
+      <text x="250" y="30" fill="#82baf5" font-size="8" font-family="IBM Plex Mono">Ожидаемое ----</text>
+      <text x="250" y="42" fill="#e85050" font-size="8" font-family="IBM Plex Mono">Реальное ——</text>
+      <path d="M20,90 L20,35 L70,35 L70,90 L120,90 L120,35 L170,35 L170,90" fill="none" stroke="#82baf5" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <path d="M20,90 L20,40 Q45,55 70,90 L120,90 L120,40 Q145,55 170,90" fill="none" stroke="#e85050" stroke-width="2"/>
+      <text x="6" y="125" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Устранение: ↑ инспираторный поток · перейти на PCV · оптимизировать седацию · добавить PS</text>
+    </svg>`
+  },
+  reverse: {
+    title: 'Обратный триггер (Reverse Triggering)',
+    desc: 'Аппаратный вдох механически провоцирует нейромышечное инспираторное усилие (увлечение / entrainment). Характерно для глубоко седированных пациентов. Может вызывать breath stacking и волюмотравму. Часто ошибочно принимается за обычную инициацию вдоха пациентом.',
+    color: 'var(--dang-l)',
+    svg: `<svg viewBox="0 0 400 130" style="width:100%;max-height:150px">
+      <rect width="400" height="130" fill="#020806"/>
+      <text x="6" y="13" fill="#f87878" font-size="9" font-family="IBM Plex Mono" font-weight="700">ПОТОК (л/мин) — Обратный триггер</text>
+      <line x1="0" y1="65" x2="400" y2="65" stroke="#2a1010" stroke-width="0.5"/>
+      <path d="M20,65 L20,20 Q35,20 50,65 L80,65 L80,20 Q95,20 110,65 L140,65 L140,20 Q155,20 170,65 L200,65 L200,20 Q215,20 230,65" fill="none" stroke="#b890f8" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <path d="M50,65 Q55,100 75,90 L80,65" fill="none" stroke="#f87878" stroke-width="2"/>
+      <path d="M110,65 Q115,100 135,90 L140,65" fill="none" stroke="#f87878" stroke-width="2"/>
+      <path d="M170,65 Q175,100 195,90 L200,65" fill="none" stroke="#f87878" stroke-width="2"/>
+      <text x="42" y="110" fill="#f87878" font-size="7" font-family="IBM Plex Mono">нейрональное</text>
+      <text x="6" y="125" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">Устранение: оптимизировать седацию · миоплегия при тяжелом ОРДС · тест окклюзии для верификации</text>
+    </svg>`
+  }
+};
+
+function showWave(id) {
+  document.querySelectorAll('.wave-btn').forEach(b => {
+    b.style.background = 'var(--bg3)';
+    b.style.borderColor = 'var(--rim)';
+    b.style.color = 'var(--muted)';
+  });
+  const btn = document.getElementById('wb-' + id);
+  if (btn) {
+    btn.style.background = 'var(--adv-d)';
+    btn.style.borderColor = 'var(--adv)';
+    btn.style.color = 'var(--adv-l)';
+  }
+  const w = waveData[id];
+  if (!w) return;
+  const d = document.getElementById('wave-display');
+  d.innerHTML = `
+    <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${w.color};margin-bottom:8px;letter-spacing:.04em">${w.title}</div>
+    ${w.svg}
+    <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6">${w.desc}</div>`;
+}
+
+// Auto-style wave buttons and show first waveform on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.wave-btn').forEach(b => {
+    b.style.background = 'var(--bg3)';
+    b.style.border = '1px solid var(--rim)';
+    b.style.borderRadius = '8px';
+    b.style.padding = '7px 14px';
+    b.style.color = 'var(--muted)';
+    b.style.fontSize = '12px';
+    b.style.fontWeight = '600';
+    b.style.cursor = 'pointer';
+    b.style.fontFamily = 'var(--sans)';
+    b.style.transition = 'all .15s';
+  });
+  showWave('normal');
+});
+</script>
+</body>
+</html>

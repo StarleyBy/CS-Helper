@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+metadata:
+  title: "Инотропы и вазопрессоры в кардиохирургии"
+  tags: [inotropes, vasopressors, hemodynamics, pharmacology, icu]
+  visible: true
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инотропная и вазоактивная терапия | ОРИТ кардиохирургии</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080f1a;--bg2:#0d1826;--bg3:#111f30;--bg4:#162438;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.03);
+  --text:#d8e8f8;--muted:#6a88a8;--dim:#3a5068;
+  --cyan:#00c8e0;--cyan-d:rgba(0,200,224,0.12);--cyan-b:rgba(0,200,224,0.25);
+  --red:#f05060;--red-d:rgba(240,80,96,0.13);
+  --blue:#4090f0;--blue-d:rgba(64,144,240,0.13);
+  --green:#30c880;--green-d:rgba(48,200,128,0.12);
+  --amber:#f0a030;--amber-d:rgba(240,160,48,0.13);
+  --purple:#a060f0;--purple-d:rgba(160,96,240,0.13);
+  --mono:'Space Mono',monospace;--sans:'Space Grotesk',sans-serif;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(0,200,224,.3)}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#060d18 0%,#0a1830 50%,#0d2040 100%);border-bottom:1px solid var(--rim);padding:20px 20px 16px;text-align:center;position:relative}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(0,200,224,.15) 0%,transparent 70%);pointer-events:none}
+.hdr-title{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.05em;color:var(--cyan);text-shadow:0 0 28px rgba(0,200,224,.4)}
+.hdr-title span{color:var(--text);opacity:.7}
+.hdr-sub{font-size:12px;color:var(--muted);margin-top:5px;letter-spacing:.03em}
+.hdr-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.hdr-bdg{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.03em}
+.hdr-bdg-c{background:var(--cyan-d);color:var(--cyan);border:1px solid var(--cyan-b)}
+.hdr-bdg-a{background:var(--amber-d);color:var(--amber);border:1px solid rgba(240,160,48,.25)}
+.hdr-bdg-p{background:var(--purple-d);color:var(--purple);border:1px solid rgba(160,96,240,.25)}
+.hdr-bdg-g{background:var(--green-d);color:var(--green);border:1px solid rgba(48,200,128,.25)}
+
+/* TAB NAV */
+.tab-grid-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:10px 14px;position:sticky;top:0;z-index:200}
+.tab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:780px;margin:0 auto}
+.tg{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:8px 4px 6px;cursor:pointer;transition:all .16s;font-family:inherit}
+.tg:hover{border-color:var(--cyan-b);background:var(--cyan-d)}
+.tg.active{background:var(--cyan-d);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.tg-icon{font-size:17px;line-height:1}
+.tg-lbl{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.tg.active .tg-lbl{color:var(--cyan)}.tg:hover .tg-lbl{color:var(--text)}
+
+/* LAYOUT */
+.page{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.tab{display:none}.tab.active{display:block}
+
+/* SECTION HEADS */
+.sh{margin-bottom:14px}
+.sh h2{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--cyan);letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.sh p{color:var(--muted);font-size:12.5px;margin-top:4px}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:12px}
+.card h3{font-size:13.5px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.6}
+.card ul,.card ol{padding-left:16px}.card li{margin-bottom:4px}.card li strong{color:var(--text)}
+
+/* DRUG ACCORDION CARDS */
+.drug-card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);margin-bottom:10px;overflow:hidden}
+.drug-summary{padding:13px 18px;font-family:var(--mono);font-size:13.5px;font-weight:700;cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .14s;letter-spacing:.02em}
+.drug-summary:hover{background:rgba(255,255,255,.03)}
+.drug-summary::after{content:"▼";font-size:10px;opacity:.35;transition:transform .2s;flex-shrink:0}
+.drug-card.open .drug-summary::after{transform:rotate(180deg)}
+.drug-body{display:none;padding:18px 20px;border-top:1px solid var(--rim)}
+.drug-card.open .drug-body{display:block}
+/* Color themes */
+.dc-cat .drug-summary{color:var(--cyan)}
+.dc-pde .drug-summary{color:var(--purple)}
+.dc-vaso .drug-summary{color:var(--amber)}
+.dc-spec .drug-summary{color:var(--green)}
+.dc-algo .drug-summary{color:var(--text)}
+.dc-adv .drug-summary{color:var(--red)}
+
+/* INNER LAYOUT */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+
+/* SECTION HEADS INSIDE DRUG BODY */
+.drug-body h3{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.05em;text-transform:uppercase;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rim)}
+.drug-body h3:first-child{margin-top:0}
+.drug-body h4{font-size:12.5px;font-weight:700;color:var(--text);margin:12px 0 5px}
+.drug-body p{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:7px}
+.drug-body ul,.drug-body ol{padding-left:17px;color:var(--muted);font-size:13px}
+.drug-body li{margin-bottom:5px;line-height:1.6}
+.drug-body li strong{color:var(--text)}
+
+/* CALLOUTS */
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-cyan  {background:var(--cyan-d); border-left:3px solid var(--cyan)}
+.box-red   {background:var(--red-d);  border-left:3px solid var(--red)}
+.box-blue  {background:var(--blue-d); border-left:3px solid var(--blue)}
+.box-green {background:var(--green-d);border-left:3px solid var(--green)}
+.box-amber {background:var(--amber-d);border-left:3px solid var(--amber)}
+.box-purple{background:var(--purple-d);border-left:3px solid var(--purple)}
+.box strong{font-weight:700}
+.box-cyan strong{color:var(--cyan)}.box-red strong{color:var(--red)}
+.box-blue strong{color:var(--blue)}.box-green strong{color:var(--green)}
+.box-amber strong{color:var(--amber)}.box-purple strong{color:var(--purple)}
+
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);color:var(--cyan);font-weight:700;padding:8px 10px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.04em;white-space:nowrap;font-family:var(--mono)}
+td{padding:7px 10px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,200,224,.04)}
+td strong{color:var(--text)}
+.arr-up{color:#f87878;font-weight:800}
+.arr-dn{color:#4be0a0;font-weight:800}
+.arr-flat{color:var(--muted)}
+
+/* PK GRID */
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin:10px 0}
+.pk-cell{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:8px 9px;text-align:center}
+.pk-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--cyan);display:block}
+.pk-key{font-size:10px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+
+/* RECEPTOR TAGS */
+.rec-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.rec-tag{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px}
+.rec-label{font-size:11px;color:var(--muted);font-weight:600;min-width:60px}
+.rec-strong{background:var(--cyan-d);color:var(--cyan);border:1px solid var(--cyan-b)}
+.rec-mod{background:var(--blue-d);color:var(--blue);border:1px solid rgba(64,144,240,.25)}
+.rec-weak{background:var(--bg3);color:var(--muted);border:1px solid var(--rim)}
+.rec-none{background:var(--bg3);color:var(--dim);border:1px solid var(--rim);text-decoration:line-through}
+
+/* DOSE BAR */
+.dose-bar-wrap{margin:12px 0}
+.dose-bar-label{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--muted);font-family:var(--mono);margin-bottom:5px}
+.dose-bar{height:22px;border-radius:10px;position:relative;overflow:hidden;background:var(--bg3);border:1px solid var(--rim)}
+.dose-seg{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border-right:2px solid rgba(0,0,0,.3)}
+
+/* IND LIST */
+.ind-list{list-style:none;padding:0}
+.ind-list li{padding:5px 0;border-bottom:1px solid var(--rim);font-size:12.5px;display:flex;gap:8px;color:var(--muted)}
+.ind-list li:last-child{border-bottom:none}
+.ind-list li strong{color:var(--text)}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* BADGES */
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin:1px;letter-spacing:.03em}
+.bdg-c{background:var(--cyan-d);color:var(--cyan)}
+.bdg-a{background:var(--amber-d);color:var(--amber)}
+.bdg-p{background:var(--purple-d);color:var(--purple)}
+.bdg-g{background:var(--green-d);color:var(--green)}
+.bdg-r{background:var(--red-d);color:var(--red)}
+
+/* PHENOTYPE CARDS */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.ph-card{border-radius:var(--r2);overflow:hidden;border:1px solid var(--rim)}
+.ph-head{padding:11px 15px;font-weight:700;font-size:13.5px;font-family:var(--mono)}
+.ph-body{padding:12px 15px;background:var(--bg2)}
+.ph-tag{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.ph-list{list-style:none;padding:0;font-size:12.5px;color:var(--muted)}
+.ph-list li{padding:4px 0;border-bottom:1px solid var(--rim)}
+.ph-list li:last-child{border-bottom:none}
+.ph-list li strong{color:var(--text)}
+.ph-cat .ph-head{background:rgba(0,200,224,.12);color:var(--cyan);border-bottom:1px solid var(--cyan-b)}
+.ph-amb .ph-head{background:rgba(240,160,48,.12);color:var(--amber);border-bottom:1px solid rgba(240,160,48,.3)}
+.ph-blu .ph-head{background:rgba(64,144,240,.12);color:var(--blue);border-bottom:1px solid rgba(64,144,240,.3)}
+.ph-pur .ph-head{background:rgba(160,96,240,.12);color:var(--purple);border-bottom:1px solid rgba(160,96,240,.3)}
+
+/* ALGO STEPS */
+.algo-step{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--rim)}
+.algo-step:last-child{border-bottom:none}
+.algo-num{width:28px;height:28px;border-radius:50%;background:var(--cyan-d);color:var(--cyan);border:1px solid var(--cyan-b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;font-family:var(--mono);flex-shrink:0;margin-top:1px}
+.algo-content h4{color:var(--text);font-size:13.5px;margin-bottom:4px;font-family:var(--mono)}
+.algo-content p{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* DIVIDER + FOOTNOTE */
+.dv{height:1px;background:var(--rim);margin:18px 0}
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:20px 0 0;border-top:1px solid var(--rim);margin-top:28px}
+
+@media(max-width:600px){
+  .hdr-title{font-size:16px}.tab-grid{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3{grid-template-columns:1fr}.ph-grid{grid-template-columns:1fr}
+  .dose-bar-label span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">ИНОТРОПЫ <span>/</span> ВАЗОАКТИВНЫЕ ПРЕПАРАТЫ</div>
+  <div class="hdr-sub">ОРИТ кардиохирургии &middot; Рецепторная фармакология &middot; ФК/ФД &middot; Фенотипический подбор &middot; Алгоритм эскалации</div>
+  <div class="hdr-badges">
+    <span class="hdr-bdg hdr-bdg-c">Катехоламины</span>
+    <span class="hdr-bdg hdr-bdg-p">Ингибиторы ФДЭ-III</span>
+    <span class="hdr-bdg hdr-bdg-a">Вазопрессоры</span>
+    <span class="hdr-bdg hdr-bdg-g">Сенситизаторы кальция</span>
+  </div>
+</div>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid">
+    <button class="tg active" onclick="gt(0,this)"><span class="tg-icon">💉</span><span class="tg-lbl">Катехоламины</span></button>
+    <button class="tg" onclick="gt(1,this)"><span class="tg-icon">💊</span><span class="tg-lbl">Инодилататоры и Вазопрессоры</span></button>
+    <button class="tg" onclick="gt(2,this)"><span class="tg-icon">📊</span><span class="tg-lbl">Таблицы и Фенотипы</span></button>
+    <button class="tg" onclick="gt(3,this)"><span class="tg-icon">📐</span><span class="tg-lbl">Алгоритм и Мониторинг</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TAB 0 — CATECHOLAMINES
+═══════════════════════════════════════════════════════════════ -->
+<section class="tab active" id="t0">
+  <div class="sh"><h2>💉 Катехоламины</h2><p>Нажмите на препарат для раскрытия. Препараты первой линии для терапии синдрома малого выброса после операций с ИК.</p></div>
+
+  <!-- EPINEPHRINE -->
+  <div class="drug-card dc-cat" id="epi">
+    <div class="drug-summary">💉 Эпинефрин (Адреналин)</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Эндогенный катехоламин, стимулирующий все типы адренорецепторов (α₁, α₂, β₁, β₂) с <strong>выраженным дозозависимым профилем</strong>. Активирует аденилатциклазу → ↑цАМФ → ↑вход Ca²⁺ через L-каналы → ↑силы и частоты сокращений (положительный инотропный, хронотропный и лузитропный эффект).</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">β₁ ●●●●</span>
+            <span class="rec-tag rec-strong">β₂ ●●●</span>
+            <span class="rec-tag rec-strong">α₁ ●●●</span>
+            <span class="rec-tag rec-mod">α₂ ●●</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">1–2 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">~2 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">КОМТ/МАО</span><span class="pk-key">Метаболизм</span></div>
+            <div class="pk-cell"><span class="pk-val">ЦВК строго</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p>Мгновенный клиренс — быстрая титрация по эффекту. Не кумулирует.</p>
+        </div>
+      </div>
+      <h3>Дозозависимый спектр действия</h3>
+      <div class="dose-bar-wrap">
+        <div class="dose-bar-label"><span>&lt;0,03 мкг/кг/мин</span><span>0,03–0,07</span><span>&gt;0,1 мкг/кг/мин</span></div>
+        <div class="dose-bar">
+          <div class="dose-seg" style="left:0;width:35%;background:rgba(0,200,224,.5);color:#003">β₁+β₂ → ↑СИ, ↓ОПСС</div>
+          <div class="dose-seg" style="left:35%;width:35%;background:rgba(64,144,240,.5);color:#003">Смешанный β+α → ↑СИ, ↑ОПСС</div>
+          <div class="dose-seg" style="left:70%;width:30%;background:rgba(240,80,96,.5);color:#fff">Преобладает α → ↑↑ОПСС</div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-cyan"><strong>Низкие (&lt;0,03 мкг/кг/мин)</strong> — β₁-инотропия + β₂-вазодилатация → ↑СИ с умеренным снижением ОПСС. Оптимальный старт после ИК. Может вызывать лактат-ацидоз за счет β₂-гликогенолиза в печени (не путать с ишемией тканей!).</div>
+        <div class="box box-amber"><strong>Средние (0,03–0,07)</strong> — Смешанное β+α действие. ↑ЧСС, ↑сократимости, нарастание ОПСС. Выраженная тахикардия, ↑MVO₂ (потребления O₂ миокардом). Контроль аритмий.</div>
+        <div class="box box-red"><strong>Высокие (&gt;0,1 мкг/кг/мин)</strong> — Мощная α-вазоконстрикция. ↑↑ОПСС. Угроза висцеральной и периферической ишемии, гипергликемия, гипокалиемия. Использовать только как мост к МПК (ЭКМО/ВАБК).</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span><strong>Препарат первой линии во многих центрах</strong> при низком сердечном выбросе после ИК (в ряде центров предпочитают добутамин/милринон)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Гипертрофированный миокард, исходная брадикардия (хороший хронотропный ответ)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Остановка кровообращения (ФЖ, БЭЭ, асистолия) по алгоритму ACLS</li>
+            <li><span class="dot" style="background:var(--green)"></span>Анафилактический шок (в/м или титрация в/в)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Мост к установке ВАБК или подключению ЭКМО при рефрактерном шоке</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Противопоказания и предостережения</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Тяжелая тахикардия (>110/мин) — нарушает диастолическое наполнение</li>
+            <li><span class="dot" style="background:var(--red)"></span>Острая ишемия миокарда — подъем MVO₂ расширяет зону некроза</li>
+            <li><span class="dot" style="background:var(--red)"></span>ГОКМП / SAM-синдром — провоцирует динамическую обструкцию ВТЛЖ</li>
+            <li><span class="dot" style="background:var(--red)"></span>Желудочковые аритмии — снижает порог фибрилляции желудочков</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-red"><strong>⚠️ Метаболический феномен:</strong> Эпинефрин вызывает дозозависимый лактат-ацидоз через β₂-гликогенолиз и ингибирование пируватдегидрогеназы — это метаболический эффект, а не признак гипоперфузии. Отличайте его от истинной гипоксии по клиническому статусу и уровню SvO₂. При этом <strong>клиренс лактата</strong> сохраняет ценность: нарастание лактата требует исключения тромбоза шунта или ишемии кишечника.</div>
+    </div>
+  </div>
+
+  <!-- DOBUTAMINE -->
+  <div class="drug-card dc-cat" id="dobu">
+    <div class="drug-summary">💉 Добутамин</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Синтетический катехоламин (рацемическая смесь). Результирующий эффект: <strong>преимущественная β₁-инотропия</strong> с умеренной β₂-вазодилатацией; практически нейтральное суммарное α-действие. ↑цАМФ → протеинкиназа А → ↑транзита Ca²⁺ → ↑сократимости. Не стимулирует дофаминовые рецепторы.</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">β₁ ●●●●</span>
+            <span class="rec-tag rec-mod">β₂ ●●</span>
+            <span class="rec-tag rec-weak">α₁ ● (баланс ≈ 0)</span>
+            <span class="rec-tag rec-none">DA —</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">1–2 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">2–3 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">Печеночный КОМТ</span><span class="pk-key">Метаболизм</span></div>
+            <div class="pk-cell"><span class="pk-val">ЦВК / периф.</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p>Равновесная концентрация за 10–12 мин. Тахифилаксия развивается через 72–96 ч (десенситизация β-рецепторов). Коррекции при ХПН не требуется.</p>
+        </div>
+      </div>
+      <h3>Дозозависимый спектр действия</h3>
+      <div class="dose-bar-wrap">
+        <div class="dose-bar-label"><span>2 мкг/кг/мин</span><span>10 мкг/кг/мин</span><span>20 мкг/кг/мин</span></div>
+        <div class="dose-bar">
+          <div class="dose-seg" style="left:0;width:30%;background:rgba(0,200,224,.4);color:#003">Мягкая инотропия, ↓ОПСС</div>
+          <div class="dose-seg" style="left:30%;width:40%;background:rgba(64,144,240,.5);color:#fff">↑СИ, ↑ЧСС, ↑MVO₂</div>
+          <div class="dose-seg" style="left:70%;width:30%;background:rgba(240,80,96,.45);color:#fff">↑↑Тахикардия, аритмогенез</div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-cyan"><strong>2–5 мкг/кг/мин</strong> — Умеренная инотропия + легкое снижение ОПСС. Отличный старт при низком выбросе с повышенным сосудистым сопротивлением.</div>
+        <div class="box box-amber"><strong>5–15 мкг/кг/мин</strong> — Прирост СИ на 30–50%. Тахикардия становится лимитирующим фактором. Снижение ДЗЛА и ЛСС полезно при умеренной дисфункции ПЖ.</div>
+        <div class="box box-red"><strong>&gt;15 мкг/кг/мин</strong> — Нарастает непропорциональная тахикардия без дальнейшего роста ударного объема. Целесообразно добавить или перейти на милринон.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span>Низкий СИ с нормальным или высоким ОПСС после ИК</li>
+            <li><span class="dot" style="background:var(--green)"></span>Умеренная правожелудочковая недостаточность с легочной гипертензией</li>
+            <li><span class="dot" style="background:var(--green)"></span>Терминальная ХСН как мост к трансплантации</li>
+            <li><span class="dot" style="background:var(--green)"></span>Комбинация с милриноном (синергизм по пути цАМФ)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Противопоказания и предостережения</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>ГОКМП / SAM-синдром (усиление обструкции)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Выраженная тахикардия (>110/мин)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Некорригированная гиповолемия (вазодилатация уронит срАД)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Пароксизм ФП с тахисистолией (ускоряет АВ-проведение)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-amber"><strong>Тахифилаксия:</strong> Через 72–96 ч непрерывной инфузии плотность β-рецепторов снижается. При длительной поддержке переходите на милринон (пострецепторный механизм, независимый от β-адренорецепторов).</div>
+    </div>
+  </div>
+
+  <!-- DOPAMINE -->
+  <div class="drug-card dc-cat" id="dopa">
+    <div class="drug-summary">💉 Допамин</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Непосредственный биохимический предшественник норадреналина. Стимулирует <strong>DA₁, DA₂, β₁, β₂, α₁</strong> рецепторы с выраженным дозозависимым сродством. Также вызывает непрямое высвобождение эндогенного норадреналина из симпатических терминалей.</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">DA₁ ●●● (низкие)</span>
+            <span class="rec-tag rec-strong">β₁ ●●● (средние)</span>
+            <span class="rec-tag rec-strong">α₁ ●●●● (высокие)</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">2–4 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">~2 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">КОМТ/МАО</span><span class="pk-key">Ферменты</span></div>
+            <div class="pk-cell"><span class="pk-val">ЦВК</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p>Быстрый старт и окончание действия. Не проходит через ГЭБ.</p>
+        </div>
+      </div>
+      <h3>Три классические дозовые зоны</h3>
+      <div class="dose-bar-wrap">
+        <div class="dose-bar-label"><span>1–3 мкг/кг/мин</span><span>3–10 мкг/кг/мин</span><span>&gt;10 мкг/кг/мин</span></div>
+        <div class="dose-bar">
+          <div class="dose-seg" style="left:0;width:25%;background:rgba(48,200,128,.5);color:#002">DA₁: вазодилатация почек</div>
+          <div class="dose-seg" style="left:25%;width:40%;background:rgba(64,144,240,.5);color:#fff">β₁: ↑СИ, ↑ЧСС</div>
+          <div class="dose-seg" style="left:65%;width:35%;background:rgba(240,80,96,.5);color:#fff">α₁: ↑↑ОПСС, ↑MVO₂</div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-cyan"><strong>«Почечная доза» 1–3 мкг/кг/мин</strong> — Стимуляция DA₁ расширяет почечные сосуды и увеличивает диурез. <em>НЕ защищает почки от ОПП</em> (исследование ANZICS и метаанализы). Концепция нефропротекции опровергнута!</div>
+        <div class="box box-amber"><strong>«Кардиальная доза» 3–10 мкг/кг/мин</strong> — β₁-инотропия + хронотропия → ↑СИ. Провоцирует тахикардию и аритмии (ЖЭС, ФП) значительно чаще эпинефрина.</div>
+        <div class="box box-red"><strong>«Вазопрессорная доза» &gt;10 мкг/кг/мин</strong> — Преобладает α₁ → ↑↑ОПСС. Спазм висцеральных сосудов. В этом диапазоне норадреналин значительно безопаснее и предсказуемее.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Ограниченные показания в кардиохирургии</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span>Низкий СИ + артериальная гипотензия при недоступности норадреналина</li>
+            <li><span class="dot" style="background:var(--green)"></span>Симптомная брадикардия с гипотензией (мост к установке ЭКС)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Предостережения</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Наивысший аритмогенный потенциал среди всех катехоламинов</li>
+            <li><span class="dot" style="background:var(--red)"></span>Феохромоцитома (парадоксальный гипертонический криз)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Терапия ингибиторами МАО (резкая потенция эффекта)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-red"><strong>Клинический консенсус:</strong> Допамин вытеснен комбинацией «норадреналин + добутамин/эпинефрин». В исследовании SOAP-II допамин ассоциировался с достоверно более высокой летальностью и частотой аритмий по сравнению с норадреналином.</div>
+    </div>
+  </div>
+
+  <!-- ISOPROTERENOL -->
+  <div class="drug-card dc-cat" id="iso">
+    <div class="drug-summary">💉 Изопротеренол (Изопреналин)</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Синтетический катехоламин — <strong>чистый селективный агонист β₁ и β₂ рецепторов</strong> (нулевая α-активность). β₁: резкий подъем ЧСС и сократимости. β₂: мощное падение ОПСС, выраженная дилатация легочного русла (↓↓ЛСС) и бронходилатация. Главный клинический эффект — <strong>выраженная тахикардия</strong> и ускорение АВ-проводимости.</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">β₁ ●●●●●</span>
+            <span class="rec-tag rec-strong">β₂ ●●●●</span>
+            <span class="rec-tag rec-none">α₁ — (ноль)</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">&lt;1 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">~2 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">Печеночный КОМТ</span><span class="pk-key">Метаболизм</span></div>
+            <div class="pk-cell"><span class="pk-val">ЦВК</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p>Ультракороткий период полувыведения — идеален для точной титрации частоты ритма.</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-cyan"><strong>Низкие 0,01–0,02 мкг/кг/мин</strong> — Мягкий прирост ЧСС (+10–20 уд/мин), умеренное снижение ЛСС. Поддержание ЧСС 90–100/мин после трансплантации сердца или при АВ-блокадах.</div>
+        <div class="box box-amber"><strong>Средние 0,02–0,05 мкг/кг/мин</strong> — Выраженная тахикардия, рост СИ через частоту сокращений. Значительное падение ОПСС и ЛСС (требуется норадреналин для удержания срАД). Скачок MVO₂.</div>
+        <div class="box box-red"><strong>Высокие &gt;0,05 мкг/кг/мин</strong> — Экстремальная тахикардия, высокий риск фибрилляции желудочков, тяжелая артериальная гипотензия из-за β₂-вазодилатации.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span><strong>Ортотопическая трансплантация сердца</strong> — денервированный трансплантат не реагирует на вагус; ударный объем фиксирован, сердечный выброс критически зависит от ЧСС (цель 90–110/мин)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Острая правожелудочковая недостаточность с высокой легочной гипертензией (мощное снижение ЛСС через β₂)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Тяжелая брадикардия / полная АВ-блокада (мост к ЭКС)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Купирование пируэтной тахикардии (Torsades de Pointes) за счет укорочения интервала QT при учащении ритма</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Противопоказания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Исходная тахикардия / тахиаритмии (абсолютное противопоказание)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Острая ишемия / инфаркт миокарда (экстремальный расход кислорода)</li>
+            <li><span class="dot" style="background:var(--red)"></span>ГОКМП</li>
+            <li><span class="dot" style="background:var(--red)"></span>Гликозидная интоксикация</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOREPINEPHRINE -->
+  <div class="drug-card dc-vaso" id="norepi">
+    <div class="drug-summary">💉 Норэпинефрин (Норадреналин) — Вазопрессор первой линии</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Основной эндогенный вазопрессор. Мощный <strong>α₁-агонист и умеренный β₁-агонист</strong>; минимальное влияние на β₂. Доминирующий клинический эффект: <strong>вазоконстрикция</strong> (↑ОПСС) → выраженный подъем срАД. Умеренная β₁-инотропия часто маскируется барорефлекторным урежением ритма при росте давления, что улучшает диастолическое наполнение.</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">α₁ ●●●●●</span>
+            <span class="rec-tag rec-strong">β₁ ●●●</span>
+            <span class="rec-tag rec-weak">β₂ ●</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">1–3 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">~2 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">Нейрональный захват</span><span class="pk-key">Клиренс</span></div>
+            <div class="pk-cell"><span class="pk-val">ЦВК строго!</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p><strong>Экстравазация вызывает некроз кожи</strong> — инфузия только через выделенный просвет центрального катетера.</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-cyan"><strong>Низкие 0,01–0,05 мкг/кг/мин</strong> — ↑ОПСС, ↑срАД. Улучшение перфузии коронаров при сохранении нормального СИ. Базовый выбор при вазоплегии после ИК.</div>
+        <div class="box box-amber"><strong>Средние 0,05–0,15 мкг/кг/мин</strong> — Ощутимая вазоконстрикция. Если СИ &lt;2,0, обязательно добавление инотропа (добутамин/эпинефрин), так как изолированный норадреналин не увеличит выброс.</div>
+        <div class="box box-red"><strong>Высокие &gt;0,2 мкг/кг/мин</strong> — Тяжелый спазм периферических сосудов. Ишемия брыжейки, некроз пальцев, нарастание лактата. Обязательно добавить вазопрессин, рассмотреть метиленовый синий.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span><strong>Вазоплегический синдром</strong> после ИК (низкое ОПСС при адекватном сердечном выбросе)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Сочетанный кардиогенный шок (низкий СИ + низкое ОПСС) в комбинации с инотропом</li>
+            <li><span class="dot" style="background:var(--green)"></span>Септический шок (препарат №1 по рекомендациям SSC)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Предупреждение гипотензии при введении милринона или левосимендана</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Предостережения и артериальные шунты</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Некорригированная гиповолемия (вазоконстрикция без объема приведет к обвалу сердечного выброса)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Спазм артериальных шунтов (ВГА/ITA, лучевая артерия) — поддерживать инфузию дилтиазема или нитроглицерина</li>
+            <li><span class="dot" style="background:var(--red)"></span>Легочная гипертензия: чрезмерные дозы норадреналина могут повысить ЛСС. Однако при дисфункции ПЖ норадреналин необходим для удержания перфузионного давления в правых коронарных артериях!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-amber"><strong>Защита артериальных коронарных шунтов:</strong> Норадреналин стимулирует α₁-рецепторы гладкой мускулатуры внутренней грудной и лучевой артерий. При необходимости высоких доз норадреналина защищайте шунты непрерывной инфузией дилтиазема (0,1 мг/кг/ч) или нитроглицерина (0,5–1 мкг/кг/мин).</div>
+    </div>
+  </div>
+
+  <!-- PHENYLEPHRINE -->
+  <div class="drug-card dc-vaso" id="phenyl">
+    <div class="drug-summary">💉 Фенилэфрин (Мезатон) — Чистый α₁-агонист</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p><strong>Чистый селективный α₁-агонист</strong> без β-активности. Вызывает исключительно периферическую вазоконстрикцию → ↑ОПСС → подъем срАД → рефлекторная брадикардия (через барорецепторы каротидного синуса). Не обладает прямой инотропной силой. Сердечный выброс может падать из-за роста постнагрузки и брадикардии.</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">α₁ ●●●●●</span>
+            <span class="rec-tag rec-none">β₁ — (ноль)</span>
+            <span class="rec-tag rec-none">β₂ — (ноль)</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">1–3 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">~5 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">Печень / МАО</span><span class="pk-key">Метаболизм</span></div>
+            <div class="pk-cell"><span class="pk-val">в/в болюс / ЦВК</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p>Болюсно допустимо вводить через периферическую вену; длительная инфузия требует катетеризации центральной вены.</p>
+        </div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span>Артериальная гипотензия при <strong>нормальном сердечном индексе (СИ &gt;2,2)</strong> — чистая вазоплегия</li>
+            <li><span class="dot" style="background:var(--green)"></span><strong>ГОКМП / SAM-синдром после пластики митрального клапана</strong> — повышение постнагрузки расширяет выносящий тракт ЛЖ и ликвидирует систолическую экскурсию створки</li>
+            <li><span class="dot" style="background:var(--green)"></span>Гипотензия после спинальной/эпидуральной анестезии</li>
+            <li><span class="dot" style="background:var(--green)"></span>Купирование пароксизма СВТ за счет рефлекторного вагусного ответа</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Противопоказания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Синдром малого сердечного выброса (изолированный спазм сосудов обвалит выброс)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Наличие шунтов из лучевой артерии (наивысший риск вазоспазма)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Тяжелая брадикардия (рефлекторное урежение ритма опасно)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Аортальная недостаточность (рост ОПСС усилит регургитацию)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">Катетеризация центральной вены обязательна для непрерывных инфузий вазоактивных средств. Выделенный просвет — никогда не смешивать несовместимые растворы в одной линии. Дозирование строго по массе тела.</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TAB 1 — INODILATORS & VASOPRESSORS
+═══════════════════════════════════════════════════════════════ -->
+<section class="tab" id="t1">
+  <div class="sh"><h2>💊 Инодилататоры и специальные препараты</h2><p>Ингибиторы ФДЭ-III, некатехоламиновые вазопрессоры, сенситизаторы кальция и средства резерва.</p></div>
+
+  <!-- MILRINONE -->
+  <div class="drug-card dc-pde" id="mil">
+    <div class="drug-summary">💊 Милринон (Примакор) — Ингибитор ФДЭ-III</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Селективно ингибирует <strong>фосфодиэстеразу III типа</strong> в кардиомиоцитах и гладких мышцах сосудов. Блокирует распад цАМФ → накопление цАМФ: в сердце → ↑входа и захвата Ca²⁺ саркоплазматическим ретикулумом → положительный инотропный и мощный лузитропный эффект (расслабление в диастолу); в сосудах → расслабление миоцитов → ↓ОПСС и выраженное падение легочного сосудистого сопротивления (↓↓ЛСС). <strong>Пострецепторный механизм</strong> — действует в обход заблокированных или истощенных β-рецепторов.</p>
+          <div class="rec-row">
+            <span class="rec-label">Механизм:</span>
+            <span class="rec-tag rec-strong">Ингибитор ФДЭ-III</span>
+            <span class="rec-tag rec-mod">цАМФ ↑↑</span>
+            <span class="rec-tag rec-weak">β-независимый</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">5–15 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">1,5–2,5 ч</span><span class="pk-key">t½ (норма)</span></div>
+            <div class="pk-cell"><span class="pk-val">3–5 ч</span><span class="pk-key">t½ (ХПН)</span></div>
+            <div class="pk-cell"><span class="pk-val">80–85%</span><span class="pk-key">Почечный клиренс</span></div>
+          </div>
+          <p><strong>⚠️ Коррекция дозы при ХПН:</strong> 85% выводится почками. При СКФ &lt;30 мл/мин исключить болюс и снизить дозу на 50%. Кумуляция ведет к длительной неуправляемой гипотензии.</p>
+        </div>
+      </div>
+      <h3>Протокол дозирования</h3>
+      <div class="g3">
+        <div class="box box-purple"><strong>Нагрузочная доза: 25–50 мкг/кг за 10 мин</strong> — Быстрое снижение ОПСС. Часто вызывает резкую гипотензию. <em>Большинство современных кардиохирургических центров полностью отказались от болюса — инфузию начинают сразу с поддерживающей дозы (Bojar 6th ed., STS).</em></div>
+        <div class="box box-purple"><strong>Поддерживающая инфузия: 0,25–0,5 мкг/кг/мин</strong> — Снижение ДЗЛА на 15–30%, снижение ЛСС на 20–40%, рост СИ на 20–40%. Базовый диапазон при легочной гипертензии и дисфункции ПЖ. Обычно требует параллельной титрации норадреналина для удержания срАД.</div>
+        <div class="box box-purple"><strong>Высокие дозы: 0,5–0,75 мкг/кг/мин</strong> — Резкая вазодилатация. Возрастает риск желудочковых аритмий (ЖЭС, ЖТ). Не имеет преимуществ перед комбинацией «милринон в средней дозе + норадреналин».</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--purple)"></span>Стойкий низкий выброс на фоне катехоламинов (десенситизация β-рецепторов)</li>
+            <li><span class="dot" style="background:var(--purple)"></span><strong>Правожелудочковая недостаточность с высокой легочной гипертензией</strong> (после митральных вмешательств, трансплантации)</li>
+            <li><span class="dot" style="background:var(--purple)"></span>Диастолическая дисфункция ЛЖ (улучшает диастолическую релаксацию)</li>
+            <li><span class="dot" style="background:var(--purple)"></span>Профилактика спазма артериальных коронарных шунтов</li>
+            <li><span class="dot" style="background:var(--purple)"></span>Ингаляционный милринон: селективная легочная вазодилатация без системной гипотензии</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Противопоказания и риски</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Тяжелая гипотензия без предварительно начатой инфузии вазопрессоров</li>
+            <li><span class="dot" style="background:var(--red)"></span>Тяжелая почечная недостаточность (снизить скорость в 2 раза, отменить болюс)</li>
+            <li><span class="dot" style="background:var(--red)"></span>ГОКМП (усугубляет обструкцию за счет падения постнагрузки)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Тахисистолическая форма фибрилляции предсердий</li>
+            <li><span class="dot" style="background:var(--red)"></span>Длительный предшествующий прием силденафила/тадалафила (усиление гипотензии)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-red"><strong>Клиническая заметка:</strong> В исследовании OPTIME-CHF милринон повышал частоту аритмий и гипотензии без снижения летальности при неишемической ХСН. Однако в кардиохирургии при выходе из ИК с высоким ЛСС милринон остается препаратом выбора. <strong>Ингаляционный милринон</strong> (5 мг через небулайзер) снижает давление в легочной артерии без системного падения АД.</div>
+    </div>
+  </div>
+
+  <!-- VASOPRESSIN -->
+  <div class="drug-card dc-vaso" id="vaso">
+    <div class="drug-summary">💉 Вазопрессин (АДГ / AVP) — Некатехоламиновый вазопрессор</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Стимулирует <strong>V₁-рецепторы</strong> гладких мышц сосудов → активация Gq-белка → фосфолипаза С → IP₃ → ↑выброса Ca²⁺ из саркоплазматического ретикулума → мощная вазоконстрикция. <strong>Полностью независим от адренорецепторов</strong> — сохраняет активность при глубоком ацидозе и рефрактерности к катехоламинам. В терапевтических дозах <strong>НЕ повышает ЛСС</strong> (селективно суживает системное русло, мало влияя на сосуды легких), что дает колоссальное преимущество при дисфункции ПЖ.</p>
+          <div class="rec-row">
+            <span class="rec-label">Рецепторы:</span>
+            <span class="rec-tag rec-strong">V₁ ●●●●● (сосуды)</span>
+            <span class="rec-tag rec-mod">V₂ ●● (почки)</span>
+            <span class="rec-tag rec-none">α/β — (ноль)</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">2–5 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">10–35 мин</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">Вазопрессиназы</span><span class="pk-key">Ферменты</span></div>
+            <div class="pk-cell"><span class="pk-val">ЦВК</span><span class="pk-key">Доступ</span></div>
+          </div>
+          <p>Более длинный t½ по сравнению с норадреналином — эффект отмены наступает медленнее. При тяжелом шоке эндогенные запасы истощаются в первые часы (обоснование заместительной терапии).</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-green"><strong>Физиологическая доза: 0,01–0,04 ЕД/мин</strong> — Восполняет дефицит эндогенного гормона. Повышает срАД с выраженным катехоламин-сберегающим действием (позволяет снизить дозу норадреналина). Безопасен для мезентериального кровотока (диапазон протокола VASST).</div>
+        <div class="box box-amber"><strong>Средняя доза: 0,04–0,1 ЕД/мин</strong> — Выраженный системный спазм. Снижение почечного, мезентериального и кожного кровотока. Прирост постнагрузки может снизить ударный объем ЛЖ.</div>
+        <div class="box box-red"><strong>Высокие дозы: &gt;0,1 ЕД/мин</strong> — Опасность тяжелой ишемии кишечника, спазма коронарных артерий и некроза кожи. Рутинно не рекомендуется.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span><strong>Вазоплегический синдром</strong> после ИК, резистентный к высоким дозам норадреналина</li>
+            <li><span class="dot" style="background:var(--green)"></span>Катехоламин-сберегающая стратегия (уменьшение аритмогенной нагрузки)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Острая дисфункция ПЖ с системной гипотензией (удерживает срАД без роста давления в легочной артерии)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Послеоперационный несахарный диабет (дефицит V₂-АДГ)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Предостережения</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Низкий сердечный выброс без сопутствующего инотропа (чистая постнагрузка обвалит СИ)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Риск мезентериальной ишемии (мониторинг диуреза, лактата и перистальтики)</li>
+            <li><span class="dot" style="background:var(--red)"></span>ИБС в острой фазе (V₁-спазм коронарных сосудов при передозировке)</li>
+            <li><span class="dot" style="background:var(--red)"></span>Гипонатриемия разведения (задержка свободной воды через V₂)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-blue"><strong>Фармакологическое обоснование:</strong> При длительном вазодилатационном шоке запасы вазопрессина в гипофизе истощаются за 1–2 часа. Дозировка 0,03 ЕД/мин возвращает концентрацию гормона в плазме к физиологической норме — это заместительная физиологическая терапия, а не фармакологическая гиперстимуляция.</div>
+    </div>
+  </div>
+
+  <!-- LEVOSIMENDAN -->
+  <div class="drug-card dc-spec" id="levo">
+    <div class="drug-summary">⚡ Левосимендан (Симдакс) — Сенситизатор кальция и инодилататор</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Двойной механизм действия</h3>
+          <p>(1) <strong>Сенситизация тропонина к Ca²⁺:</strong> связывается с тропонином С в зависимости от уровня Ca²⁺ → стабилизирует комплекс тропонин C-Ca²⁺ в фазу систолы → ↑силы сокращения без повышения внутриклеточного кальция → <strong>не увеличивает потребление кислорода миокардом (MVO₂)</strong>. (2) <strong>Активация АТФ-зависимых калиевых каналов (K_ATP):</strong> в сосудах → вазодилатация (↓ОПСС, ↓↓ЛСС); в митохондриях кардиомиоцитов → защита от ишемии/реперфузии. Активный метаболит <strong>OR-1896</strong> (t½ 75–80 ч) продлевает действие на 7–9 суток после 24-часовой инфузии.</p>
+          <div class="rec-row">
+            <span class="rec-label">Механизм:</span>
+            <span class="rec-tag rec-strong">Сенситизатор TnC</span>
+            <span class="rec-tag rec-strong">Активатор K_ATP</span>
+            <span class="rec-tag rec-mod">Мягкая блокада ФДЭ-III</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">5–10 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">~1 ч</span><span class="pk-key">t½ препарата</span></div>
+            <div class="pk-cell"><span class="pk-val">75–80 ч</span><span class="pk-key">t½ OR-1896</span></div>
+            <div class="pk-cell"><span class="pk-val">7–9 суток</span><span class="pk-key">Длительность</span></div>
+          </div>
+          <p>Эффект метаболита OR-1896 продолжается больше недели. Препарат невозможно быстро отменить при развитии гипотензии!</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-green"><strong>Болюс: 12–24 мкг/кг за 10 мин</strong> — Быстрый подъем выброса. Часто провоцирует гипотензию. <em>При САД &lt;90 мм рт. ст. или риске ишемии болюс категорически исключается — начинать сразу с инфузии!</em></div>
+        <div class="box box-green"><strong>Инфузия: 0,05–0,2 мкг/кг/мин в течение 24 ч</strong> — Рост СИ на 25–40%, падение ОПСС на 20–30%, снижение давления в легочной артерии на 30–40%. Расход O₂ миокардом не повышается. Почти всегда требует норадреналина.</div>
+        <div class="box box-green"><strong>Пост-эффект (метаболит OR-1896): до 9 суток</strong> — Гемодинамический эффект сохраняется. Снижается зависимость от катехоламинов. Предупреждайте дежурный персонал о риске гипотензии при резкой отмене вазопрессоров.</div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span>Предоперационная подготовка больных высокого риска с низкой ФВ ЛЖ (&lt;30–35%)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Посткардиотомная недостаточность ПЖ или ЛЖ с признаками ишемического оглушения миокарда</li>
+            <li><span class="dot" style="background:var(--green)"></span>Трудности отлучения от аппарата ИК</li>
+            <li><span class="dot" style="background:var(--green)"></span>Пациенты с хроническим приемом бета-блокаторов (не зависит от плотности β-рецепторов)</li>
+            <li><span class="dot" style="background:var(--green)"></span>Первичная дисфункция трансплантата сердца после реперфузии</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Противопоказания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Тяжелая исходная гипотензия (САД &lt;85–90 мм рт. ст.) без параллельной поддержки вазопрессорами</li>
+            <li><span class="dot" style="background:var(--red)"></span>Гиповолемия</li>
+            <li><span class="dot" style="background:var(--red)"></span>Тяжелая почечная недостаточность (СКФ &lt;15–20 мл/мин) — кумуляция метаболита</li>
+            <li><span class="dot" style="background:var(--red)"></span>Гипокалиемия — активация K_ATP каналов повышает риск аритмий; предварительно восполнить калий (цель ≥4,0–4,5 ммоль/л)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-blue"><strong>Уникальное преимущество:</strong> Единственный инотроп, повышающий силу сокращений <em>без увеличения расхода кислорода</em> (сенситизация тропонина не требует АТФ на перекачивание кальция). Идеален при ишемическом миокарде, где катехоламины вызывают перегрузку кальцием и гибель кардиомиоцитов.</div>
+    </div>
+  </div>
+
+  <!-- CALCIUM CHLORIDE -->
+  <div class="drug-card dc-spec" id="calcium">
+    <div class="drug-summary">⚡ Кальция хлорид (CaCl₂)</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм</h3>
+          <p>В/в введение кальция быстро повышает уровень ионизированного Ca²⁺ в плазме → ↑входа кальция через L-каналы → ↑выброса из саркоплазматического ретикулума → кратковременный скачок сократимости. Также повышает ОПСС через тонус гладких мышц сосудов. В реперфузированном постишемическом миокарде внутриклеточный кальций и так повышен — дополнительный кальций может усилить реперфузионное повреждение!</p>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">1–2 мин</span><span class="pk-key">Начало</span></div>
+            <div class="pk-cell"><span class="pk-val">15–30 мин</span><span class="pk-key">Длительность</span></div>
+            <div class="pk-cell"><span class="pk-val">272 мг/г</span><span class="pk-key">Ионы Ca (CaCl₂)</span></div>
+            <div class="pk-cell"><span class="pk-val">90 мг/г</span><span class="pk-key">Ионы Ca (глюконат)</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Доказательная база: противоречия</h3>
+          <div class="box box-red"><strong>Рутинное введение при выходе из ИК НЕ рекомендуется.</strong> Исследования показывают: (1) Кратковременный прирост сократимости быстро угасает; (2) Провоцирует ишемический спазм коронаров и усугубляет оглушение миокарда; (3) Не снижает летальность. Рутинное применение у постели больного не показано.</div>
+          <div class="box box-amber"><strong>Хлорид или глюконат:</strong> 10% хлорид кальция содержит в 3 раза больше элементарного кальция и диссоциирует мгновенно (не требует метаболизма в печени). Используйте CaCl₂ в экстренных ситуациях; глюконат — для плановой коррекции.</div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="box box-green"><strong>1. Гипокальциемия</strong> — Ионизированный Ca²⁺ &lt;1,1 ммоль/л (следствие связывания цитратом донорской крови, гемодилюции на ИК). Истинное показание: нормализуйте Ca²⁺ перед началом титрации катехоламинов.</div>
+        <div class="box box-green"><strong>2. Гиперкалиемия</strong> — K⁺ &gt;6,0–6,5 ммоль/л: кальций защищает мембрану кардиомиоцита от деполяризации и фибрилляции. Действует мгновенно, длительность ~30 мин. Сам уровень калия не снижает.</div>
+        <div class="box box-amber"><strong>3. Передозировка БКК</strong> — Кальций восстанавливает сократимость при блокаде медленных кальциевых каналов. Требуются повторные болюсы.</div>
+      </div>
+      <div class="box box-red"><strong>Рекомендации ACLS 2025:</strong> Рутинное введение кальция при остановке сердца противопоказано (Class III: вред), за исключением подтвержденной гиперкалиемии, гипокальциемии или передозировки блокаторов кальциевых каналов. Контролируйте ионизированный Ca²⁺ по КЩС.</div>
+    </div>
+  </div>
+
+  <!-- T3 -->
+  <div class="drug-card dc-spec" id="t3">
+    <div class="drug-summary">⚡ Трийодтиронин (Т₃) — Терапия спасения (Salvage)</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Механизм действия</h3>
+          <p>Т₃ (лиотиронин) связывается с <strong>ядерными рецепторами тиреоидных гормонов</strong> → экспрессия генов: тяжелые цепи α-миозина, SERCA2a (насос обратного захвата Ca²⁺ в ретикулум) и плотность β₁-адренорецепторов. Механизм <strong>полностью независим от адренорецепторов</strong> — работает при терминальной десенситизации рецепторов. Во время ИК уровень свободного Т₃ падает на 50–70% за считанные часы («синдром эутиреоидной патологии» / euthyroid sick syndrome).</p>
+          <div class="rec-row">
+            <span class="rec-label">Механизм:</span>
+            <span class="rec-tag rec-strong">Ядерные рецепторы Т₃</span>
+            <span class="rec-tag rec-mod">Активация SERCA2a</span>
+            <span class="rec-tag rec-mod">Ап-регуляция β₁</span>
+          </div>
+        </div>
+        <div>
+          <h3>Фармакокинетика</h3>
+          <div class="pk-grid">
+            <div class="pk-cell"><span class="pk-val">Минуты</span><span class="pk-key">Негеномный эффект</span></div>
+            <div class="pk-cell"><span class="pk-val">Часы</span><span class="pk-key">Геномный ответ</span></div>
+            <div class="pk-cell"><span class="pk-val">~1 сутки</span><span class="pk-key">t½</span></div>
+            <div class="pk-cell"><span class="pk-val">Терапия спасения</span><span class="pk-key">Уровень</span></div>
+          </div>
+          <div class="box box-cyan"><strong>Дозирование:</strong> 0,8 мкг/кг в/в болюс (макс. 20 мкг) → инфузия 0,113 мкг/кг/ч в течение 6 ч.</div>
+        </div>
+      </div>
+      <div class="g2">
+        <div>
+          <h3>Показания</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--green)"></span><strong>Терапия отчаяния:</strong> ВАБК + максимальные дозы катехоламинов + милринон не обеспечивают адекватного сердечного выброса</li>
+            <li><span class="dot" style="background:var(--green)"></span>Рефрактерный синдром малого выброса с подтвержденным падением свободных Т₃/Т₄ после ИК</li>
+            <li><span class="dot" style="background:var(--green)"></span>Кондиционирование трансплантата сердца у донора со смертью мозга</li>
+            <li><span class="dot" style="background:var(--green)"></span>Педиатрическая кардиохирургия (коррекция сложных ВПС)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ограничения</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--red)"></span>Не заменяет экстренное подключение ЭКМО / механической поддержки при механической катастрофе</li>
+            <li><span class="dot" style="background:var(--red)"></span>Риск неконтролируемой тахикардии и аритмий</li>
+            <li><span class="dot" style="background:var(--red)"></span>Ограниченная доступность лекарственной формы для парентерального введения</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TAB 2 — TABLES & PHENOTYPE
+═══════════════════════════════════════════════════════════════ -->
+<section class="tab" id="t2">
+  <div class="sh"><h2>📊 Таблицы и подбор по фенотипу</h2><p>Сводные гемодинамические эффекты, стандартные дозировки, выбор препаратов по фенотипу шока и целевые параметры.</p></div>
+
+  <!-- HEMODYNAMIC EFFECTS TABLE -->
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:14px 18px;border-bottom:1px solid var(--rim)"><span style="font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--cyan);letter-spacing:.04em">ГЕМОДИНАМИЧЕСКИЙ ПРОФИЛЬ ПРЕПАРАТОВ</span></div>
+    <div class="tw" style="margin:0;border:none;border-radius:0">
+      <table>
+        <thead><tr><th>Препарат</th><th>ОПСС (SVR)</th><th>ЧСС (HR)</th><th>ДЗЛА (PCWP)</th><th>СИ (CI)</th><th>срАД (MAP)</th><th>ЛСС (PVR)</th><th>MVO₂</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Эпинефрин (низкий)</strong></td><td class="arr-dn">↓/↔</td><td class="arr-up">↑↑</td><td class="arr-dn">↓</td><td class="arr-up">↑↑</td><td class="arr-up">↑</td><td class="arr-dn">↓</td><td class="arr-up">↑↑</td></tr>
+          <tr><td><strong>Эпинефрин (высокий)</strong></td><td class="arr-up">↑↑</td><td class="arr-up">↑↑</td><td class="arr-up">↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑↑</td></tr>
+          <tr><td><strong>Добутамин</strong></td><td class="arr-dn">↓</td><td class="arr-up">↑↑</td><td class="arr-dn">↓</td><td class="arr-up">↑↑</td><td class="arr-flat">↔/↓</td><td class="arr-dn">↓</td><td class="arr-up">↑</td></tr>
+          <tr><td><strong>Милринон</strong></td><td class="arr-dn">↓↓</td><td class="arr-up">↑</td><td class="arr-dn">↓↓</td><td class="arr-up">↑↑</td><td class="arr-dn">↓</td><td class="arr-dn">↓↓</td><td class="arr-flat">↔↑</td></tr>
+          <tr><td><strong>Допамин (низкий)</strong></td><td class="arr-dn">↓</td><td class="arr-up">↑</td><td class="arr-flat">↔</td><td class="arr-up">↑</td><td class="arr-flat">↔</td><td class="arr-flat">↔</td><td class="arr-up">↑</td></tr>
+          <tr><td><strong>Допамин (высокий)</strong></td><td class="arr-up">↑↑</td><td class="arr-up">↑↑↑</td><td class="arr-up">↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑</td></tr>
+          <tr><td><strong>Изопротеренол</strong></td><td class="arr-dn">↓↓</td><td class="arr-up">↑↑↑↑</td><td class="arr-dn">↓</td><td class="arr-up">↑↑</td><td class="arr-dn">↓↑</td><td class="arr-dn">↓↓</td><td class="arr-up">↑↑↑</td></tr>
+          <tr><td><strong>Норадреналин</strong></td><td class="arr-up">↑↑↑</td><td class="arr-up">↑</td><td class="arr-up">↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑</td></tr>
+          <tr><td><strong>Фенилэфрин</strong></td><td class="arr-up">↑↑</td><td class="arr-dn">↓ (рефл.)</td><td class="arr-up">↑</td><td class="arr-flat">↔↓</td><td class="arr-up">↑↑↑</td><td class="arr-flat">↔</td><td class="arr-flat">↔↑</td></tr>
+          <tr><td><strong>Вазопрессин</strong></td><td class="arr-up">↑↑↑</td><td class="arr-flat">↔</td><td class="arr-up">↑</td><td class="arr-flat">↔</td><td class="arr-up">↑↑↑</td><td class="arr-flat">↔</td><td class="arr-flat">↔</td></tr>
+          <tr><td><strong>Левосимендан</strong></td><td class="arr-dn">↓↓</td><td class="arr-up">↑</td><td class="arr-dn">↓↓</td><td class="arr-up">↑↑</td><td class="arr-dn">↓</td><td class="arr-dn">↓↓</td><td class="arr-flat">↔ (нет ↑)</td></tr>
+          <tr><td><strong>Кальция хлорид</strong></td><td class="arr-up">↑</td><td class="arr-flat">↔</td><td class="arr-up">↑</td><td class="arr-up">↑</td><td class="arr-up">↑↑</td><td class="arr-flat">↔</td><td class="arr-up">↑</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:8px 14px;font-size:11px;color:var(--dim)">↑ повышение &middot; ↓ снижение &middot; ↔ без значимой динамики. Низкий адреналин = &lt;0,03 мкг/кг/мин; высокий = &gt;0,1 мкг/кг/мин.</div>
+  </div>
+
+  <!-- DOSING TABLE -->
+  <div class="card" style="padding:0;overflow:hidden;margin-top:14px">
+    <div style="padding:14px 18px;border-bottom:1px solid var(--rim)"><span style="font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--cyan);letter-spacing:.04em">СТАНДАРТНЫЕ РАЗВЕДЕНИЯ И СКОРОСТИ ТИТРАЦИИ</span></div>
+    <div class="tw" style="margin:0;border:none;border-radius:0">
+      <table>
+        <thead><tr><th>Препарат</th><th>Стандартное разведение</th><th>Диапазон доз</th><th>Скорость инфузии (70 кг)</th><th>Фармакогруппа</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Эпинефрин</strong></td><td>4 мг в 50 мл (80 мкг/мл) или 1 мг/250 мл</td><td>0,01–0,1 мкг/кг/мин</td><td>1–4 мкг/мин → ~0,75–3 мл/ч (для 80 мкг/мл)</td><td><span class="bdg bdg-c">Катехоламин</span></td></tr>
+          <tr><td><strong>Добутамин</strong></td><td>250 мг в 50 мл (5 мг/мл) или 500 мг/250 мл</td><td>2–20 мкг/кг/мин</td><td>5 мкг/кг/мин → ~4,2 мл/ч (для 5 мг/мл)</td><td><span class="bdg bdg-c">Катехоламин</span></td></tr>
+          <tr><td><strong>Милринон</strong></td><td>20 мг в 50 мл (0,4 мг/мл) или 20 мг/200 мл</td><td>0,25–0,75 мкг/кг/мин</td><td>0,375 мкг/кг/мин → ~3,9 мл/ч (для 0,4 мг/мл)</td><td><span class="bdg bdg-p">Ингибитор ФДЭ-III</span></td></tr>
+          <tr><td><strong>Допамин</strong></td><td>200 мг в 50 мл (4 мг/мл) или 400 мг/250 мл</td><td>2–20 мкг/кг/мин</td><td>5 мкг/кг/мин → ~5,2 мл/ч (для 4 мг/мл)</td><td><span class="bdg bdg-c">Катехоламин</span></td></tr>
+          <tr><td><strong>Изопротеренол</strong></td><td>1 мг в 50 мл (20 мкг/мл) или 1 мг/250 мл</td><td>0,01–0,1 мкг/кг/мин</td><td>0,02 мкг/кг/мин → ~4,2 мл/ч</td><td><span class="bdg bdg-c">Катехоламин</span></td></tr>
+          <tr><td><strong>Норадреналин</strong></td><td>8 мг в 50 мл (160 мкг/мл) или 4 мг/250 мл</td><td>0,01–0,3 мкг/кг/мин</td><td>0,05 мкг/кг/мин → ~1,3 мл/ч (для 160 мкг/мл)</td><td><span class="bdg bdg-a">Вазопрессор</span></td></tr>
+          <tr><td><strong>Фенилэфрин</strong></td><td>10 мг в 50 мл (200 мкг/мл) или 40 мг/250 мл</td><td>0,05–1,5 мкг/кг/мин</td><td>20–100 мкг/мин → ~6–30 мл/ч</td><td><span class="bdg bdg-a">Вазопрессор</span></td></tr>
+          <tr><td><strong>Вазопрессин</strong></td><td>20 ЕД в 50 мл (0,4 ЕД/мл)</td><td>0,01–0,04 ЕД/мин</td><td>0,03 ЕД/мин → 4,5 мл/ч</td><td><span class="bdg bdg-a">Вазопрессор</span></td></tr>
+          <tr><td><strong>Левосимендан</strong></td><td>12,5 мг в 50 мл (0,25 мг/мл) или в 500 мл</td><td>0,05–0,2 мкг/кг/мин</td><td>0,1 мкг/кг/мин → ~1,7 мл/ч (для 0,25 мг/мл)</td><td><span class="bdg bdg-g">Сенситизатор Ca</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box box-amber" style="margin:10px 14px 14px"><strong>Инфузия только через центральный венозный катетер.</strong> Выделенный просвет — запрещено смешивать с щелочными растворами (сода), препаратами крови и антибиотиками. Рассчитывать скорость на массу тела пациента.</div>
+  </div>
+
+  <!-- PHENOTYPE GUIDE -->
+  <div class="dv"></div>
+  <div class="sh" style="margin-top:4px"><h2>🎯 Фенотипический подбор вазоактивной терапии</h2><p>Выбирайте терапию по гемодинамическому профилю (СИ, ОПСС, срАД), а не наугад. Предварительно оптимизируйте преднагрузку растворами.</p></div>
+
+  <div class="ph-grid">
+    <div class="ph-card">
+      <div class="ph-head ph-cat">📉 Низкий СИ + Высокий ОПСС</div>
+      <div class="ph-body">
+        <div class="ph-tag">Холодный, спазмированный — АД нормальное или повышено</div>
+        <ul class="ph-list">
+          <li><strong>1-я линия:</strong> Добутамин 5–10 мкг/кг/мин</li>
+          <li><strong>Альтернатива:</strong> Милринон 0,25–0,5 мкг/кг/мин</li>
+          <li><strong>При падении срАД:</strong> Добавить норадреналин 0,02–0,05 мкг/кг/мин</li>
+          <li><strong>Рефрактерный:</strong> Левосимендан + норадреналин</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ph-card">
+      <div class="ph-head ph-amb">📉 Низкий СИ + Низкий ОПСС</div>
+      <div class="ph-body">
+        <div class="ph-tag">Холодный, дилатированный — тяжелая гипотензия</div>
+        <ul class="ph-list">
+          <li><strong>1-я линия:</strong> Эпинефрин 0,02–0,06 мкг/кг/мин</li>
+          <li><strong>Комбинация:</strong> Добутамин + Норадреналин</li>
+          <li><strong>Тяжелый шок:</strong> Эпинефрин + Норадреналин + Вазопрессин</li>
+          <li><strong>При неэффективности:</strong> Подключение ВАБК / ВА-ЭКМО</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ph-card">
+      <div class="ph-head ph-blu">↔ Нормальный СИ + Низкий ОПСС</div>
+      <div class="ph-body">
+        <div class="ph-tag">Теплый, вазоплегический — гипердинамический синдром</div>
+        <ul class="ph-list">
+          <li><strong>1-я линия:</strong> Норадреналин 0,02–0,15 мкг/кг/мин</li>
+          <li><strong>2-я линия:</strong> Добавить Вазопрессин 0,03 ЕД/мин</li>
+          <li><strong>Рефрактерная вазоплегия:</strong> Метиленовый синий 1–2 мг/кг в/в</li>
+          <li><strong>Исключить:</strong> Анафилаксию на протамин, надпочечниковую недостаточность</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ph-card">
+      <div class="ph-head ph-pur">🫀 Дисфункция ПЖ + Высокое ЛСС</div>
+      <div class="ph-body">
+        <div class="ph-tag">Дилатация ПЖ — высокий ЦВД, низкий СИ, ↑ЛСС</div>
+        <ul class="ph-list">
+          <li><strong>1-я линия:</strong> Милринон (± ингаляционно через небулайзер)</li>
+          <li><strong>Добавить:</strong> Изопротеренол (↓ЛСС, ↑ЧСС)</li>
+          <li><strong>Легочные вазодилататоры:</strong> Оксид азота (iNO) / Илопрост</li>
+          <li><strong>Системно:</strong> Низкие дозы норадреналина для перфузии ПЖ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRUG COMBINATIONS -->
+  <div class="card" style="padding:0;overflow:hidden;margin-top:6px">
+    <div style="padding:12px 18px;border-bottom:1px solid var(--rim)"><span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.04em">РАЦИОНАЛЬНЫЕ СИНЕРГИЧНЫЕ КОМБИНАЦИИ</span></div>
+    <div class="tw" style="margin:0;border:none;border-radius:0"><table>
+      <thead><tr><th>Клиническая ситуация</th><th>Комбинация препаратов</th><th>Фармакологическое обоснование</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Низкий СИ + вазоплегия</strong></td><td><span class="bdg bdg-c">Добутамин</span> + <span class="bdg bdg-a">Норадреналин</span></td><td>Добутамин поднимает сердечный выброс; норадреналин восстанавливает сосудистый тонус. Предотвращает тахикардию высоких доз адреналина.</td></tr>
+        <tr><td><strong>Дисфункция ПЖ + вазоплегия</strong></td><td><span class="bdg bdg-p">Милринон</span> + <span class="bdg bdg-a">Норадреналин</span></td><td>Милринон разгружает правый желудочек и снижает давление в легочной артерии; норадреналин держит системное срАД для перфузии ПЖ.</td></tr>
+        <tr><td><strong>Тяжелая дисфункция ЛЖ + тахикардия</strong></td><td><span class="bdg bdg-c">Эпинефрин (низкий)</span> + <span class="bdg bdg-p">Милринон</span></td><td>Мощный синергизм по накоплению цАМФ двумя независимыми путями. Обход десенситизированных β-рецепторов.</td></tr>
+        <tr><td><strong>Рефрактерный вазоплегический шок</strong></td><td><span class="bdg bdg-a">Норадреналин</span> + <span class="bdg bdg-a">Вазопрессин</span></td><td>Взаимодополняющие механизмы: рецепторы α₁ + V₁. Снижает токсическую дозу катехоламинов.</td></tr>
+        <tr><td><strong>Катехоламин-резистентная вазоплегия</strong></td><td><span class="bdg bdg-a">Норадреналин</span> + <span class="bdg bdg-a">Вазопрессин</span> + <strong style="color:var(--text)">Метиленовый синий</strong></td><td>Тройная вазопрессорная блокада: α₁ + V₁ + ингибирование растворимой гуанилатциклазы. Выбор при реакции на протамин и SIRS.</td></tr>
+        <tr><td><strong>Дисфункция трансплантата + брадикардия</strong></td><td><span class="bdg bdg-c">Изопротеренол</span> + <span class="bdg bdg-p">Милринон</span></td><td>Изопротеренол держит целевую ЧСС 90–110/мин и снижает ЛСС; милринон усиливает сократимость трансплантата.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- DRUGS TO AVOID -->
+  <div class="card" style="padding:0;overflow:hidden;margin-top:12px">
+    <div style="padding:12px 18px;border-bottom:1px solid var(--rim)"><span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--red);letter-spacing:.04em">ОШИБКИ И ОПАСНЫЕ НАЗНАЧЕНИЯ</span></div>
+    <div class="tw" style="margin:0;border:none;border-radius:0"><table>
+      <thead><tr><th>Клиническое состояние</th><th>Запрещенный препарат</th><th>Причина опасности</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ГОКМП / SAM-синдром после пластики МК</strong></td><td><span class="bdg bdg-c">Добутамин</span> <span class="bdg bdg-c">Эпинефрин</span></td><td>Инотропы усиливают динамический градиент обструкции ВТЛЖ. Показаны: фенилэфрин + инфузия растворов + бета-блокаторы.</td></tr>
+        <tr><td><strong>Синусовая тахикардия (&gt;110/мин)</strong></td><td><span class="bdg bdg-c">Изопротеренол</span> <span class="bdg bdg-c">Добутамин в высоких дозах</span></td><td>Дальнейший разгон ЧСС срывает диастолическое наполнение; риск индукции фибрилляции желудочков.</td></tr>
+        <tr><td><strong>Тахисистолия при мерцательной аритмии</strong></td><td><span class="bdg bdg-c">Допамин</span> <span class="bdg bdg-p">Милринон в высоких дозах</span></td><td>Ускорение АВ-узлового проведения. Сначала контроль ритма (амиодарон / ЭИТ).</td></tr>
+        <tr><td><strong>Изолированная недостаточность ПЖ</strong></td><td><span class="bdg bdg-a">Фенилэфрин</span></td><td>Чистый α₁-агонист: не имеет инотропного эффекта, увеличивает постнагрузку ПЖ без поддержки его сократимости.</td></tr>
+        <tr><td><strong>Артериальные шунты (ВГА, лучевая)</strong></td><td><span class="bdg bdg-a">Фенилэфрин</span> <span class="bdg bdg-a">Высокие дозы норадреналина</span></td><td>Спазм шунтов через α₁-рецепторы. Обязательна защита дилтиаземом или нитроглицерином.</td></tr>
+        <tr><td><strong>Трансплантированное сердце</strong></td><td><strong style="color:var(--text)">Атропин</strong> &nbsp;<strong style="color:var(--text)">Дигоксин (на ЧСС)</strong></td><td>Денервированный миокард: парасимпатические пути перерезаны — атропин абсолютно неэффективен.</td></tr>
+        <tr><td><strong>Некорригированная гиповолемия</strong></td><td><span class="bdg bdg-a">Любой вазопрессор монотерапией</span></td><td>Вазоконстрикция на пустом сосудистом русле маскирует гиповолемию и ведет к коллапсу перфузии органов.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- HEMODYNAMIC TARGETS -->
+  <div class="card" style="padding:0;overflow:hidden;margin-top:12px">
+    <div style="padding:12px 18px;border-bottom:1px solid var(--rim)"><span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.04em">ЦЕЛЕВЫЕ ПОКАЗАТЕЛИ В ОРИТ КАРДИОХИРУРГИИ</span></div>
+    <div class="tw" style="margin:0;border:none;border-radius:0"><table>
+      <thead><tr><th>Параметр</th><th>Целевой диапазон</th><th>Клиническое примечание</th></tr></thead>
+      <tbody>
+        <tr><td><strong>срАД (MAP)</strong></td><td>65–75 мм рт. ст.</td><td>≥70 при тяжелом стенозе сонных артерий; 55–65 после пластики аорты</td></tr>
+        <tr><td><strong>Сердечный индекс (СИ)</strong></td><td>≥2,2 л/мин/м²</td><td>&lt;2,0 = синдром малого выброса; &lt;1,8 = кардиогенный шок</td></tr>
+        <tr><td><strong>ОПСС (SVR)</strong></td><td>800–1200 дин·с·см⁻⁵</td><td>&lt;600 = вазоплегия; &gt;1600 = патологическая постнагрузка</td></tr>
+        <tr><td><strong>SvO₂ / ScvO₂</strong></td><td>≥65% / ≥70%</td><td>&lt;60% = дефицит доставки O₂; &gt;80% = шунтирование при сепсисе</td></tr>
+        <tr><td><strong>Лактат артериальный</strong></td><td>&lt;2,0 ммоль/л</td><td>Клиренс &gt;10%/ч; нормализация в течение 6–12 ч после ИК</td></tr>
+        <tr><td><strong>ЦВД (CVP)</strong></td><td>8–12 мм рт. ст.</td><td>12–16 при дисфункции ПЖ; более низкие значения при трансплантации</td></tr>
+        <tr><td><strong>ДЗЛА (PCWP)</strong></td><td>12–18 мм рт. ст.</td><td>&gt;20 = отек легких; &lt;8 = скрытая гиповолемия</td></tr>
+        <tr><td><strong>ЧСС</strong></td><td>70–90 уд/мин</td><td>90–110 после трансплантации сердца; &gt;100 = пересмотреть инотроп</td></tr>
+        <tr><td><strong>ЛСС (PVR)</strong></td><td>&lt;240 дин·с·см⁻⁵</td><td>&lt;3 единиц Вуда; эскалация легочных вазодилататоров при превышении</td></tr>
+        <tr><td><strong>Темп диуреза</strong></td><td>≥0,5 мл/кг/ч</td><td>Избегать форсированного диуреза при зависимости ПЖ от преднагрузки</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TAB 3 — ALGORITHM & MONITORING
+═══════════════════════════════════════════════════════════════ -->
+<section class="tab" id="t3">
+  <div class="sh"><h2>📐 Алгоритм и мониторинг</h2><p>Пошаговый выбор вазоактивной поддержки, особые клинические ситуации, побочные эффекты и протокол отлучения.</p></div>
+
+  <!-- DECISION ALGORITHM -->
+  <div class="drug-card dc-algo" id="algo">
+    <div class="drug-summary">📐 Пошаговый алгоритм подбора препаратов после кардиотомии</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <div class="algo-step">
+            <div class="algo-num">0</div>
+            <div class="algo-content">
+              <h4>Оптимизация базовых констант перед фармакотерапией</h4>
+              <p>Преднагрузка: ЦВД 8–12, ДЗЛА 12–16 мм рт. ст. Коррекция ритма. ЭКС с частотой 80–90 уд/мин при брадикардии. Нормотермия ≥36,5°C. Ионизированный Ca²⁺ ≥1,1 ммоль/л. Гемоглобин ≥75–80 г/л. Исключить тампонаду сердца по ЭхоКГ!</p>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-num">1</div>
+            <div class="algo-content">
+              <h4>СИ ≥2,2, срАД &lt;70 мм рт. ст. — Вазоплегия</h4>
+              <p><strong>1-я линия:</strong> Норадреналин 0,02–0,1 мкг/кг/мин<br><strong>Рефрактерность:</strong> Добавить Вазопрессин 0,01–0,04 ЕД/мин<br><strong>Защита шунтов:</strong> Инфузия дилтиазема / нитроглицерина<br><strong>Тяжелая вазоплегия:</strong> Метиленовый синий 1–2 мг/кг в/в за 1 час</p>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-num">2</div>
+            <div class="algo-content">
+              <h4>СИ &lt;2,2 л/мин/м² — Синдром малого выброса</h4>
+              <p><strong>1-я линия:</strong> Эпинефрин 0,02–0,05 мкг/кг/мин (баланс инотропии и ЧСС)<br><strong>Альтернатива:</strong> Добутамин 5–10 мкг/кг/мин при повышенном ОПСС<br><strong>При тахикардии:</strong> Предпочесть милринон вместо добутамина</p>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-num">3</div>
+            <div class="algo-content">
+              <h4>СИ &lt;2,2, несмотря на базовые катехоламины</h4>
+              <p><strong>Добавить Милринон:</strong> 0,25–0,5 мкг/кг/мин (синергизм по цАМФ; добавить норадреналин для предупреждения падения срАД)<br><strong>Рассмотреть Левосимендан:</strong> при ишемическом генезе или блокаде β-рецепторов (0,1 мкг/кг/мин × 24 ч)</p>
+            </div>
+          </div>
+          <div class="algo-step">
+            <div class="algo-num">4</div>
+            <div class="algo-content">
+              <h4>Рефрактерный кардиогенный шок (СИ &lt;1,8 на максимальной терапии)</h4>
+              <p><strong>ВАБК</strong> — механическая разгрузка ЛЖ и рост перфузии коронаров<br><strong>Т₃ спасения:</strong> 0,8 мкг/кг в/в при подозрении на синдром эутиреоидной патологии<br><strong>Impella CP / ВА-ЭКМО</strong> — при отсутствии стабилизации на ВАБК в течение 1–2 часов<br><strong>Экстренная рестернотомия:</strong> исключение хирургической тампонады, тромбоза шунта</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Особые клинические сценарии</h3>
+          <div class="box box-purple"><strong>Острая недостаточность ПЖ + легочная гипертензия</strong><br>Милринон (± ингаляционно) + Изопротеренол или Левосимендан + ингаляционный оксид азота (iNO). Избегать фенилэфрина! Норадреналин допустим в малых дозах для удержания перфузии ПЖ. Цель: ЛСС &lt;240 дин·с·см⁻⁵.</div>
+          <div class="box box-amber"><strong>Вазоплегический шок после ИК</strong><br>Норадреналин + Вазопрессин 0,03 ЕД/мин. При рефрактерности — метиленовый синий 1,5 мг/кг за 1 час. Исключить реакцию на протамин и скрытую кровопотерю.</div>
+          <div class="box box-cyan"><strong>Риск спазма шунтов из лучевой или внутренней грудной артерии</strong><br>Минимизировать α-агонисты. Обязательна инфузия дилтиазема (0,1 мг/кг/ч) или нитроглицерина. При необходимости вазопрессора: норадреналин предпочтительнее фенилэфрина.</div>
+          <div class="box box-red"><strong>Тахикардия на фоне низкого сердечного выброса</strong><br>Предпочтителен милринон ± низкие дозы эпинефрина (&lt;0,02 мкг/кг/мин). При пароксизме мерцательной аритмии — немедленная кардиоверсия или амиодарон до наращивания доз инотропов.</div>
+          <div class="box box-green"><strong>Пересаженное сердце (денервированный трансплантат)</strong><br>Изопротеренол — препарат выбора (целевая ЧСС 90–110/мин, так как выброс фиксирован). Милринон для снижения легочного сопротивления. Атропин неэффективен.</div>
+          <div class="box box-amber"><strong>Очередность отлучения от препаратов</strong><br>① Первыми отменяют чистые вазопрессоры (по мере согревания и нормализации ОПСС) → ② Снижают дозы катехоламинов → ③ Милринон отменяют последним (t½ 2 ч — снижение на 50% каждые 4 ч). Удаление ВАБК: СИ ≥2,2 на минимальной монотерапии.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADVERSE EFFECTS -->
+  <div class="drug-card dc-adv" id="adv">
+    <div class="drug-summary">⚠️ Побочные эффекты и безопасность</div>
+    <div class="drug-body">
+      <div class="g2">
+        <div>
+          <h3>Основные побочные эффекты по классам препаратов</h3>
+          <div class="tw" style="margin:0"><table>
+            <thead><tr><th>Побочный эффект</th><th>Препараты-провокаторы</th><th>Тактика купирования</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Тахиаритмии</strong></td><td>Добутамин, Допамин, Изопротеренол, Адреналин</td><td>Снизить скорость инфузии, переключить на милринон. Амиодарон при ЖТ.</td></tr>
+              <tr><td><strong>Артериальная гипертензия</strong></td><td>Высокие дозы норадреналина, фенилэфрин, вазопрессин</td><td>Титровать дозу вниз. Добавить нитроглицерин.</td></tr>
+              <tr><td><strong>Артериальная гипотензия</strong></td><td>Милринон, левосимендан, добутамин</td><td>Добавить норадреналин. Восполнить объем при низком ЦВД.</td></tr>
+              <tr><td><strong>Ишемия миокарда</strong></td><td>Все инотропы, кроме левосимендана</td><td>ЭКГ-мониторинг сегмента ST. Удерживать ЧСС &lt;100.</td></tr>
+              <tr><td><strong>Висцеральная ишемия</strong></td><td>Норадреналин &gt;0,2 мкг/кг/мин, вазопрессин &gt;0,04</td><td>Контроль лактата и газов крови. Подключение ВАБК/ЭКМО.</td></tr>
+              <tr><td><strong>Лактат-ацидоз</strong></td><td>Эпинефрин (стимуляция β₂)</td><td>Дифференцировать метаболический лактат (SvO₂ в норме) от ишемического (SvO₂ падает).</td></tr>
+              <tr><td><strong>Гипергликемия</strong></td><td>Эпинефрин, высокие дозы катехоламинов</td><td>Инфузия инсулина. Целевая гликемия 7,8–10,0 ммоль/л.</td></tr>
+              <tr><td><strong>Гипокалиемия</strong></td><td>Эпинефрин (вход K⁺ в клетки через β₂)</td><td>Почасовой контроль K⁺ по КЩС. Восполнять до ≥4,0 ммоль/л.</td></tr>
+              <tr><td><strong>Спазм артериальных шунтов</strong></td><td>Фенилэфрин, норадреналин, вазопрессин</td><td>Появление элевации ST. Немедленная инфузия нитроглицерина/дилтиазема.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3>Чек-лист ежедневного мониторинга в ОРИТ</h3>
+          <ul class="ind-list">
+            <li><span class="dot" style="background:var(--cyan)"></span>СИ / SvO₂ / ScvO₂ — оценка каждые 4 ч или непрерывно по катетеру Свана-Ганца</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>срАД — целевой диапазон 65–80 мм рт. ст. (≥70 при сочетанной патологии)</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>ЧСС — целевая 70–90 уд/мин; при &gt;100 пересмотреть дозировки инотропов</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Темп диуреза — ≥0,5 мл/кг/ч</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Лактат артериальной крови — норма &lt;2,0 ммоль/л</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Ионизированный Ca²⁺ — коррекция при значениях &lt;1,1 ммоль/л</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Калий плазмы — поддерживать на уровне ≥4,0–4,5 ммоль/л</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Температура тела — согревание до 36,6–37,0°C для устранения гипотермического спазма</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Гемоглобин — поддерживать ≥75–80 г/л</li>
+            <li><span class="dot" style="background:var(--cyan)"></span>Оценка волемического статуса перед каждым повышением дозы инотропа</li>
+          </ul>
+          <h3 style="margin-top:18px">Протокол снижения и отмены (Bojar 6th ed.)</h3>
+          <div class="box box-cyan"><strong>1.</strong> Первым снижают фенилэфрин и вазопрессин по мере согревания пациента<br><strong>2.</strong> Снижают норадреналин при стабильном срАД &gt;70 мм рт. ст.<br><strong>3.</strong> Уменьшают адреналин до ≤0,02 мкг/кг/мин, добутамин до ≤3–5 мкг/кг/мин<br><strong>4.</strong> Милринон отменяют последним (t½ ~2 ч) — снижают дозу в 2 раза каждые 4–6 ч<br><strong>5.</strong> Удаление ВАБК: СИ ≥2,2 л/мин/м², стабильное срАД на минимальной монотерапии<br><strong>6.</strong> Левосимендан: активной отмены не требует (метаболит выводится сам за 7–9 дней)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    Основано на клинических руководствах: Bojar RM — Manual of Perioperative Care in Adult Cardiac Surgery, 6th ed. &middot; Hensley FA &amp; Martin DE — Cardiac Anesthesia, 5th ed. &middot; Исследование SOAP-II &middot; Исследование VASST (вазопрессин) &middot; Исследование OPTIME-CHF (милринон) &middot; Рекомендации по левосимендану (Mebazaa A et al.) &middot; Рекомендации ACLS 2025. Клинический справочник для врачей кардиохирургических отделений реанимации.<br>
+    Клиническое образование в кардиохирургии &middot; StarleyBy &middot; 2026
+  </div>
+</section>
+
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const tgs = document.querySelectorAll('.tg');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  tgs.forEach(t => t.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Drug card accordion
+document.querySelectorAll('.drug-card').forEach((card, idx) => {
+  const summary = card.querySelector('.drug-summary');
+  if (!summary) return;
+  summary.addEventListener('click', () => card.classList.toggle('open'));
+  // Auto-open first card in each tab
+  if (idx === 0) card.classList.add('open');
+});
+</script>
+</body>
+</html>

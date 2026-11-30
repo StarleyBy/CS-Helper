@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+metadata:
+  title: "ВАБК – Внутриаортальная баллонная контрпульсация"
+  tags: [iabp, counterpulsation, hemodynamics, cardiac surgery, icu]
+  visible: true
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВАБК — Внутриаортальная баллонная контрпульсация | Клиническое руководство</title>
+<style>
+/* ─── TOKENS ───────────────────────────────────────────────────── */
+:root {
+  --bg:#070d1a;--bg2:#0d1627;--bg3:#111e35;--bg4:#162440;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.025);
+  --text:#e2eaf8;--muted:#7b90b8;--dim:#4a5a78;
+
+  --gold:#f0c040;--gold2:#c99a20;
+  --red:#e85555;--red-dim:rgba(232,85,85,0.15);
+  --green:#42c47a;--green-dim:rgba(66,196,122,0.12);
+  --blue:#4c9fff;--blue-dim:rgba(76,159,255,0.12);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);
+  --teal:#2dd4bf;--teal-dim:rgba(45,212,191,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+
+  --r:14px;--r2:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(240,192,64,.3);color:#fff}
+
+/* ─── HEADER ───────────────────────────────────────────────────── */
+.header{position:sticky;top:0;z-index:300;background:rgba(7,13,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rim)}
+.header-inner{display:flex;align-items:center;padding:12px 24px;gap:12px}
+.logo{font-size:17px;font-weight:800;color:var(--gold);line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+
+/* TAB GRID */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:2px solid var(--rim);
+  padding:14px 20px;
+  position:sticky;top:53px;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.tg-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  background:var(--bg3);
+  border:1px solid var(--rim);
+  border-radius:12px;
+  padding:10px 6px 8px;
+  cursor:pointer;
+  transition:all .18s;
+  min-height:64px;
+}
+.tg-btn:hover{border-color:rgba(240,192,64,.4);background:rgba(240,192,64,.06)}
+.tg-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tg-icon{font-size:18px;line-height:1}
+.tg-label{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;letter-spacing:.01em}
+.tg-btn.active .tg-label{color:var(--gold)}
+.tg-btn:hover .tg-label{color:var(--text)}
+
+@media(max-width:860px){
+  .tab-grid-wrap{padding:10px 12px;top:49px}
+  .tab-grid{grid-template-columns:repeat(5,1fr)}
+  .tg-btn{padding:8px 4px 6px;min-height:56px;border-radius:10px}
+  .tg-icon{font-size:16px}
+  .tg-label{font-size:9px}
+}
+@media(max-width:400px){
+  .tab-grid{gap:4px}
+  .tg-btn{min-height:52px;padding:6px 3px}
+  .tg-icon{font-size:15px}
+  .tg-label{font-size:8.5px}
+}
+
+.page{max-width:1440px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:28px}
+.sh h2{font-size:28px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:800px}
+
+/* ─── GRID HELPERS ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+
+/* ─── CARD ──────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:var(--glass);pointer-events:none}
+.card-title{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-accent-red .card-title{color:var(--red)}
+.card-accent-green .card-title{color:var(--green)}
+.card-accent-blue .card-title{color:var(--blue)}
+.card-accent-amber .card-title{color:var(--amber)}
+.card-accent-teal .card-title{color:var(--teal)}
+.card-accent-purple .card-title{color:var(--purple)}
+.card-accent-gold .card-title{color:var(--gold)}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.7}
+.card ul,.card ol{padding-left:18px}
+.card li{margin-bottom:5px}
+.card-accent-red{border-top:3px solid var(--red)}
+.card-accent-green{border-top:3px solid var(--green)}
+.card-accent-blue{border-top:3px solid var(--blue)}
+.card-accent-amber{border-top:3px solid var(--amber)}
+.card-accent-teal{border-top:3px solid var(--teal)}
+.card-accent-purple{border-top:3px solid var(--purple)}
+.card-accent-gold{border-top:3px solid var(--gold)}
+
+/* ─── PEARL / ALERT ─────────────────────────────────────────────── */
+.pearl{background:rgba(240,192,64,0.07);border:1px solid rgba(240,192,64,0.25);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.pearl strong{color:var(--gold)}
+.alert-red{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-red strong{color:var(--red)}
+.alert-blue{background:var(--blue-dim);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-blue strong{color:var(--blue)}
+.alert-green{background:var(--green-dim);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-green strong{color:var(--green)}
+
+/* ─── TABLE ──────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);color:var(--gold);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em}
+td{padding:9px 14px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.up{color:var(--red)}.dn{color:var(--green)}.nc{color:var(--muted)}
+td strong{color:var(--text)}
+
+/* ─── BADGE ──────────────────────────────────────────────────────── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:40px;letter-spacing:.06em;margin-right:4px;margin-bottom:4px}
+.badge-red{background:var(--red-dim);color:var(--red)}
+.badge-green{background:var(--green-dim);color:var(--green)}
+.badge-blue{background:var(--blue-dim);color:var(--blue)}
+.badge-amber{background:var(--amber-dim);color:var(--amber)}
+.badge-teal{background:var(--teal-dim);color:var(--teal)}
+.badge-gold{background:rgba(240,192,64,0.12);color:var(--gold)}
+.badge-purple{background:var(--purple-dim);color:var(--purple)}
+
+.divider{height:1px;background:var(--rim);margin:32px 0}
+
+/* ─── PARAMETER STRIP (glance card) ─────────────────────────────── */
+.glance-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.glance-pill{background:var(--bg3);border:1px solid var(--rim);border-radius:40px;padding:8px 16px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.glance-pill b{color:var(--text)}
+.glance-pill .arrow-up{color:var(--red)}
+.glance-pill .arrow-dn{color:var(--green)}
+
+/* ─── EFFECT TREE ────────────────────────────────────────────────── */
+.tree{font-family:'Courier New', Courier, monospace;font-size:13px;line-height:1.9;background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);padding:18px 22px;color:var(--muted);overflow-x:auto;white-space:pre}
+.tree .node{color:var(--text)}
+.tree .up{color:var(--red)}.tree .dn{color:var(--green)}
+
+/* ─── INTERACTIVE SIM ────────────────────────────────────────────── */
+.sim-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;margin-bottom:24px}
+.sim-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.canvas-wrap{background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+canvas{display:block;max-width:100%;height:auto}
+.sliders{display:flex;flex-direction:column;gap:16px;min-width:230px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mode-btn{background:var(--bg3);border:1px solid var(--rim);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s}
+.mode-btn:hover{border-color:var(--gold);color:var(--text)}
+.mode-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);color:var(--gold)}
+.sl-row{display:flex;flex-direction:column;gap:6px}
+.sl-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text)}
+.sl-label span:last-child{font-family:'Courier New', Courier, monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:4px;cursor:pointer}
+.diag-box{margin-top:16px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px 18px}
+.diag-box .dline{font-size:12.5px;margin-bottom:6px;color:var(--muted)}
+.diag-box .dline b{color:var(--gold)}
+.diag-box .dline:last-child{margin-bottom:0}
+
+/* ─── DECISION TREE TOOL ─────────────────────────────────────────── */
+.dt-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px}
+.dt-q{font-size:16px;color:var(--text);margin-bottom:16px;font-weight:600}
+.dt-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.dt-opt{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 16px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;text-align:left;width:100%}
+.dt-opt:hover{border-color:var(--gold);color:var(--text)}
+.dt-result{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:16px 20px;margin-top:8px}
+.dt-result.res-ok{border-color:var(--green);background:var(--green-dim)}
+.dt-result.res-caution{border-color:var(--amber);background:var(--amber-dim)}
+.dt-result.res-no{border-color:var(--red);background:var(--red-dim)}
+.dt-trail{font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+.dt-restart{margin-top:14px;background:var(--bg4);border:1px solid var(--rim);border-radius:var(--r);padding:8px 16px;cursor:pointer;color:var(--muted);font-size:12.5px}
+.dt-restart:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ─── CALCULATORS ────────────────────────────────────────────────── */
+.calc-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:18px 20px}
+.calc-card h4{font-size:13.5px;color:var(--gold);margin-bottom:12px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}
+.calc-row label{flex:1;color:var(--muted)}
+.calc-row input{width:90px;background:var(--bg);border:1px solid var(--rim);border-radius:6px;padding:5px 8px;color:var(--text);font-family:'Courier New', Courier, monospace;font-size:12.5px}
+.calc-out{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px;font-family:'Courier New', Courier, monospace;font-size:14px;color:var(--gold);text-align:center}
+.calc-out .unit{font-size:10px;color:var(--dim);display:block;margin-top:2px}
+
+.formula{font-family:'Courier New', Courier, monospace;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:12px 18px;margin:12px 0;font-size:13px;color:var(--teal);display:block}
+
+/* ─── KEY POINTS LIST ────────────────────────────────────────────── */
+.kp-list{list-style:none;padding:0;margin:0}
+.kp-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rim);font-size:14px;color:var(--muted)}
+.kp-list li:last-child{border-bottom:none}
+.kp-list .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px}
+
+/* ─── FLOW / ALGORITHM DIAGRAM ───────────────────────────────────── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0}
+.flow-step{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 18px;font-size:13px;color:var(--text);text-align:center;min-width:220px}
+.flow-step.warn{border-color:var(--red);background:var(--red-dim);color:var(--red)}
+.flow-arrow{color:var(--dim);font-size:16px;line-height:1}
+
+.footnote{text-align:center;font-size:12px;color:var(--dim);padding:40px 20px 0;border-top:1px solid var(--rim);margin-top:60px}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .g12,.g21{grid-template-columns:1fr}
+  .sim-top{grid-template-columns:1fr}
+  .sliders{flex-direction:column}
+  .header-inner{padding:10px 16px}
+  .page{padding:20px 16px 60px}
+  .sh h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      ⎋ ВАБК Атлас
+      <small>Внутриаортальная баллонная контрпульсация — Клиническое руководство</small>
+    </div>
+  </div>
+</header>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid" id="tabGrid">
+    <button class="tg-btn active" onclick="gt(0,this)"><span class="tg-icon">⚡</span><span class="tg-label">Краткий обзор</span></button>
+    <button class="tg-btn" onclick="gt(1,this)"><span class="tg-icon">🧭</span><span class="tg-label">Анатомия и позиция</span></button>
+    <button class="tg-btn" onclick="gt(2,this)"><span class="tg-icon">📈</span><span class="tg-label">Тайминг и кривые</span></button>
+    <button class="tg-btn" onclick="gt(3,this)"><span class="tg-icon">✅</span><span class="tg-label">Показания</span></button>
+    <button class="tg-btn" onclick="gt(4,this)"><span class="tg-icon">⛔</span><span class="tg-label">Противопоказания и доступ</span></button>
+    <button class="tg-btn" onclick="gt(5,this)"><span class="tg-icon">🖥️</span><span class="tg-label">Мониторинг</span></button>
+    <button class="tg-btn" onclick="gt(6,this)"><span class="tg-icon">🚨</span><span class="tg-label">Осложнения</span></button>
+    <button class="tg-btn" onclick="gt(7,this)"><span class="tg-icon">📉</span><span class="tg-label">Отлучение и удаление</span></button>
+    <button class="tg-btn" onclick="gt(8,this)"><span class="tg-icon">⚖️</span><span class="tg-label">Особые ситуации и МПК</span></button>
+    <button class="tg-btn" onclick="gt(9,this)"><span class="tg-icon">🧮</span><span class="tg-label">Инструменты и расчеты</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>⚡ ВАБК: Краткий обзор</h2>
+    <p>Внутриаортальный баллонный контрпульсатор (ВАБК) — устройство временной механической поддержки кровообращения методом контрпульсации. Он не нагнетает объем крови вперед активно, как осевые или центробежные насосы; терапевтический эффект достигается циклической трансформацией пульсовой волны давления в аорте в строгой синхронизации с сердечным циклом.</p>
+  </div>
+
+  <div class="g21">
+    <div class="card card-accent-gold">
+      <div class="card-title">🫀 Контрпульсация — ключевой физиологический принцип</div>
+      <div class="glance-strip">
+        <div class="glance-pill"><span class="arrow-dn">↓</span> <b>Постнагрузка ЛЖ</b></div>
+        <div class="glance-pill"><span class="arrow-up">↑</span> <b>Коронарная перфузия</b></div>
+        <div class="glance-pill"><span class="arrow-up">↑</span> <b>Диастолическое давление</b></div>
+        <div class="glance-pill">🔄 <b>Временная контрпульсация</b></div>
+      </div>
+      <p>Баллон раздувается (инфляция) в диастолу и быстро сдувается (дефляция) непосредственно перед началом систолы желудочков. Инфляция повышает диастолическое давление в корне аорты и перфузию миокарда; дефляция создает вакуумный эффект («провал» давления) в конечную диастолу, снижая сопротивление (постнагрузку), преодолеваемое левым желудочком при изгнании.</p>
+      <div class="pearl"><strong>Принципиальное отличие:</strong> ВАБК кардинально отличается от Impella, TandemHeart или ВА-ЭКМО, которые напрямую прокачивают кровь вперед. Механизм ВАБК — <strong>разгрузка ЛЖ за счет фазового изменения кривой давления (контрпульсация), а не объемное насосное нагнетание</strong>.</div>
+    </div>
+
+    <div class="card card-accent-blue">
+      <div class="card-title">📋 Сводка базовых характеристик</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><td><strong>Первичный эффект</strong></td><td>Диастолическая аугментация</td></tr>
+          <tr><td><strong>Разгружаемая камера</strong></td><td>Левый желудочек (ЛЖ)</td></tr>
+          <tr><td><strong>Влияние на коронары</strong></td><td>↑ диастолической перфузии миокарда</td></tr>
+          <tr><td><strong>Момент инфляции</strong></td><td>Строго на уровне дикротической вырезки</td></tr>
+          <tr><td><strong>Момент дефляции</strong></td><td>Непосредственно перед систолой ЛЖ</td></tr>
+          <tr><td><strong>Стандартный режим</strong></td><td>1:1 (полная поддержка)</td></tr>
+          <tr><td><strong>Сосудистый доступ</strong></td><td>Бедренный (чаще) или подключичный/подмышечный</td></tr>
+          <tr><td><strong>Основные риски</strong></td><td>Ишемия конечности, кровотечение, диссекция, тромбоцитопения</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">1. Что представляет собой ВАБК</div>
+      <p>ВАБК — система временной механической поддержки, баллон которой надувается гелием в диастолу и мгновенно спадается перед систолой.</p>
+      <p><strong style="color:var(--text)">ВАБК не является объемным насосом прямоточного действия</strong>, что отличает его от других систем:</p>
+      <ul>
+        <li>Impella (осевой микроаксиальный насос из ЛЖ в аорту)</li>
+        <li>TandemHeart (обход из ЛП в бедренную артерию)</li>
+        <li>ВА-ЭКМО (полное экстракорпоральное сердечно-легочное шунтирование)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. Механизм действия по фазам</div>
+      <p style="margin-bottom:10px"><strong style="color:var(--text)">Во время диастолы</strong></p>
+      <div class="tree">Инфляция баллона
+  └─→ Диастолическое давление в аорте <span class="up">↑</span>
+        └─→ Коронарная и мозговая перфузия <span class="up">↑</span></div>
+      <p style="margin:14px 0 10px"><strong style="color:var(--text)">Непосредственно перед систолой</strong></p>
+      <div class="tree">Дефляция баллона
+  └─→ Конечно-диастолическое давление в аорте <span class="dn">↓</span>
+        └─→ Постнагрузка левого желудочка <span class="dn">↓</span>
+              └─→ Потребность миокарда в кислороде (MVO₂) <span class="dn">↓</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">3. Физиологическая модель: избегайте упрощений</div>
+    <div class="alert-blue"><strong>Ошибочная формулировка:</strong> «ВАБК увеличивает сердечный выброс как насос». Это искажает суть метода.</div>
+    <p style="margin-bottom:8px"><strong style="color:var(--text)">Корректное понимание — контрпульсация обеспечивает комплекс параллельных эффектов, где прирост ударного объема является вторичным следствием разгрузки ЛЖ:</strong></p>
+    <div class="tree node">ВАБК (Контрпульсация)
+├── <span class="up">↑</span> диастолическое давление в аорте
+├── <span class="up">↑</span> коронарный и церебральный кровоток
+├── <span class="dn">↓</span> постнагрузка и конечно-систолическое напряжение стенки ЛЖ
+├── <span class="dn">↓</span> работа сердца и потребление O₂ миокардом
+└── умеренный <span class="up">↑</span> антеградного сердечного выброса (на 10–20%)</div>
+  </div>
+</section>
+
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🧭 Анатомия и позиционирование</h2>
+    <p>Правильное анатомическое положение баллона критически важно для гемодинамической эффективности и профилактики тяжелых ишемических осложнений. Положение требует контроля при каждой транспортировке или поворотах пациента.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">Оптимальное анатомическое положение</div>
+      <div class="tree">Дуга аорты
+    │
+Проксимальная метка баллона ← на 1–2 см дистальнее
+    │                         устья левой подключичной а.
+Нисходящая грудная аорта
+    │
+    │  ← тело баллона (в просвете аорты)
+    │
+Дистальная метка баллона
+    │
+Чревный ствол / почечные а. ← должны оставаться строго ниже</div>
+      <div class="pearl"><strong>Правило:</strong> проксимальный кончик баллона должен располагаться дистальнее устья левой подключичной артерии (на 1–2 см), а дистальный край — выше отхождения почечных артерий. Всегда сопоставляйте рентген-контроль с заводской инструкцией конкретного катетера (IFU).</div>
+      <ul>
+        <li>Обязательный рентген-контроль ОГК после пункционной установки</li>
+        <li>Интраоперационный контроль под ЭОП или чреспищеводной ЭхоКГ (ЧП-ЭхоКГ)</li>
+        <li>Повторный рентген-контроль после транспортировки, реанимационных мероприятий или изменения кривой давления</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Последствия мальпозиции баллона</div>
+      <div class="alert-red" style="margin-bottom:14px">
+        <strong>Слишком высокое стояние</strong>
+        <div class="tree" style="background:transparent;border:none;padding:6px 0;margin:6px 0 0">Баллон смещен проксимально
+  └─→ Перекрытие устья левой подключичной артерии
+        └─→ Ишемия левой руки / риск снижения перфузии головного мозга</div>
+      </div>
+      <div class="alert-amber" style="background:var(--amber-dim);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:0;color:var(--text)">
+        <strong style="color:var(--amber)">Слишком низкое стояние</strong>
+        <div class="tree" style="background:transparent;border:none;padding:6px 0;margin:6px 0 0">Баллон смещен дистально
+  └─→ Перекрытие устьев почечных / висцеральных артерий
+        └─→ Острая почечная недостаточность (ОПП) / ишемия кишечника</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>📈 Тайминг и атлас кривых артериального давления</h2>
+    <p>Инфляция должна строго синхронизироваться с моментом закрытия аортального клапана (дикротическая вырезка на кривой АД); дефляция должна завершаться непосредственно перед началом следующего изоволюмического сокращения ЛЖ. Распознавание ошибок тайминга — ключевой навык врача ОРИТ.</p>
+  </div>
+
+  <div class="g2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Правильная инфляция (наполнение)</div>
+      <p>Инфляция начинается точно в момент закрытия аортального клапана — в области дикротической вырезки (dicrotic notch) на кривой артериального давления.</p>
+      <div class="formula">Дикротическая вырезка → ИНФЛЯЦИЯ → диастолическая аугментация ↑ → коронарный кровоток ↑</div>
+      <p>Критерий правильности: пик диастолической аугментации (PDP) превышает предшествующее систолическое давление пациента (PSP), а форма аугментации острая и V-образная.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Правильная дефляция (сдувание)</div>
+      <p>Дефляция должна завершаться непосредственно перед систолой — достаточно рано, чтобы давление в аорте упало до минимального значения к открытию аортального клапана.</p>
+      <div class="formula">Дефляция баллона → конечно-диастолическое АД ↓ → постнагрузка ЛЖ ↓ → систола против низкого сопротивления</div>
+      <div class="pearl" style="margin-top:14px"><strong>На практике:</strong> момент дефляции рассчитывается по форме кривой ассистированного конечно-диастолического давления (BAEDP), которое должно быть ниже собственного КДД (PAEDP) на 10–15 мм рт. ст.</div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SIMULATOR -->
+  <div class="sim-panel">
+    <div class="card-title" style="margin-bottom:4px">🖥️ Интерактивный симулятор кривых — ЭКГ / Аортальное АД / Баллон / Давление в ЛЖ</div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:16px">Обучающая модель: выберите режим тайминга или нарушение ритма, чтобы оценить влияние на гемодинамику и увидеть клиническое заключение.</p>
+    <div class="sim-top">
+      <div class="canvas-wrap"><canvas id="iabpCanvas"></canvas></div>
+      <div class="sliders">
+        <div class="sl-row">
+          <div class="sl-label"><span>Режим синхронизации / ритм</span></div>
+          <div class="mode-grid" id="modeGrid">
+            <button class="mode-btn active" data-mode="normal">Норма (Normal)</button>
+            <button class="mode-btn" data-mode="early_inflation">Ранняя инфляция</button>
+            <button class="mode-btn" data-mode="late_inflation">Поздняя инфляция</button>
+            <button class="mode-btn" data-mode="early_deflation">Ранняя дефляция</button>
+            <button class="mode-btn" data-mode="late_deflation">Поздняя дефляция</button>
+            <button class="mode-btn" data-mode="low_aug">Низкая аугментация</button>
+            <button class="mode-btn" data-mode="tachy">Тахикардия</button>
+            <button class="mode-btn" data-mode="af">Мерцательная аритмия</button>
+          </div>
+        </div>
+        <div class="sl-row">
+          <div class="sl-label"><span>Коэффициент поддержки</span></div>
+          <div class="mode-grid" id="ratioGrid">
+            <button class="mode-btn active" data-ratio="1">1:1</button>
+            <button class="mode-btn" data-ratio="2">1:2</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="diag-box" id="diagBox">
+      <div class="dline"><b>Заключение:</b> <span id="dxText">Нормальный тайминг</span></div>
+      <div class="dline"><b>Гемодинамические последствия:</b> <span id="dxConsequence">Оптимальная диастолическая аугментация и снижение постнагрузки</span></div>
+      <div class="dline"><b>Тактика коррекции:</b> <span id="dxCorrection">Коррекция не требуется — параметры синхронизации оптимальны</span></div>
+    </div>
+  </div>
+
+  <div class="pearl"><strong>Режим 1:2</strong> чередует ассистированное и собственное (нативное) сокращение. Это позволяет непосредственно сравнивать нативную пульсовую волну с аугментированной, оценивая истинное АД и готовность пациента к отлучению.</div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-red">
+      <div class="card-title">Ранняя инфляция (раздувание до закрытия клапана)</div>
+      <p>Инфляция до дикротической вырезки, когда аортальный клапан еще открыт.</p>
+      <ul>
+        <li>Преждевременный резкий скачок постнагрузки ЛЖ</li>
+        <li>Препятствие выбросу крови из ЛЖ, регургитация</li>
+        <li>Рост конечного диастолического объема и напряжения стенки ЛЖ</li>
+        <li>Увеличение потребности миокарда в кислороде</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Поздняя инфляция (раздувание с опозданием)</div>
+      <p>Инфляция существенно позже дикротической вырезки (U-образная вырезка).</p>
+      <ul>
+        <li>Укорочение периода диастолической поддержки</li>
+        <li>Неполноценная диастолическая аугментация</li>
+        <li>Снижение коронарного перфузионного давления</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Ранняя дефляция (преждевременное сдувание)</div>
+      <p>Баллон сдувается задолго до систолы (в середине или начале второй половины диастолы).</p>
+      <ul>
+        <li>Ранний спад давления в аорте без снижения сопротивления к началу систолы</li>
+        <li>Потеря эффекта разгрузки ЛЖ (отсутствие вакуумного эффекта)</li>
+        <li>Возможен ретроградный ток крови из коронарных артерий</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Поздняя дефляция (баллон надут в начале систолы)</div>
+      <p>Баллон остается раздутым при открытии аортального клапана — опаснейшая ошибка!</p>
+      <ul>
+        <li>ЛЖ изгоняет кровь против окклюзированной аорты</li>
+        <li>Колоссальный подъем систолической постнагрузки и потребления O₂</li>
+        <li>Угнетение ударного объема и провокация острой левожелудочковой недостаточности</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:20px">
+    <table>
+      <tr><th>Ошибка тайминга</th><th>Признак на кривой давления</th><th>Физиологический эффект</th></tr>
+      <tr><td><strong>Ранняя инфляция</strong></td><td>Инфляция до дикротической вырезки, волна накладывается на систолу</td><td class="up">↑ постнагрузки ЛЖ, регургитация</td></tr>
+      <tr><td><strong>Поздняя инфляция</strong></td><td>U-образная широкая вырезка, поздний подъем аугментации</td><td class="dn">↓ коронарной перфузии</td></tr>
+      <tr><td><strong>Ранняя дефляция</strong></td><td>Острый преждевременный спад аугментации, высокий зубец КДД</td><td class="dn">Потеря эффекта разгрузки</td></tr>
+      <tr><td><strong>Поздняя дефляция</strong></td><td>Широкая вершина аугментации, подъем систолического пика ЛЖ</td><td class="up">Тяжелый рост постнагрузки ЛЖ</td></tr>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">📡 Источники синхронизации (триггеры)</div>
+      <p style="margin-bottom:8px"><strong style="color:var(--text)">Триггер по ЭКГ (R-волна)</strong> — основной режим при стабильном ритме и четком зубце R.</p>
+      <p style="margin-bottom:8px"><strong style="color:var(--text)">Триггер по артериальному давлению (Pressure Trigger)</strong> — резервный режим при электрических помехах, монополярной коагуляции в операционной, работе ЭКС.</p>
+      <p style="margin-bottom:4px"><strong style="color:var(--text)">Частые проблемы синхронизации:</strong></p>
+      <ul>
+        <li>Недодетекция (undersensing) или гипердетекция (oversensing) зубцов</li>
+        <li>Ложная синхронизация по спайку кардиостимулятора (пейсмейкера)</li>
+        <li>Выраженные мышечные или электрохирургические артефакты</li>
+        <li>Фибрилляция предсердий с хаотическим RR-интервалом</li>
+        <li>Частая желудочковая экстрасистолия (ЖЭС)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🔁 Коэффициенты частоты контрпульсации</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Режим</th><th>Паттерн работы</th><th>Клиническое применение</th></tr>
+          <tr><td><strong>1:1</strong></td><td>Каждый сердечный цикл поддерживается</td><td>Максимальная гемодинамическая поддержка</td></tr>
+          <tr><td><strong>1:2</strong></td><td>Поддержка через один сердечный цикл</td><td>Оценка собственного АД, этап отлучения, калибровка</td></tr>
+          <tr><td><strong>1:3</strong></td><td>Поддержка каждого третьего цикла</td><td>Финальный этап отлучения перед удалением</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>✅ Клинические показания</h2>
+    <p>Современная кардиохирургия и реаниматология отказались от шаблонного подхода «ВАБК показан при любом кардиогенном шоке». Требуется дифференцированное понимание доказанных и селективных показаний.</p>
+  </div>
+
+  <div class="alert-red" style="margin-bottom:20px">
+    <strong>Кардиогенный шок при инфаркте миокарда — рутинное применение НЕ показано</strong>
+    <div class="tree" style="background:transparent;border:none;padding:8px 0 0;margin:0">ИМ с кардиогенным шоком (без механических осложнений)
+        ↓
+Рутинная установка ВАБК (IABP-SHOCK II trial)
+        ↓
+НЕ РЕКОМЕНДОВАНА (Класс III A)</div>
+    <p style="margin-top:8px">Крупные рандомизированные исследования (IABP-SHOCK II) и актуальные клинические рекомендации не поддерживают рутинное использование ВАБК при кардиогенном шоке вследствие ОИМ без механических осложнений. Этот тезис не отменяет применение ВАБК при анатомических и периоперационных ситуациях ниже.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-teal">
+      <div class="card-title">Механические осложнения острого инфаркта миокарда</div>
+      <ul>
+        <li>Острая митральная регургитация вследствие отрыва сосочковой мышцы</li>
+        <li>Постинфарктный дефект межжелудочковой перегородки (ДМЖП)</li>
+        <li>Угрожающий разрыв миокарда при подготовке к экстренной операции</li>
+      </ul>
+      <p>ВАБК снижает сопротивление выбросу в аорту, уменьшая регургитационную фракцию на митральном клапане или сброс крови слева направо через ДМЖП, выступая спасательным мостом к хирургической коррекции.</p>
+    </div>
+
+    <div class="card card-accent-blue">
+      <div class="card-title">ЧКВ высокого риска (High-Risk PCI)</div>
+      <p>Применяется по индивидуальным показаниям:</p>
+      <div class="pearl" style="margin:10px 0"><strong>Селективные клинические ситуации</strong> при сочетанной анатомической и гемодинамической нестабильности (профилактическое рутинное применение всем подряд не рекомендовано).</div>
+      <p style="margin-bottom:4px">Факторы в пользу превентивной установки:</p>
+      <ul>
+        <li>Стеноз ствола ЛКА у неоперабельного пациента</li>
+        <li>Фракция выброса ЛЖ &lt;30% при многососудистом поражении</li>
+        <li>Единственная проходимая коронарная артерия</li>
+        <li>Ожидаемая длительная транзиторная ишемия во время процедуры</li>
+      </ul>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table>
+          <tr><th>Сценарий</th><th>Клинический статус</th></tr>
+          <tr><td><strong>Плановое / рутинное</strong></td><td>Не рекомендуется</td></tr>
+          <tr><td><strong>Спасательное (Rescue)</strong></td><td>При интраоперационном коллапсе гемодинамики</td></tr>
+          <tr><td><strong>ИМ с шоком</strong></td><td>Не рутинно (только при механических осложнениях)</td></tr>
+          <tr><td><strong>Мост к АКШ</strong></td><td>При рефрактерной ишемии и нестабильности</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-accent-green">
+      <div class="card-title">Предоперационная поддержка в кардиохирургии</div>
+      <ul>
+        <li>Критический стеноз ствола ЛКА с рефрактерной стенокардией</li>
+        <li>Нестабильная гемодинамика на фоне ОКС перед АКШ</li>
+        <li>Острая ишемия миокарда, не купируемая нитратами и бета-блокаторами</li>
+        <li>Мост к экстренному коронарному шунтированию (АКШ)</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-purple">
+      <div class="card-title">Посткардиотомная сердечная недостаточность</div>
+      <ul>
+        <li>Трудности или невозможность отлучения от аппарата ИК</li>
+        <li>Острая дисфункция ЛЖ после кардиохирургического вмешательства</li>
+        <li>Синдром малого сердечного выброса (СМСВ / LCOS)</li>
+        <li>Миокардиальный станнинг (оглушение миокарда)</li>
+        <li>Периоперационная ишемия или спазм коронарных шунтов</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-accent-amber" style="margin-top:20px">
+    <div class="card-title">Другие отдельные показания</div>
+    <ul>
+      <li>Острая декомпенсация дилатационной кардиомиопатии как мост к трансплантации / механической поддержке</li>
+      <li>Тяжелые жизнеугрожающие желудочковые аритмии на фоне острой ишемии миокарда</li>
+      <li>Разгрузка ЛЖ при проведении периферического ВА-ЭКМО (профилактика застоя в легких)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>⛔ Противопоказания и сосудистый доступ</h2>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-red">
+      <div class="card-title">Абсолютные и ключевые противопоказания</div>
+      <p style="margin-bottom:6px"><strong style="color:var(--text)">Тяжелая аортальная недостаточность (АИ)</strong></p>
+      <div class="tree" style="margin-bottom:14px">Инфляция баллона в диастолу
+  └─→ Давление в корне аорты ↑
+        └─→ Регургитация крови через клапан в ЛЖ катастрофически ↑</div>
+      <p>Абсолютное противопоказание: нагнетание диастолического давления в аорте приводит к резкому перерастяжению ЛЖ и отеку легких.</p>
+      <ul style="margin-top:10px">
+        <li>Расслоение (диссекция) аорты любой локализации</li>
+        <li>Аневризма грудной или брюшной аорты больших размеров (риск разрыва)</li>
+        <li>Тяжелое окклюзирующее поражение подвздошно-бедренного сегмента (относительное: требует смены доступа)</li>
+        <li>Тяжелая неконтролируемая коагулопатия или продолжающееся массивное кровотечение</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Варианты сосудистого доступа</div>
+      <div class="tbl-wrap" style="margin:0 0 14px">
+        <table>
+          <tr><th>Доступ</th><th>Преимущества</th><th>Ограничения / Риски</th></tr>
+          <tr><td><strong>Бедренный (Femoral)</strong></td><td>Быстрый, чрескожный, стандартная техника Сельдингера</td><td>Иммобилизация больного, риск ишемии ноги, кровотечение</td></tr>
+          <tr><td><strong>Подмышечный / подключичный</strong></td><td>Возможность ранней активизации и ходьбы, длительный мост</td><td>Требует хирургического выделения / пришивания сосудистого протеза, риск плечевой плексопатии</td></tr>
+        </table>
+      </div>
+      <p>При облитерирующем атеросклерозе артерий нижних конечностей целесообразно рассмотреть альтернативный сосудистый доступ или другие виды поддержки (Impella через подключичную артерию).</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t5">
+  <div class="sh">
+    <h2>🖥️ Клинический мониторинг</h2>
+    <p>Мониторинг при ВАБК охватывает четыре сферы: общую гемодинамику, состояние миокарда, периферическую перфузию и безопасность работы самого аппарата.</p>
+  </div>
+
+  <div class="g4">
+    <div class="card card-accent-blue">
+      <div class="card-title">Гемодинамика</div>
+      <ul>
+        <li>срАД (цель ≥65 мм рт. ст.)</li>
+        <li>Собственное САД / ДАД</li>
+        <li>Давление аугментации (PDP)</li>
+        <li>Сердечный выброс и СИ</li>
+        <li>ОПСС (SVR)</li>
+        <li>Темп диуреза (>0,5 мл/кг/ч)</li>
+        <li>Уровень лактата артериальной крови</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Миокард</div>
+      <ul>
+        <li>Непрерывный мониторинг сегмента ST</li>
+        <li>Динамика тропонина I/T</li>
+        <li>ЭхоКГ: динамика ФВ ЛЖ, VTI ВТЛЖ</li>
+        <li>Функция правого желудочка (TAPSE)</li>
+        <li>Давление заклинивания легочной артерии (ДЗЛА)</li>
+      </ul>
+    </div>
+    <div class="card card-accent-green">
+      <div class="card-title">Перфузия</div>
+      <ul>
+        <li>Пульсация на a. dorsalis pedis и tibialis post.</li>
+        <li>Ультразвуковая допплерография сосудов ног</li>
+        <li>Температура и цвет кожных покровов стоп</li>
+        <li>Симптом белого пятна (капиллярный ответ)</li>
+        <li>Суточный клиренс креатинина</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Параметры аппарата</div>
+      <ul>
+        <li>Давление в баллоне гелия</li>
+        <li>Отсутствие утечек газа (Helium leak)</li>
+        <li>Точность триггера и синхронизации</li>
+        <li>Качество и амплитуда аугментации</li>
+        <li>Стабильность положения катетера на бедре</li>
+        <li>Журнал тревог консоли</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Обязательное правило:</strong> при контрпульсации в медицинской документации всегда фиксируются три параметра давления: систолическое давление пациента (PSP), пиковое диастолическое аугментированное давление (PDP) и ассистированное конечно-диастолическое давление (BAEDP). Запись одного абстрактного числа «АД» недопустима.</div>
+
+  <div class="card card-accent-teal" style="margin-top:20px">
+    <div class="card-title">📊 Мониторинг тренда: динамика важнее единичной цифры</div>
+    <p>Единичное значение давления малоинформативно. Решающее значение имеет вектор изменения показателей во времени:</p>
+    <div class="tree">До установки ВАБК
+        ↓
+Первые 2 часа после старта контрпульсации
+        ↓
+Суточный тренд (снижение лактата, нормализация диуреза, снижение доз вазопрессоров)
+        ↓
+Реакция гемодинамики на тест снижения поддержки (1:2)</div>
+  </div>
+</section>
+
+<section class="tab" id="t6">
+  <div class="sh">
+    <h2>🚨 Осложнения и устранение неисправностей</h2>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Группа осложнений</th><th>Клинические проявления</th></tr>
+      <tr><td><strong>Сосудистые</strong></td><td>Острая ишемия нижней конечности, кровотечение из места пункции, гематома, ложная аневризма, диссекция подвздошной артерии, тромбоз, дистальная эмболизация</td></tr>
+      <tr><td><strong>Аортальные</strong></td><td>Расслоение интимы аорты, перфорация стенки, парааортальная гематома</td></tr>
+      <tr><td><strong>Технические (аппаратные)</strong></td><td>Разрыв оболочки баллона, утечка гелия, газовая эмболия, мальпозиция катетера, перегиб магистрали</td></tr>
+      <tr><td><strong>Гематологические</strong></td><td>Тромбоцитопения потребления, микроангиопатический гемолиз, кровотечения</td></tr>
+      <tr><td><strong>Инфекционные</strong></td><td>Нагноение места пункции, ангиогенный сепсис, катетер-ассоциированная инфекция кровотока</td></tr>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-red">
+      <div class="card-title">🦵 Острая ишемия конечности — экстренный алгоритм</div>
+      <div class="flow">
+        <div class="flow-step warn">Боль в ноге / бледность / похолодание стопы / онемение</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Пальпация пульса на артериях стопы</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Срочная допплерография сосудов нижней конечности</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Проверка катетера (перегиб, гематома, смещение)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Экстренная консультация сосудистого хирурга</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Удаление баллона / смена доступа / тромбэктомия / фасциотомия</div>
+      </div>
+      <p>Обязателен постоянный контроль компартмент-синдрома (напряжение мышц голени) и почасовой контроль периферического кровотока.</p>
+    </div>
+
+    <div class="card card-accent-amber">
+      <div class="card-title">💨 Разрыв баллона / утечка гелия</div>
+      <div class="flow">
+        <div class="flow-step warn">Тревога консоли: внезапная потеря гелия (Gas Loss)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Появление капель крови или конденсата в прозрачной газовой трубке</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">НЕМЕДЛЕННАЯ ОСТАНОВКА КОНТРПУЛЬСАЦИИ</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Пережатие газовой магистрали зажимом (предотвращение тромбообразования внутри)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">Срочное удаление или замена катетера</div>
+      </div>
+      <div class="alert-red"><strong>Категорически запрещено</strong> оставлять разорванный или сдутый баллон в аорте без контрпульсации дольше 30 минут из-за риска массивного тромбообразования в складках баллона с последующей эмболией при извлечении!</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">🩸 Антикоагулянтная терапия</div>
+      <p>Шаблон «всем больным на ВАБК показан нефракционированный гепарин» ошибочен. Решение принимается индивидуально:</p>
+      <ul>
+        <li>Показание и планируемая длительность стояния катетера</li>
+        <li>Риск послеоперационного хирургического кровотечения в кардиохирургии</li>
+        <li>Штатный режим контрпульсации (при 1:1 риск тромбообразования ниже, чем при 1:2 или 1:3)</li>
+        <li>Контроль гепарин-индуцированной тромбоцитопении (шкала 4Ts при падении тромбоцитов)</li>
+      </ul>
+      <div class="tree" style="margin-top:12px">Падение тромбоцитов >50% на фоне ВАБК + гепарин
+    ↓
+Оценка шкалы 4Ts
+    ↓
+Подозрение на ГИТ (HIT)
+    ↓
+Отмена гепарина, переход на аргатробан / фондапаринукс</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📍 Протокол контроля позиции баллона</div>
+      <div class="tree">Пункция и проведение баллона
+  ↓
+Первичный рентген ОГК / ЭОП
+  ↓
+Подтверждение уровня (дистальнее подключичной а.)
+  ↓
+Повторный контроль:
+ • после транспортировки из операционной
+ • при смене положения тела
+ • при падении амплитуды аугментации
+ • при необъяснимой олигурии или ишемии руки</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="dt-panel">
+    <div class="card-title" style="margin-bottom:14px">🔧 Интерактивный алгоритм: «Внезапное снижение аугментации»</div>
+    <div id="dtRoot"></div>
+  </div>
+</section>
+
+<section class="tab" id="t7">
+  <div class="sh">
+    <h2>📉 Отлучение от ВАБК и удаление катетера</h2>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-green">
+      <div class="card-title">Критерии клинической готовности к отлучению</div>
+      <ul class="kp-list">
+        <li><span class="dot" style="background:var(--green)"></span>Стабильное срАД ≥65–70 мм рт. ст.</li>
+        <li><span class="dot" style="background:var(--green)"></span>Минимальные дозировки инотропов/вазопрессоров (норадреналин &lt;0,05 мкг/кг/мин, добутамин &lt;5 мкг/кг/мин)</li>
+        <li><span class="dot" style="background:var(--green)"></span>Нормальный уровень лактата (&lt;2,0 ммоль/л)</li>
+        <li><span class="dot" style="background:var(--green)"></span>Темп диуреза &gt;0,5–1,0 мл/кг/ч без высоких доз диуретиков</li>
+        <li><span class="dot" style="background:var(--green)"></span>Улучшение сократимости ЛЖ по ЭхоКГ (ФВ ЛЖ &gt;30–35%, VTI ВТЛЖ &gt;12–14 см)</li>
+        <li><span class="dot" style="background:var(--green)"></span>Стабильный синусовый ритм без частой экстрасистолии</li>
+        <li><span class="dot" style="background:var(--green)"></span>Отсутствие признаков ишемии миокарда (ST на изолинии)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Методы отлучения (Weaning)</div>
+      <p style="margin-bottom:6px"><strong style="color:var(--text)">Снижение кратности поддержки (Ratio Weaning)</strong></p>
+      <div class="tree" style="margin-bottom:14px">Режим 1:1 (базовый)
+  ↓
+Режим 1:2 (тест в течение 2–4 часов)
+  ↓
+Режим 1:3 (кратковременно перед эксплантацией)
+  ↓
+Удаление катетера</div>
+      <p style="margin-bottom:6px"><strong style="color:var(--text)">Снижение объема баллона (Volume Weaning)</strong> — ступенчатое уменьшение объема газа со 100% до 50% объема баллона.</p>
+      <div class="pearl"><strong>Оба метода валидны</strong>: выбор зависит от протокола клиники и модели консоли ВАБК.</div>
+    </div>
+  </div>
+
+  <div class="card card-accent-amber" style="margin-top:20px">
+    <div class="card-title">Неудача отлучения: поиск причины</div>
+    <div class="alert-amber" style="background:var(--amber-dim);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:0 0 14px;color:var(--text)">
+      <strong style="color:var(--amber)">Неудача отлучения требует поиска первопричины</strong> — не переключайте слепо режимы 1:1 и 1:2 туда и обратно.
+    </div>
+    <div class="tree">Срыв гемодинамики при переходе на 1:2
+      ↓
+     В чем причина?
+├── Стойкая систолическая дисфункция ЛЖ
+├── Прогрессирующая ишемия миокарда / тромбоз шунта
+├── Острая правожелудочковая недостаточность (ПЖ)
+├── Вазоплегический синдром / системное воспаление
+├── Пароксизм тахиаритмии
+└── Клапанная дисфункция</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">✓ Чек-лист перед удалением катетера</div>
+      <ul class="kp-list">
+        <li><span class="dot" style="background:var(--gold)"></span>Гемодинамическая стабильность на режиме 1:2 / 1:3 не менее 2–4 ч</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Остановка инфузии гепарина за 2–4 часа до удаления (контроль АЧТВ &lt;50 с или АСТ &lt;150–180 с)</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Уровень тромбоцитов &gt;50×10⁹/л</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Подготовка стерильного столика, шовного материала и давящей повязки / механического зажима (Femostop)</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Полный сброс гелия (аспирация шприцем) перед извлечением</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Наблюдение после эксплантации</div>
+      <ul>
+        <li>Пальцевой гемостаз бедренной артерии 20–30 минут, затем давящая повязка на 12–24 часа</li>
+        <li>Строгий постельный режим с выпрямленной ногой не менее 12–24 часов</li>
+        <li>Почасовой контроль пульсации на стопе (исключение окклюзии артерии)</li>
+        <li>Контроль места пункции на предмет гематомы или ложной аневризмы</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t8">
+  <div class="sh">
+    <h2>⚖️ Особые ситуации, правожелудочковая недостаточность и сравнение методов МПК</h2>
+  </div>
+
+  <div class="g3" style="margin-bottom:20px">
+    <div class="card"><div class="card-title">Фибрилляция предсердий</div><ul><li>Нерегулярный RR-интервал</li><li>Вариабельный тайминг от цикла к циклу</li><li>Целесообразен триггер по артериальному давлению</li></ul></div>
+    <div class="card"><div class="card-title">Электрокардиостимулятор</div><ul><li>Спайки стимулятора искажают зубец R</li><li>Переключение на режим триггера «Pacer» или по давлению</li></ul></div>
+    <div class="card"><div class="card-title">Тахикардия (>130/мин)</div>
+      <div class="tree">Короткая диастола
+    ↓
+Недостаток времени для инфляции
+    ↓
+Снижение эффективности аугментации</div>
+    </div>
+    <div class="card"><div class="card-title">Брадикардия (&lt;50/мин)</div><ul><li>Длительный период диастолы</li><li>Требуется адаптация тайминга дефляции</li></ul></div>
+    <div class="card"><div class="card-title">Частая желудочковая экстрасистолия</div><ul><li>Внеочередные сокращения нарушают ритм наполнения</li><li>Риск неэффективной дефляции на фоне ЖЭС</li></ul></div>
+    <div class="card"><div class="card-title">Низкая нативная пульсация</div><ul><li>Крайне тяжелая сердечная недостаточность</li><li>Сглаженная кривая АД затрудняет поиск дикротической вырезки</li></ul></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-purple">
+      <div class="card-title">Правожелудочковая недостаточность (ПЖ)</div>
+      <p>ВАБК разгружает <strong style="color:var(--text)">левый желудочек</strong>; он <strong style="color:var(--text)">не оказывает</strong> прямого положительного влияния на правый желудочек.</p>
+      <div class="tree">ВАБК
+    ↓
+Разгрузка ЛЖ
+    ≠
+Поддержка ПЖ</div>
+      <p style="margin-top:10px">При изолированной или преобладающей правожелудочковой недостаточности показаны:</p>
+      <ul>
+        <li>Оптимизация преднагрузки (ЦВД 10–14 мм рт. ст., избегать перегрузки)</li>
+        <li>Снижение постнагрузки ПЖ (ингаляционный оксид азота iNO, илопрост)</li>
+        <li>Инотропная поддержка (добутамин, левосимендан, милринон)</li>
+        <li>Рассмотрение специализированной правожелудочковой МПК (RVAD / Impella RP)</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-teal">
+      <div class="card-title">Комбинация ВАБК + ВА-ЭКМО</div>
+      <div class="g2" style="gap:12px;margin-bottom:12px">
+        <div>
+          <p style="color:var(--red);font-weight:600;margin-bottom:4px">Изолированное ВА-ЭКМО</p>
+          <p>↑ постнагрузки ЛЖ, риск перерастяжения ЛЖ и застоя в малом круге</p>
+        </div>
+        <div>
+          <p style="color:var(--green);font-weight:600;margin-bottom:4px">+ ВАБК (Вентинг ЛЖ)</p>
+          <p>↓ постнагрузки ЛЖ, открытие аортального клапана, пульсирующий кровоток</p>
+        </div>
+      </div>
+      <div class="pearl"><strong>Клиническая роль:</strong> ВАБК на фоне ВА-ЭКМО снижает постнагрузку ЛЖ и способствует открытию аортального клапана, однако при массивном перерастяжении может потребоваться прямой дренаж (Impella / хирургический вент ЛЖ).</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Сравнение систем механической поддержки кровообращения (МПК)</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Устройство</th><th>Принцип поддержки</th><th>Объемный поток</th><th>Разгрузка ЛЖ</th><th>Оксигенация</th></tr>
+        <tr><td><strong>ВАБК</strong></td><td>Контрпульсация кривой давления</td><td>Умеренный (+0,5–1 л/мин)</td><td>Да (непрямая)</td><td>Нет</td></tr>
+        <tr><td><strong>Impella</strong></td><td>Осевой поток из ЛЖ в аорту</td><td>Высокий (2,5–5,5 л/мин)</td><td>Да (прямая)</td><td>Нет</td></tr>
+        <tr><td><strong>TandemHeart</strong></td><td>Центробежный шунт ЛП → бедренная артерия</td><td>Высокий (до 4–5 л/мин)</td><td>Да</td><td>Нет</td></tr>
+        <tr><td><strong>ВА-ЭКМО</strong></td><td>Полное вено-артериальное шунтирование</td><td>Максимальный (до 5–7 л/мин)</td><td>Вариабельно (часто перегружает)</td><td>Да (оксигенатор)</td></tr>
+      </table>
+    </div>
+    <div class="pearl"><strong>Выбор метода поддержки:</strong> определяется ведущей клинической патологией — дефицит оксигенации (ЭКМО), потребность в прямом объемном потоке (Impella) или снижение работы миокарда и коронарная недостаточность (ВАБК).</div>
+  </div>
+</section>
+
+<section class="tab" id="t9">
+  <div class="sh">
+    <h2>🧮 Инструменты, алгоритмы и калькуляторы</h2>
+    <p>Интерактивная клиническая поддержка принятия решений. Не заменяет врачебный консилиум.</p>
+  </div>
+
+  <div class="dt-panel" style="margin-bottom:24px">
+    <div class="card-title" style="margin-bottom:14px">🧭 Интерактивный ассистент выбора показаний к ВАБК</div>
+    <div id="iaRoot"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Гемодинамические формулы и калькуляторы</div>
+    <p style="margin-bottom:14px">При контрпульсации рассчитывайте параметры по истинным нативным и аугментированным величинам.</p>
+    <div class="g4">
+      <div class="calc-card">
+        <h4>Среднее АД (срАД / MAP)</h4>
+        <div class="formula" style="margin:0 0 10px;font-size:11.5px;padding:8px 12px">срАД ≈ (САД + 2×ДАД) / 3</div>
+        <div class="calc-row"><label>САД (мм рт. ст.)</label><input type="number" id="mapSBP" value="110"></div>
+        <div class="calc-row"><label>ДАД (мм рт. ст.)</label><input type="number" id="mapDBP" value="65"></div>
+        <div class="calc-out" id="mapOut">80.0<span class="unit">мм рт. ст.</span></div>
+      </div>
+      <div class="calc-card">
+        <h4>Сердечный индекс (СИ / CI)</h4>
+        <div class="formula" style="margin:0 0 10px;font-size:11.5px;padding:8px 12px">СИ = СВ / ППТ</div>
+        <div class="calc-row"><label>СВ (л/мин)</label><input type="number" id="ciCO" value="4.5" step="0.1"></div>
+        <div class="calc-row"><label>ППТ (м²)</label><input type="number" id="ciBSA" value="1.8" step="0.1"></div>
+        <div class="calc-out" id="ciOut">2.50<span class="unit">л/мин/м²</span></div>
+      </div>
+      <div class="calc-card">
+        <h4>ОПСС (SVR)</h4>
+        <div class="formula" style="margin:0 0 10px;font-size:11.5px;padding:8px 12px">ОПСС = 80 × (срАД − ЦВД) / СВ</div>
+        <div class="calc-row"><label>срАД (мм рт.ст.)</label><input type="number" id="svrMAP" value="80"></div>
+        <div class="calc-row"><label>ЦВД (мм рт.ст.)</label><input type="number" id="svrCVP" value="8"></div>
+        <div class="calc-row"><label>СВ (л/мин)</label><input type="number" id="svrCO" value="4.5" step="0.1"></div>
+        <div class="calc-out" id="svrOut">1280<span class="unit">дин·с·см⁻⁵</span></div>
+      </div>
+      <div class="calc-card">
+        <h4>Доставка кислорода (DO₂)</h4>
+        <div class="formula" style="margin:0 0 10px;font-size:11.5px;padding:8px 12px">DO₂ = СВ × CaO₂ × 10</div>
+        <div class="calc-row"><label>СВ (л/мин)</label><input type="number" id="doCO" value="4.5" step="0.1"></div>
+        <div class="calc-row"><label>CaO₂ (мл/дл)</label><input type="number" id="doCaO2" value="18" step="0.1"></div>
+        <div class="calc-out" id="doOut">810<span class="unit">мл O₂/мин</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footnote">
+  📚 Источники: Клинические рекомендации ESC/EACTS, консенсусные руководства по механической поддержке кровообращения, Kirklin/Barratt-Boyes Cardiac Surgery, Руководство по кардиоанестезиологии Каплана (Kaplan's Cardiac Anesthesia), Bojar — Manual of Perioperative Care in Adult Cardiac Surgery, Marino — The ICU Book, заводские инструкции производителей консолей ВАБК (Getinge/Datascope, Arrow/Teleflex). Материал носит справочно-образовательный характер.
+  <br><br>Разработано для клинической кардиохирургии и интенсивной терапии · StarleyBy · 2026
+</div>
+
+</main>
+
+<script>
+// ─── TAB NAVIGATION ──────────────────────────────────────────────
+const tabs = document.querySelectorAll('.tab');
+const tgBtns = document.querySelectorAll('.tg-btn');
+function gt(idx, btn){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgBtns.forEach(b=>b.classList.remove('active'));
+  tabs[idx].classList.add('active');
+  btn.classList.add('active');
+  const page = document.querySelector('.page');
+  if(page){
+    const y = page.getBoundingClientRect().top + window.scrollY - 10;
+    window.scrollTo({top:y, behavior:'smooth'});
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ─── WAVEFORM SIMULATOR ──────────────────────────────────────────
+(function(){
+  const cv = document.getElementById('iabpCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const CW = 640, CH = 388;
+  const DPR = Math.max(window.devicePixelRatio || 1, 1);
+  cv.width = CW*DPR; cv.height = CH*DPR;
+  cv.style.width = CW+'px'; cv.style.height = CH+'px';
+  ctx.scale(DPR,DPR);
+  ctx.lineJoin='round'; ctx.lineCap='round';
+
+  let mode = 'normal';
+  let ratio = 1;
+
+  // ─ physiological constants (mmHg-ish scale, x in px-time units) ─
+  const SBP = 118, NOTCHP = 96, NATIVE_DBP = 66, AUGMENT_AMP = 34, REDUCE_AMP = 16;
+
+  function gauss(x,c,w,h){ return h*Math.exp(-((x-c)*(x-c))/(2*w*w)); }
+
+  function buildBeats(m){
+    const n = 3, baseCycle = 190;
+    let beats = [], x = 20;
+    for(let i=0;i<n;i++){
+      let cyc = baseCycle;
+      if(m==='tachy') cyc = 128;
+      if(m==='af') cyc = baseCycle*(0.62+Math.random()*0.75);
+      const sd = Math.min(78, cyc*0.5);
+      const b = {start:x, cyc:cyc, sd:sd};
+      b.notch = x+sd; b.end = x+cyc;
+      beats.push(b); x = b.end;
+    }
+    return beats;
+  }
+
+  function assistFlags(beats, r){ return beats.map((b,i)=> r===1 ? true : (i%2===0)); }
+
+  function buildEvents(beats, assisted, m){
+    return beats.map((b,i)=>{
+      if(!assisted[i]) return null;
+      let inflOff=0, deflOffEnd=22, riseDur=14, fallDur=16, amp=1.0;
+      if(m==='early_inflation') inflOff=-22;
+      if(m==='late_inflation') inflOff=30;
+      if(m==='early_deflation') deflOffEnd=58;
+      if(m==='late_deflation') deflOffEnd=-22;
+      if(m==='low_aug') amp=0.35;
+      const inflateStart=b.notch+inflOff, inflateFull=inflateStart+riseDur;
+      const deflateStart=b.end-deflOffEnd, deflateEnd=deflateStart+fallDur;
+      return {inflateStart,inflateFull,deflateStart,deflateEnd,amp};
+    });
+  }
+
+  function volumeAt(t, events){
+    for(const e of events){
+      if(!e) continue;
+      if(t<e.inflateStart) continue;
+      if(t<=e.inflateFull) return (t-e.inflateStart)/(e.inflateFull-e.inflateStart)*e.amp;
+      if(t<=e.deflateStart) return e.amp;
+      if(t<=e.deflateEnd) return (1-(t-e.deflateStart)/(e.deflateEnd-e.deflateStart))*e.amp;
+    }
+    return 0;
+  }
+
+  function findBeat(t, beats){
+    if(t<beats[0].start) return beats[0];
+    for(const b of beats) if(t>=b.start && t<b.end) return b;
+    return beats[beats.length-1];
+  }
+
+  // native (unassisted) shape: systolic upstroke → ejection decline → dicrotic notch → diastolic decay
+  function unassistedShape(t, beats){
+    const b = findBeat(t,beats);
+    const lt = Math.max(t-b.start, 0);
+    const sd = b.sd;
+    let base;
+    if(lt<sd){
+      const p = lt/sd, up = 0.16;
+      if(p<up) base = NATIVE_DBP+(SBP-NATIVE_DBP)*Math.pow(p/up,0.7);
+      else { const q=(p-up)/(1-up); base = SBP-(SBP-NOTCHP)*Math.pow(q,0.8); }
+    } else {
+      const dt = lt-sd, dia = Math.max(b.cyc-sd,1);
+      base = NATIVE_DBP+(NOTCHP-NATIVE_DBP)*Math.exp(-2.4*dt/dia);
+    }
+    const dtn = lt-sd;
+    base += -7*gauss(dtn,2,3.2,1) + 3.5*gauss(dtn,11,4.5,1);
+    return base;
+  }
+
+  function aorticAt(t, beats, events){
+    const base = unassistedShape(t, beats);
+    const v = volumeAt(t, events);
+    let dip = 0;
+    for(const e of events){
+      if(!e) continue;
+      if(t>=e.deflateEnd){
+        dip += REDUCE_AMP*e.amp*Math.exp(-(t-e.deflateEnd)/26);
+      } else if(t>=e.deflateStart){
+        dip += REDUCE_AMP*e.amp*((t-e.deflateStart)/(e.deflateEnd-e.deflateStart));
+      }
+    }
+    return base + AUGMENT_AMP*v - dip;
+  }
+
+  function lvAt(t, beats, events){
+    const b = findBeat(t,beats);
+    const lt = t-b.start, sd = b.sd;
+    const onsetP = aorticAt(b.start-0.5, beats, events);
+    if(lt<sd){
+      const p = lt/sd, isoFrac = 0.10;
+      if(p<isoFrac){
+        const q = p/isoFrac;
+        return 6+q*(onsetP-6);
+      }
+      const q = (p-isoFrac)/(1-isoFrac);
+      const v = volumeAt(t, events);
+      const peak = SBP+14*v;
+      const shape = Math.pow(Math.sin(Math.PI*Math.min(q,1)),0.8);
+      return onsetP+shape*(peak-onsetP);
+    }
+    const dt = lt-sd, dia = Math.max(b.cyc-sd,1);
+    return 5+4*(dt/dia);
+  }
+
+  function ecgAt(t, beats){
+    const b = findBeat(t,beats);
+    const lt = t-b.start;
+    return gauss(lt,5,4.2,1.0) - gauss(lt,0,3.0,0.22) - gauss(lt,10,3.0,0.16)
+         + gauss(lt,-18,9,0.16) + gauss(lt,b.sd*0.78,b.sd*0.16,0.30);
+  }
+
+  function redraw(){
+    ctx.clearRect(0,0,CW,CH);
+    const beats = buildBeats(mode);
+    const assisted = assistFlags(beats, ratio);
+    const events = buildEvents(beats, assisted, mode);
+    const totalW = beats[beats.length-1].end+16;
+    const leftPad=140, rightPad=14, laneH=76, gap=13, top=12;
+
+    const lanes = [
+      {label:'ЭКГ (ECG)', color:'#42c47a', min:-0.4, max:1.2, fn:(t)=>ecgAt(t,beats)},
+      {label:'Аортальное АД', color:'#f0c040', min:38, max:158, fn:(t)=>aorticAt(t,beats,events)},
+      {label:'Объем баллона', color:'#4c9fff', min:-0.12, max:1.15, fn:(t)=>volumeAt(t,events)},
+      {label:'Давление в ЛЖ', color:'#e85555', min:0, max:158, fn:(t)=>lvAt(t,beats,events)}
+    ];
+    const plotBottom = top+lanes.length*(laneH+gap)-gap;
+
+    // dicrotic notch guide lines
+    beats.forEach(b=>{
+      const x = leftPad+(b.notch/totalW)*(CW-leftPad-rightPad);
+      ctx.strokeStyle='rgba(240,192,64,0.22)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,plotBottom); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    lanes.forEach((lane,li)=>{
+      const y0 = top+li*(laneH+gap);
+      ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(leftPad,y0+laneH); ctx.lineTo(CW-rightPad,y0+laneH); ctx.stroke();
+      ctx.fillStyle='#7b90b8'; ctx.font='11px Segoe UI, system-ui, sans-serif'; ctx.textAlign='left';
+      ctx.fillText(lane.label, 8, y0+laneH/2+4);
+
+      ctx.strokeStyle=lane.color; ctx.lineWidth=1.7; ctx.beginPath();
+      let started=false;
+      for(let px=0; px<=totalW; px+=1){
+        const val = lane.fn(px);
+        const norm = (val-lane.min)/(lane.max-lane.min);
+        const y = y0+laneH-norm*laneH;
+        const x = leftPad+(px/totalW)*(CW-leftPad-rightPad);
+        if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    });
+  }
+
+  const DX = {
+    normal:{dx:'Нормальный тайминг', cons:'Оптимальная диастолическая аугментация и эффективное снижение постнагрузки.', corr:'Коррекция не требуется — параметры синхронизации оптимальны.'},
+    early_inflation:{dx:'Ранняя инфляция — баллон надувается до закрытия аортального клапана', cons:'Преждевременный резкий рост постнагрузки ЛЖ, помеха выбросу, повышение расхода кислорода.', corr:'Сместить момент инфляции вправо строго на дикротическую вырезку.'},
+    late_inflation:{dx:'Поздняя инфляция — баллон надувается значительно позже дикротической вырезки', cons:'Недополучение диастолического прироста давления и сниженная коронарная перфузия.', corr:'Сместить инфляцию влево к началу дикротической вырезки.'},
+    early_deflation:{dx:'Ранняя дефляция — сдувание баллона задолго до начала следующей систолы', cons:'Преждевременный спад аугментации, отсутствие эффекта разгрузки ЛЖ, риск обратного кровотока.', corr:'Задержать дефляцию ближе к началу систолического подъема.'},
+    late_deflation:{dx:'Поздняя дефляция — баллон остается надутым в начале систолы ЛЖ', cons:'Тяжелая перегрузка сопротивлением ЛЖ, падение ударного объема, перегрузка миокарда.', corr:'Сместить дефляцию влево (ранее).' },
+    low_aug:{dx:'Недостаточная аугментация при нормальном тайминге', cons:'Сниженная эффективность поддержки, недостаточный коронарный и системный прирост.', corr:'Проверить калибровку гелия, объем баллона, соответствие росту пациента, исключить микроутечку или гиповолемию.'},
+    tachy:{dx:'Тахикардия — выраженное укорочение диастолы', cons:'Дефицит времени для полноценного наполнения баллона; падение аугментации.', corr:'Медикаментозный контроль ЧСС при возможности; переход на полуавтоматический алгоритм консоли.'},
+    af:{dx:'Фибрилляция предсердий — хаотическая вариабельность RR-интервалов', cons:'Невозможность предсказать точный момент следующей систолы, пропуски триггера.', corr:'Переключить триггер на артериальное давление (Pressure Trigger) или специальный режим AF.'}
+  };
+
+  document.querySelectorAll('#modeGrid .mode-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#modeGrid .mode-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      const d = DX[mode];
+      document.getElementById('dxText').textContent = d.dx;
+      document.getElementById('dxConsequence').textContent = d.cons;
+      document.getElementById('dxCorrection').textContent = d.corr;
+      redraw();
+    });
+  });
+  document.querySelectorAll('#ratioGrid .mode-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#ratioGrid .mode-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      ratio = parseInt(btn.dataset.ratio,10);
+      redraw();
+    });
+  });
+
+  redraw();
+})();
+
+// ─── GENERIC DECISION TREE RENDERER ──────────────────────────────
+function renderTree(rootEl, tree, startId){
+  let path = [];
+  function show(id){
+    const node = tree[id];
+    let html = '';
+    if(path.length){
+      html += '<div class="dt-trail">'+path.join(' &nbsp;→&nbsp; ')+'</div>';
+    }
+    if(node.result){
+      html += '<div class="dt-result res-'+node.result.type+'"><strong>'+node.result.title+'</strong>'
+            + '<p style="margin-top:6px;color:var(--text);font-size:13px;line-height:1.6">'+node.result.text+'</p></div>'
+            + '<button class="dt-restart" data-action="restart">↺ Начать заново</button>';
+    } else {
+      html += '<div class="dt-q">'+node.question+'</div><div class="dt-opts">';
+      node.options.forEach((o,i)=>{
+        html += '<button class="dt-opt" data-idx="'+i+'">'+o.label+'</button>';
+      });
+      html += '</div>';
+    }
+    rootEl.innerHTML = html;
+    if(!node.result){
+      rootEl.querySelectorAll('.dt-opt').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const o = node.options[parseInt(btn.dataset.idx,10)];
+          path.push(node.question+' → <b>'+o.label+'</b>');
+          show(o.next);
+        });
+      });
+    } else {
+      rootEl.querySelector('.dt-restart').addEventListener('click', ()=>{ path=[]; show(startId); });
+    }
+  }
+  show(startId);
+}
+
+// ─── TROUBLESHOOTING TREE: "Внезапное падение аугментации" ────
+const troubleshootTree = {
+  q1:{question:'Есть ли выраженная артериальная гипотензия у пациента (низкое нативное АД)?', options:[
+    {label:'Да', next:'r_hypo'}, {label:'Нет', next:'q2'}
+  ]},
+  q2:{question:'Правильно ли выставлен тайминг (инфляция/дефляция относительно дикротической вырезки)?', options:[
+    {label:'Нет — форма кривой нарушена', next:'r_timing'}, {label:'Да — тайминг визуально верен', next:'q3'}
+  ]},
+  q3:{question:'Надежен ли источник синхронизации (четкий зубец R, нет артефактов и аритмии)?', options:[
+    {label:'Нет — помехи / перебои синхронизации', next:'r_trigger'}, {label:'Да — триггер стабилен', next:'q4'}
+  ]},
+  q4:{question:'Есть ли подозрение на смещение катетера (мальпозиция по сравнению со снимком)?', options:[
+    {label:'Да — катетер сместился', next:'r_migration'}, {label:'Нет — положение стабильно', next:'q5'}
+  ]},
+  q5:{question:'Есть ли тревога утечки газа / падение уровня гелия в баллоне?', options:[
+    {label:'Да', next:'r_leak'}, {label:'Нет', next:'q6'}
+  ]},
+  q6:{question:'Имеется ли демпфирование артериальной линии (overdamped waveform)?', options:[
+    {label:'Да', next:'r_damped'}, {label:'Нет', next:'r_unclear'}
+  ]},
+  r_hypo:{result:{type:'caution', title:'Причина: тяжелая гипотензия снижает амплитуду волны', text:'Низкое собственное пульсовое давление сглаживает аугментацию даже при нормальной работе прибора. Устраните гиповолемию / вазоплегию, затем заново оцените тайминг.'}},
+  r_timing:{result:{type:'ok', title:'Причина: ошибка тайминга инфляции/дефляции', text:'Сбой калибровки тайминга — наиболее частая обратимая причина снижения аугментации. Заново найдите дикротическую вырезку и выставьте инфляцию и дефляцию.'}},
+  r_trigger:{result:{type:'caution', title:'Причина: нестабильный триггерный сигнал', text:'Артефакты ЭКГ, стимуляция пейсмейкером или аритмия сбивают консоль. Переключите режим синхронизации (ЭКГ ↔ Артериальное давление) или устраните помехи на электродах.'}},
+  r_migration:{result:{type:'caution', title:'Причина: мальпозиция баллонного катетера', text:'Смещение баллона выше или ниже целевого сегмента нарушает механику контрпульсации и угрожает окклюзией подключичной или почечных артерий. Выполните рентген ОГК и скорректируйте положение.'}},
+  r_leak:{result:{type:'no', title:'ОПАСНОСТЬ: Разрыв баллона или утечка гелия', text:'Неотложная ситуация. Немедленно остановите контрпульсацию, пережмите магистраль и подготовьтесь к удалению или замене катетера. Контролируйте магистраль на наличие капель крови.'}},
+  r_damped:{result:{type:'ok', title:'Причина: демпфирование датчика артериального давления', text:'Сгусток в катетере, пузырь воздуха в магистрали датчика или перегиб артериальной линии искажают кривую на мониторе. Промойте линию, удалите пузырьки и выполните тест «быстрого смыва».'}},
+  r_unclear:{result:{type:'caution', title:'Причина однозначно не установлена', text:'Проведите комплексную ревизию системы: проверьте магистрали, соединение с консолью, уровень гелия, выполните рентген-контроль и оцените статус сердечного выброса с помощью ЭхоКГ.'}}
+};
+const dtRootEl = document.getElementById('dtRoot');
+if(dtRootEl) renderTree(dtRootEl, troubleshootTree, 'q1');
+
+// ─── IABP INDICATION ASSISTANT ────────────────────────────────────
+const indicationTree = {
+  i1:{question:'Имеется ли у пациента гемодинамическая нестабильность или кардиогенный шок?', options:[
+    {label:'Нет', next:'r_notroutine1'}, {label:'Да', next:'i2'}
+  ]},
+  i2:{question:'Имеется ли тяжелая аортальная регургитация (аортальная недостаточность)?', options:[
+    {label:'Да', next:'r_contra_ar'}, {label:'Нет', next:'i3'}
+  ]},
+  i3:{question:'Имеется ли расслоение аорты или аневризма больших размеров?', options:[
+    {label:'Да', next:'r_contra_aorta'}, {label:'Нет', next:'i4'}
+  ]},
+  i4:{question:'Имеется ли тяжелое окклюзирующее поражение артерий ног, препятствующее доступу?', options:[
+    {label:'Да', next:'r_pvd'}, {label:'Нет', next:'i5'}
+  ]},
+  i5:{question:'Имеются ли механические осложнения инфаркта миокарда (разрыв папиллярной мышцы, ДМЖП)?', options:[
+    {label:'Да', next:'r_ok_bridge'}, {label:'Нет', next:'i6'}
+  ]},
+  i6:{question:'Развился ли кардиогенный шок на фоне острого инфаркта миокарда (ОИМ)?', options:[
+    {label:'Да', next:'i7'}, {label:'Нет', next:'i10'}
+  ]},
+  i7:{question:'Сердечная недостаточность носит преимущественно правожелудочковый характер (ПЖ)?', options:[
+    {label:'Да — преобладает дисфункция ПЖ', next:'r_rv_caution'}, {label:'Нет — изолированная левожелудочковая (ЛЖ)', next:'i8'}
+  ]},
+  i8:{question:'Имеется ли рефрактерная гипоксемия или потребность в оксигенации?', options:[
+    {label:'Да', next:'r_needs_oxygenation'}, {label:'Нет', next:'i9'}
+  ]},
+  i9:{question:'Есть ли специфические основания для использования ВАБК как моста к экстренной реваскуляризации?', options:[
+    {label:'Да', next:'r_ok_bridge'}, {label:'Нет', next:'r_notroutine2'}
+  ]},
+  i10:{question:'Требуется ли предоперационная поддержка (мост к АКШ) или поддержка после кардиотомии?', options:[
+    {label:'Да', next:'r_ok_bridge'}, {label:'Нет', next:'i11'}
+  ]},
+  i11:{question:'Планируется ли ЧКВ высокого риска (High-Risk PCI)?', options:[
+    {label:'Да', next:'r_ok_selected'}, {label:'Нет', next:'r_notroutine1'}
+  ]},
+  r_notroutine1:{result:{type:'caution', title:'Рутинное применение не показано', text:'Четких показаний к ВАБК не выявлено. ВАБК не применяется у гемодинамически стабильных больных без анатомических предпосылок или за рамками согласованного мультидисциплинарного консилиума.'}},
+  r_contra_ar:{result:{type:'no', title:'АБСОЛЮТНО ПРОТИВОПОКАЗАНО', text:'Инфляция баллона нагнетает диастолическое давление и вызовет массивную регургитацию в полость ЛЖ с острым отеком легких. Рассмотрите альтернативные методы поддержки после устранения клапанного порока.'}},
+  r_contra_aorta:{result:{type:'no', title:'ПРОТИВОПОКАЗАНО', text:'Патология аорты (диссекция, крупная аневризма) исключает безопасное проведение и нагнетание баллона из-за угрозы фатального разрыва стенки.'}},
+  r_pvd:{result:{type:'caution', title:'Относительное препятствие — смена доступа', text:'Окклюзия бедренных артерий затрудняет стандартный доступ. Рассмотрите подключичный доступ или альтернативные устройства (Impella).'}},
+  r_ok_bridge:{result:{type:'ok', title:'Показание обосновано (мост к хирургии)', text:'ВАБК показан для временной стабилизации, разгрузки миокарда и улучшения коронарной перфузии перед кардиохирургическим вмешательством или восстановлением миокарда.'}},
+  r_rv_caution:{result:{type:'caution', title:'Осторожно: ВАБК не поддерживает правый желудочек', text:'ВАБК снижает постнагрузку ЛЖ, но не устраняет дисфункцию ПЖ. Оптимизируйте преднагрузку, используйте легочные вазодилататоры и рассмотрите правожелудочковую поддержку (RVAD).'}},
+  r_needs_oxygenation:{result:{type:'caution', title:'Требуется поддержка газообмена (ЭКМО)', text:'ВАБК не оксигенирует кровь. При тяжелой рефрактерной гипоксемии методом выбора является ВА-ЭКМО (возможно в комбинации с ВАБК для разгрузки ЛЖ).'}},
+  r_notroutine2:{result:{type:'caution', title:'Рутинно не рекомендовано (IABP-SHOCK II)', text:'При инфаркте миокарда с кардиогенным шоком без механических осложнений доказательная база не подтверждает преимуществ рутинного применения ВАБК.'}},
+  r_ok_selected:{result:{type:'ok', title:'Обосновано по индивидуальным критериям', text:'ЧКВ высокого риска при тяжелом многососудистом поражении и низкой ФВ ЛЖ требует индивидуального консилиума интервенционных кардиологов и кардиохирургов.'}}
+};
+const iaRootEl = document.getElementById('iaRoot');
+if(iaRootEl) renderTree(iaRootEl, indicationTree, 'i1');
+
+// ─── HEMODYNAMIC CALCULATORS ──────────────────────────────────────
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function updateCalcs(){
+    if(!$('mapSBP')) return;
+    const sbp=+$('mapSBP').value, dbp=+$('mapDBP').value;
+    $('mapOut').innerHTML = ((sbp+2*dbp)/3).toFixed(1)+'<span class="unit">мм рт. ст.</span>';
+    const co=+$('ciCO').value, bsa=+$('ciBSA').value;
+    $('ciOut').innerHTML = (co/bsa).toFixed(2)+'<span class="unit">л/мин/м²</span>';
+    const smap=+$('svrMAP').value, scvp=+$('svrCVP').value, sco=+$('svrCO').value;
+    $('svrOut').innerHTML = Math.round(80*(smap-scvp)/sco)+'<span class="unit">дин·с·см⁻⁵</span>';
+    const dco=+$('doCO').value, dcao2=+$('doCaO2').value;
+    $('doOut').innerHTML = Math.round(dco*dcao2*10)+'<span class="unit">мл O₂/мин</span>';
+  }
+  ['mapSBP','mapDBP','ciCO','ciBSA','svrMAP','svrCVP','svrCO','doCO','doCaO2'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('input', updateCalcs);
+  });
+  updateCalcs();
+})();
+</script>
+
+</body>
+</html>

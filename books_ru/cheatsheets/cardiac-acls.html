@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!--
+    metadata:
+      title: "CALS – Реанимация в кардиохирургии"
+      tags: [icu, acute, cardiac surgery]
+      visible: true
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CALS 2025 – Расширенная реанимация в кардиохирургии (остановка сердца после стернотомии)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f8;
+            font-family: 'Inter', system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.45;
+            padding: 28px 20px;
+            color: #1a2c3e;
+        }
+        .cals-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #0b2b38 0%, #1f5e6e 100%);
+            padding: 28px 34px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .badge-cals {
+            background: #ff9f4a;
+            color: #0b2b38;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .subhead {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-top: 8px;
+            border-left: 3px solid #ffb347;
+            padding-left: 16px;
+        }
+        .content {
+            padding: 32px 34px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 26px;
+            margin-bottom: 36px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2ebf3;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            overflow: hidden;
+        }
+        .card-header {
+            background: #edf5fa;
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 2px solid #cbdfec;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #115c6b;
+        }
+        .card-body {
+            padding: 20px 22px;
+        }
+        .algorithm-step {
+            margin-bottom: 20px;
+        }
+        .step-title {
+            font-weight: 800;
+            font-size: 14px;
+            background: #f2f7fc;
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #1a6f80;
+        }
+        .rhythm-badge {
+            display: inline-block;
+            background: #be3a2b;
+            color: white;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+            margin-right: 8px;
+        }
+        .rhythm-badge.nonshock {
+            background: #2d728f;
+        }
+        .drug-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .drug-table td, .drug-table th {
+            padding: 9px 7px;
+            border-bottom: 1px solid #e5edf3;
+            vertical-align: top;
+        }
+        .drug-table th {
+            text-align: left;
+            font-weight: 800;
+            background: #f5faff;
+            color: #1c6070;
+        }
+        .pill {
+            background: #ecf5fd;
+            color: #1f6c7c;
+            border-radius: 40px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .important-box {
+            background: #fff7ec;
+            border-left: 5px solid #e67e22;
+            padding: 14px 18px;
+            border-radius: 20px;
+            margin: 18px 0;
+            font-size: 13px;
+        }
+        .alert-box {
+            background: #ffeceb;
+            border-left: 5px solid #c73e2d;
+            padding: 14px 18px;
+            border-radius: 20px;
+            margin: 18px 0;
+            font-size: 13px;
+        }
+        .footnote {
+            font-size: 11px;
+            color: #6a7f9b;
+            margin-top: 14px;
+            border-top: 1px dashed #d0deea;
+            padding-top: 12px;
+        }
+        .two-col {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .col {
+            flex: 1;
+            min-width: 230px;
+        }
+        hr {
+            margin: 28px 0;
+            border: 0;
+            height: 1px;
+            background: #e2edf5;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+        .checklist li:before {
+            content: "⚡";
+            font-size: 12px;
+            color: #e9822c;
+        }
+        h3 {
+            font-size: 16px;
+            margin: 12px 0 10px 0;
+            font-weight: 700;
+            color: #1f5e6e;
+        }
+        @media (max-width: 720px) {
+            .content { padding: 18px; }
+            .header { padding: 20px; }
+        }
+        .role-list {
+            background: #fafeff;
+            border-radius: 18px;
+            padding: 10px 14px;
+            border: 1px solid #d9e6f2;
+        }
+    </style>
+</head>
+<body>
+<div class="cals-container">
+    <div class="header">
+        <h1>
+            🫀 CALS – РАСШИРЕННАЯ РЕАНИМАЦИЯ В КАРДИОХИРУРГИИ (2025)
+            <span class="badge-cals">ПРОТОКОЛ ПРИ ОСТАНОВКЕ ПОСЛЕ СТЕРНОТОМИИ</span>
+        </h1>
+        <div class="subhead">
+            Специализированный протокол реанимации после срединной стернотомии (рекомендации STS, EACTS, ERC, АССХ).<br>
+            <strong>Ключевые отличия от стандартного ACLS:</strong> приоритет немедленной дефибрилляции/эпикардиальной стимуляции, отсрочка закрытого массажа сердца, экстренная рестернотомия &lt;5 мин.
+        </div>
+    </div>
+    <div class="content">
+        <!-- CORE CALS ALGORITHM -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">🆘 АЛГОРИТМ CALS — ОСТАНОВКА КРОВООБРАЩЕНИЯ В КАРДИОХИРУРГИИ</div>
+                <div class="card-body">
+                    <div class="algorithm-step">
+        <span class="step-title">1️⃣ РАСПОЗНАВАНИЕ (0–10 сек)</span>
+                        <ul style="margin-left: 20px;">
+                            <li>Исчезновение пульсовой волны на артериальной линии + падение кривой SpO₂ / инвазивного АД.</li>
+                            <li>Громкое оповещение: «Остановка кровообращения!» → активация кардиохирургической реанимационной бригады (хирург, перфузиолог).</li>
+                        </ul>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">2️⃣ НЕОТЛОЖНЫЕ ДЕЙСТВИЯ (первые 60 сек, КОМПРЕССИИ МОГУТ БЫТЬ ОТСРОЧЕНЫ)</span>
+                        <div style="margin-top: 8px;">
+                            <span class="rhythm-badge">ФЖ / ЖТ БЕЗ ПУЛЬСА</span>
+                            <strong>→ До 3 последовательных разрядов (при немедленной готовности) 150–200 Дж бифазный</strong><br>
+                            <span class="rhythm-badge nonshock">БРАДИАРИТМИЯ / АСИСТОЛИЯ</span>
+                            <strong>→ Включить эпикардиальную ЭКС: режим DDD / VOO асинхронный, ЧСС 100 в мин, максимальная сила тока / амплитуда (mA/V).</strong><br>
+                            <span class="rhythm-badge nonshock">БЭЭ (PEA)</span>
+                            <strong>→ Немедленно исключить тампонаду / гиповолемию / пневмоторакс (эхокардиография POCUS).</strong>
+                        </div>
+                        <div class="important-box" style="margin-top: 12px;">
+                            <strong>📌 Отличие от ACLS:</strong> Непрямой (закрытый) массаж сердца может быть отсрочен на период до 60 сек, если дефибрилляция или ЭКС могут быть выполнены немедленно. Компрессия грудной клетки опасна при тампонаде и свежей стернотомии (риск разрыва стенки правого желудочка).
+                        </div>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">3️⃣ НЕПРЯМОЙ МАССАЖ СЕРДЦА (при отсутствии эффекта или необратимой причине)</span>
+                        <ul>
+                            <li>Частота 100–120 /мин, глубина 5–6 см, целевое инвазивное САД ≥60 мм рт. ст.</li>
+                            <li>Жесткий щит под спину, минимизация пауз.</li>
+                            <li>Параллельно подготовка к <strong>ЭКСТРЕННОЙ РЕСТЕРНОТОМИИ</strong> (должна быть выполнена в течение 5 мин от остановки).</li>
+                        </ul>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">4️⃣ ЭКСТРЕННАЯ РЕСТЕРНОТОМИЯ (время решает исход)</span>
+                        <p>Показания: отсутствие восстановления спонтанного кровообращения (ROSC) после дефибрилляции/ЭКС, подозрение на тампонаду, массивное кровотечение, неэффективный непрямой массаж.<br>
+                        <strong>Тайминг:</strong> рестернотомия <strong>в пределах 5 минут</strong> от момента остановки.<br>
+                        После разведения краев грудины → прямой массаж сердца (двуручный), внутренняя дефибрилляция ложками (20 Дж).</p>
+                        <div class="alert-box">
+                            ⚠️ <strong>Правило 10 послеоперационных суток:</strong> рестернотомия в условиях ОРИТ рекомендована до 10-х суток. Позже — по решению ведущего хирурга (из-за плотного спаечного процесса).
+                        </div>
+                    </div>
+                    <div class="footnote">
+                        *Основано на рекомендациях STS (2017), ERC 2025 и протоколах CSU-ALS. Выживаемость при CALS достигает 65–79% против ~35% при стандартном протоколе ACLS.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 ROLES & KEY DIFFERENCES -->
+            <div class="card">
+                <div class="card-header">⚙️ 6 КЛЮЧЕВЫХ РОЛЕЙ CALS + ОТЛИЧИЯ ОТ ACLS</div>
+                <div class="card-body">
+                    <div class="role-list">
+                        <p><strong>✅ Роль 1:</strong> Непрямой массаж сердца (контроль АД и глубины) – до момента вскрытия грудины.<br>
+                        <strong>✅ Роль 2:</strong> Дыхательные пути / ИВЛ – FiO₂ 1.0, отключение PEEP, исключение пневмоторакса.<br>
+                        <strong>✅ Роль 3:</strong> Дефибрилляция / кардиостимуляция – подключение дефибриллятора, стерильных ложек, проверка эпикардиальных электродов.<br>
+                        <strong>✅ Роль 4:</strong> Лидер бригады (опытный реаниматолог/хирург) – ведение алгоритма, принятие решения о рестернотомии.<br>
+                        <strong>✅ Роль 5:</strong> Медикаментозная терапия – остановка плановых инфузий, введение препаратов (амиодарон, атропин, инфузия растворов).<br>
+                        <strong>✅ Роль 6:</strong> Координатор отделения – вызов хирурга, перфузиолога, подготовка набора для рестернотомии и аппарата ЭКМО.</p>
+                    </div>
+                    <hr style="margin: 12px 0;">
+                    <div class="important-box" style="background:#eff7f9;">
+                        <strong>🚫 ЧТО ДЕЛАТЬ НЕЛЬЗЯ (отличия от стандартного алгоритма ACLS):</strong><br>
+                        • НЕ вводить адреналин (эпинефрин) рутинно → провоцирует тяжелую гипертензию после восстановления ритма, срыв анастомозов, аритмии и гиперпотребление кислорода миокардом.<br>
+                        • НЕ начинать непрямой массаж до оценки ритма/ЭКС (в первые 60 сек).<br>
+                        • НЕ вводить препараты кальция или соду без строгих показаний (гиперкалиемия, передозировка блокаторов).<br>
+                        • Нет преимуществ рутинного амиодарона перед лидокаином.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRUG DOSING (CALS SPECIFIC) -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">💊 ФАРМАКОТЕРАПИЯ ПРИ ОСТАНОВКЕ ПОСЛЕ ОПЕРАЦИЙ НА СЕРДЦЕ (CALS vs ACLS)</div>
+            <div class="card-body">
+                <div class="two-col">
+                    <div class="col">
+                        <h3>⚡ Препараты при дефибриллируемых ритмах (ФЖ/ЖТ)</h3>
+                        <table class="drug-table">
+                            <tr><th>Препарат</th><th>Доза</th><th>Когда</th></tr>
+                            <tr><td>Амиодарон</td><td>300 мг в/в болюс (после 2-го/3-го разряда)</td><td>Рефрактерная ФЖ / ЖТ</td></tr>
+                            <tr><td>Лидокаин</td><td>1–1,5 мг/кг в/в</td><td>Альтернатива амиодарону</td></tr>
+                            <tr><td>Магния сульфат</td><td>2 г в/в болюс</td><td>Torsade de Pointes (удлинение QT)</td></tr>
+                            <tr><td>Атропин</td><td>1 мг (макс. 3 мг)</td><td>Стойкая брадикардия (если ЭКС недоступна)</td></tr>
+                        </table>
+                    </div>
+                    <div class="col">
+                        <h3>🩸 Инфузионная поддержка и примечания</h3>
+                        <ul style="margin-bottom: 10px;">
+                            <li><strong>Кристаллоиды (подогретые):</strong> 500–1000 мл болюс при подозрении на гиповолемию.</li>
+                            <li><strong>Норэпинефрин / фенилэфрин:</strong> только после вскрытия грудины при верифицированной вазоплегии.</li>
+                            <li><strong>Эпинефрин (адреналин):</strong> НЕ рекомендован на старте реанимации (опасность скачка постнагрузки и кровотечения).</li>
+                            <li>При наличии ВАБК → перевести аппарат в триггер по давлению (Pressure Trigger).</li>
+                        </ul>
+                        <div class="footnote" style="margin-top: 8px;">* Дозировки соответствуют CALS 2025 и консенсусу STS.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESTERNOTOMY + INTERNAL MASSAGE -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">🪡 ЭКСТРЕННАЯ РЕСТЕРНОТОМИЯ – ПОШАГОВЫЙ ПРОТОКОЛ</div>
+                <div class="card-body">
+                    <ul class="checklist">
+                        <li><strong>Вызов:</strong> Кардиохирург + перфузиолог (подготовка аппарата ЭКМО / ИК).</li>
+                        <li><strong>Оснащение:</strong> Стерильные перчатки, скальпель, ножницы, ранорасширитель Финочьетто, зажимы, внутренние ложки дефибриллятора (5–20 Дж).</li>
+                        <li><strong>Шаг 1:</strong> Обработка антисептиком, быстрое рассечение кожи и подкожной клетчатки по старому рубцу на всю длину.</li>
+                        <li><strong>Шаг 2:</strong> Перекусывание или раскручивание проволочных швов грудины (кусачками) → разведение краев грудины.</li>
+                        <li><strong>Шаг 3:</strong> Эвакуация сгустков крови, ревизия полостей перикарда, поиск источника кровотечения / тампонады.</li>
+                        <li><strong>Шаг 4:</strong> <strong>ПРЯМОЙ МАССАЖ СЕРДЦА (двуручный)</strong> – частота 100–120 /мин, значительно эффективнее закрытого массажа.</li>
+                        <li><strong>Шаг 5:</strong> Внутренняя дефибрилляция ложками (20 Дж) → повтор при необходимости. При профузном кровотечении — прижатие источника пальцем или временное пережатие аорты / канюляция.</li>
+                    </ul>
+                    <div class="important-box">
+                        💡 Критический временной интервал: если после рестернотомии и прямого массажа нет ROSC, немедленно начать подключение ВА-ЭКМО (ECPR) – цель: подключение в пределах 10–15 мин от остановки.
+                    </div>
+                </div>
+            </div>
+
+            <!-- MECHANICAL SUPPORT + ECMO -->
+            <div class="card">
+                <div class="card-header">🔄 МЕХАНИЧЕСКАЯ ПОДДЕРЖКА КРОВООБРАЩЕНИЯ И ECPR</div>
+                <div class="card-body">
+                    <p><strong>При рефрактерной остановке сердца или отсутствии ROSC после рестернотомии:</strong><br>
+                    • Начало <strong>ВА-ЭКМО</strong> (периферическая бедренная или центральная канюляция). Старт в течение 10–15 мин достоверно повышает выживаемость.<br>
+                    • Рассмотреть <strong>Impella / ВАБК</strong> для разгрузки левого желудочка при посткардиотомном кардиогенном шоке.<br>
+                    • ВАБК может служить временным мостом, если аппарат ЭКМО готовится к запуску.<br>
+                    • В кардиохирургических клиниках бригада ЭКМО активируется одновременно с сигналом «Код CALS».</p>
+                    <div class="alert-box" style="margin-top: 10px;">
+                        🧩 <strong>Интеграция CALS + ЭКМО:</strong> Современные протоколы включают перфузиолога и подготовку консоли ЭКМО при первой тревоге. Перфузиолог назначается ролью №7.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST‑ARREST CARE (CARDIAC SURGERY SPECIFIC) -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">📋 ПОСТРЕАНИМАЦИОННОЕ ВЕДЕНИЕ ПОСЛЕ ВСКРЫТИЯ ГРУДИНОЙ КЛЕТКИ</div>
+            <div class="card-body">
+                <div class="two-col">
+                    <div class="col">
+                        <h3>🫀 Первоочередные цели после ROSC:</h3>
+                        <ul>
+                            <li>Поддержание срАД ≥65–70 мм рт. ст. (норэпинефрин, вазопрессин).</li>
+                            <li>Контроль оксигенации: SpO₂ 92–96%, нормокапния (PaCO₂ 35–45 мм рт. ст.).</li>
+                            <li>Мониторинг Hb, КЩС, лактата, срочная эхокардиография (функция ЛЖ/ПЖ, остаточная тампонада).</li>
+                            <li>Продолжение временной ЭКС при брадикардии; при стойком кардиогенном шоке → ВАБК/ЭКМО.</li>
+                        </ul>
+                    </div>
+                    <div class="col">
+                        <h3>🌡️ Температурный контроль / нейропротекция:</h3>
+                        <ul>
+                            <li>Целевой температурный менеджмент: нормотермия (36–37°C) не менее 24–48 часов у пациентов в коме.</li>
+                            <li>Строгое предупреждение гипертермии (>37,5°C).</li>
+                            <li>Контроль судорог (ЭЭГ). Определение биомаркеров (нейроспецифическая енолаза, NfL).</li>
+                            <li>Отсроченное сведение грудины до стабилизации гемодинамики и коагулопатии.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footnote">
+                    *Сведение грудины обычно откладывается – часто применяется вакуум-ассистированное закрытие (VAC).
+                </div>
+            </div>
+        </div>
+
+        <!-- REVERSIBLE CAUSES + BEDSIDE KIT -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">🔎 ОБРАТИМЫЕ ПРИЧИНЫ (4Г и 4Т) – СПЕЦИФИКА ПОСЛЕ СТЕРНОТОМИИ</div>
+                <div class="card-body">
+                    <div class="two-col">
+                        <div class="col">
+                            <strong>⚙️ Гемодинамические / Механические</strong>
+                            <ul style="margin-left: 18px; margin-top: 8px;">
+                                <li>Тампонада сердца – причина №1 неэффективной СЛР</li>
+                                <li>Гиповолемия / массивное хирургическое кровотечение</li>
+                                <li>Напряжённый пневмоторакс (ятрогенный после катетеризации вен)</li>
+                                <li>Тромбоз / дисфункция коронарного шунта или протеза клапана</li>
+                                <li>Дислокация или отсоединение эпикардиальных электродов ЭКС</li>
+                            </ul>
+                        </div>
+                        <div class="col">
+                            <strong>⚡ Метаболические / Аритмогенные</strong>
+                            <ul style="margin-left: 18px; margin-top: 8px;">
+                                <li>Тяжелые электролитные нарушения (K⁺, Ca²⁺, Mg²⁺)</li>
+                                <li>Гипоксемия (разгерметизация контура ИВЛ, дислокация интубационной трубки)</li>
+                                <li>Передозировка бета-блокаторов или антиаритмиков</li>
+                                <li>Спазм шунта / острый инфаркт миокарда</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footnote">→ Если причина не устранена в течение 2 мин, переходить к экстренной рестернотомии.</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">🧰 ЭКСТРЕННЫЙ НАБОР ДЛЯ РЕСТЕРНОТОМИИ У ПОСТЕЛИ БОЛЬНОГО</div>
+                <div class="card-body">
+                    <ul class="checklist">
+                        <li>Стерильные перчатки, халаты, шапочки, защитные экраны</li>
+                        <li>Скальпель №20, прочные хирургические ножницы, ранорасширитель Финочьетто</li>
+                        <li>Кусачки для проволочных швов грудины</li>
+                        <li>Гемостатические зажимы, электрокоагулятор</li>
+                        <li>Внутренние ложки дефибриллятора (20 Дж) + стерильный гель/прокладки с физраствором</li>
+                        <li>Запасные эпикардиальные электроды и временный стимулятор (ЭКС)</li>
+                        <li>Шприцы 50 мл, теплый физиологический раствор для промывания</li>
+                    </ul>
+                    <div class="important-box" style="margin-top: 8px;">
+                        ✅ <strong>Бригада CALS:</strong> Роли распределяются заранее в начале смены. Обязательны регулярные симуляционные тренинги.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPARISON TABLE ACLS vs CALS -->
+        <div class="card">
+            <div class="card-header">📊 СРАВНЕНИЕ ACLS и CALS – КЛЮЧЕВЫЕ ОТЛИЧИЯ В КАРДИОХИРУРГИИ</div>
+            <div class="card-body">
+                <table class="drug-table">
+                    <thead><tr><th>Параметр</th><th>Стандартный ACLS</th><th>CALS (после кардиохирургии)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Первое действие</td><td>Непрямой массаж сердца (C‑A‑B)</td><td>Дефибрилляция / эпикардиальная ЭКС в течение 60 сек</td></tr>
+                        <tr><td>Компрессия грудной клетки</td><td>Немедленно, глубина ≥5 см</td><td>Может быть отсрочена; предпочтителен прямой массаж после вскрытия</td></tr>
+                        <tr><td>Эпинефрин (адреналин)</td><td>1 мг каждые 3–5 мин, рутинно</td><td>НЕ рутинно; строго по показаниям (анафилаксия, после вскрытия)</td></tr>
+                        <tr><td>Электрокардиостимуляция</td><td>Транскутанная при брадикардии</td><td>Эпикардиальная (макс. мощность, DDD, 100 в мин) – 1-я линия</td></tr>
+                        <tr><td>Рестернотомия</td><td>Не рассматривается в первые 3–5 мин</td><td>Рестернотомия в пределах 5 мин от остановки</td></tr>
+                        <tr><td>Прямая дефибрилляция</td><td>Не применяется</td><td>20 Дж непосредственно на миокард после вскрытия</td></tr>
+                        <tr><td>Механическая поддержка</td><td>Отсутствует в базовом протоколе</td><td>ВА-ЭКМО (ECPR) при рефрактерной остановке (10–15 мин)</td></tr>
+                    </tbody>
+                </table>
+                <div class="footnote" style="margin-top: 16px;">
+                    🧠 Источники: Консенсус экспертов STS (2017), Рекомендации ERC 2025 (особые обстоятельства), курс CSU-ALS, обновления CALS 2024–2025. Выживаемость при протоколе CALS 60–80% против 15–30% при стандартном ACLS.
+                </div>
+            </div>
+        </div>
+
+        <hr>
+        <div style="font-size: 11px; color: #6c7f94; text-align: center; margin-top: 18px;">
+            ⚕️ Данный протокол является клиническим справочным пособием, основанным на актуальных международных рекомендациях (STS, EACTS, ERC, АССХ). Всегда следуйте локальным протоколам отделения и решениям мультидисциплинарной бригады. Экстренная рестернотомия и прямой массаж сердца — жизнеспасающие вмешательства при тампонаде и кровотечении.
+        </div>
+    </div>
+</div>
+</body>
+</html>

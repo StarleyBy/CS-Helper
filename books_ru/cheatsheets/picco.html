@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!--
+    metadata:
+      title: "Мониторинг PiCCO – Клиническое руководство"
+      tags: [picco, hemodynamics, monitoring, icu, cardiac surgery]
+      visible: true
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Мониторинг PiCCO – Клиническое руководство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f0f4f9;
+            font-family: 'Inter', system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.45;
+            padding: 32px 24px;
+            color: #1a2c3e;
+        }
+        .guide-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #0b3650 0%, #07273d 100%);
+            padding: 28px 34px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #ffb74d;
+            color: #07273d;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .subhead {
+            font-size: 15px;
+            margin-top: 10px;
+            border-left: 3px solid #ffb74d;
+            padding-left: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px 34px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0b3650;
+            border-bottom: 3px solid #cbe4f0;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+        }
+        .subsection-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 24px 0 16px 0;
+            color: #1a607b;
+            padding-left: 8px;
+            border-left: 5px solid #ffb74d;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: #fefefe;
+            border-radius: 24px;
+            border: 1px solid #e2edf5;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .card-header {
+            background: #ecf5fc;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 1px solid #d0e2ef;
+            color: #0b3650;
+        }
+        .card-body {
+            padding: 18px 22px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .param-table, .decision-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 16px 0;
+        }
+        .param-table th, .decision-table th {
+            background: #f4f9fe;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 700;
+        }
+        .param-table td, .decision-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e6edf4;
+            vertical-align: top;
+        }
+        .warning-box {
+            background: #fff6e5;
+            border-left: 5px solid #f39c12;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+        .alert-box {
+            background: #ffeae9;
+            border-left: 5px solid #e74c3c;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+        .tip-box {
+            background: #e8f4fd;
+            border-left: 5px solid #2980b9;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+        .footnote {
+            font-size: 12px;
+            color: #6c86a3;
+            margin-top: 20px;
+            border-top: 1px solid #dde5ef;
+            padding-top: 14px;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #dfeaf2;
+        }
+        .toc {
+            background: #fafdff;
+            padding: 16px 24px;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            border: 1px solid #e2edf5;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #0b3650;
+            font-weight: 500;
+        }
+        .toc a:hover { text-decoration: underline; }
+        .img-container {
+            margin: 0 0 24px 0;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #e2edf5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        @media (max-width: 680px) {
+            .content { padding: 20px; }
+        }
+        code {
+            background: #f0f4f9;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="guide-container">
+    <div class="header">
+        <h1>
+            📊 Мониторинг PiCCO <span class="badge">Клиническое руководство</span>
+        </h1>
+        <div class="subhead">
+            Транспульмональная термодилюция · Непрерывный анализ контура пульсовой волны · Алгоритм гемодинамических решений
+            <br>Основано на протоколах Pulsion/Getinge PiCCO2, модулях Philips IntelliVue и рекомендациях профильных ассоциаций.
+        </div>
+    </div>
+    <div class="content">
+        <!-- Table of Contents -->
+        <div class="toc">
+            <strong>📖 Оглавление</strong><br>
+            <a href="#principles">1. Физиологические принципы (ТПТД + анализ пульсовой волны)</a><br>
+            <a href="#parameters">2. Ключевые параметры и нормы</a><br>
+            <a href="#decision">3. Алгоритм принятия решений и клинические сценарии</a><br>
+            <a href="#setup">4. Оснащение, катетеризация и калибровка</a><br>
+            <a href="#indications">5. Показания и противопоказания</a><br>
+            <a href="#adv-lim">6. Преимущества и клинические ограничения</a><br>
+            <a href="#tips">7. Практические нюансы и устранение неполадок</a><br>
+            <a href="#references">8. Литература и первоисточники</a>
+        </div>
+
+        <!-- 1. Principles -->
+        <div class="section" id="principles">
+            <div class="section-title">🔬 1. Принцип работы PiCCO – две взаимодополняющие технологии</div>
+            
+            <div class="img-container">
+                <img src="../assets/picco.jpeg" alt="Карта технологий PiCCO">
+            </div>
+
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-header">🌡️ Транспульмональная термодилюция (ТПТД / TPTD)</div>
+                    <div class="card-body">
+                        <ul style="margin-left: 18px;">
+                            <li><strong>Холодный болюс</strong> (15 мл 0,9% NaCl при температуре ≤8 °C) вводится в центральный венозный катетер.</li>
+                            <li>Болюс проходит через правые отделы сердца → малый круг (легкие) → левые отделы → термистор на кончике артериального катетера (бедренная артерия).</li>
+                            <li>Регистрация кривой изменения температуры → уравнение Стюарта-Гамильтона → <strong>сердечный выброс (СВ / CO)</strong>.</li>
+                            <li>Расчет объемных показателей: <strong>GEDV</strong> (глобальный конечно-диастолический объем), <strong>ITBV</strong> (внутригрудной объем крови), <strong>EVLW</strong> (внесосудистая вода легких).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">📈 Анализ контура пульсовой волны (PCCO)</div>
+                    <div class="card-body">
+                        <ul style="margin-left: 18px;">
+                            <li>Модифицированный алгоритм Весселинга оценивает артериальную кривую <strong>от сокращения к сокращению (beat-to-beat)</strong>.</li>
+                            <li><strong>Калибруется</strong> данными ТПТД → непрерывный мониторинг CO, УО (SV), вариабельности УО (SVV), PPV, dPmx, ОПСС (SVR).</li>
+                            <li>Предоставляет <strong>динамические показатели волемического ответа</strong> в реальном времени и тренд сократимости (dPmx).</li>
+                            <li>Требует качественной артериальной кривой без демпфирования с различимой дикротической вырезкой.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box">
+                💡 <strong>Базовые расчетные формулы:</strong> GEDV = ITTV – PTV · ITBV = 1,25 × GEDV · EVLW = ITTV – ITBV · PVPI = EVLW / PBV.
+            </div>
+        </div>
+
+        <!-- 2. Parameters and normal ranges -->
+        <div class="section" id="parameters">
+            <div class="section-title">📊 2. Ключевые параметры – определения и нормальные диапазоны</div>
+            <div class="card">
+                <div class="card-header">🫀 Преднагрузка и волемический статус</div>
+                <div class="card-body">
+                    <table class="param-table">
+                        <thead><tr><th>Параметр</th><th>Нормальный диапазон</th><th>Клиническая интерпретация</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>GEDVI</strong> (Индекс глобального конечно-диастолического объема)</td><td>680 – 800 мл/м²</td><td>Общий объем крови во всех 4 камерах сердца в диастолу. Достовернее ЦВД и ДЗЛА, не зависит от давления в дыхательных путях и комплаенса.</td></tr>
+                            <tr><td><strong>ITBVI</strong> (Индекс внутригрудного объема крови)</td><td>850 – 1000 мл/м²</td><td>Прямой объемный маркер преднагрузки; сумма объемов полостей сердца и сосудов малого круга.</td></tr>
+                            <tr><td><strong>SVV</strong> (Вариабельность ударного объема)</td><td>&lt;10 % (в ряде протоколов &lt;12%)</td><td>Динамический предиктор ответа на инфузию жидкости (валиден строго при ИВЛ без спонтанных вдохов, дыхательном объеме ≥7–8 мл/кг и синусовом ритме).</td></tr>
+                            <tr><td><strong>PPV</strong> (Вариабельность пульсового давления)</td><td>&lt;10 %</td><td>Аналог SVV на основе пульсового АД; ограничения идентичны (аритмии делают тест невалидным).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 16px;">
+                <div class="card-header">❤️ Функция сердца и производительность выброса</div>
+                <div class="card-body">
+                    <table class="param-table">
+                        <thead><tr><th>Параметр</th><th>Нормальный диапазон</th><th>Клиническая интерпретация</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>СИ (CI)</strong> (Сердечный индекс)</td><td>3,0 – 5,0 л/мин/м²</td><td>Минутный объем кровотока, нормированный на площадь тела; СИ &lt;2,2 — синдром малого выброса.</td></tr>
+                            <tr><td><strong>CFI</strong> (Индекс сердечной функции)</td><td>4,5 – 6,5 1/мин</td><td>Отношение СИ/GEDVI — нагрузочно-независимый маркер сократимости миокарда; ↓CFI свидетельствует об угнетении инотропии.</td></tr>
+                            <tr><td><strong>GEF</strong> (Глобальная фракция выброса)</td><td>25 – 35 %</td><td>4×УО/GEDV — суммарная систолическая фракция выброса всех камер сердца.</td></tr>
+                            <tr><td><strong>dPmx</strong> (dP/dt max)</td><td>1200 – 2000 мм рт. ст./с</td><td>Скорость нарастания давления в аорте — косвенный индекс сократимости ЛЖ из анализа кривой давления.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 16px;">
+                <div class="card-header">🩸 Постнагрузка и отек легких</div>
+                <div class="card-body">
+                    <table class="param-table">
+                        <thead><tr><th>Параметр</th><th>Нормальный диапазон</th><th>Клиническая интерпретация</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>SVRI</strong> (Индекс общего периферического сосудистого сопротивления)</td><td>1700 – 2400 дин·с·см⁻⁵·м²</td><td>↑ = системная вазоконстрикция (гиповолемия, высокие дозы норадреналина), ↓ = вазоплегия (сепсис, пост-ИК).</td></tr>
+                            <tr><td><strong>EVLWI</strong> (Индекс внесосудистой воды легких)</td><td>3 – 7 мл/кг</td><td>Количественная оценка отека легких; &gt;10 мл/кг — тяжелый отек, ассоциированный с высокой летальностью.</td></tr>
+                            <tr><td><strong>PVPI</strong> (Индекс проницаемости сосудов легких)</td><td>1,0 – 3,0</td><td>&gt;3,0 указывает на повышенную проницаемость альвеолокапиллярной мембраны (ОРДС); ≤3,0 при высоком EVLWI — гидростатический (кардиогенный) отек.</td></tr>
+                            <tr><td><strong>ScvO₂</strong> (Сатурация центральной венозной крови)</td><td>70 – 80 %</td><td>Баланс доставки и потребления кислорода тканями; требуется калибровка датчика.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Clinical decision tree & scenarios -->
+        <div class="section" id="decision">
+            <div class="section-title">🔄 3. Алгоритм принятия гемодинамических решений</div>
+            <div class="card">
+                <div class="card-header">📐 Алгоритм волемической и вазоактивной коррекции PiCCO</div>
+                <div class="card-body">
+                    <div class="tip-box" style="font-family: monospace; font-size: 14px;">
+                        <strong>Низкий СИ (&lt;2,5 л/мин/м²)</strong><br>
+                        ├─ SVV &gt;10 % → GEDVI снижен → <strong>гиповолемия → ИНФУЗИЯ ЖИДКОСТИ</strong><br>
+                        └─ SVV &lt;10 %<br>
+                        &nbsp;&nbsp;&nbsp;├─ Низкий CFI (&lt;4,5) или dPmx &lt;1200 → <strong>депрессия миокарда → ИНОТРОПЫ (добутамин, милринон)</strong><br>
+                        &nbsp;&nbsp;&nbsp;└─ Нормальный CFI → высокая постнагрузка (высокий SVRI) → <strong>ВАЗОДИЛАТАТОРЫ / РАЗГРУЗКА</strong><br>
+                        <br>
+                        <strong>Нормальный или повышенный СИ</strong><br>
+                        ├─ срАД снижено → низкий SVRI → <strong>вазоплегия → ВАЗОПРЕССОРЫ (норадреналин)</strong><br>
+                        └─ срАД нормальное → оценка EVLWI<br>
+                        &nbsp;&nbsp;&nbsp;├─ EVLWI повышен, PVPI в норме (≤3) → гидростатический отек → <strong>ДИУРЕТИКИ, ОГРАНИЧЕНИЕ ЖИДКОСТИ</strong><br>
+                        &nbsp;&nbsp;&nbsp;└─ EVLWI повышен, PVPI &gt;3 → повреждение мембраны (ОРДС) → <strong>протективная ИВЛ, рестриктивная инфузия, рекрутмент</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-header">🧫 Септический шок</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>SVV/PPV для строгой таргетной инфузионной нагрузки.</li>
+                            <li>SVRI для прецизионной титрации норадреналина и вазопрессина.</li>
+                            <li>EVLWI и PVPI для ранней дифференцировки септического ОРДС от ятрогенной гиперволемии.</li>
+                            <li>ScvO₂ и СИ определяют потребность в инотропах (добутамин).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🫀 Кардиогенный шок</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Низкий СИ, снижение CFI/GEF, нормальный или увеличенный GEDVI (венозный застой).</li>
+                            <li>Показана инотропная поддержка (добутамин, левосимендан).</li>
+                            <li>EVLWI часто повышен вследствие кардиогенного отека. Диуретики подключаются после стабилизации перфузии.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🫁 ОРДС и отек легких</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>EVLWI количественно отражает тяжесть отека; &gt;10 мл/кг ассоциирован с неблагоприятным исходом.</li>
+                            <li>PVPI &gt;3,0 верифицирует проницаемостный характер отека (ОРДС).</li>
+                            <li>Позволяет безопасно проводить рестриктивную тактику инфузии.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">❤️‍🩹 Период после кардиохирургических операций</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>GEDVI помогает точно оптимизировать преднагрузку без опасности перегрузки малого круга.</li>
+                            <li>Динамика dPmx помогает безопасно снижать дозы инотропов.</li>
+                            <li>EVLW позволяет выявить субклинический отек легких задолго до изменений на рентгенограмме ОГК.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Equipment, insertion and calibration -->
+        <div class="section" id="setup">
+            <div class="section-title">🛠️ 4. Оснащение, установка и процедура калибровки</div>
+            <div class="card">
+                <div class="card-header">📦 Необходимое оснащение</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Артериальный катетер PiCCO</strong> (4 Fr, длина 16 см или 20 см, бедренный доступ предпочтителен; при установке в лучевую артерию требуется длинный катетер 50 см).</li>
+                        <li><strong>Стандартный центральный венозный катетер</strong> (внутренняя яремная или подключичная вена для классической термодилюции).</li>
+                        <li><strong>Монитор PiCCO</strong> (автономная консоль PiCCO2 или модуль IntelliVue для мониторов Philips).</li>
+                        <li><strong>Датчик температуры инъектата</strong> + стерильные шприцы с охлажденным (≤8 °C) раствором NaCl 0,9% по 15 мл.</li>
+                        <li>Трансдьюсер давления с системой промывки под давлением (мешок под давлением 300 мм рт. ст.).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">📌 Пошаговый протокол первой калибровки</div>
+                <div class="card-body">
+                    <ol>
+                        <li>Установить ЦВК и артериальную линию PiCCO, выполнить калибровку нуля датчика артериального давления.</li>
+                        <li>Ввести точный рост и фактическую/идеальную массу тела пациента → расчет площади поверхности тела (BSA).</li>
+                        <li>Подключить датчик температуры к инъекционному порту дистального просвета ЦВК.</li>
+                        <li>Выполнить <strong>серию из 3–5 инъекций термодилюции</strong>: быстро ввести 15 мл охлажденного физраствора (время введения ≤5 с). Интервал между инъекциями не менее 30–60 секунд.</li>
+                        <li>Монитор автоматически отбраковывает некорректные кривые (время введения >10 с, артефакты кривой).</li>
+                        <li>Усреднение валидных измерений калибрует алгоритм анализа пульсовой волны → переход на непрерывный расчет PCCO, SVV, dPmx.</li>
+                    </ol>
+                    <div class="warning-box">
+                        ⏱️ <strong>Периодичность повторной калибровки:</strong> каждые 8 часов у стабильного больного; немедленно после любых значимых гемодинамических сдвигов (болюс жидкости, смена доз вазопрессоров, пароксизм аритмии, восстановление ритма). Оптический датчик CeVOX (ScvO₂) требует лабораторной калибровки раз в сутки.
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box">
+                💡 <strong>Практические правила инъекции:</strong> Охлажденный раствор (≤8 °C) дает максимальное соотношение сигнал/шум. Физраствор комнатной температуры требует большего объема (20 мл) и менее точен у больных с гипотермией. Пузырьки воздуха в магистрали артериального катетера вызывают демпфирование и искажают расчет контура волны.
+            </div>
+        </div>
+
+        <!-- 5. Indications and contraindications -->
+        <div class="section" id="indications">
+            <div class="section-title">✅ 5. Показания и противопоказания</div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-header">🟢 Показания к установке</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Септический шок и полиорганная недостаточность</li>
+                            <li>Кардиогенный шок сложного или смешанного генеза</li>
+                            <li>Тяжелый ОРДС / острая дыхательная недостаточность</li>
+                            <li>Операции высокого риска (кардиохирургия, трансплантация печени, аневризмы аорты)</li>
+                            <li>Тяжелая ожоговая травма, острый панкреонекроз, политравма</li>
+                            <li>Необходимость углубленного гемодинамического мониторинга при неэффективности стандартной терапии</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🔴 Противопоказания и ограничения</div>
+                    <div class="card-body">
+                        <p><strong>Факторы, искажающие расчеты термодилюции:</strong></p>
+                        <ul>
+                            <li>Внутрисердечные сбросы крови (ДМЖП, ДМПП с шунтом слева направо или справа налево)</li>
+                            <li>Крупная аневризма аорты (завышает внутригрудные объемы)</li>
+                            <li>Тяжелый аортальный стеноз или выраженная аортальная регургитация</li>
+                            <li>Пневмонэктомия в анамнезе / массивная тромбоэмболия легочной артерии (ТЭЛА)</li>
+                            <li>Работающий внутриаортальный баллонный контрпульсатор (ВАБК искажает контур волны)</li>
+                            <li>Искусственное кровообращение (ИК) или периферическое ВА-ЭКМО</li>
+                            <li>Тяжелая недостаточность трехстворчатого или митрального клапанов</li>
+                        </ul>
+                        <p><strong>Ограничения для динамических тестов (SVV/PPV):</strong></p>
+                        <ul>
+                            <li>Мерцательная аритмия и частая экстрасистолия</li>
+                            <li>Спонтанная дыхательная активность больного на ИВЛ</li>
+                            <li>Низкий дыхательный объем (&lt;7–8 мл/кг)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Advantages & limitations -->
+        <div class="section" id="adv-lim">
+            <div class="section-title">⚖️ 6. Преимущества и клинические ограничения</div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-header">✔️ Преимущества перед катетером Свана-Ганца (PAC)</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>Меньшая инвазивность:</strong> нет необходимости катетеризации правых отделов сердца и легочной артерии (отсутствует риск разрыва ЛА и аритмий).</li>
+                            <li><strong>Непрерывный сердечный выброс и динамические индексы</strong> (SVV, PPV) в реальном времени.</li>
+                            <li><strong>Количественная оценка отека легких</strong> (EVLW) — уникальное преимущество методики PiCCO.</li>
+                            <li><strong>Объемные параметры преднагрузки</strong> (GEDV, ITBV) не зависят от давления в плевральной полости и жесткости миокарда.</li>
+                            <li>Артериальный катетер может безопасно функционировать <strong>до 10 суток</strong>.</li>
+                            <li>Не требуется рентгенологический контроль положения катетера в легочной артерии.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">⚠️ Ограничения метода</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>Необходимость регулярной калибровки</strong> каждые 8 часов (дрейф точности при изменении тонуса сосудов).</li>
+                            <li><strong>Не работает на фоне ВАБК</strong> (ритмическая деформация пульсовой волны).</li>
+                            <li><strong>EVLW нормируется на массу тела:</strong> обязательно использовать идеальную массу тела (IBW) для исключения недооценки у тучных пациентов.</li>
+                            <li><strong>Не измеряет давление в малом круге</strong> (нет прямого ДЛА и ДЗЛА).</li>
+                            <li>Аритмии полностью нивелируют ценность SVV/PPV.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Practical tips and troubleshooting -->
+        <div class="section" id="tips">
+            <div class="section-title">🧰 7. Практические советы и устранение неполадок</div>
+            <div class="card">
+                <div class="card-body">
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Используйте идеальную массу тела (IBW):</strong> расчет EVLW и GEDV на фактический вес у пациентов с ожирением занижает истинные показатели застоя в легких!</li>
+                        <li><strong>Калибруйте заново после резких терапевтических сдвигов:</strong> инфузионный болюс, изменение скорости норадреналина или согревание меняют податливость аорты.</li>
+                        <li><strong>Тщательно промывайте артериальную линию:</strong> даже минимальный сгусток или пузырек воздуха демпфирует кривую, делая расчет контура пульсовой волны ошибочным.</li>
+                        <li><strong>Контролируйте наличие дикротической вырезки:</strong> если вырезка сглажена, контурный анализ неточен.</li>
+                        <li><strong>Вводите термоболюс быстро (≤5 секунд):</strong> плавное затяжное введение искажает кривую термодилюции.</li>
+                        <li><strong>При сообщении «Калибровка недействительна»:</strong> проверьте стабильность сердечного ритма, отсутствие воздуха в артериальной магистрали и скорость введения болюса.</li>
+                        <li><strong>Фиксируйте время последней калибровки</strong> на мониторе для контроля следующей смены.</li>
+                    </ul>
+                    <div class="alert-box">
+                        🚨 <strong>Типичная ошибка:</strong> Проведение термодилюции сразу после введения болюса жидкости без достижения равновесного гемодинамического состояния (выждать не менее 3–5 минут).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. References and GitHub link -->
+        <div class="section" id="references">
+            <div class="section-title">📚 8. Первоисточники и литература</div>
+            <div class="card">
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Руководство оператора PiCCO2</strong> – Getinge / Pulsion Medical Systems.</li>
+                        <li><strong>LITFL (Life in the Fast Lane)</strong> – Раздел гемодинамического мониторинга PiCCO.</li>
+                        <li><strong>GE Healthcare Clinical Reference: PiCCO Monitoring</strong>.</li>
+                        <li><strong>Клинические обзоры PubMed:</strong> «Transpulmonary thermodilution in critically ill patients».</li>
+                    </ul>
+                    <div class="footnote" style="margin-top: 16px;">
+                        Данное руководство предназначено для клинического образования и врачебного использования в ОРИТ. Всегда следуйте локальным протоколам отделения и инструкциям производителей аппаратуры.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+        <div class="footnote" style="text-align: center;">
+            📌 Актуализация: 2026 – на основе стандартов Getinge PiCCO2 v6.2 и клинических рекомендаций по интенсивной терапии.
+        </div>
+    </div>
+</div>
+</body>
+</html>

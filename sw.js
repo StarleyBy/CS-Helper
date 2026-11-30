@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cs-helper-v16';
+const CACHE_NAME = 'cs-helper-v17';
 
 const STATIC_ASSETS = [
   './',
@@ -11,7 +11,9 @@ const STATIC_ASSETS = [
   './libs/marked.min.js',
   './manifest.json',
   './books/icd/diagnoses.json',
-  './books/icd/procedures.json'
+  './books/icd/procedures.json',
+  './books_ru/icd/diagnoses.json',
+  './books_ru/icd/procedures.json'
 ];
 
 self.addEventListener('install', event => {

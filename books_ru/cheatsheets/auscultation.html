@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аускультация сердца | Клиническое руководство · Кардиохирургия</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080f1a;--bg2:#0d1826;--bg3:#111f30;--bg4:#162438;
+  --rim:rgba(255,255,255,.07);
+  --text:#d8e8f8;--muted:#6a88a8;--dim:#3a5068;
+  --cyan:#00c8e0;--cyan-d:rgba(0,200,224,.12);--cyan-b:rgba(0,200,224,.25);
+  --red:#f05060;--red-d:rgba(240,80,96,.13);
+  --blue:#4090f0;--blue-d:rgba(64,144,240,.13);
+  --green:#30c880;--green-d:rgba(48,200,128,.12);
+  --amber:#f0a030;--amber-d:rgba(240,160,48,.13);
+  --purple:#a060f0;--purple-d:rgba(160,96,240,.13);
+  --mono:'Space Mono',monospace;--sans:'Space Grotesk',sans-serif;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(0,200,224,.3)}
+
+.hdr{background:linear-gradient(135deg,#060d18 0%,#0a1830 55%,#0d2040 100%);border-bottom:1px solid var(--rim);padding:20px 20px 16px;text-align:center;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,200,224,.18) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 80% 60%,rgba(160,96,240,.08) 0%,transparent 55%);pointer-events:none}
+.hdr-title{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.05em;color:var(--cyan);text-shadow:0 0 28px rgba(0,200,224,.4);position:relative}
+.hdr-title span{color:var(--text);opacity:.7}
+.hdr-sub{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:.02em;position:relative}
+.hdr-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;position:relative}
+.hdr-bdg{font-size:10.5px;font-weight:600;padding:3px 11px;border-radius:20px;letter-spacing:.03em}
+.hdr-bdg-c{background:var(--cyan-d);color:var(--cyan);border:1px solid var(--cyan-b)}
+.hdr-bdg-r{background:var(--red-d);color:var(--red);border:1px solid rgba(240,80,96,.25)}
+.hdr-bdg-g{background:var(--green-d);color:var(--green);border:1px solid rgba(48,200,128,.25)}
+.hdr-bdg-a{background:var(--amber-d);color:var(--amber);border:1px solid rgba(240,160,48,.25)}
+.hdr-bdg-p{background:var(--purple-d);color:var(--purple);border:1px solid rgba(160,96,240,.25)}
+
+.tab-grid-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:10px 14px;position:sticky;top:0;z-index:200}
+.tab-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:900px;margin:0 auto}
+.tg{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:8px 4px 6px;cursor:pointer;transition:all .16s;font-family:inherit}
+.tg:hover{border-color:var(--cyan-b);background:var(--cyan-d)}
+.tg.active{background:var(--cyan-d);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.tg-icon{font-size:17px;line-height:1}
+.tg-lbl{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.tg.active .tg-lbl{color:var(--cyan)}.tg:hover .tg-lbl{color:var(--text)}
+
+.page{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:16px}
+.sh h2{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--cyan);letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.sh p{color:var(--muted);font-size:12.5px;margin-top:4px}
+.stitle{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;padding-left:10px;border-left:2px solid var(--cyan)}
+
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:14px}
+.card h3{font-size:13.5px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.65}
+.card ul,.card ol{padding-left:17px}.card li{margin-bottom:5px}.card li strong{color:var(--text)}
+.card h4{font-size:13px;font-weight:700;color:var(--text);margin:12px 0 5px}
+.card p+p{margin-top:7px}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-cyan  {background:var(--cyan-d);border-left:3px solid var(--cyan)}
+.box-red   {background:var(--red-d);border-left:3px solid var(--red)}
+.box-blue  {background:var(--blue-d);border-left:3px solid var(--blue)}
+.box-green {background:var(--green-d);border-left:3px solid var(--green)}
+.box-amber {background:var(--amber-d);border-left:3px solid var(--amber)}
+.box-purple{background:var(--purple-d);border-left:3px solid var(--purple)}
+.box strong{font-weight:700}
+.box-cyan strong{color:var(--cyan)}.box-red strong{color:var(--red)}.box-blue strong{color:var(--blue)}
+.box-green strong{color:var(--green)}.box-amber strong{color:var(--amber)}.box-purple strong{color:var(--purple)}
+
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:460px}
+th{background:var(--bg3);color:var(--cyan);font-weight:700;padding:8px 10px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em;font-family:var(--mono);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,200,224,.03)}
+td strong{color:var(--text)}
+
+/* PHONOCARDIOGRAM */
+.phono{background:#020806;border:1px solid var(--rim);border-radius:var(--r);padding:12px 16px;margin:12px 0;font-family:var(--mono);font-size:12px;line-height:1.4;overflow-x:auto}
+.phono .p-label{color:var(--muted);font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;font-weight:700}
+.phono .p-ecg{color:#4090f0}
+.phono .p-pcg{color:#00c8e0}
+.phono .p-dim{color:var(--dim)}
+
+/* AUSCULTATION AREA CARD */
+.area-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r2);padding:13px 15px;text-align:center}
+.area-card .area-icon{font-size:26px;margin-bottom:6px}
+.area-card .area-name{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:.04em;margin-bottom:3px}
+.area-card .area-loc{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.area-card .area-best{font-size:11px;color:var(--text);font-weight:600}
+
+/* MANEUVER TABLE cells */
+.td-up{color:var(--red);font-weight:700}
+.td-dn{color:var(--green);font-weight:700}
+.td-nc{color:var(--muted)}
+.td-var{color:var(--amber);font-weight:700}
+
+/* MURMUR TIMING BARS */
+.timing-bar{display:flex;gap:3px;align-items:center;margin:8px 0;height:22px}
+.tb-seg{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#000;letter-spacing:.03em}
+.tb-sys{background:var(--red);flex:1}
+.tb-dia{background:var(--blue);flex:1}
+.tb-blank{background:var(--bg3);border:1px solid var(--rim);flex:.2}
+.tb-murmur{background:var(--amber)}
+.tb-label{font-size:10px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+
+/* ALGO */
+.algo-flow{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.algo-q{background:var(--cyan-d);border:1px solid var(--cyan-b);border-radius:var(--r);padding:9px 14px;font-weight:700;font-size:13px;color:var(--cyan)}
+.algo-branch{display:flex;gap:12px;margin-left:16px;flex-wrap:wrap}
+.algo-yes{background:var(--green-d);border:1px solid rgba(48,200,128,.3);border-radius:var(--r);padding:7px 13px;font-size:12.5px;color:var(--green);flex:1;min-width:180px}
+.algo-no{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:7px 13px;font-size:12.5px;color:var(--muted);flex:1;min-width:180px}
+.algo-arrow{color:var(--dim);font-size:18px;align-self:center;margin-left:8px}
+
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin:1px;letter-spacing:.03em}
+.bdg-c{background:var(--cyan-d);color:var(--cyan)}.bdg-r{background:var(--red-d);color:var(--red)}
+.bdg-g{background:var(--green-d);color:var(--green)}.bdg-a{background:var(--amber-d);color:var(--amber)}
+.bdg-p{background:var(--purple-d);color:var(--purple)}.bdg-b{background:var(--blue-d);color:var(--blue)}
+
+.dv{height:1px;background:var(--rim);margin:18px 0}
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:20px 0 0;border-top:1px solid var(--rim);margin-top:28px}
+@media(max-width:600px){
+  .hdr-title{font-size:15px}.tab-grid{grid-template-columns:repeat(5,1fr)}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">АУСКУЛЬТАЦИЯ СЕРДЦА <span>/</span> АТЛАС И АЛГОРИТМЫ РЕШЕНИЙ</div>
+  <div class="hdr-sub">Тоны сердца &middot; Шумы &middot; Протезированные клапаны &middot; Послеоперационный период &middot; Динамические пробы</div>
+  <div class="hdr-badges">
+    <span class="hdr-bdg hdr-bdg-c">Тоны сердца</span>
+    <span class="hdr-bdg hdr-bdg-r">Систолические шумы</span>
+    <span class="hdr-bdg hdr-bdg-b" style="background:var(--blue-d);color:var(--blue);border:1px solid rgba(64,144,240,.25)">Диастолические и непрерывные</span>
+    <span class="hdr-bdg hdr-bdg-p">Кардиохирургия</span>
+    <span class="hdr-bdg hdr-bdg-a">Динамические пробы и алгоритмы</span>
+  </div>
+</div>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid">
+    <button class="tg active" onclick="gt(0,this)"><span class="tg-icon">&#127908;</span><span class="tg-lbl">Основы и тоны сердца</span></button>
+    <button class="tg" onclick="gt(1,this)"><span class="tg-icon">&#128308;</span><span class="tg-lbl">Систолические шумы</span></button>
+    <button class="tg" onclick="gt(2,this)"><span class="tg-icon">&#128309;</span><span class="tg-lbl">Диастолические и непрерывные</span></button>
+    <button class="tg" onclick="gt(3,this)"><span class="tg-icon">&#10084;&#65039;</span><span class="tg-lbl">Кардиохирургия и протезы</span></button>
+    <button class="tg" onclick="gt(4,this)"><span class="tg-icon">&#128270;</span><span class="tg-lbl">Пробы и алгоритм</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ════ TAB 0: FOUNDATIONS & HEART SOUNDS ════════════════════════ -->
+<section class="tab active" id="t0">
+  <div class="sh"><h2>&#127908; Основы аускультации и нормальные тоны сердца</h2><p>Механизм генерации звуков, точки аускультации, корреляция с сердечным циклом, нормальные и дополнительные тоны сердца.</p></div>
+
+  <!-- ECG-Mechanics-Sound correlation -->
+  <div class="stitle">Электромеханическая &mdash; акустическая корреляция</div>
+  <div class="card">
+    <h3 style="color:var(--cyan)">&#9889; От электрокардиографического события к звуковому феномену</h3>
+    <div class="phono">
+      <div class="p-label">ЭКГ</div>
+      <div class="p-ecg">P &mdash;&mdash;&#8212;&#8212;&#8212; QRS &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212; T &#8212;&#8212;&#8212; P</div>
+      <div class="p-dim">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</div>
+      <div class="p-pcg">ФКГ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I тон&#9643;&#9643;&nbsp;&nbsp;&#9135;&#9135;&#9135; СИСТОЛА &#9135;&#9135;&#9135;&nbsp;&nbsp;II тон&#9643;&#9643;&nbsp;&#9135;&#9135;&#9135; ДИАСТОЛА &#9135;&#9135;&#9135;</div>
+      <div class="p-dim">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8679;Закрытие МК/ТК&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8679;Закрытие АК/КЛА</div>
+      <div class="p-dim" style="margin-top:5px">IV тон (при наличии) &#8594; пресистолический (перед I тоном) &nbsp;&nbsp;|&nbsp;&nbsp; III тон (при наличии) &#8594; через 120&ndash;200 мс после II тона (ранняя диастола)</div>
+    </div>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <h4>Механизмы формирования звуков</h4>
+        <ul>
+          <li><strong>Натяжение и смыкание створок клапанов</strong> &mdash; основной источник формирования I и II тонов сердца</li>
+          <li><strong>Турбулентный ток крови</strong> &mdash; возникновение шумов при клапанных стенозах, регургитации и гиперкинетических состояниях</li>
+          <li><strong>Вибрация миокарда</strong> &mdash; колебания стенок желудочков формируют III и IV тоны</li>
+          <li><strong>Внутрисердечные структуры</strong> &mdash; сухожильные хорды, сосочковые мышцы, конструктивные элементы механических протезов</li>
+          <li><strong>Трение листков перикарда</strong> &mdash; шум трения перикарда, перикардиальный щелчок (перикард-тон)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Принципы аускультации</h4>
+        <ul>
+          <li>Используйте <strong>мембрану (диафрагму)</strong> для выслушивания высокочастотных звуков (I, II тоны, шумы аортальной и митральной регургитации)</li>
+          <li>Используйте <strong>воронку (колокол)</strong> с легким прижатием для низкочастотных звуков (III, IV тоны, диастолический грохочущий шум митрального стеноза)</li>
+          <li>Выслушивайте в <strong>максимально тихой обстановке</strong>; последовательно концентрируйтесь на каждой отдельной фазе сердечного цикла</li>
+          <li><strong>Систола</strong> = интервал между I и II тонами; <strong>Диастола</strong> = интервал между II тоном и последующим I тоном</li>
+          <li>Синхронизируйте шумы с <strong>пульсацией сонной артерии</strong> (пульсовая волна совпадает с систолой)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auscultation areas -->
+  <div class="stitle">Точки аускультации и положение пациента</div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="area-card">
+      <div class="area-icon">&#9679;</div>
+      <div class="area-name">ТОЧКА АОРТЫ</div>
+      <div class="area-loc">2-е межреберье у правого края грудины</div>
+      <div class="area-best">Оптимально для: АС, АР (ранний шум), механических тонов протеза АК</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">&#9679;</div>
+      <div class="area-name">ТОЧКА ЛЕГОЧНОЙ АРТЕРИИ</div>
+      <div class="area-loc">2-е межреберье у левого края грудины</div>
+      <div class="area-best">Оптимально для: ЛР, СЛА, ОАП, физиологического расщепления II тона, шума Грехема Стилла</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">&#9679;</div>
+      <div class="area-name">ТОЧКА БОТКИНА&ndash;ЭРБА</div>
+      <div class="area-loc">3-е межреберье у левого края грудины</div>
+      <div class="area-best">Оптимально для: протодиастолического шума АР (сидя с наклоном вперед, на выдохе), ДМЖП</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">&#9679;</div>
+      <div class="area-name">ТРИКУСПИДАЛЬНАЯ ТОЧКА</div>
+      <div class="area-loc">4&ndash;5-е межреберье у левого края грудины</div>
+      <div class="area-best">Оптимально для: ТР, ТС, ДМЖП, симптома Риверо-Корвальо</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">&#9679;</div>
+      <div class="area-name">ВЕРХУШКА (МИТРАЛЬНАЯ)</div>
+      <div class="area-loc">5-е межреберье по среднеключичной линии</div>
+      <div class="area-best">Оптимально для: III, IV тонов, МР, МС (на левом боку), шума Остина Флинта</div>
+    </div>
+  </div>
+  <div class="box box-cyan">
+    <strong>Положение пациента для оптимальной аускультации:</strong><br>
+    &bull; <strong>Лежа на спине:</strong> стандартное базовое положение; выслушивается большинство шумов<br>
+    &bull; <strong>На левом боку (left lateral decubitus):</strong> верхушка сердца приближается к грудной стенке &rarr; резкое усиление III, IV тонов, диастолического раската МС, шума МР<br>
+    &bull; <strong>Сидя с наклоном вперед, на полном выдохе:</strong> основание сердца смещается кпереди &rarr; наилучшие условия для протодиастолического шума АР и шума трения перикарда<br>
+    &bull; <strong>Стоя vs на корточках / проба Вальсальвы:</strong> см. Вкладку 4 для динамических проб
+  </div>
+
+  <!-- S1 -->
+  <div class="stitle">I тон &mdash; Первый тон сердца (S1)</div>
+  <div class="card">
+    <h3 style="color:var(--cyan)">&#128308; Первый тон (S1)</h3>
+    <div class="g2">
+      <div>
+        <h4>Механизм</h4>
+        <p>I тон формируется в результате <strong>смыкания митрального (МК) и трикуспидального (ТК) клапанов</strong> в начале систолы желудочков. Митральный компонент (M1) громче и опережает трикуспидальный компонент (T1) на 20&ndash;30 мс. В норме воспринимается как единый тон.</p>
+        <div class="phono" style="margin-top:10px">
+          <div class="p-label">Громкость I тона коррелирует с:</div>
+          <div class="p-pcg">длительностью интервала PQ (PR) и положением створок к началу систолы</div>
+        </div>
+      </div>
+      <div>
+        <div class="tw" style="margin:0"><table>
+          <tr><th>I тон</th><th>Причины</th></tr>
+          <tr><td><strong style="color:var(--green)">Усиленный (хлопающий)</strong></td><td>Короткий интервал PR (синдром предвозбуждения / WPW), митральный стеноз (утолщенные, но подвижные створки с большой амплитудой экскурсии), синусовая тахикардия, гиперкинетические состояния, тонкая грудная стенка</td></tr>
+          <tr><td><strong style="color:var(--red)">Ослабленный (глухой)</strong></td><td>Удлиненный PR (AV-блокада I степени &mdash; створки успевают сомкнуться до начала систолы), тяжелая МР, БЛНПГ, низкий сердечный выброс, выраженное ожирение, ХОБЛ/эмфизема, гидроперикард</td></tr>
+          <tr><td><strong>Вариабельный по громкости</strong></td><td>Полная AV-блокада (интервал PR постоянно меняется из-за AV-диссоциации), фибрилляция предсердий (ФП), желудочковая тахикардия (ЖТ)</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="stitle">II тон &mdash; Второй тон сердца (S2) и варианты расщепления</div>
+  <div class="card">
+    <h3 style="color:var(--cyan)">&#128309; II тон и варианты расщепления</h3>
+    <p>II тон образуется при <strong>закрытии аортального (A2) и легочного (P2) клапанов</strong>. Компонент A2 опережает P2 и в норме звучит громче. P2 лучше всего слышен во 2-м межреберье слева; усиление P2 свидетельствует о легочной гипертензии.</p>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="tw" style="margin:0"><table>
+          <tr><th>Вариант расщепления</th><th>Механизм</th><th>Клинические ассоциации</th></tr>
+          <tr><td><strong>Физиологическое расщепление</strong></td><td>Вдох &rarr; &#8593;венозного возврата &rarr; &#8593;ударного объема ПЖ &rarr; запаздывание P2. Расщепление расширяется на вдохе и исчезает на выдохе.</td><td>Норма у детей и молодых лиц</td></tr>
+          <tr><td><strong>Широкое расщепление</strong></td><td>Запаздывание P2 (БПНПГ, стеноз легочной артерии, острая ТЭЛА, правожелудочковая недостаточность) или раннее закрытие A2 (тяжелая МР, ДМЖП)</td><td>БПНПГ, ТЭЛА, стеноз ЛА, большой ДМПП, МР</td></tr>
+          <tr><td><strong>Фиксированное расщепление</strong></td><td>Одинаковый интервал расщепления на вдохе и выдохе &mdash; объемная перегрузка правых отделов нивелирует дыхательные колебания наполнения</td><td>Патогномонично для <strong>ДМПП (ostium secundum)</strong></td></tr>
+          <tr><td><strong>Парадоксальное расщепление</strong></td><td>A2 задержан (закрывается ПОСЛЕ P2) &rarr; расщеплен на выдохе, сливается на вдохе. Первым звучит P2.</td><td>БЛНПГ, тяжелый аортальный стеноз, ГКМП, стимуляция верхушки ПЖ, дисфункция ЛЖ</td></tr>
+        </table></div>
+      </div>
+      <div>
+        <div class="box box-amber"><strong>Громкость P2:</strong> В норме громкость P2 &lt; A2. Акцент P2 (четкая слышимость на верхушке) = легочная гипертензия, пока не доказано обратное. При тяжелой ЛГ компонент P2 может быть равен A2 или превышать его даже на верхушке.</div>
+        <div class="box box-blue"><strong>Громкость A2:</strong> Ослабление или исчезновение A2 указывает на тяжелый аортальный стеноз, тяжелую аортальную недостаточность (ригидность створок) или низкий сердечный выброс. Акцент A2 характерен для системной артериальной гипертензии.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 S4 -->
+  <div class="stitle">Дополнительные тоны: протодиастолический (III) и пресистолический (IV) галопы</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--amber)">&#128311; III тон &mdash; Протодиастолический галоп (S3)</h3>
+      <p><strong>Время возникновения:</strong> через 120&ndash;200 мс после II тона, ранняя диастола (фаза быстрого наполнения желудочков).</p>
+      <p><strong>Тембр:</strong> низкочастотный, глухой звук &mdash; выслушивается воронкой на верхушке в положении на левом боку.</p>
+      <p><strong>Мнемоника:</strong> I&ndash;II&ndash;III тон (трехударный ритм галопа).</p>
+      <div class="box box-red" style="margin-top:10px"><strong>Патологический III тон</strong> (в любом возрасте) = объемная перегрузка желудочка или снижение диастолического комплаенса:<br>
+        &bull; Выраженная МР, тяжелая АР, ДМЖП, ДКМП, застойная СН<br>
+        &bull; Высокое давление наполнения ЛЖ &rarr; резкое торможение потока крови вызывает колебания миокарда<br>
+        &bull; <strong>Самый надежный клинический предиктор повышения КДДЛЖ (LVEDP)</strong> при физикальном осмотре
+      </div>
+      <div class="box box-green"><strong>Физиологический III тон:</strong> вариант нормы у детей, подростков, молодых лиц до 35&ndash;40 лет, тренированных спортсменов и в III триместре беременности. Отражает быстрое, беспрепятственное наполнение высокоэластичного желудочка.</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--purple)">&#128312; IV тон &mdash; Пресистолический галоп (S4)</h3>
+      <p><strong>Время возникновения:</strong> непосредственно перед I тоном, поздняя диастола (систола предсердий &rarr; активное наполнение желудочка).</p>
+      <p><strong>Тембр:</strong> низкочастотный &mdash; выслушивается воронкой стетоскопа на верхушке.</p>
+      <p><strong>Мнемоника:</strong> IV&ndash;I&ndash;II тон (пресистолический галоп).</p>
+      <div class="box box-purple" style="margin-top:10px"><strong>IV тон всегда патологичен</strong> (свидетельствует о ригидном, гипертрофированном желудочке, сопротивляющемся предсердному наполнению):<br>
+        &bull; ГЛЖ (артериальная гипертензия, тяжелый аортальный стеноз, ГКМП)<br>
+        &bull; Ишемия миокарда / острый инфаркт миокарда<br>
+        &bull; Гипертрофическая кардиомиопатия<br>
+        &bull; <strong>Никогда не возникает при фибрилляции предсердий (ФП)</strong> (требует координированной систолы предсердий)
+      </div>
+      <div class="box box-amber"><strong>Суммационный галоп:</strong> при выраженной тахикардии III и IV тоны сливаются в единый громкий мезодиастолический тон из-за резкого укорочения диастолы. Указывает на тяжелую бивентрикулярную или левожелудочковую дисфункцию.</div>
+    </div>
+  </div>
+
+  <div class="footnote">Источники: Руководство по кардиологии Braunwald (12-е изд.) &middot; Hurst&rsquo;s The Heart &middot; Physical Examination of the Heart and Circulation (Shaver &amp; Groves) &middot; Клинические рекомендации РКО и ESC</div>
+</section>
+
+
+<!-- ════ TAB 1: SYSTOLIC MURMURS ════════════════════════════════ -->
+<section class="tab" id="t1">
+  <div class="sh"><h2>&#128308; Систолические шумы</h2><p>Шумы изгнания и регургитационные систолические шумы: механизмы, иррадиация, признаки тяжести и реакция на динамические пробы.</p></div>
+
+  <div class="stitle">Аортальный стеноз (АС)</div>
+  <div class="card">
+    <h3 style="color:var(--red)">&#128308; Аортальный стеноз</h3>
+    <div class="g2">
+      <div>
+        <h4>Механизм и аускультация</h4>
+        <p>Турбулентный высокоскоростной поток через суженное аортальное отверстие. <strong>Грубый, нарастающе-убывающий (крещендо-декрещендо, ромбовидный) шум изгнания</strong>, наилучшая точка выслушивания &mdash; 2-е межреберье справа от грудины (аортальная точка), с характерной иррадиацией на <strong>сонные артерии и сосуды шеи</strong>. Начинается после I тона, достигает максимума в мезосистоле, заканчивается перед II тоном.</p>
+        <div class="phono" style="margin-top:8px">
+          <div class="p-label">Фазовый анализ</div>
+          <div class="p-pcg">I тон &mdash;/&#9651;\&#9654; ПИК В МЕЗОСИСТОЛЕ &#9654;/&#9651;\&#9135; II тон</div>
+          <div class="p-dim">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;нарастание (crescendo) &mdash;&mdash;&mdash; убывание (decrescendo)</div>
+        </div>
+        <h4>Иррадиация</h4>
+        <ul>
+          <li>Классически &mdash; на <strong>сосуды шеи и сонные артерии</strong></li>
+          <li>Феномен Галлавардена (Gallavardin): высокочастотный музыкальный компонент шума проецируется на верхушку сердца &mdash; может имитировать митральную регургитацию</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Признаки тяжести АС по данным аускультации</h4>
+        <div class="tw" style="margin:0"><table>
+          <tr><th>Признак</th><th>В пользу тяжелого аортального стеноза</th></tr>
+          <tr><td>Максимум (пик) шума</td><td>Поздняя систола (поздний пик шума)</td></tr>
+          <tr><td>Компонент A2</td><td>Ослаблен или полностью отсутствует</td></tr>
+          <tr><td>IV тон (S4)</td><td>Присутствует (ригидный гипертрофированный ЛЖ)</td></tr>
+          <tr><td>Расщепление II тона</td><td>Парадоксальное расщепление (запаздывание A2)</td></tr>
+          <tr><td>Пульс на сонных артериях</td><td>Pulsus parvus et tardus (медленный и малый подъем)</td></tr>
+          <tr><td>Интенсивность шума</td><td><strong>Ненадежна</strong> &mdash; тихий шум при тяжелом низкопотоковом стенозе (low-flow AS)</td></tr>
+        </table></div>
+        <div class="box box-red"><strong>&#9888;&#65039; Критическая диагностическая ловушка:</strong> При тяжелом аортальном стенозе с низким потоком и низким градиентом (ФВ &lt;40% или парадоксальный low-flow при сохранной ФВ), шум может быть тихим (II градации по Левину) или едва различимым из-за резкого падения ударного объема. <em>Никогда не оценивайте тяжесть АС исключительно по громкости шума.</em> ЭхоКГ и допплеровское исследование строго обязательны.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Гипертрофическая обструктивная кардиомиопатия (ГКМП)</div>
+  <div class="card">
+    <h3 style="color:var(--amber)">&#128311; ГКМП &mdash; Динамический шум обструкции ВТЛЖ</h3>
+    <div class="g2">
+      <div>
+        <h4>Механизм</h4>
+        <p>Систолическое переднее движение передней створки митрального клапана (SAM-синдром) к гипертрофированной межжелудочковой перегородке &rarr; динамическая обструкция выходного тракта левого желудочка (ВТЛЖ). Шум <strong>нарастающе-убывающий (крещендо-декрещендо)</strong>, лучше всего слышен у <strong>левого края грудины (3&ndash;4-е межреберье)</strong>, иррадиирует к верхушке (но НЕ на сонные артерии). Часто сопровождается шумом сопутствующей митральной регургитации на верхушке.</p>
+        <div class="box box-amber"><strong>Ключевая особенность:</strong> шум при ГКМП является <em>динамическим</em> &mdash; резко меняется при пробах, изменяющих преднагрузку и постнагрузку. Дифференциальная диагностика с фиксированным клапанным АС имеет принципиальное клиническое значение.</div>
+      </div>
+      <div>
+        <div class="tw" style="margin:0"><table>
+          <tr><th>Проба</th><th>Влияние на шум ГКМП</th><th>Механизм</th></tr>
+          <tr><td>Проба Вальсальвы (натуживание)</td><td class="td-up">&#8593;&#8593; Усиливается</td><td>&#8595;Преднагрузки &rarr; уменьшение полости ЛЖ &rarr; усиление обструкции</td></tr>
+          <tr><td>Переход в положение стоя</td><td class="td-up">&#8593; Усиливается</td><td>&#8595;Венозного возврата &rarr; &#8595;преднагрузки</td></tr>
+          <tr><td>Приседания (squatting)</td><td class="td-dn">&#8595; Ослабевает</td><td>&#8593;Преднагрузки + &#8593;постнагрузки &rarr; увеличение полости ЛЖ</td></tr>
+          <tr><td>Изометрическое сжатие кистей (handgrip)</td><td class="td-dn">&#8595; Ослабевает</td><td>&#8593;Постнагрузки &rarr; снижение градиента давления</td></tr>
+          <tr><td>Пассивный подъем ног</td><td class="td-dn">&#8595; Ослабевает</td><td>&#8593;Преднагрузки</td></tr>
+          <tr><td>Ингаляция амилнитрита</td><td class="td-up">&#8593;&#8593; Усиливается</td><td>&#8595;Постнагрузки &rarr; резкое возрастание градиента</td></tr>
+        </table></div>
+        <div class="box box-red"><strong>Контраст с клапанным аортальным стенозом:</strong> Шум при АС обычно <em>усиливается</em> при приседаниях (&#8593;преднагрузки &#8594; &#8593;ударного объема) и <em>ослабевает</em> при пробе Вальсальвы &mdash; строго противоположно ГКМП! Данная дифференциация является ключевой у постели больного.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Митральная регургитация (МР)</div>
+  <div class="card">
+    <h3 style="color:var(--red)">&#128308; Митральная регургитация</h3>
+    <div class="g2">
+      <div>
+        <h4>Механизм и аускультация</h4>
+        <p><strong>Пансистолический (голосистолический) шум</strong> на верхушке сердца, иррадиирующий в <strong>левую подмышечную область</strong> (при регургитационной струе, направленной кзади) либо к <strong>левому краю грудины / основанию сердца</strong> (при передней струе, например при пролапсе задней створки). Высокочастотный, дующий тембр. Начинается вместе с I тоном и продолжается вплоть до II тона.</p>
+        <div class="phono">
+          <div class="p-label">Хроническая МР</div>
+          <div class="p-pcg">I тон&nbsp;&#9135;&#9135;&#9135;&#9135; ПАНСИСТОЛИЧЕСКИЙ ШУМ &#9135;&#9135;&#9135;&#9135;II тон&nbsp;(ослаблен)&nbsp;(III тон)</div>
+        </div>
+        <h4>Хроническая vs острая МР</h4>
+        <ul>
+          <li><strong>Хроническая:</strong> пансистолический, громкий шум, хорошо переносится; ЛП дилатировано и податливо &rarr; демпфирует регургитирующий объем</li>
+          <li><strong>Острая МР</strong> (разрыв сосочковой мышцы, отрыв хорд, инфекционный эндокардит): <em>мягкий, убывающий (decrescendo) раннесистолический шум</em> либо <em>полное отсутствие шума</em>. Неподатливое ЛП малого объема &rarr; резкий подъем давления в ЛП &rarr; быстрое выравнивание градиента между ЛЖ и ЛП в поздней систоле. <strong>Острая тяжелая МР может протекать практически беззвучно!</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Пролапс митрального клапана (ПМК)</h4>
+        <div class="box box-purple">
+          <strong>Мезосистолический клик (щелчок) + позднесистолический шум.</strong><br>
+          Клик: внезапное натяжение пролабирующей створки и сухожильных хорд в систоле.<br>
+          Шум: начинается сразу после клика и продолжается до II тона.<br><br>
+          <strong>Динамические изменения (зависимость от преднагрузки):</strong><br>
+          Положение стоя / проба Вальсальвы: клик и шум смещаются <em>раньше</em> к началу систолы (меньший объем ЛЖ)<br>
+          Приседания: клик смещается <em>позже</em> к концу систолы (больший объем ЛЖ) &mdash; может временно исчезать<br>
+          Данная динамика отличает ПМК от других причин систолических кликов.
+        </div>
+        <div class="box box-red"><strong>Клиническая заметка для кардиохирурга при острой МР:</strong> Разрыв папиллярной мышцы после инфаркта миокарда (обычно заднемедиальной сосочковой мышцы в бассейне ПКА) или отрыв хорд манифестирует внезапным развитием альвеолярного отека легких и кардиогенного шока, нередко без громкого систолического шума. Неотложная ЭхоКГ. Экстренное хирургическое вмешательство.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Трикуспидальная регургитация, ДМЖП и функциональные шумы</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--amber)">&#128311; Трикуспидальная регургитация (ТР)</h3>
+      <p><strong>Пансистолический шум</strong> у <strong>нижнего левого края грудины</strong> (в трикуспидальной точке), с иррадиацией к правому краю грудины.</p>
+      <h4>Симптом Риверо-Корвальо (Carvallo)</h4>
+      <div class="box box-amber"><strong>Шум трикуспидальной регургитации характерно усиливается на вдохе</strong> (симптом Риверо-Корвальо) &mdash; вдох &#8593;венозного возврата &rarr; &#8593;объема ПЖ &rarr; &#8593;скорости струи регургитации. Это надежно отличает ТР от МР (которая не усиливается на вдохе). Чувствительность ~80%.</div>
+      <p>Тяжелая ТР: шум может стать <em>тихим или исчезнуть</em>, несмотря на массивную регургитацию, если давления в ПЖ и ПП полностью выравниваются (аналогично острой МР). Обращайте внимание на признаки правожелудочковой недостаточности, пульсацию печени, выраженные волны V яремного венозного пульса.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--cyan)">&#128313; ДМЖП и функциональные (невинные) шумы</h3>
+      <h4>Дефект межжелудочковой перегородки (ДМЖП)</h4>
+      <p><strong>Грубый пансистолический шум</strong> в 4&ndash;5-м межреберье слева от грудины (при малом дефекте &mdash; громкий, скребущий, болезнь Толочинова-Роже; при большом дефекте &mdash; парадоксально мягкий из-за выравнивания давления между желудочками). Часто пальпируется систолическое дрожание («кошачье мурлыканье»). При большом сбросе определяется усиленный сердечный толчок.</p>
+      <h4>Функциональные / невинные шумы</h4>
+      <div class="box box-green">
+        <strong>Шум Стилла (у детей):</strong> музыкальный, вибрирующий, интенсивность 1&ndash;2/6 градации, мезосистолический, точка максимума &mdash; нижний левый край грудины. Ослабевает в положении стоя.<br><br>
+        <strong>Пульмональный шум изгнания:</strong> мягкий систолический шум изгнания во 2-м межреберье слева; часто встречается у детей, при беременности, анемии, лихорадке.<br><br>
+        <strong>Критерии функциональных шумов:</strong> громкость &le;2/6 &middot; только систолические &middot; без иррадиации &middot; нормальные I и II тоны &middot; отсутствие систолического дрожания &middot; отсутствие патологических дополнительных тонов &middot; лабильность при изменении положения тела
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">Источники: Braunwald&rsquo;s Heart Disease &middot; Руководство ACC/AHA 2021 по клапанным порокам &middot; Физикальная диагностика болезней сердца (Fowler)</div>
+</section>
+
+
+<!-- ════ TAB 2: DIASTOLIC & CONTINUOUS ════════════════════════════ -->
+<section class="tab" id="t2">
+  <div class="sh"><h2>&#128309; Диастолические и непрерывные шумы</h2><p>Все выявленные диастолические феномены и непрерывные шумы требуют обязательного подтверждения на ЭхоКГ. Диастолический шум = всегда патология.</p></div>
+
+  <div class="box box-red" style="margin-bottom:16px"><strong>Клиническое правило:</strong> Любой диастолический шум является патологическим, пока не доказано обратное. В клинической практике функциональных диастолических шумов не существует.</div>
+
+  <div class="stitle">Аортальная регургитация (АР)</div>
+  <div class="card">
+    <h3 style="color:var(--blue)">&#128309; Аортальная регургитация</h3>
+    <div class="g2">
+      <div>
+        <h4>Протодиастолический шум</h4>
+        <p><strong>Высокочастотный, дующий, убывающий (decrescendo)</strong> шум, начинающийся сразу после A2. Лучше всего слышен в <strong>точке Боткина&ndash;Эрба</strong> (3-е межреберье слева) и вдоль левого края грудины в положении пациента <strong>сидя с наклоном вперед, на задержке дыхания на выдохе</strong> (приближает корень аорты к передней грудной стенке).</p>
+        <div class="phono">
+          <div class="p-label">Хроническая АР</div>
+          <div class="p-pcg">I тон&nbsp;&#9135;&#9135;СИСТОЛА&#9135;&#9135;&nbsp;II тон&nbsp;&#9654;\&#9654;\&#9654; убывающий шум ДИАСТОЛЫ &#9135;&#9135;&nbsp;I тон</div>
+        </div>
+        <h4>Острая vs хроническая АР</h4>
+        <ul>
+          <li><strong>Хроническая АР:</strong> длительно существующая перегрузка, дилатированный ЛЖ вмещает большой объем; громкий шум; высокое пульсовое давление; классические периферические симптомы (Корригана, Мюссе, Квинке, Дюрозье)</li>
+          <li><strong>Острая АР</strong> (инфекционный эндокардит, расслоение аорты типа А): ЛЖ нормального объема и нерастяжим &rarr; катастрофический подъем КДДЛЖ &rarr; <em>тихий, короткий раннедиастолический шум</em> либо его полное отсутствие. I тон может быть резко приглушен (преждевременное закрытие МК высоким давлением в ЛЖ). Отек легких. Экстренная операция.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Шум Остина Флинта (Austin-Flint)</h4>
+        <div class="box box-blue"><strong>Шум Остина Флинта:</strong> мезо-позднедиастолический рокочущий шум на верхушке сердца при тяжелой АР. Механизм: струя аортальной регургитации бьет по передней створке МК &rarr; функциональное сужение митрального отверстия &rarr; низкочастотный грохочущий шум, симулирующий митральный стеноз.<br>
+        <strong>Отличие от митрального стеноза:</strong> при шуме Остина Флинта НЕТ щелчка открытия МК; при ингаляции амилнитрита шум ослабевает (уменьшается тяжесть АР), тогда как при органическом МС шум усиливается или не меняется.</div>
+        <h4>Периферические симптомы тяжелой хронической АР</h4>
+        <ul>
+          <li>Высокое пульсовое давление (например, 160/50 мм рт. ст.)</li>
+          <li>Пульс Корригана: высокий, скорый, спадающий («водяной молот», pulsus celer, altus et frequens)</li>
+          <li>Симптом Мюссе: синхронное с пульсом покачивание головы</li>
+          <li>Симптом Квинке: видимая пульсация капилляров ногтевого ложа при легком нажатии</li>
+          <li>Симптом (двойной шум) Дюрозье: систолический и диастолический шум над бедренной артерией при надавливании стетоскопом</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Митральный стеноз (МС)</div>
+  <div class="card">
+    <h3 style="color:var(--blue)">&#128309; Митральный стеноз</h3>
+    <div class="g2">
+      <div>
+        <h4>Механизм и аускультация</h4>
+        <p>Низкочастотный <strong>мезодиастолический рокот</strong> с <strong>пресистолическим усилением</strong> (при сохранении синусового ритма). Выслушивается воронкой стетоскопа (с легким прижатием) на <strong>верхушке сердца в положении на левом боку</strong>.</p>
+        <div class="phono">
+          <div class="p-label">Митральный стеноз (синусовый ритм)</div>
+          <div class="p-pcg">I тон(хлоп)&nbsp;&#9135;&#9135;СИСТОЛА&#9135;&nbsp;II тон(акцент)&nbsp;OS&nbsp;&#9135;&#9135;рокот&#9135;&#9135;&#9650;пресист&#9650;&nbsp;I тон</div>
+          <div class="p-dim">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8679;Щелчок открытия (OS)</div>
+        </div>
+        <h4>Щелчок открытия митрального клапана (Opening Snap, OS)</h4>
+        <ul>
+          <li>Высокочастотный щелкающий звук в <strong>ранней диастоле</strong> &mdash; результат резкого натяжения и остановки раскрывающихся фиброзированных створок МК</li>
+          <li><strong>Интервал A2&ndash;OS</strong>: обратно коррелирует со степенью тяжести. Чем короче интервал (&lt;60&ndash;70 мс), тем тяжелее стеноз (более высокое давление в ЛП быстрее распахивает створки)</li>
+          <li>Щелчок открытия исчезает при тяжелом массивном кальцинозе МК (утрата подвижности створок)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tw" style="margin:0"><table>
+          <tr><th>Признак тяжести</th><th>Умеренный МС</th><th>Тяжелый МС</th></tr>
+          <tr><td>I тон</td><td>Громкий (хлопающий)</td><td>Хлопающий на ранних стадиях, может глухонеть при кальцинозе</td></tr>
+          <tr><td>Интервал A2&ndash;OS</td><td>Длинный (&gt;100 мс)</td><td>Короткий (&lt;60&ndash;70 мс)</td></tr>
+          <tr><td>Длительность рокота</td><td>Короткий, ограничен ранней диастолой</td><td>Пандиастолический, продолжается до I тона</td></tr>
+          <tr><td>Пресистолическое усиление</td><td>Присутствует (при синусовом ритме)</td><td>Исчезает при фибрилляции предсердий (ФП)</td></tr>
+          <tr><td>Щелчок открытия</td><td>Четкий, сохранен</td><td>Может исчезать при грубом кальцинозе</td></tr>
+        </table></div>
+        <div class="box box-amber"><strong>МС + фибрилляция предсердий (ФП):</strong> Пресистолическое усиление исчезает при ФП (требует механической систолы предсердий). Продолжительность диастолического рокота становится вариабельной из-за нерегулярности интервалов RR. Диагностика усложняется &mdash; необходимо выслушивать длинные интервалы RR, чтобы зафиксировать диастолический шум на всем протяжении.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Прочие диастолические шумы и непрерывные шумы</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--blue)">&#128309; Легочная регургитация и шум Грехема Стилла</h3>
+      <ul>
+        <li><strong>Шум Грехема Стилла (Graham-Steell):</strong> высокочастотный протодиастолический шум во 2-м межреберье слева, обусловленный относительной недостаточностью клапана легочной артерии <em>на фоне тяжелой легочной гипертензии</em>. Напоминает шум АР; усиливается на вдохе (в отличие от АР). Ключевые ориентиры: резкий акцент P2, правожелудочковый сердечный толчок, признаки высокой ЛГ.</li>
+        <li><strong>Первичная регургитация на клапане ЛА</strong> (после операции Росса, хирургических коррекций): низкочастотный, мягкий; обычно хорошо переносится; длительность зависит от градиента давления между ЛА и ПЖ.</li>
+      </ul>
+      <h4>Трикуспидальный стеноз (ТС)</h4>
+      <p>Встречается редко. Мезодиастолический рокот у нижнего левого края грудины; усиливается на вдохе (как и ТР); пресистолическое усиление при синусовом ритме. Ассоциирован с ревматическим митральным стенозом и карциноидным синдромом.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--cyan)">&#9854; Непрерывные шумы (систоло-диастолические)</h3>
+      <div class="tw" style="margin:0"><table>
+        <tr><th>Шум</th><th>Тембр и локализация</th><th>Ключевая характеристика</th></tr>
+        <tr><td><strong>Открытый артериальный проток (ОАП / PDA)</strong></td><td>«Машинный» шум или шум «поезда в тоннеле»; левая подключичная область / 2-е межреберье слева</td><td>Достигает максимума в области II тона, непрерывно переходит в диастолу; громче в систолу. Полностью исчезает после окклюзии/перевязки.</td></tr>
+        <tr><td><strong>Артериовенозная / коронарная фистула</strong></td><td>Переменная локализация непосредственно над проекцией фистулы</td><td>Непрерывный шум с систолическим преобладанием; часто пальпируется дрожание</td></tr>
+        <tr><td><strong>Венозный гул (шум волчка)</strong></td><td>Правая над- и подключичная область в вертикальном положении</td><td>Мягкий, непрерывный гудящий звук турбулентного тока по яремным венам. Исчезает в положении лежа или при легком пережатии вены пальцем. Норма у детей.</td></tr>
+        <tr><td><strong>Шум молочной железы (mammary souffle)</strong></td><td>Область молочных желез</td><td>Непрерывный шум; возникает при беременности и лактации вследствие усиленного кровотока. Исчезает при сильном надавливании стетоскопом.</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="stitle">Перикардиальные звуковые феномены</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--cyan)">Шум трения перикарда</h3>
+      <p><strong>Грубый, царапающий, скребущий звук</strong>, состоящий из 2&ndash;3 компонентов (систола желудочков, ранняя диастола, поздняя диастола / систола предсердий). Лучше всего слышен по левому краю грудины при положении пациента <strong>сидя с наклоном вперед, на задержке дыхания на выдохе</strong>. Крайне изменчив, лабилен &mdash; может появляться и исчезать в течение нескольких часов.</p>
+      <div class="box box-cyan">Выслушивается при: остром перикардите, после операций на сердце (синдром Дресслера / постперикардиотомный синдром), уремии, раннем перикардите при инфаркте миокарда. Усиление давления головки стетоскопа увеличивает громкость шума (в отличие от шума трения плевры, который затихает). Может сохраняться даже при наличии выпота, если листки перикарда контактируют между собой.</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--purple)">Перикардиальный щелчок (перикард-тон) и «опухолевый щелчок»</h3>
+      <h4>Перикардиальный щелчок (перикард-тон / pericardial knock)</h4>
+      <p>Раннедиастолический высокочастотный звук (возникает раньше и выше по тону, чем III тон). Обусловлен <strong>резким прекращением диастолического наполнения желудочков</strong> при столкновении с ригидным, утолщенным или кальцинированным перикардом. Патогномоничен для <strong>констриктивного перикардита</strong>. Лучше всего слышен по левому краю грудины при наклоне вперед.</p>
+      <h4>«Опухолевый щелчок» (Tumour plop)</h4>
+      <div class="box box-purple"><strong>Миксома левого предсердия:</strong> низкочастотный мезодиастолический глухой хлопок при падении пролабирующей опухоли через митральное отверстие в полость ЛЖ. Зависит от положения тела (наиболее отчетлив на левом боку). Способен симулировать щелчок открытия МК при митральном стенозе. Всегда исключайте при атипичной клинической картине.</div>
+    </div>
+  </div>
+
+  <div class="footnote">Руководство ACC/AHA 2021 по клапанным порокам &middot; Рекомендации ESC 2021 по клапанным порокам сердца &middot; Otto CM &mdash; Textbook of Valvular Heart Disease</div>
+</section>
+
+
+<!-- ════ TAB 3: CARDIAC SURGERY & PROSTHETICS ════════════════════ -->
+<section class="tab" id="t3">
+  <div class="sh"><h2>&#10084;&#65039; Кардиохирургия и протезированные клапаны</h2><p>Тоны искусственных клапанов сердца, механизмы дисфункции, аускультативные феномены после операций и практические акценты для кардиохирургов и реаниматологов.</p></div>
+
+  <div class="stitle">Механические протезы клапанов</div>
+  <div class="card">
+    <h3 style="color:var(--cyan)">&#9881;&#65039; Тоны механических протезов &mdash; норма vs патология</h3>
+    <div class="g2">
+      <div>
+        <h4>Нормальные звуковые феномены механических клапанов</h4>
+        <div class="box box-cyan"><strong>Двустворчатые наклонные дисковые протезы (St. Jude Medical, On-X):</strong> звонкий, отчетливый металлический <em>клик (щелчок)</em> закрытия (эквивалентен I тону для протеза МК; II тону для протеза АК). Щелчок открытия тише и может быть малозаметен. Оба клика высокочастотные, с явным металлическим тембром.<br><br>
+        <strong>Однодисковые наклонные протезы (Bjork-Shiley, Medtronic Hall):</strong> аналогичный звонкий щелчок закрытия; несколько иной спектральный тембр. В отдельных моделях слышен характерный глуховатый призвук («clunk»).<br><br>
+        <strong>Шаровые протезы (Starr-Edwards, исторические):</strong> два отчетливых звука за цикл &mdash; клик открытия и клик закрытия, оба громкие и металлические.</div>
+        <h4>На что обращать внимание при каждом осмотре:</h4>
+        <ul>
+          <li>Громкость и звонкость щелчка закрытия &mdash; должны быть стабильными и постоянными</li>
+          <li>Появление любого нового шума (ранее отсутствовавшего)</li>
+          <li>Изменение характера или высоты привычного клика</li>
+          <li>Приглушение, смазанность или исчезновение щелчка</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tw" style="margin:0"><table>
+          <tr><th>Аускультативный феномен</th><th>Вероятная причина</th><th>Тактика действий</th></tr>
+          <tr><td><strong>Приглушенный / смазанный щелчок закрытия</strong></td><td>Тромбоз протеза, нарастание паннуса, фиксация (заклинивание) створки &mdash; ограничение экскурсии</td><td>Срочная ЭхоКГ (ЧПЭхоКГ первоочередно), рентгеноскопия протеза (cinefluoroscopy). При нестабильности &mdash; экстренная операция.</td></tr>
+          <tr><td><strong>Новый систолический шум (протез АК)</strong></td><td>Стеноз протеза (тромбоз/паннус), парапротезная фистула (PVL) с систолическим шумом, несоответствие «пациент-протез» (PPM)</td><td>ЭхоКГ с оценкой трансклапанных допплеровских градиентов; сравнение с базовыми значениями</td></tr>
+          <tr><td><strong>Новый ранний диастолический шум (протез АК)</strong></td><td>Парапротезная аортальная регургитация, протезный инфекционный эндокардит (PVE)</td><td>ЧПЭхоКГ; бактериологический посев крови; КТ-ангиография при подозрении на абсцесс корня</td></tr>
+          <tr><td><strong>Новый пансистолический шум (протез МК)</strong></td><td>Парапротезная фистула (PVL), протезный эндокардит, прорезывание швов манжеты (dehiscence)</td><td>ЧПЭхоКГ обязательна; лабораторный скрининг гемолиза (ЛДГ, свободный Hb, гаптоглобин)</td></tr>
+          <tr><td><strong>Новый непрерывный шум</strong></td><td>Параклапанная фистула со сбросом, аорто-кавальный / аорто-предсердный свищ</td><td>ЭхоКГ/ЧПЭхоКГ; МСКТ с контрастированием</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="box box-red"><strong>&#9888;&#65039; Тромбоз механического протеза клапана (PVT):</strong> Ургентное неотложное состояние. Клиническая манифестация: резкое приглушение или исчезновение клика закрытия, появление нового патологического шума (при протезе АК), острая сердечная недостаточность / кардиогенный шок. Верификация: экстренная ЧПЭхоКГ и рентгеноскопия (cinefluoroscopy). Лечебная тактика: непрерывная инфузия НФГ (при мелком необструктивном тромбе), тромболитическая терапия либо экстренная повторная операция (реоперация) с учетом размера тромба, гемодинамики и хирургического риска.</div>
+  </div>
+
+  <div class="stitle">Биопротезы и транскатетерные клапаны (TAVI)</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--green)">&#127807; Биологические протезы клапанов</h3>
+      <p>Каркасные биопротезы (Edwards PERIMOUNT, Medtronic Mosaic, Hancock II) <em>не генерируют металлического клика</em> &mdash; их акустический профиль близок к нативному клапану, однако имеет особенности:</p>
+      <ul>
+        <li>Мягкий систолический шум изгнания на основании сердца (норма &mdash; легкая турбулентность на стойках каркаса)</li>
+        <li>Отсутствие щелчка открытия</li>
+        <li>Физиологически допустим систолический шум 1&ndash;2/6 градации</li>
+      </ul>
+      <div class="box box-amber"><strong>Структурная дегенерация биопротеза (SVD):</strong> прогрессирующий рестеноз или кальциноз с регургитацией. Появление нового или нарастание интенсивности ранее существовавшего шума. Всегда сравнивайте с результатами исходной послеоперационной ЭхоКГ. Бескаркасные протезы (Freestyle, Prima Plus) обеспечивают аускультативную картину, наиболее неотличимую от нативного клапана.</div>
+      <h4>Инфекционный эндокардит протезированного клапана (PVE)</h4>
+      <div class="box box-red">Появление нового или изменение характера имеющегося шума у пациента с протезом клапана на фоне лихорадки = PVE, пока не доказано обратное. Новый регургитационный шум &mdash; признак деструкции створок или параклапанной дегисценции. ЧПЭхоКГ строго обязательна (трансторакальной ЭхоКГ часто недостаточно).</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--purple)">&#127358; TAVI (Транскатетерная имплантация аортального клапана)</h3>
+      <p>Аускультация после TAVI существенно отличается от открытого ПАК механическим протезом:</p>
+      <ul>
+        <li><strong>Отсутствие металлического клика</strong> (створки изготовлены из биологической ткани &mdash; перикарда)</li>
+        <li>Мягкий систолический шум потока крови &mdash; типичная находка (турбулентность внутри опорного металлического каркаса)</li>
+        <li><strong>Парапротезная аортальная регургитация (параклапанный лик):</strong> частое явление, особенно у самораскрывающихся систем. Мягкий раннедиастолический шум у левого края грудины. Умеренная и тяжелая параклапанная регургитация прогностически неблагоприятна.</li>
+        <li><strong>Влияние кардиостимуляции и БЛНПГ:</strong> стимуляция верхушки ПЖ меняет кинетику перегородки &rarr; возможно изменение конфигурации и громкости шума</li>
+      </ul>
+      <div class="box box-purple"><strong>TAVI + появление нового выраженного диастолического шума АР:</strong> Неотложная ЭхоКГ. Подозрение на дислокацию/эмболизацию клапана, разрыв створки или тяжелый параклапанный лик. Может потребоваться транскатетерная процедура «клапан-в-клапан» (valve-in-valve) либо экстренная хирургическая конверсия.</div>
+    </div>
+  </div>
+
+  <div class="stitle">Особенности аускультации после кардиохирургических операций</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--amber)">&#128697; Аускультативная картина после конкретных вмешательств</h3>
+      <div class="tw" style="margin:0"><table>
+        <tr><th>Операция</th><th>Ожидаемая аускультативная картина</th><th>Патология / тревожные симптомы</th></tr>
+        <tr><td><strong>После ПАК (механический протез)</strong></td><td>Четкий металлический клик в проекции II тона; мягкий систолический шум изгнания 1&ndash;2/6</td><td>Приглушение клика (тромбоз); новый диастолический шум АР (парапротезный лик / эндокардит)</td></tr>
+        <tr><td><strong>После ПМК (механический протез)</strong></td><td>Четкий щелчок на месте I тона; «тихая» систола; мягкий диастолический поток через протез</td><td>Приглушение клика; новый пансистолический шум (парапротезная фистула, прорезывание швов)</td></tr>
+        <tr><td><strong>После ПАК (биологический протез)</strong></td><td>Мягкий шум изгнания 1&ndash;2/6; отсутствие металлического клика; II тон может звучать мягче нативного</td><td>Появление нового выраженного систолического шума; новый шум АР; симптомы дегенерации биопротеза (SVD)</td></tr>
+        <tr><td><strong>Операция Росса (легочный аутографт в аортальной позиции)</strong></td><td>Мягкий систолический шум; отсутствие клика; неопульмональный гомографт в позиции ПЖ может давать мягкий шум изгнания</td><td>Новый шум АР (дилатация неоаортального аутографта); дисфункция гомографта (стеноз или регургитация на КЛА)</td></tr>
+        <tr><td><strong>После АКШ</strong></td><td>Специфических изменений клапанных шумов нет. Шум трения перикарда обычен на 2&ndash;5-е сутки (синдром Дресслера). При маммарокоронарном шунте (LIMA&ndash;LAD): непрерывный мягкий шум у левого края грудины &mdash; норма (кровоток по LIMA в ПМЖВ).</td><td>Новый шум МР (ишемическая дисфункция папиллярной мышцы при неполной реваскуляризации); шум АР (редкая травма восходящей аорты канюлей)</td></tr>
+        <tr><td><strong>Трансплантация сердца</strong></td><td>Клапанных шумов в норме нет. В раннем периоде возможен шум трения перикарда. На ЭКГ &mdash; два зубца P (донорский синусовый ритм + остаточная активность реципиента).</td><td>Новый шум трикуспидальной регургитации (дисфункция/отторжение ПЖ); шум МР (дилатация ЛЖ при отторжении)</td></tr>
+        <tr><td><strong>Операция Бенталла</strong></td><td>Механический щелчок клапана (при механическом кондуите) либо отсутствие клика (при био-Бенталле). Зоны коронарных анастомозов крайне редко могут давать локальный сосудистый шум.</td><td>Новый шум аортальной регургитации или стеноза кондуита; шум псевдоаневризмы коронарного анастомоза (непрерывный систоло-диастолический шум)</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red)">&#9888;&#65039; Практические акценты для кардиохирургов и реаниматологов</h3>
+      <ul>
+        <li><strong>Внутриаортальная баллонная контрпульсация (ВАБК):</strong> создает характерный добавочный звук диастолического нагнетания и снижения давления в систолу &mdash; может затруднять аускультацию. Всегда учитывайте фазы работы ВАБК при оценке сердечных тонов.</li>
+        <li><strong>Состояние после срединной стернотомии:</strong> подкожная эмфизема или микроподвижность проволочных швов грудины могут генерировать щелчки, не связанные с сердцем. Стернальный щелчок легко воспроизводится при пальпации грудины.</li>
+        <li><strong>Ранняя послеоперационная тампонада сердца:</strong> резкое приглушение тонов сердца, парадоксальный пульс, синусовая тахикардия. Триада Бека (гипотензия, набухание яремных вен, глухие тоны) патогномонична, но является поздним симптомом! При малейшем подозрении &mdash; немедленная экстренная ЭхоКГ.</li>
+        <li><strong>Острая тяжелая АР после TAVI или ПАК:</strong> манифестирует гемодинамическим коллапсом при мягком или вовсе не слышном диастолическом шуме &mdash; нельзя откладывать ЭхоКГ в ожидании «классического» громкого шума.</li>
+        <li><strong>Постперикардиотомный синдром (синдром Дресслера):</strong> плевритическая боль за грудиной + шум трения перикарда + субфебрилитет на 2&ndash;6-е сутки после операции. Дифференцировать с хирургической болью, медиастинитом и нозокомиальной пневмонией. При стабильной гемодинамике &mdash; НПВП / колхицин.</li>
+        <li><strong>Внутрисосудистый гемолиз при парапротезной фистуле (PVL):</strong> хронический внутрисосудистый гемолиз (повышение ЛДГ, резкое снижение гаптоглобина, анемия) &mdash; даже при негромком систолическом шуме выраженный гемолиз требует углубленной оценки и решения вопроса о закрытии фистулы.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footnote">Bojar RM &mdash; Manual of Perioperative Care in Adult Cardiac Surgery &middot; Рекомендации ESC/EACTS 2021 по клапанным порокам сердца &middot; Рекомендации ACC/AHA 2021 &middot; Zoghbi WA et al., JASE 2009 (Оценка протезированных клапанов)</div>
+</section>
+
+
+<!-- ════ TAB 4: MANOEUVRES & ALGORITHM ════════════════════════════ -->
+<section class="tab" id="t4">
+  <div class="sh"><h2>&#128270; Динамические пробы и диагностический алгоритм</h2><p>Прикроватные физиологические пробы, изменяющие гемодинамику и интенсивность шумов, а также пошаговый алгоритм дифференциальной диагностики неясных шумов сердца.</p></div>
+
+  <div class="stitle">Физиологические основы динамических проб</div>
+  <div class="box box-cyan" style="margin-bottom:14px">
+    <strong>Фундаментальный принцип:</strong> интенсивность шума изменяется при сдвигах преднагрузки (наполнения желудочков), постнагрузки (общего периферического сопротивления) или частоты сердечных сокращений.<br>
+    &bull; <strong>&#8593;Преднагрузки</strong> (приседания, пассивный подъем ног, задержка дыхания на выдохе): &#8593;объема желудочков &rarr; &#8593;шумов через фиксированные клапанные отверстия; &#8595;динамической обструкции ВТЛЖ (ГКМП)<br>
+    &bull; <strong>&#8595;Преднагрузки</strong> (переход в положение стоя, натуживание при пробе Вальсальвы): &#8595;объема полости ЛЖ &rarr; &#8593;шума ГКМП; &#8595;шумов фиксированных пороков<br>
+    &bull; <strong>&#8593;Постнагрузки</strong> (изометрическое сжатие кистей / handgrip): &#8593;давления в ЛЖ &rarr; &#8593;шумов регургитации (МР, АР); &#8595;градиента при ГКМП и клапанном АС<br>
+    &bull; <strong>Вдох:</strong> &#8593;венозного возврата к правым отделам &rarr; &#8593;правожелудочковых шумов (ТР, ЛР, СЛА, ТС)
+  </div>
+
+  <div class="stitle">Сводная таблица динамических аускультативных проб</div>
+  <div class="tw"><table>
+    <thead><tr><th>Проба</th><th>АС</th><th>ГКМП</th><th>Хроническая МР</th><th>АР</th><th>МС</th><th>ТР</th><th>ПМК (время клика)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Вдох</strong></td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-up">&#8593;&#8593; Усиливается</td><td class="td-nc">Позже</td></tr>
+      <tr><td><strong>Выдох</strong></td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-up">&#8593; Усиливается (АР)</td><td class="td-up">&#8593; (рокот)</td><td class="td-dn">&#8595;</td><td class="td-nc">Раньше</td></tr>
+      <tr><td><strong>Проба Вальсальвы (натуживание)</strong></td><td class="td-dn">&#8595; Ослабевает</td><td class="td-up">&#8593;&#8593; Усиливается</td><td class="td-dn">&#8595; Ослабевает</td><td class="td-dn">&#8595;</td><td class="td-dn">&#8595;</td><td class="td-dn">&#8595;</td><td class="td-up">Раньше (клик)</td></tr>
+      <tr><td><strong>Окончание пробы Вальсальвы</strong></td><td class="td-up">&#8593; Усиливается</td><td class="td-dn">&#8595;</td><td class="td-up">&#8593; Усиливается</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-dn">Позже (клик)</td></tr>
+      <tr><td><strong>Переход в положение стоя</strong></td><td class="td-dn">&#8595; Ослабевает</td><td class="td-up">&#8593;&#8593; Усиливается</td><td class="td-dn">&#8595;</td><td class="td-nc">&#8596;</td><td class="td-dn">&#8595;</td><td class="td-nc">&#8596;</td><td class="td-up">Раньше (клик)</td></tr>
+      <tr><td><strong>Приседания (squatting)</strong></td><td class="td-up">&#8593; Усиливается</td><td class="td-dn">&#8595;&#8595; Ослабевает</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-dn">Позже (клик)</td></tr>
+      <tr><td><strong>Изометрическая нагрузка (handgrip)</strong></td><td class="td-dn">&#8595; Ослабевает</td><td class="td-dn">&#8595; Ослабевает</td><td class="td-up">&#8593; Усиливается</td><td class="td-up">&#8593; Усиливается</td><td class="td-up">&#8593;</td><td class="td-nc">&#8596;</td><td class="td-dn">Позже</td></tr>
+      <tr><td><strong>Пассивный подъем ног</strong></td><td class="td-up">&#8593;</td><td class="td-dn">&#8595; Ослабевает</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-dn">Позже</td></tr>
+      <tr><td><strong>Ингаляция амилнитрита</strong></td><td class="td-up">&#8593;&#8593; Усиливается</td><td class="td-up">&#8593;&#8593; Усиливается</td><td class="td-dn">&#8595; Ослабевает</td><td class="td-dn">&#8595;</td><td class="td-up">&#8593;</td><td class="td-up">&#8593;</td><td class="td-up">Раньше</td></tr>
+      <tr><td><strong>Постэкстрасистолическая пауза</strong></td><td class="td-up">&#8593;&#8593; Усиливается</td><td class="td-up">&#8593;&#8593;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td><td class="td-nc">&#8596;</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box-amber"><strong>Постэкстрасистолический комплекс (феномен Брокенбро &mdash; Браунвальда &mdash; Морроу):</strong> сердечный цикл, следующий за компенсаторной паузой после желудочковой экстрасистолы, характеризуется повышенным ударным объемом (удлиненная диастола &rarr; &#8593;преднагрузки). Шум при аортальном стенозе усиливается; шум при ГКМП также усиливается, однако <em>пульсовое давление на сонной артерии парадоксально падает</em> (феномен Брокенбро &mdash; усиление динамической обструкции ВТЛЖ). При фиксированном клапанном АС пульсовое давление после экстрасистолы возрастает &mdash; это надежный дифференциальный признак у постели больного.</div>
+
+  <div class="stitle">Пошаговый диагностический алгоритм</div>
+  <div class="card">
+    <h3 style="color:var(--cyan)">&#128269; Поэтапная классификация шумов сердца</h3>
+    <div id="algoArea">
+      <div class="algo-flow">
+        <div class="algo-q">Шаг 1: Систолический или Диастолический шум?</div>
+        <div class="algo-branch">
+          <div class="algo-yes"><strong>СИСТОЛИЧЕСКИЙ</strong> (в интервале I тон &rarr; II тон)<br>&#8594; Переход к Шагу 2</div>
+          <div class="algo-no"><strong>ДИАСТОЛИЧЕСКИЙ</strong> (в интервале II тон &rarr; I тон)<br>Всегда патологический &rarr; Переход к Шагу 5</div>
+        </div>
+      </div>
+      <div class="algo-flow">
+        <div class="algo-q">Шаг 2 (Систолический): Шум изгнания или регургитационный?</div>
+        <div class="algo-branch">
+          <div class="algo-yes"><strong>ШУМ ИЗГНАНИЯ (нарастающе-убывающий / ромбовидный)</strong><br>Начинается после I тона, заканчивается перед II тоном<br>&#8594; Переход к Шагу 3</div>
+          <div class="algo-no"><strong>РЕГУРГИТАЦИОННЫЙ (пансистолический / голосистолический)</strong><br>Начинается вместе с I тоном, продолжается до II тона<br>&#8594; МР, ТР, ДМЖП &rarr; Переход к Шагу 4</div>
+        </div>
+      </div>
+      <div class="algo-flow">
+        <div class="algo-q">Шаг 3 (Шум изгнания): Иррадиирует ли шум на сонные артерии?</div>
+        <div class="algo-branch">
+          <div class="algo-yes"><strong>ДА &rarr; Аортальный генез</strong><br>Вероятно <strong>АС</strong> или ГКМП (при динамическом шуме). Оценить: феномен Галлавардена (иррадиация на верхушку), громкость A2, подъем каротидного пульса (parvus et tardus), динамические пробы.</div>
+          <div class="algo-no"><strong>НЕТ &rarr; Пульмональный или функциональный шум</strong><br>Левое 2-е межреберье: стеноз легочной артерии, ДМПП, физиологический шум. Усиление на вдохе: клапан легочной артерии.</div>
+        </div>
+      </div>
+      <div class="algo-flow">
+        <div class="algo-q">Шаг 4 (Регургитационный): Где точка максимальной громкости?</div>
+        <div class="algo-branch">
+          <div class="algo-yes"><strong>ВЕРХУШКА СЕРДЦА &rarr; Митральная регургитация (МР)</strong><br>Иррадиация в подмышечную область (задняя струя) или к основанию сердца (передняя струя при ПМК). Аускультация на левом боку, изометрический handgrip (усиление шума = МР).</div>
+          <div class="algo-no"><strong>ЛЕВЫЙ КРАЙ ГРУДИНЫ &rarr; ТР или ДМЖП</strong><br>ТР: характерное усиление на вдохе (симптом Риверо-Корвальо). ДМЖП: грубый шум, пальпируемое систолическое дрожание в 4-м межреберье у левого края, фиксированный тон.</div>
+        </div>
+      </div>
+      <div class="algo-flow">
+        <div class="algo-q">Шаг 5 (Диастолический): Время возникновения в диастоле?</div>
+        <div class="algo-branch">
+          <div class="algo-yes"><strong>ПРОТОДИАСТОЛИЧЕСКИЙ (ранний, сразу после II тона)</strong><br>Высокочастотный, убывающий &rarr; АР (сидя с наклоном вперед, на выдохе, в точке Боткина-Эрба) либо шум Грехема Стилла (легочная гипертензия)</div>
+          <div class="algo-no"><strong>МЕЗО- ИЛИ ПОЗДНЕДИАСТОЛИЧЕСКИЙ РОКОТ</strong><br>Низкочастотный, на верхушке &rarr; Митральный стеноз (предшествует щелчок открытия МК), шум Остина Флинта, трикуспидальный стеноз (усиливается на вдохе)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Клинические ловушки и ошибки интерпретации</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--red)">&#9888;&#65039; Критические ошибки, которых следует избегать</h3>
+      <ul>
+        <li><strong>Громкость шума &#8800; тяжесть порока:</strong> тихий шум при аортальном стенозе может отражать критический стеноз с низким выбросом (low-flow). Острая тяжелая митральная регургитация может быть практически беззвучной. Никогда не определяйте тяжесть порока исключительно по громкости шума.</li>
+        <li><strong>Немой тяжелый порок при острой АР:</strong> острая аортальная регургитация (расслоение аорты, эндокардит) &mdash; диастолический шум может быть коротким, мягким и легко пропускается у тахикардического пациента.</li>
+        <li><strong>Лечение шума вместо лечения пациента:</strong> функциональные (невинные) шумы не требуют никакой терапии. Градация шума по Левину (1&ndash;6/6) отражает акустическую громкость, а не гемодинамическую значимость.</li>
+        <li><strong>Пропуск сочетанных пороков:</strong> АР с шумом Остина Флинта способна имитировать органический митральный стеноз. ТР и МР нередко сосуществуют при ревматизме. Всегда проводите систематическую аускультацию во всех стандартных точках.</li>
+        <li><strong>Игнорирование динамических проб:</strong> шум, едва слышный в покое, может многократно усиливаться при смене позы. ГКМП очень легко пропустить у пациента, осмотренного только лежа на спине.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">&#128161; Принципы сопоставления аускультации и ЭхоКГ</h3>
+      <div class="tw" style="margin:0"><table>
+        <tr><th>Аускультативный феномен</th><th>Сопоставление с данными ЭхоКГ/допплерографии</th></tr>
+        <tr><td>Шум АС 3/6 градации, поздний пик, A2 отсутствует</td><td>Площадь отверстия АК &lt;1,0 см&sup2;; средний градиент давления часто &gt;40 мм рт. ст. при нормальном потоке</td></tr>
+        <tr><td>Короткий интервал A2&ndash;OS при митральном стенозе</td><td>Площадь отверстия МК &lt;1,0&ndash;1,2 см&sup2;; высокое давление в левом предсердии</td></tr>
+        <tr><td>Протодиастолический галоп (III тон)</td><td>E/e&rsquo; &gt;14; повышенное КДДЛЖ; ФВ может быть как снижена, так и сохранена (СНсФВ)</td></tr>
+        <tr><td>Пресистолический галоп (IV тон)</td><td>Нарушение диастолической релаксации миокарда ЛЖ; повышенное давление в ЛП при нормальной или гиперкинетической ФВ</td></tr>
+        <tr><td>Фиксированное расщепление II тона</td><td>ДМПП; соотношение легочного и системного кровотока Qp:Qs обычно &gt;1,5</td></tr>
+        <tr><td>Перикардиальный щелчок (перикард-тон)</td><td>Резкое прекращение раннедиастолического наполнения желудочков; симптом «отскока» межжелудочковой перегородки (septal bounce); констрикция подтверждается выраженной респираторной вариацией трансмитрального/транстрикуспидального потоков</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    Shaver JA &amp; Groves BM &mdash; Physical Examination of the Heart and Circulation &middot; Рекомендации ACC/AHA 2021 по клапанным порокам сердца &middot; Рекомендации ESC/EACTS 2021 по клапанным порокам сердца &middot; Braunwald&rsquo;s Heart Disease 12th ed. &middot; Nishimura RA et al., JACC 2014 &middot; Otto CM &mdash; Clinical Practice of Echocardiography &middot; Bojar RM &mdash; Perioperative Care in Adult Cardiac Surgery 6th ed.<br><br>
+    Клиническое образование в кардиохирургии &middot; StarleyBy &middot; 2025
+  </div>
+</section>
+
+</main>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const tgs=document.querySelectorAll('.tg');
+function gt(i,b){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgs.forEach(t=>t.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

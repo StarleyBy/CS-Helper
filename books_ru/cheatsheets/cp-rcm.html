@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Констриктивный перикардит vs Рестриктивная кардиомиопатия</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09100f;--bg2:#0f1a18;--bg3:#152320;--bg4:#1c2e2a;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.03);
+  --text:#e4ede8;--muted:#6e8c80;--dim:#3a5048;
+  --cp:#d4892a;--cp-l:#f5b85a;--cp-d:rgba(212,137,42,0.13);--cp-b:rgba(212,137,42,0.30);
+  --rcm:#9060d4;--rcm-l:#b890f8;--rcm-d:rgba(144,96,212,0.13);--rcm-b:rgba(144,96,212,0.30);
+  --teal:#2ab89a;--teal-d:rgba(42,184,154,0.12);
+  --red:#e85050;--red-d:rgba(232,80,80,0.12);
+  --green:#3ec870;--green-d:rgba(62,200,112,0.12);
+  --gold:#e8c050;--gold-d:rgba(232,192,80,0.12);
+  --blue:#4898e0;--blue-d:rgba(72,152,224,0.12);
+  --display:'Playfair Display',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65;overflow-x:hidden}
+::selection{background:rgba(212,137,42,.3)}
+.hdr{background:linear-gradient(160deg,#060e0c 0%,#0d1a16 55%,#121f1b 100%);border-bottom:1px solid var(--rim);padding:28px 22px 24px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 15% 50%,rgba(212,137,42,.10) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 85% 50%,rgba(144,96,212,.10) 0%,transparent 60%);pointer-events:none}
+.hdr-inner{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.hdr-eyebrow{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hdr-title{font-family:var(--display);font-size:clamp(22px,5vw,36px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.hdr-title .cp-word{color:var(--cp-l)}.hdr-title .rcm-word{color:var(--rcm-l)}.hdr-title .vs{color:var(--muted);font-style:italic;font-weight:600;font-size:.75em}
+.hdr-sub{font-size:13px;color:var(--muted);margin-top:10px;max-width:680px;line-height:1.55}
+.hdr-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hdr-pill{font-size:11px;font-weight:600;padding:4px 12px;border-radius:30px;letter-spacing:.03em}
+.pill-cp{background:var(--cp-d);color:var(--cp-l);border:1px solid var(--cp-b)}
+.pill-rcm{background:var(--rcm-d);color:var(--rcm-l);border:1px solid var(--rcm-b)}
+.pill-neu{background:var(--teal-d);color:var(--teal);border:1px solid rgba(42,184,154,.3)}
+.nav-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:11px 16px;position:sticky;top:0;z-index:200}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:960px;margin:0 auto}
+.nb{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 4px 7px;cursor:pointer;transition:all .16s}
+.nb:hover{border-color:rgba(212,137,42,.4);background:rgba(212,137,42,.06)}
+.nb.active{background:rgba(212,137,42,.12);border-color:var(--cp)}
+.nb-icon{font-size:17px;line-height:1}
+.nb-lbl{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.nb.active .nb-lbl{color:var(--cp-l)}.nb:hover .nb-lbl{color:var(--text)}
+.page{max-width:960px;margin:0 auto;padding:22px 18px 70px}
+.tab{display:none}.tab.active{display:block}
+.sh{margin-bottom:20px}
+.sh h2{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.sh p{color:var(--muted);font-size:13px;margin-top:5px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border-radius:var(--r2);overflow:hidden;border:1px solid var(--rim);margin-bottom:18px}
+.duel-cp{background:linear-gradient(160deg,var(--bg3) 0%,rgba(212,137,42,.06) 100%);padding:20px 18px;border-right:1px solid var(--rim)}
+.duel-rcm{background:linear-gradient(200deg,var(--bg3) 0%,rgba(144,96,212,.06) 100%);padding:20px 18px;border-left:1px solid var(--rim)}
+.duel-mid{background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;gap:6px;padding:10px 0}
+.duel-mid-dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.duel-mid-lbl{font-family:var(--mono);font-size:8px;font-weight:700;color:var(--dim);letter-spacing:.06em;writing-mode:vertical-lr;text-orientation:mixed;transform:rotate(180deg)}
+.duel-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.duel-cp .duel-label{color:var(--cp-l)}.duel-rcm .duel-label{color:var(--rcm-l)}
+.duel-cp h3{font-size:15px;font-weight:700;color:var(--cp-l);margin-bottom:8px}
+.duel-rcm h3{font-size:15px;font-weight:700;color:var(--rcm-l);margin-bottom:8px}
+.duel-cp p,.duel-cp li,.duel-rcm p,.duel-rcm li{font-size:13px;color:var(--muted);line-height:1.6}
+.duel ul{padding-left:15px}.duel li{margin-bottom:4px}.duel li strong{color:var(--text)}
+@media(max-width:640px){.duel{grid-template-columns:1fr}.duel-mid{flex-direction:row;width:100%;height:32px;padding:0 10px}.duel-mid-lbl{writing-mode:horizontal-tb;transform:none}.duel-cp{border-right:none;border-bottom:1px solid var(--rim)}.duel-rcm{border-left:none}}
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:16px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.6}
+.card ul,.card ol{padding-left:16px}.card li{margin-bottom:4px}.card li strong{color:var(--text)}
+.card-cp{border-top:3px solid var(--cp)}.card-cp h3{color:var(--cp-l)}
+.card-rcm{border-top:3px solid var(--rcm)}.card-rcm h3{color:var(--rcm-l)}
+.card-teal{border-top:3px solid var(--teal)}.card-teal h3{color:var(--teal)}
+.card-gold{border-top:3px solid var(--gold)}.card-gold h3{color:var(--gold)}
+.card-red{border-top:3px solid var(--red)}.card-red h3{color:var(--red)}
+.card-blue{border-top:3px solid var(--blue)}.card-blue h3{color:var(--blue)}
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-cp{background:var(--cp-d);border-left:3px solid var(--cp)}
+.box-rcm{background:var(--rcm-d);border-left:3px solid var(--rcm)}
+.box-teal{background:var(--teal-d);border-left:3px solid var(--teal)}
+.box-gold{background:var(--gold-d);border-left:3px solid var(--gold)}
+.box-red{background:var(--red-d);border-left:3px solid var(--red)}
+.box-green{background:var(--green-d);border-left:3px solid var(--green)}
+.box-blue{background:var(--blue-d);border-left:3px solid var(--blue)}
+.box strong{font-weight:700}
+.box-cp strong{color:var(--cp-l)}.box-rcm strong{color:var(--rcm-l)}.box-teal strong{color:var(--teal)}.box-gold strong{color:var(--gold)}
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);font-weight:700;padding:8px 11px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em;white-space:nowrap}
+th.th-cp{color:var(--cp-l)}th.th-rcm{color:var(--rcm-l)}th.th-neu{color:var(--muted)}
+td{padding:7px 11px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+td.cp-val{color:var(--cp-l);font-weight:600}td.rcm-val{color:var(--rcm-l);font-weight:600}td.both-val{color:var(--teal);font-weight:600}
+tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,255,255,.02)}td strong{color:var(--text)}
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:30px;margin:1px;letter-spacing:.04em}
+.bdg-cp{background:var(--cp-d);color:var(--cp-l)}.bdg-rcm{background:var(--rcm-d);color:var(--rcm-l)}
+.bdg-t{background:var(--teal-d);color:var(--teal)}.bdg-r{background:var(--red-d);color:var(--red)}
+.fm{font-family:var(--mono);font-size:12.5px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 13px;margin:8px 0;color:var(--teal);display:block}
+.dv{height:1px;background:var(--rim);margin:22px 0}
+.stitle{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 12px;padding-left:10px;border-left:2px solid var(--cp)}
+.trace-wrap{background:#020806;border-radius:var(--r);border:1px solid var(--rim);padding:14px 16px;margin:12px 0;font-family:var(--mono);font-size:12px}
+.trace-wrap .trace-label{font-size:9.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.pressure-svg{width:100%;height:auto;display:block}
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:24px 0 0;border-top:1px solid var(--rim);margin-top:36px}
+@media(max-width:500px){.nav-grid{grid-template-columns:repeat(5,1fr)}.nb-lbl{font-size:8.5px}.hdr{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-eyebrow">Кардиохирургия · Кардиология · Периоперационная медицина</div>
+    <h1 class="hdr-title">
+      <span class="cp-word">Констриктивный перикардит</span>
+      <span class="vs"> vs </span>
+      <span class="rcm-word">Рестриктивная кардиомиопатия</span>
+    </h1>
+    <div class="hdr-sub">Полный клинический атлас дифференциальной диагностики — патофизиология, клиническая картина, эхокардиография, катетеризация полостей сердца, современные методы лучевой визуализации и терапевтическая тактика. Ключевые критерии, определяющие выбор между радикальной перикардэктомией и трансплантацией сердца.</div>
+    <div class="hdr-pills">
+      <span class="hdr-pill pill-cp">Констриктивный перикардит (КП)</span>
+      <span class="hdr-pill pill-rcm">Рестриктивная кардиомиопатия (РКМП)</span>
+      <span class="hdr-pill pill-neu">ЭхоКГ · Катетеризация · МРТ · КТ</span>
+    </div>
+  </div>
+</div>
+<div class="nav-wrap">
+  <div class="nav-grid">
+    <button class="nb active" onclick="gt(0,this)"><span class="nb-icon">🩺</span><span class="nb-lbl">Обзор</span></button>
+    <button class="nb" onclick="gt(1,this)"><span class="nb-icon">🫀</span><span class="nb-lbl">Патофизиология</span></button>
+    <button class="nb" onclick="gt(2,this)"><span class="nb-icon">🔬</span><span class="nb-lbl">ЭхоКГ</span></button>
+    <button class="nb" onclick="gt(3,this)"><span class="nb-icon">📈</span><span class="nb-lbl">Катетеризация</span></button>
+    <button class="nb" onclick="gt(4,this)"><span class="nb-icon">💊</span><span class="nb-lbl">Диагностика и Rx</span></button>
+  </div>
+</div>
+<main class="page">
+
+  <!-- ЦЕНТРАЛЬНЫЙ ПОСЫЛ -->
+  <div style="background:linear-gradient(135deg,rgba(212,137,42,.13) 0%,rgba(144,96,212,.13) 100%);border:1px solid rgba(255,255,255,.1);border-radius:var(--r2);padding:20px 22px;margin-bottom:22px;text-align:center">
+    <div style="font-family:var(--display);font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px;letter-spacing:.01em">Концептуальная основа дифференциальной диагностики</div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;max-width:700px;margin:0 auto">
+      <div style="background:var(--cp-d);border:1px solid var(--cp-b);border-radius:var(--r);padding:12px 14px">
+        <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cp-l);letter-spacing:.08em;margin-bottom:5px">КОНСТРИКТИВНЫЙ ПЕРИКАРДИТ</div>
+        <div style="font-size:15px;font-weight:700;color:var(--cp-l)">Патология <em>перикарда</em></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Нормальный миокард · Патологический перикард</div>
+      </div>
+      <div style="font-family:var(--display);font-size:20px;font-style:italic;color:var(--muted)">vs</div>
+      <div style="background:var(--rcm-d);border:1px solid var(--rcm-b);border-radius:var(--r);padding:12px 14px">
+        <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--rcm-l);letter-spacing:.08em;margin-bottom:5px">РЕСТРИКТИВНАЯ КАРДИОМИОПАТИЯ</div>
+        <div style="font-size:15px;font-weight:700;color:var(--rcm-l)">Патология <em>миокарда</em></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Патологический миокард · Нормальный перикард</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:12px;font-style:italic">Все инструментальные, визуализационные и гемодинамические феномены вытекают из этого фундаментального различия.</div>
+  </div>
+
+<!-- ════ TAB 0: ОБЗОР ════ -->
+<section class="tab active" id="t0">
+  <div class="sh"><h2>🩺 Определения, этиология и клиническая картина</h2><p>Два нозологических состояния, формирующих практически идентичный клинический синдром диастолической сердечной недостаточности, дифференцируемых лишь при прецизионном гемодинамическом и инструментальном исследовании.</p></div>
+  <div class="duel">
+    <div class="duel-cp"><div class="duel-label">КП · Констриктивный перикардит</div><h3>Что это такое?</h3><p>Хроническое фиброзное утолщение, рубцевание и кальциноз листков перикарда, которые <strong>заключают сердце в ригидный ригидно-эластический или костный панцирь</strong>, препятствуя диастолическому наполнению. Перикард, имеющий в норме толщину 1–2 мм, превращается в неподатливую оболочку толщиной 5–20+ мм, жестко лимитирующую суммарный объем всех четырех камер сердца.</p></div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">определение</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-rcm"><div class="duel-label">РКМП · Рестриктивная кардиомиопатия</div><h3>Что это такое?</h3><p>Первичное или вторичное поражение миокарда, приводящее к <strong>выраженному нарушению диастолического наполнения</strong> вследствие резкого повышения жесткости миокарда. Перикард интактен. Полости желудочков не дилатированы, систолическая фракция выброса (ФВ) длительно сохранена, однако активная релаксация и пассивный комплаенс миокарда глубоко скомпрометированы.</p></div>
+  </div>
+
+  <div class="stitle">Этиология</div>
+  <div class="duel">
+    <div class="duel-cp"><div class="duel-label">Причины констриктивного перикардита</div><ul>
+      <li><strong>После кардиохирургических операций (25–30%):</strong> ведущая верифицируемая причина в развитых странах. Развивается после любых операций на открытом сердце, чаще после АКШ и протезирования клапанов. Манифестация — от 6 месяцев до 15 лет после вмешательства.</li>
+      <li><strong>Идиопатический / вирусный (40–50%):</strong> исход перенесенного острого перикардита, чаще энтеровирусной этиологии.</li>
+      <li><strong>Постлучевой (10–20%):</strong> дистанционная лучевая терапия на область средостения при лимфоме Ходжкина, раке молочной железы.</li>
+      <li><strong>Туберкулезный:</strong> доминирует в странах Азии и Африки (до 80% случаев КП в эндемичных регионах); характерно массивное обызвествление.</li>
+      <li><strong>Другие:</strong> системные заболевания соединительной ткани (РФ, СКВ), уремический перикардит, бактериальный/гнойный, травма, неоплазии, асбестоз.</li>
+    </ul>
+    <div class="box box-cp"><strong>Ключевой клинический ориентир:</strong> посткардиотомный КП крайне часто не распознается вовремя — одышку списывают на «постоперационную слабость» или дисфункцию шунтов/протезов. У любого пациента после АКШ или клапанной коррекции с высоким ЦВД и прогрессирующей одышкой показан целенаправленный поиск КП.</div></div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">этиология</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-rcm"><div class="duel-label">Причины рестриктивной кардиомиопатии</div><ul>
+      <li><strong>Амилоидоз сердца (самая частая форма в развитых странах):</strong> AL-амилоидоз (плазмоклеточная дискразия) или ATTR-амилоидоз (транстиретиновый: дикий тип wtATTR у пожилых мужчин либо наследственный hATTR).</li>
+      <li><strong>Саркоидоз сердца:</strong> инфильтрация неказеозными гранулемами; типичен дебют с АВ-блокад высокой степени или фатальных ЖТ.</li>
+      <li><strong>Гемохроматоз:</strong> отложение железа в кардиомиоцитах; потенциально обратим при своевременных эксфузиях крови и хелаторах.</li>
+      <li><strong>Эндокардит Леффлера / ГЭС:</strong> эозинофильная инфильтрация → эндокардиальный фиброз → облитерация верхушек желудочков.</li>
+      <li><strong>Эндомиокардиальный фиброз (ЭМФ):</strong> тропическая форма; эндемичен для стран Африки к югу от Сахары.</li>
+      <li><strong>Идиопатическая / семейная:</strong> мутации саркомерных генов (MYH7, TNNI3, TNNT2).</li>
+      <li><strong>Другие:</strong> болезнь Фабри, гликогенозы, карциноидный синдром, лучевая кардиомиопатия.</li>
+    </ul></div>
+  </div>
+
+  <div class="stitle">Клиническая картина</div>
+  <div class="card card-gold">
+    <h3>🩺 Общая симптоматика — синдром зеркального сходства</h3>
+    <div class="g2">
+      <div><strong style="color:var(--text)">Симптомы правожелудочковой СН (при обоих состояниях):</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Прогрессирующая одышка при нагрузке</strong> — универсальный ведущий симптом</li>
+          <li><strong>Периферические отеки</strong> — симметричные, восходящие</li>
+          <li><strong>Асцит</strong> — часто выраженный, непропорционально доминирующий над отеками голеней (особенно при КП)</li>
+          <li><strong>Гепатомегалия</strong> / кардиогенный цирроз («мускатная печень») / желтушность</li>
+          <li><strong>Выраженная слабость и утомляемость</strong> вследствие низкого сердечного выброса (СВ)</li>
+        </ul>
+      </div>
+      <div><strong style="color:var(--text)">Физикальные феномены (при обоих состояниях):</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Резко повышенное ЦВД / набухание яремных вен</strong> — почти в 100% случаев</li>
+          <li><strong>Симптом Куссмауля</strong> — парадоксальное набухание яремных вен на вдохе (классика для КП, встречается и при РКМП)</li>
+          <li><strong>Глубокие систолический x- и диастолический y-спады</strong> пульсации вен (особенно крутой y-спад при КП)</li>
+          <li><strong>Положительный гепатоюгулярный рефлюкс</strong></li>
+          <li><strong>Фибрилляция предсердий (ФП)</strong> — частое позднее осложнение диастолической гипертензии</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="duel" style="margin-top:6px">
+    <div class="duel-cp"><div class="duel-label">КП — дифференцирующие физикальные признаки</div><ul>
+      <li><strong>Перикардиальный щелчок (pericardial knock):</strong> высокочастотный раннедиастолический тон, выслушиваемый раньше III тона (S₃), вдоль левого края грудины и на верхушке. Отражает резкое прекращение быстрого диастолического наполнения желудочков при ударе о ригидную капсулу перикарда. Выявляется у 30–50% пациентов с КП.</li>
+      <li><strong>Парадоксальный пульс (pulsus paradoxus):</strong> умеренный (~10 мм рт. ст.) у 20–30% пациентов. Выраженное падение САД (>20–25 мм рт. ст.) указывает на сопутствующий выпот (выпотно-констриктивная физиология).</li>
+      <li><strong>Отсутствие истинного альвеолярного отека легких:</strong> оба желудочка сдавлены в равной степени, поэтому системный венозный застой преобладает над малым кругом, и явный отек легких возникает редко, несмотря на высокие давления наполнения.</li>
+      <li><strong>Кальциноз перикарда</strong> на рентгенограмме/КТ ОГК: визуализируется у 25–30% пациентов.</li>
+    </ul></div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">осмотр</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-rcm"><div class="duel-label">РКМП — дифференцирующие физикальные признаки</div><ul>
+      <li><strong>Патологический III тон (S₃):</strong> более низкочастотный, возникает чуть позже перикардиального щелчка. Обусловлен ударом крови о ригидные, малоподатливые стенки желудочка.</li>
+      <li><strong>Громкий IV тон (S₄):</strong> предсердный галоп — систола предсердий в жесткий ригидный желудочек (только при синусовом ритме).</li>
+      <li><strong>Высокая вероятность застоя в легких:</strong> КДД ЛЖ при амилоидозе и фиброзе значительно превышает КДД ПЖ → тяжелая посткапиллярная легочная гипертензия и легочный отек.</li>
+      <li><strong>Массивная биатриальная дилатация</strong> при перкуссии и на рентгенограмме ОГК — резкое расширение обоих предсердий.</li>
+      <li><strong>Системные стигмы фонового заболевания:</strong> макроглоссия, периорбитальная пурпура («глаза енота») при AL-амилоидозе; лимфаденопатия при саркоидозе; бронзовая пигментация кожи при гемохроматозе.</li>
+      <li><strong>Перикардиальный щелчок отсутствует.</strong></li>
+    </ul></div>
+  </div>
+
+  <div class="card card-gold" style="margin-top:4px">
+    <h3>📊 Сводная сравнительная таблица дифференциальной диагностики</h3>
+    <div class="tw"><table>
+      <thead><tr><th class="th-neu">Параметр / Признак</th><th class="th-cp">Констриктивный перикардит (КП)</th><th class="th-rcm">Рестриктивная кардиомиопатия (РКМП)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Перикард</strong></td><td class="cp-val">Часто утолщен (&gt;4 мм) и/или кальцинирован; однако <strong>нормальная толщина не исключает КП</strong> (особенно постлучевого и посткардиотомного). Гемодинамика и TDI надежнее толщины.</td><td class="rcm-val">Нормальный (&lt;2 мм)</td></tr>
+        <tr><td><strong>Миокард</strong></td><td class="cp-val">Интактный (нормальный)</td><td class="rcm-val">Инфильтрирован / фиброзирован / патологический</td></tr>
+        <tr><td><strong>Толщина стенок ЛЖ</strong></td><td class="cp-val">Нормальная</td><td class="rcm-val">↑↑ Резко утолщены (амилоидоз) или нормальны</td></tr>
+        <tr><td><strong>Размеры предсердий</strong></td><td class="cp-val">Легкая или умеренная дилатация ЛП/ПП</td><td class="rcm-val">↑↑ Гигантская биатриальная дилатация (визитная карточка)</td></tr>
+        <tr><td><strong>Фракция выброса (ФВ ЛЖ)</strong></td><td class="cp-val">Нормальная (≥55%)</td><td class="rcm-val">Нормальная или умеренно снижена</td></tr>
+        <tr><td><strong>Септальный bounce (подскок МЖП)</strong></td><td class="cp-val">Присутствует (патогномоничен)</td><td class="rcm-val">Отсутствует</td></tr>
+        <tr><td><strong>Респираторная вариация пика E МК</strong></td><td class="cp-val">&gt;25% (падение на вдохе)</td><td class="rcm-val">&lt;10% (минимальная вариация)</td></tr>
+        <tr><td><strong>TDI септальная e' (медиальная)</strong></td><td class="cp-val">≥8–9 см/с (сохранена или супернормальна)</td><td class="rcm-val">&lt;5–6 см/с (резко снижена)</td></tr>
+        <tr><td><strong>Отношение E/e'</strong></td><td class="cp-val">Нормальное или умеренно ↑ (8–14)</td><td class="rcm-val">↑↑↑ Резко повышено (&gt;15, нередко &gt;20–30)</td></tr>
+        <tr><td><strong>Перикардиальный щелчок</strong></td><td class="cp-val">Выявляется у ~30–50% пациентов</td><td class="rcm-val">Отсутствует</td></tr>
+        <tr><td><strong>BNP / NT-proBNP</strong></td><td class="cp-val">Нормальный или умеренно повышен (&lt;400 пг/мл); крайне высокий уровень ставит КП под сомнение</td><td class="rcm-val">↑↑↑ Колоссально повышен (&gt;1000 пг/мл, при амилоидозе &gt;5000 пг/мл); отражает стресс миокарда</td></tr>
+        <tr><td><strong>Катетеризация: выравнивание КДД</strong></td><td class="cp-val">КДД ЛЖ − КДД ПЖ &lt;5 мм рт. ст. (выравнивание)</td><td class="rcm-val">КДД ЛЖ &gt;&gt; КДД ПЖ (разница &gt;5 мм рт. ст.)</td></tr>
+        <tr><td><strong>Дыхательная динамика систолы ПЖ/ЛЖ</strong></td><td class="cp-val">Диссоциация: на вдохе ЛЖ↓, ПЖ↑</td><td class="rcm-val">Конкордантность: ЛЖ и ПЖ меняются сонаправленно</td></tr>
+        <tr><td><strong>МРТ сердца: LGE контрастирование</strong></td><td class="cp-val">Контрастирование перикарда (активное воспаление)</td><td class="rcm-val">Диффузное LGE миокарда (субэндокардиальное при амилоидозе)</td></tr>
+        <tr><td><strong>Лечебная тактика</strong></td><td class="cp-val">Радикальная перикардэктомия (радикальное излечение)</td><td class="rcm-val">Этиотропная терапия ± трансплантация сердца</td></tr>
+      </tbody>
+    </table></div>
+  
+  <div class="card card-gold" style="margin-top:14px">
+    <h3>⚡ КП vs РКМП — Краткий алгоритмический экспресс-ориентир</h3>
+    <div class="tw"><table>
+      <thead><tr>
+        <th class="th-neu">Диагностический маркер</th>
+        <th class="th-cp">Констриктивный перикардит (КП)</th>
+        <th class="th-rcm">Рестриктивная кардиомиопатия (РКМП)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>Субстрат болезни</strong></td><td class="cp-val">Перикард (миокард интактен)</td><td class="rcm-val">Миокард (перикард интактен)</td></tr>
+        <tr><td><strong>TDI септальная e′</strong></td><td class="cp-val">Сохранена ≥8–9 см/с</td><td class="rcm-val">Снижена &lt;5–6 см/с</td></tr>
+        <tr><td><strong>Дыхательные колебания</strong></td><td class="cp-val">Выражены (&gt;25% пик E трансмитрального потока)</td><td class="rcm-val">Минимальны (&lt;10%)</td></tr>
+        <tr><td><strong>Септальный bounce (подскок)</strong></td><td class="cp-val">Да (положительный)</td><td class="rcm-val">Нет (отрицательный)</td></tr>
+        <tr><td><strong>Дилатация предсердий</strong></td><td class="cp-val">Незначительная или умеренная</td><td class="rcm-val">Массивная биатриальная (гигантские предсердия)</td></tr>
+        <tr><td><strong>МРТ сердца (CMR)</strong></td><td class="cp-val">Утолщение/воспаление перикарда ± LGE</td><td class="rcm-val">Инфильтрация миокарда / характерное LGE</td></tr>
+        <tr><td><strong>КДД при катетеризации</strong></td><td class="cp-val">Выравнены (разница в пределах 5 мм рт. ст.)</td><td class="rcm-val">КДД ЛЖ выше КДД ПЖ, выравнивания нет</td></tr>
+        <tr><td><strong>Дыхание при катетеризации</strong></td><td class="cp-val">Диссоциация давлений ПЖ и ЛЖ</td><td class="rcm-val">Конкордантность давлений ПЖ и ЛЖ</td></tr>
+        <tr><td><strong>Уровень BNP</strong></td><td class="cp-val">Обычно невысокий или умеренный</td><td class="rcm-val">Как правило, крайне высокий (&gt;1000–5000 пг/мл)</td></tr>
+        <tr><td><strong>Радикальное лечение</strong></td><td class="cp-val">Перикардэктомия (потенциально курабельна)</td><td class="rcm-val">Нозологическая терапия ± трансплантация сердца</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+</div>
+</section>
+
+<!-- ════ TAB 1: ПАТОФИЗИОЛОГИЯ ════ -->
+<section class="tab" id="t1">
+  <div class="sh"><h2>🫀 Патофизиология</h2><p>Понимание гемодинамических механизмов абсолютно необходимо для безошибочной интерпретации инструментальных данных.</p></div>
+  <div class="stitle">Констриктивный перикардит — ригидный панцирь</div>
+  <div class="card card-cp">
+    <h3>🔩 КП: Фиксированный суммарный объем полостей сердца — четыре ключевых следствия</h3>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <div class="box box-cp"><strong>1. Патологически усиленная взаимозависимость желудочков (Ventricular Interdependence):</strong><br>Фиксированный объем ригидного перикарда → дилатация одной камеры возможна только за счет сдавления соседней. На вдохе увеличивается венозный приток к ПЖ → ПЖ расширяется → межжелудочковая перегородка смещается влево → компрессия и гиповолемия ЛЖ. Формирует феномен септального подскока («bounce») на ЭхоКГ и дыхательную диссоциацию систолического давления ПЖ и ЛЖ при катетеризации.</div>
+        <div class="box box-cp"><strong>2. Разобщение внутригрудного и внутрисердечного давлений:</strong><br>Ригидный фиброзированный перикард изолирует камеры сердца от дыхательных колебаний плеврального давления. На вдохе внутригрудное давление падает → давление в легочных венах снижается, а диастолическое давление в изолированном ЛЖ не меняется → падает градиент наполнения «легочные вены – ЛЖ» → снижается приток крови в ЛЖ → падение пика E трансмитрального потока &gt;25% на вдохе (основа эхокардиографической диагностики).</div>
+      </div>
+      <div>
+        <div class="box box-cp"><strong>3. Быстрое раннее диастолическое наполнение с внезапным стоп-эффектом:</strong><br>Миокард интактен и расслабляется нормально → в раннюю диастолу кровь устремляется в желудочек с высокой скоростью → наполнение ВНЕЗАПНО ПРЕРЫВАЕТСЯ при достижении предела объема ригидного перикарда → симптом «квадратного корня» (дип-плато / dip-and-plateau) на кривых давления; высокий пик E с коротким временем замедления (DT) на ЭхоКГ.</div>
+        <div class="box box-cp"><strong>4. Выравнивание диастолических давлений во всех камерах:</strong><br>Ригидная оболочка одинаково механически сдавливает все камеры → КДД ЛЖ ≈ КДД ПЖ ≈ ДЗЛА ≈ ДПП (разница менее 5 мм рт. ст.). Главный инвазивный гемодинамический критерий при катетеризации сердца.</div>
+        
+    <div class="trace-wrap" style="margin-top:14px">
+      <div class="trace-label">Взаимозависимость желудочков при КП — фиксированный объем перикарда</div>
+      <svg viewBox="0 0 400 160" style="max-height:200px;width:100%;display:block">
+        <rect width="400" height="160" fill="#020806"/>
+        <!-- Pericardial border -->
+        <ellipse cx="200" cy="80" rx="120" ry="68" fill="none" stroke="#d4892a" stroke-width="3" stroke-dasharray="8,3"/>
+        <text x="200" y="10" fill="#d4892a" font-size="9" font-family="IBM Plex Mono" text-anchor="middle" font-weight="700">РИГИДНЫЙ ПЕРИКАРД — фиксированный объем полостей</text>
+        <!-- RV -->
+        <ellipse cx="150" cy="80" rx="52" ry="42" fill="rgba(62,200,112,0.12)" stroke="#3ec870" stroke-width="2"/>
+        <text x="150" y="75" fill="#3ec870" font-size="11" font-family="IBM Plex Mono" text-anchor="middle" font-weight="700">ПЖ</text>
+        <text x="150" y="90" fill="#3ec870" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">↑ наполнение</text>
+        <!-- Septum -->
+        <line x1="200" y1="38" x2="200" y2="122" stroke="#6e8c80" stroke-width="2" stroke-dasharray="3,2"/>
+        <!-- Arrow showing septum shift -->
+        <text x="200" y="30" fill="#ffffff" font-size="8" font-family="IBM Plex Mono" text-anchor="middle" opacity="0.6">МЖП смещается ←</text>
+        <path d="M212,80 L192,80" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrW)" opacity="0.7"/>
+        <!-- LV -->
+        <ellipse cx="250" cy="80" rx="45" ry="36" fill="rgba(212,137,42,0.12)" stroke="#d4892a" stroke-width="2"/>
+        <text x="250" y="75" fill="#d4892a" font-size="11" font-family="IBM Plex Mono" text-anchor="middle" font-weight="700">ЛЖ</text>
+        <text x="250" y="90" fill="#d4892a" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">↓ сдавление</text>
+        <!-- Labels -->
+        <text x="60" y="100" fill="#3ec870" font-size="9" font-family="IBM Plex Mono">ВДОХ</text>
+        <text x="60" y="112" fill="#3ec870" font-size="9" font-family="IBM Plex Mono">↑ венозный приток</text>
+        <text x="310" y="100" fill="#d4892a" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">↓ наполнение ЛЖ</text>
+        <text x="310" y="112" fill="#d4892a" font-size="9" font-family="IBM Plex Mono" text-anchor="middle">↓ ударный объем</text>
+        <!-- Arrows on sides -->
+        <text x="30" y="58" fill="#3ec870" font-size="18" font-family="IBM Plex Mono">→</text>
+        <text x="340" y="58" fill="#d4892a" font-size="18" font-family="IBM Plex Mono">←</text>
+        <defs>
+          <marker id="arrW" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="white" opacity="0.7"/>
+          </marker>
+        </defs>
+        <text x="200" y="148" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono" text-anchor="middle">Дилатация ПЖ → смещение МЖП влево → ↓ объема ЛЖ → септальный bounce на ЭхоКГ · ↓ сист. давления ЛЖ при катетеризации</text>
+      </svg>
+    </div>
+
+    <div class="box box-teal"><strong>Фундаментальный вывод:</strong> миокард при КП ИНТАКТЕН. Радикальная перикардэктомия полностью устраняет механическое ограничение → внутрисердечная гемодинамика нормализуется → наступает полное выздоровление пациента.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Рестриктивная кардиомиопатия — ригидный миокард</div>
+  <div class="card card-rcm">
+    <h3>🧱 РКМП: Внутренняя жесткость миокарда — четыре ключевых следствия</h3>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <div class="box box-rcm"><strong>1. Высокое КДД ЛЖ с выраженным превышением над КДД ПЖ:</strong><br>Инфильтрация миокарда (амилоид, интерстициальный фиброз, железо) → крайне крутая кривая «давление–объем» (EDPVR) → даже незначительный прирост объема ведет к резкому скачку диастолического давления. ЛЖ обычно толще и жестче ПЖ → КДД ЛЖ превышает КДД ПЖ более чем на 5 мм рт. ст. (в отличие от КП, где давления строго выравниваются).</div>
+        <div class="box box-rcm"><strong>2. Физиологическая (не усиленная) взаимозависимость желудочков:</strong><br>Перикард интактен и податлив → объем сердца не фиксирован жесткой оболочкой → НЕТ патологической взаимозависимости желудочков → НЕТ дыхательных колебаний трансмитрального потока → скорость пика E МК постоянна на протяжении всех фаз дыхания.</div>
+      </div>
+      <div>
+        <div class="box box-rcm"><strong>3. Глубокое угнетение активной релаксации миокарда (↓ e'):</strong><br>Первично пораженный миокард → глубокое торможение активного расслабления кардиомиоцитов → резкое падение скорости движения митрального кольца при тканевой допплерографии (TDI септальная e' &lt;5–6 см/с). Миокард не способен создать физиологическое диастолическое присасывающее усилие.</div>
+        <div class="box box-rcm"><strong>4. Выраженная биатриальная дилатация от хронического диастолического стресса:</strong><br>Высокое КДД ЛЖ → левопредсердная гипертензия → дилатация ЛП. Высокое КДД ПЖ → правопредсердная гипертензия → дилатация ПП. Оба предсердия резко увеличены — анатомический маркер РКМП. Выраженное перерастяжение миокарда вызывает колоссальный выброс BNP/NT-proBNP.</div>
+        <div class="box box-red"><strong>Фундаментальный вывод:</strong> при РКМП первично и необратимо поражен сам миокард. Перикардэктомия БЕСПОЛЕЗНА и смертельно опасна. Лечение направлено на нозологическую причину; при терминальной стадии — трансплантация сердца.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Ключевые физиологические различия</div>
+  <div class="tw"><table>
+    <thead><tr><th class="th-neu">Гемодинамический параметр</th><th class="th-cp">Механизм при КП</th><th class="th-rcm">Механизм при РКМП</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Выравнивание диастолических давлений</strong></td><td class="cp-val">КДД ЛЖ ≈ КДД ПЖ — равное сдавление всех полостей перикардом</td><td class="rcm-val">КДД ЛЖ &gt;&gt; КДД ПЖ — ЛЖ значительно жестче ПЖ</td></tr>
+      <tr><td><strong>Взаимозависимость желудочков</strong></td><td class="cp-val">↑↑ Резко усилена — фиксированный объем панциря</td><td class="rcm-val">Физиологическая — перикард податлив, объем не лимитирован</td></tr>
+      <tr><td><strong>Передача внутригрудного давления</strong></td><td class="cp-val">Разобщена — перикард изолирует полости от плевры</td><td class="rcm-val">Сохранена — дыхательные колебания свободно передаются</td></tr>
+      <tr><td><strong>Дыхательная вариация пика E трансмитрального потока</strong></td><td class="cp-val">&gt;25% падение на вдохе</td><td class="rcm-val">&lt;10% — минимальная вариация</td></tr>
+      <tr><td><strong>Дыхательная динамика систолы ЛЖ/ПЖ</strong></td><td class="cp-val">Диссоциация — ЛЖ↓ при ПЖ↑ на вдохе</td><td class="rcm-val">Конкордантность — изменяются синхронно и сонаправленно</td></tr>
+      <tr><td><strong>Релаксация миокарда (TDI e')</strong></td><td class="cp-val">Нормальная — медиальная e' ≥8–9 см/с</td><td class="rcm-val">↓↓ Резко нарушена — медиальная e' &lt;5–6 см/с</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box-teal"><strong>Главная физиологическая квинтэссенция:</strong> КП = нормальный миокард в ригидной капсуле → изоляция полостей от колебаний плеврального давления → выраженная дыхательная вариабельность внутрисердечной гемодинамики. РКМП = тяжело пораженный миокард при интактном перикарде → нормальная связь с плевральным давлением → отсутствие дыхательной вариабельности. Все диагностические тесты основаны на раскрытии этого феномена.</div>
+</section>
+
+<!-- ════ TAB 2: ЭХОКАРДИОГРАФИЯ ════ -->
+<section class="tab" id="t2">
+  <div class="sh"><h2>🔬 Эхокардиография — базовый метод первичной верификации</h2><p>Систематический протокол ЭхоКГ с тканевой допплерографией (TDI) обеспечивает диагностическую точность &gt;85%. Необходима комплексная оценка всех критериев.</p></div>
+  <div class="box box-gold" style="margin-bottom:14px"><strong>Алгоритмический протокол ЭхоКГ:</strong> (1) Толщина и кальциноз перикарда · (2) Размеры желудочков, толщина миокарда, ФВ · (3) Размеры предсердий · (4) Характер движения МЖП на вдохе/выдохе · (5) Спектральный допплер трансмитрального потока с респираторной вариацией · (6) TDI медиальной и латеральной частей фиброзного кольца МК — решающий дифференциатор · (7) Транстрикуспидальный поток · (8) Допплерография печеночных вен · (9) Диаметр и коллабирование НПВ · (10) Продольная деформация миокарда (Speckle-tracking strain)</div>
+
+  <div class="stitle">Семиотика в 2D- и B/M-режимах</div>
+  <div class="duel">
+    <div class="duel-cp"><div class="duel-label">КП — 2D ЭхоКГ</div><ul>
+      <li><strong>Утолщение перикарда:</strong> гиперэхогенный перикард толщиной &gt;4 мм; кальциноз — высокоинтенсивные эхосигналы с дистальной акустической тенью</li>
+      <li><strong>Сохранная систолическая функция ЛЖ:</strong> ФВ ЛЖ ≥55%; нормальная сократимость стенок</li>
+      <li><strong>Трубчатая (констриктивная) форма ЛЖ:</strong> сдавленные желудочки, узкая полость по короткой оси</li>
+      <li><strong>Умеренная дилатация ЛП;</strong> ПП дилатировано, но менее выражено, чем при РКМП</li>
+      <li><strong>НПВ расширена, коллабирование на вдохе &lt;50%</strong> (признак высокого ЦВД)</li>
+      <li><strong>Сглаженное диастолическое движение задней стенки ЛЖ</strong> в М-режиме — внезапный обрыв движения кзади в середине диастолы (flat posterior wall)</li>
+    </ul></div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">2D</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-rcm"><div class="duel-label">РКМП — 2D ЭхоКГ</div><ul>
+      <li><strong>Нормальный перикард:</strong> &lt;2 мм — важнейший отрицательный диагностический критерий</li>
+      <li><strong>Массивная биатриальная дилатация (визитная карточка):</strong> гигантские размеры ЛП и ПП; соотношение объемов ЛП/ЛЖ &gt;1</li>
+      <li><strong>Утолщение стенок миокарда:</strong> ↑↑ при амилоидозе (&gt;12–25 мм); мелкозернистая «искрящаяся» (sparkling) эхоструктура миокарда; нормальная толщина при идиопатической форме или саркоидозе</li>
+      <li><strong>Нормальная или умеренно сниженная ФВ ЛЖ</strong> (45–60%)</li>
+      <li><strong>Облитерация верхушек желудочков</strong> при эндокардите Леффлера / ЭМФ</li>
+      <li><strong>Клапанные изменения:</strong> утолщение створок при амилоидозе; клапанная недостаточность (МР/ТР) при ЭМФ</li>
+    </ul></div>
+  </div>
+
+  <div class="box box-gold" style="margin-top:6px"><strong>Важное предостережение относительно толщины перикарда:</strong> нормальная толщина перикарда по данным трансторакальной ЭхоКГ (&lt;4 мм) <em>не исключает</em> констриктивный перикардит. Примерно у 20% пациентов с интраоперационно подтвержденным КП толщина перикарда не превышает нормальных значений (особенно при постлучевых и посткардиотомных формах). Функциональные гемодинамические параметры (TDI e′, дыхательные колебания потоков) и МРТ сердца значительно чувствительнее изолированной толщины.</div>
+
+  <div class="stitle">Септальный bounce (подскок МЖП) — патогномоничный 2D-признак КП</div>
+  <div class="card card-cp">
+    <h3>↔️ Септальный bounce / Дыхательное смещение МЖП</h3>
+    <div class="g2">
+      <div>
+        <div class="box box-cp"><strong>Механизм:</strong> Вдох → увеличение венозного возврата к правым отделам → ПЖ расширяется → суммарный объем сердца лимитирован панцирем → МЖП резко смещается ВЛЕВО в сторону полости ЛЖ в самом начале диастолы. На ЭхоКГ в реальном времени визуализируется характерный толчкообразный подскок («bounce» или «shudder») перегородки.</div>
+        <div class="box box-cp"><strong>Картина в М-режиме:</strong> парадоксальное раннедиастолическое смещение МЖП назад с резким последующим движением вперед — W-образная деформация траектории перегородки. В сочетании с дыхательной вариацией высокоспецифична для КП.</div>
+        <div class="box box-teal"><strong>Отсутствует при РКМП:</strong> интактный перикард → отсутствие жесткого ограничения объема → отсутствие патологической взаимозависимости желудочков → стабильное движение МЖП без феномена bounce.</div>
+      </div>
+      <div>
+        <div class="trace-wrap">
+          <div class="trace-label">Схема М-модального сканирования МЖП — КП vs Норма</div>
+          <svg class="pressure-svg" viewBox="0 0 300 90">
+            <rect width="300" height="90" fill="#020806"/>
+            <text x="6" y="12" fill="#3a5048" font-size="8" font-family="IBM Plex Mono">Нормальная МЖП (серый)</text>
+            <text x="6" y="22" fill="#d4892a" font-size="8" font-family="IBM Plex Mono">КП: септальный bounce (янтарный)</text>
+            <path d="M0,55 Q75,53 150,55 Q225,57 300,55" fill="none" stroke="#3a5048" stroke-width="1" stroke-dasharray="4,2"/>
+            <path d="M0,55 L40,55 L44,50 L48,60 L52,35 L56,55 L100,55 L140,55 L144,50 L148,60 L152,35 L156,55 L200,55 L240,55 L244,50 L248,60 L252,35 L256,55 L300,55" fill="none" stroke="#d4892a" stroke-width="2"/>
+            <text x="60" y="88" fill="#6e8c80" font-size="7" font-family="IBM Plex Mono">Вдох</text>
+            <text x="160" y="88" fill="#6e8c80" font-size="7" font-family="IBM Plex Mono">Вдох</text>
+            <text x="260" y="88" fill="#6e8c80" font-size="7" font-family="IBM Plex Mono">Вдох</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Импульсно-волновой допплер митрального притока — дыхательные колебания</div>
+  <div class="card card-gold">
+    <h3>🌊 Респираторная вариация трансмитрального потока — ведущий допплеровский критерий</h3>
+    <p style="margin-bottom:10px">Измеряется пиковая скорость волны E трансмитрального потока в конце спокойного выдоха и в начале вдоха. Это один из наиболее информативных функциональных тестов.</p>
+    <div class="duel" style="margin:10px 0;border-radius:var(--r)">
+      <div class="duel-cp" style="padding:14px 16px">
+        <div class="duel-label">Констриктивный перикардит (КП)</div>
+        <div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--cp-l)">Вариация пика E ≥ 25%</div>
+        <p style="margin-top:6px">На выдохе: пик E высокий (например, 1,2 м/с) → На вдохе: пик E резко падает (до 0,85 м/с) = вариация 29%</p>
+        <code class="fm">% вариации = (E_выдох − E_вдох) / E_выдох × 100 ≥ 25%</code>
+        <p style="font-size:12px;color:var(--muted)">Перикард экранирует сердце от плеврального давления → на вдохе снижается градиент «легочные вены – ЛП» → ↓ наполнение ЛЖ → резкое падение амплитуды волны E</p>
+      </div>
+      <div class="duel-mid"><div class="duel-mid-dot"></div></div>
+      <div class="duel-rcm" style="padding:14px 16px">
+        <div class="duel-label">Рестриктивная кардиомиопатия (РКМП)</div>
+        <div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--rcm-l)">Вариация пика E &lt; 10%</div>
+        <p style="margin-top:6px">Скорость волны E стабильна во всех фазах дыхания (например, ~1,4 м/с постоянно)</p>
+        <code class="fm">% вариации &lt; 10% → достоверный респираторный эффект отсутствует</code>
+        <p style="font-size:12px;color:var(--muted)">Нормальный перикард → свободная передача дыхательного давления → давления в легочных венах и ЛЖ меняются синхронно → градиент наполнения стабилен → скорость E постоянна</p>
+      </div>
+    </div>
+    <div class="box box-gold"><strong>Чувствительность и специфичность:</strong> вариация пика E ≥25%: Чувствительность 84%, Специфичность 91% для КП против РКМП. <strong>Ограничения метода:</strong> частое тахипноэ нивелирует вариацию. Гиперволемия (высокое преднагрузочное давление) может маскировать дыхательные колебания — требуется повторное исследование после оптимизации диуреза. При фибрилляции предсердий (ФП) оценка по стандартным критериям затруднена (необходимо усреднение не менее 10 кардиоциклов). Выраженная сопутствующая митральная регургитация или стеноз искажают измерения.</div>
+  </div>
+
+  <div class="stitle">Тканевая допплерография (TDI) — решающий дифференциально-диагностический маркер</div>
+  <div class="card card-teal">
+    <h3>⚡ Скорость движения фиброзного кольца МК (e') — ключевой водораздел между КП и РКМП</h3>
+    <p style="margin-bottom:12px">Тканевой допплер (TDI) измеряет <strong>продольную скорость движения миокарда</strong> независимо от условий преднагрузки, отражая истинную внутреннюю способность миокарда к активной релаксации. Это наиболее надежный изолированный эхокардиографический критерий дифференциальной диагностики.</p>
+    <div class="duel" style="border-radius:var(--r);margin:10px 0">
+      <div class="duel-cp" style="padding:14px 16px">
+        <div class="duel-label">КП — Тканевой допплер (TDI)</div>
+        <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--cp-l);margin-bottom:6px">e' ≥ 8–9 см/с</div>
+        <p>Нормальная или <strong>супернормальная</strong> скорость движения кольца. В большинстве протоколов порогом служит септальная e' ≥8 см/с (в современной литературе Mayo Clinic — ≥9 см/с).</p>
+        <p style="margin-top:8px;font-size:13px">При КП миокард интактен и расслабляется полноценно. Из-за механического ограничения поперечного расширения желудочков продольное смещение основания сердца компенсаторно сохраняется или даже усиливается.</p>
+        <div class="box box-cp" style="margin-top:10px"><strong>Феномен Annulus Reversus (высокоспецифичен для КП):</strong> в норме латеральная e' &gt; септальной e'. При КП наблюдается инверсия: <strong>септальная e' ≥ латеральной e'</strong>. Это обусловлено тем, что латеральная стенка ЛЖ спаяна с утолщенным перикардом и ее экскурсия заблокирована, тогда как межжелудочковая перегородка свободна от сращений.</div>
+        <div class="box box-cp" style="margin-top:6px"><strong>Феномен Annulus Paradoxus:</strong> парадоксальное отсутствие корреляции отношения E/e' с давлением заклинивания легочной артерии (ДЗЛА). При классической диастолической дисфункции рост ДЗЛА сопровождается резким ростом E/e'. При КП, несмотря на крайне высокое ДЗЛА, отношение E/e' часто остается нормальным или пограничным (8–14) за счет сохранной высокой скорости e'.</div>
+        <code class="fm">Отношение E/e': нормальное или умеренно повышенное (8–14)</code>
+      </div>
+      <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">TDI</div><div class="duel-mid-dot"></div></div>
+      <div class="duel-rcm" style="padding:14px 16px">
+        <div class="duel-label">РКМП — Тканевой допплер (TDI)</div>
+        <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--rcm-l);margin-bottom:6px">e' &lt; 5–6 см/с</div>
+        <p>Резко <strong>снижена</strong> как в септальной, так и в латеральной позициях кольца МК.</p>
+        <p style="margin-top:8px;font-size:13px">Миокард первично поражен диффузным патологическим процессом → нарушена активная релаксация → экстремально низкие скорости движения кольца даже при сохранной ФВ ЛЖ. Амилоидные фибриллы, массивный интерстициальный фиброз и перегрузка железом блокируют продольную деформацию.</p>
+        <div class="box box-rcm" style="margin-top:10px"><strong>Драматический подъем отношения E/e':</strong> очень высокая скорость трансмитрального притока E (высокое давление наполнения) делится на ничтожно малую скорость e' (тяжелое нарушение расслабления) = резкий скачок отношения E/e' &gt; 15, при амилоидозе нередко достигающий 25–40+.</div>
+        <code class="fm">Отношение E/e': ↑↑↑ (обычно &gt;15–20, до 30–40 при амилоидозе)</code>
+      </div>
+    </div>
+    <div class="box box-teal"><strong>Решающее клиническое значение:</strong> септальная e' ≥8–9 см/с → убедительно свидетельствует в пользу КП → показана подготовка к перикардэктомии. Септальная e' &lt;5–6 см/с → свидетельствует о РКМП → показан углубленный поиск амилоидоза, саркоидоза, биопсия миокарда и оценка кандидатуры на трансплантацию сердца. Это единичное измерение определяет диаметрально противоположные пути ведения пациента.</div>
+  </div>
+
+  <div class="stitle">Дополнительные допплеровские и деформационные характеристики</div>
+  <div class="g2">
+    <div class="card card-cp">
+      <h3>КП — Трикуспидальный клапан и печеночные вены</h3>
+      <ul>
+        <li><strong>Прирост пика E трикуспидального потока на вдохе (&gt;40%):</strong> картина, зеркальная митральному клапану — вдох увеличивает приток к ПЖ → пик E ТК резко возрастает. Диссоциация респираторного ответа (митральный поток ↓, трикуспидальный поток ↑) патогномонична для констрикции.</li>
+        <li><strong>Экспираторный диастолический реверс в печеночных венах:</strong> патологический обратный ток крови в печеночные вены возникает во время выдоха (в отличие от РКМП, где он регистрируется на вдохе).</li>
+      </ul>
+      <div class="box box-cp"><strong>Триада допплеровских признаков КП:</strong> на вдохе: ↓ пика E МК + ↑ пика E ТК + экспираторный реверс в печеночных венах. Данная комбинация практически однозначно подтверждает диагноз КП.</div>
+    </div>
+    <div class="card card-rcm">
+      <h3>РКМП — Трикуспидальный клапан и печеночные вены</h3>
+      <ul>
+        <li><strong>Минимальная дыхательная вариабельность:</strong> скорости E на митральном и трикуспидальном клапанах меняются менее чем на 10% — конкордантный характер гемодинамики.</li>
+        <li><strong>Инспираторный диастолический реверс в печеночных венах:</strong> регургитационный реверсивный поток регистрируется на вдохе (вследствие неспособности жесткого ПЖ принять дополнительный венозный объем).</li>
+      </ul>
+    </div>
+    <div class="card card-gold">
+      <h3>Speckle-Tracking — Продольная деформация (GLS) и стрэйн</h3>
+      <div class="box box-cp"><strong>КП:</strong> глобальная продольная деформация ЛЖ (LV-GLS) остается нормальной (от −18% до −22%). Внутренняя биомеханика кардиомиоцитов полностью сохранена. Деформация свободной стенки ПЖ может быть незначительно снижена из-за сращения с перикардом, однако быстро восстанавливается после перикардэктомии.</div>
+      <div class="box box-rcm"><strong>РКМП — феномен верхушечного сохранения («Apical Sparing») при амилоидозе:</strong> концентрация амилоидных депозитов максимальна в базальных и средних сегментах → резкое падение деформации основания и середины ЛЖ при относительной сохранности сократимости верхушки → на полярной карте («бычий глаз») формируется картина «вишенки на торте» (cherry-on-top). Признак обладает чувствительностью ~80% и специфичностью ~90% для амилоидоза сердца, однако требует дифференциальной диагностики с ГКМП и гипертоническим сердцем.</div>
+    </div>
+    <div class="card card-gold">
+      <h3>Итоговая сводка эхокардиографических критериев</h3>
+      <div class="tw"><table>
+        <thead><tr><th class="th-neu">ЭхоКГ-параметр</th><th class="th-cp">КП</th><th class="th-rcm">РКМП</th><th class="th-neu">Диагностическая сила</th></tr></thead>
+        <tbody>
+          <tr><td>Толщина перикарда</td><td class="cp-val">&gt;4 мм (часто)</td><td class="rcm-val">&lt;2 мм (норма)</td><td>Высокая (МРТ/КТ точнее)</td></tr>
+          <tr><td>Септальный bounce (подскок)</td><td class="cp-val">Есть</td><td class="rcm-val">Нет</td><td>Очень высокая</td></tr>
+          <tr><td>Респираторная вариация E МК</td><td class="cp-val">&gt;25%</td><td class="rcm-val">&lt;10%</td><td>Чувствительность 84%, Специфичность 91%</td></tr>
+          <tr><td>TDI септальная e'</td><td class="cp-val">≥8–9 см/с</td><td class="rcm-val">&lt;5–6 см/с</td><td>МАКСИМАЛЬНАЯ</td></tr>
+          <tr><td>Annulus reversus (инверсия кольца)</td><td class="cp-val">Септальная e' ≥ латеральной e'</td><td class="rcm-val">Латеральная &gt; септальной (обе низкие)</td><td>Высокоспецифичен для КП</td></tr>
+          <tr><td>Отношение E/e'</td><td class="cp-val">8–14 (норма/погранично)</td><td class="rcm-val">&gt;15 (часто &gt;20–30)</td><td>Высокая</td></tr>
+          <tr><td>Размеры предсердий</td><td class="cp-val">Незначительная/умеренная дилатация</td><td class="rcm-val">Массивная биатриальная дилатация</td><td>Высокая для РКМП</td></tr>
+          <tr><td>Толщина стенок ЛЖ</td><td class="cp-val">Нормальная</td><td class="rcm-val">↑↑ Резко утолщены (амилоидоз)</td><td>Высокая для амилоидоза</td></tr>
+          <tr><td>GLS / Apical sparing</td><td class="cp-val">Нормальный GLS</td><td class="rcm-val">↓ GLS; apical sparing (амилоидоз)</td><td>Высокая для амилоидоза</td></tr>
+          <tr><td>Реверс в печеночных венах</td><td class="cp-val">Экспираторный</td><td class="rcm-val">Инспираторный</td><td>Умеренная</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 3: КАТЕТЕРИЗАЦИЯ ════ -->
+<section class="tab" id="t3">
+  <div class="sh"><h2>📈 Катетеризация полостей сердца — инвазивный референтный стандарт</h2><p style="font-size:12.5px;color:var(--muted);margin-top:-6px;margin-bottom:12px">Применяется в случаях, когда мультимодальная неинвазивная визуализация (ЭхоКГ, МРТ, КТ) оставляет диагностические сомнения. В современной клинической практике катетеризация дополняет, а не заменяет комплексную неинвазивную оценку.</p><p>Синхронная катетеризация правых и левых отделов сердца с высокоточной регистрацией давления в контрольные фазы дыхания позволяет получить исчерпывающую гемодинамическую картину.</p></div>
+  <div class="box box-gold" style="margin-bottom:14px"><strong>Клинические показания:</strong> сомнительные данные неинвазивных тестов · предоперационная верификация перед перикардэктомией (подтверждение констрикции + коронарография для исключения ИБС) · дискордантные эхокардиографические параметры · подозрение на выпотно-констриктивную физиологию · дифференциальная диагностика легочной гипертензии.</div>
+
+  <div class="stitle">Критерий 1 — Выравнивание диастолических давлений («Правило 5 мм рт. ст.»)</div>
+  <div class="card card-cp">
+    <h3>КП — Патогномоничное гемодинамическое выравнивание</h3>
+    <div class="box box-cp"><strong>Классический гемодинамический паттерн КП:</strong><br>КДД ПЖ ≈ КДД ЛЖ ≈ ДЗЛА ≈ ДПП — разница между всеми показателями <strong>&lt; 5 мм рт. ст.</strong><br>Типичные цифры: ДПП ~15 · КДД ПЖ ~15 · ДЗЛА ~16 · КДД ЛЖ ~16 мм рт. ст.</div>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <div class="trace-wrap">
+          <div class="trace-label">Синхронное давление в ПЖ и ЛЖ — КП (выравнивание КДД)</div>
+          <svg class="pressure-svg" viewBox="0 0 320 130">
+            <rect width="320" height="130" fill="#020806"/>
+            <g stroke="#0f1f0f" stroke-width="0.5">
+              <line x1="0" y1="30" x2="320" y2="30"/>
+              <line x1="0" y1="65" x2="320" y2="65"/>
+              <line x1="0" y1="100" x2="320" y2="100"/>
+            </g>
+            <text x="3" y="29" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">120</text>
+            <text x="3" y="64" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">60</text>
+            <text x="3" y="99" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">20</text>
+            <text x="3" y="124" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">0</text>
+            <!-- LV waveform amber -->
+            <path d="M18,122 L24,122 L27,28 L30,23 L34,28 L40,122 L46,100 L52,100 L58,122 L64,122 L67,28 L70,23 L74,28 L80,122 L86,100 L92,100 L98,122 L104,122 L107,28 L110,23 L114,28 L120,122 L126,100 L132,100 L138,122 L144,122 L147,28 L150,23 L154,28 L160,122 L166,100 L172,100 L178,122 L184,122 L187,28 L190,23 L194,28 L200,122 L206,100 L212,100 L218,122 L224,122 L227,28 L230,23 L234,28 L240,122 L246,100 L252,100 L258,122 L264,122 L267,28 L270,23 L274,28 L280,122 L286,100 L292,100 L298,122" fill="none" stroke="#d4892a" stroke-width="1.5"/>
+            <!-- RV waveform green (matches LV diastolic) -->
+            <path d="M18,122 L24,122 L27,100 L30,72 L33,70 L36,72 L40,100 L46,100 L52,100 L58,122 L64,122 L67,100 L70,72 L73,70 L76,72 L80,100 L86,100 L92,100 L98,122 L104,122 L107,100 L110,72 L113,70 L116,72 L120,100 L126,100 L132,100 L138,122 L144,122 L147,100 L150,72 L153,70 L156,72 L160,100 L166,100 L172,100 L178,122 L184,122 L187,100 L190,72 L193,70 L196,72 L200,100 L206,100 L212,100 L218,122 L224,122 L227,100 L230,72 L233,70 L236,72 L240,100 L246,100 L252,100 L258,122 L264,122 L267,100 L270,72 L273,70 L276,72 L280,100 L286,100 L292,100 L298,122" fill="none" stroke="#3ec870" stroke-width="1.5"/>
+            <text x="200" y="96" fill="#d4892a" font-size="8" font-family="IBM Plex Mono">КДД ЛЖ ≈ 15</text>
+            <text x="200" y="108" fill="#3ec870" font-size="8" font-family="IBM Plex Mono">КДД ПЖ ≈ 15</text>
+            <text x="150" y="10" fill="#6e8c80" font-size="8" font-family="IBM Plex Mono">КП: выравнивание КДД — разница &lt;5 мм рт. ст.</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Симптом «квадратного корня» (Дип-плато / Dip-and-Plateau):</strong>
+        <p style="margin-top:6px;color:var(--muted);font-size:13px">Кривая диастолического давления в ПЖ (и ЛЖ) демонстрирует резкое раннее падение (дип) с быстрым заполнением камеры, сменяющееся внезапным прекращением наполнения при ударе о панцирь и формированием горизонтального плато на повышенном уровне КДД (вид математического знака √). Встречается как при КП, так и при РКМП — поэтому изолированно НЕ патогномоничен только для КП!</p>
+        <div class="trace-wrap" style="margin-top:10px">
+          <div class="trace-label">Симптом «квадратного корня» (дип-плато) — диастолическое давление (КП и РКМП)</div>
+          <svg viewBox="0 0 200 70">
+            <rect width="200" height="70" fill="#020806"/>
+            <path d="M20,65 L30,65 L35,25 L50,55 L185,55" fill="none" stroke="#d4892a" stroke-width="2"/>
+            <text x="52" y="50" fill="#6e8c80" font-size="7" font-family="IBM Plex Mono">плато</text>
+            <text x="25" y="22" fill="#6e8c80" font-size="7" font-family="IBM Plex Mono">дип (спад)</text>
+            <path d="M20,65 L30,65 L35,23 L50,53 L185,53" fill="none" stroke="#9060d4" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.6"/>
+            <text x="5" y="68" fill="#d4892a" font-size="7" font-family="IBM Plex Mono">КП</text>
+            <text x="18" y="68" fill="#9060d4" font-size="7" font-family="IBM Plex Mono">РКМП (сходно)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-rcm" style="margin-top:0">
+    <h3>РКМП — Диастолические давления</h3>
+    <div class="box box-rcm"><strong>Гемодинамический профиль РКМП:</strong><br>КДД ЛЖ существенно превышает КДД ПЖ (градиент обычно от 5 до 10+ мм рт. ст.), феномен прецизионного выравнивания давлений отсутствует. ДЗЛА, как правило, превышает ДПП более чем на 5 мм рт. ст. <em>Примечание:</em> при терминальном амилоидозе давления могут сближаться, что затрудняет дифференциальную диагностику.<br>Типичные цифры: ДПП ~15 · КДД ПЖ ~12 · ДЗЛА ~24 · КДД ЛЖ ~25 мм рт. ст.</div>
+    <p style="margin-top:10px">ЛЖ более массивен и подвержен выраженной ригидности при инфильтративных заболеваниях → кривые давления расходятся. Разница КДД ЛЖ − КДД ПЖ &gt; 5 мм рт. ст. служит надежным катетеризационным аргументом в пользу РКМП.</p>
+  </div>
+
+  <div class="stitle">Критерий 2 — Дыхательная диссоциация vs конкордантность систолических давлений (наиболее специфичный)</div>
+  <div class="card card-gold">
+    <h3>📈 Синхронная запись систолического давления в ЛЖ и ПЖ при дыхании — решающий дифференциальный тест</h3>
+    <div class="duel" style="margin:10px 0;border-radius:var(--r)">
+      <div class="duel-cp" style="padding:14px 16px">
+        <div class="duel-label">КП — ДЫХАТЕЛЬНАЯ ДИССОЦИАЦИЯ</div>
+        <p><strong style="color:var(--cp-l)">Вдох: давление ПЖ ↑ · давление ЛЖ ↓ (противоположные направления!)</strong></p>
+        <p style="margin-top:8px;font-size:13px">Фиксированный объем капсулы → на вдохе увеличивается наполнение ПЖ → перегородка прогибается влево → объем ЛЖ сжимается → систолическое давление ЛЖ падает, тогда как систолическое давление ПЖ компенсаторно возрастает.</p>
+        <div class="trace-wrap" style="margin-top:10px">
+          <div class="trace-label">КП — дыхательная диссоциация ЛЖ/ПЖ (вдох →)</div>
+          <svg viewBox="0 0 240 80">
+            <rect width="240" height="80" fill="#020806"/>
+            <line x1="80" y1="8" x2="80" y2="75" stroke="#3a5048" stroke-width="0.8" stroke-dasharray="3,2"/>
+            <text x="82" y="16" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">ВДОХ</text>
+            <path d="M5,18 Q40,16 75,17 Q100,45 140,46 Q175,47 235,46" fill="none" stroke="#d4892a" stroke-width="2"/>
+            <text x="165" y="42" fill="#d4892a" font-size="8" font-family="IBM Plex Mono">ЛЖ ↓</text>
+            <path d="M5,50 Q40,51 75,49 Q100,22 140,20 Q175,19 235,20" fill="none" stroke="#3ec870" stroke-width="2"/>
+            <text x="165" y="16" fill="#3ec870" font-size="8" font-family="IBM Plex Mono">ПЖ ↑</text>
+          </svg>
+        </div>
+      </div>
+      <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">Дыхание</div><div class="duel-mid-dot"></div></div>
+      <div class="duel-rcm" style="padding:14px 16px">
+        <div class="duel-label">РКМП — КОНКОРДАНТНОСТЬ ДАВЛЕНИЙ</div>
+        <p><strong style="color:var(--rcm-l)">Вдох: давление ПЖ ↑/↔ · давление ЛЖ ↑/↔ (сонаправленное движение)</strong></p>
+        <p style="margin-top:8px;font-size:13px">Перикард интактен → нормальная передача колебаний плеврального давления → объемы наполнения и систолические давления ЛЖ и ПЖ изменяются однонаправленно. Патологическая желудочковая взаимозависимость отсутствует.</p>
+        <div class="trace-wrap" style="margin-top:10px">
+          <div class="trace-label">РКМП — конкордантность давлений ЛЖ/ПЖ (вдох →)</div>
+          <svg viewBox="0 0 240 80">
+            <rect width="240" height="80" fill="#020806"/>
+            <line x1="80" y1="8" x2="80" y2="75" stroke="#3a5048" stroke-width="0.8" stroke-dasharray="3,2"/>
+            <text x="82" y="16" fill="#3a5048" font-size="7" font-family="IBM Plex Mono">ВДОХ</text>
+            <path d="M5,28 Q40,26 75,27 Q100,20 140,20 Q175,20 235,20" fill="none" stroke="#d4892a" stroke-width="2"/>
+            <text x="165" y="16" fill="#d4892a" font-size="8" font-family="IBM Plex Mono">ЛЖ ↑</text>
+            <path d="M5,50 Q40,50 75,50 Q100,44 140,44 Q175,44 235,44" fill="none" stroke="#9060d4" stroke-width="2"/>
+            <text x="165" y="40" fill="#9060d4" font-size="8" font-family="IBM Plex Mono">ПЖ ↑</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="box box-gold"><strong>Чувствительность и специфичность дыхательной диссоциации для КП:</strong> ~86% и 93%. Если в покое гемодинамика погранична: проведение быстрой инфузионной волюмической нагрузки (500–1000 мл изотонического раствора NaCl за 5–10 мин) ярко манифестирует феномен выравнивания диастолических давлений при КП. Нагрузочная гемодинамика также высокоинформативна.</div>
+  </div>
+
+  <div class="stitle">Сравнительная таблица инвазивных гемодинамических критериев</div>
+  <div class="tw"><table>
+    <thead><tr><th class="th-neu">Параметр катетеризации</th><th class="th-cp">Констриктивный перикардит (КП)</th><th class="th-rcm">Рестриктивная кардиомиопатия (РКМП)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ДПП (давление в правом предсердии)</strong></td><td>↑ Повышено (12–20 мм рт. ст.)</td><td>↑ Повышено (12–20 мм рт. ст.)</td></tr>
+      <tr><td><strong>КДД ПЖ</strong></td><td>↑ Повышено (12–18 мм рт. ст.)</td><td>↑ Повышено (10–16 мм рт. ст.)</td></tr>
+      <tr><td><strong>КДД ЛЖ</strong></td><td>↑ Повышено (12–18 мм рт. ст.)</td><td>↑↑ Резко повышено (18–30 мм рт. ст.)</td></tr>
+      <tr><td><strong>КДД ЛЖ − КДД ПЖ</strong></td><td class="cp-val">&lt;5 мм рт. ст. (выравнивание)</td><td class="rcm-val">&gt;5 мм рт. ст. (дивергенция)</td></tr>
+      <tr><td><strong>ДЗЛА − ДПП</strong></td><td class="cp-val">&lt;5 мм рт. ст.</td><td class="rcm-val">&gt;5 мм рт. ст.</td></tr>
+      <tr><td><strong>Симптом «квадратного корня» (дип-плато)</strong></td><td class="both-val">Присутствует (выражен)</td><td class="both-val">Присутствует (выражен)</td></tr>
+      <tr><td><strong>Дыхательная динамика систолы ЛЖ/ПЖ</strong></td><td class="cp-val">Диссоциация (ЛЖ↓ при ПЖ↑ на вдохе)</td><td class="rcm-val">Конкордантность (изменяются сонаправленно)</td></tr>
+      <tr><td><strong>Систолическое давление в ЛА / ПЖ</strong></td><td>Обычно &lt;55 мм рт. ст.</td><td>Нередко &gt;55 мм рт. ст. (тяжелая ЛГ)</td></tr>
+      <tr><td><strong>Эффект волюмической нагрузки</strong></td><td class="cp-val">Манифестирует выравнивание КДД</td><td class="rcm-val">Усугубляет разрыв давлений, выравнивания нет</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card card-gold" style="margin-top:8px">
+    <h3>⚠️ Выпотно-констриктивный перикардит</h3>
+    <div class="g2">
+      <div>
+        <p>Смешанный патологический синдром, при котором одновременно сосуществуют напряженный перикардиальный выпот и констрикция сердца висцеральным листком. После выполнения лечебного перикардиоцентеза выпот эвакуируется, однако гемодинамика НЕ нормализуется — утолщенный висцеральный перикард продолжает сдавливать сердце.</p>
+        <div class="box box-cp"><strong>Диагностические критерии:</strong> ДПП ≥10 мм рт. ст. до пункции → после полной эвакуации выпота: ДПП остается ≥10 мм рт. ст. И не снижается более чем на 50%. Сохранение симптома «дип-плато» после пункции.</div>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Основные этиологические факторы:</strong>
+        <ul style="margin-top:6px">
+          <li>Злокачественные новообразования (наиболее частая причина)</li>
+          <li>Идиопатический / вирусный перикардит</li>
+          <li>Постлучевой · Туберкулезный · После кардиохирургических операций</li>
+        </ul>
+        <div class="box box-cp"><strong>Тактика лечения:</strong> мощная противовоспалительная терапия при активном воспалении; резекция висцерального перикарда (эпикардэктомия) при сохранении стойкой констрикции.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TAB 4: ДИАГНОСТИКА И ЛЕЧЕНИЕ ════════════ -->
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>💊 Лучевая диагностика, биомаркеры и тактика лечения</h2>
+    <p>Мультимодальная визуализация за пределами ЭхоКГ, лабораторные маркеры, биопсия миокарда и протоколы доказательной терапии для обоих состояний.</p>
+  </div>
+
+  <!-- Методы лучевой визуализации -->
+  <div class="stitle">Высокотехнологичные методы лучевой визуализации</div>
+  <div class="g2">
+    <div class="card card-gold">
+      <h3>🧲 МРТ сердца (CMR) — анатомический эталон визуализации при КП</h3>
+      <ul>
+        <li><strong>Прецизионная оценка толщины перикарда:</strong> МРТ точно измеряет толщину листков (&gt;4 мм — патология; &gt;6 мм — убедительное доказательство КП). Метод превосходит ЭхоКГ и КТ в дифференциации тонкого перикарда. Нормальная толщина перикарда по МРТ ≤2 мм.</li>
+        <li><strong>Позднее контрастирование гадолинием (LGE) перикарда:</strong> накопление LGE перикардом = активное воспаление и неоваскуляризация → предсказывает высокий ответ на консервативную противовоспалительную терапию. Отсутствие LGE при утолщении = сформированный фиброз/рубец, не отвечающий на медикаменты → показана прямая хирургия.</li>
+        <li><strong>Кино-МРТ в реальном времени (без синхронизации с дыханием):</strong> визуализирует септальный bounce и патологическую взаимозависимость желудочков при свободном дыхании в режиме реального времени — чувствительность выше, чем у ЭхоКГ.</li>
+        <li><strong>МР-метки (Tagging sequences):</strong> демонстрируют сращение перикарда с миокардом (миокард смещается ВМЕСТЕ с перикардом, утрачивая свободное диастолическое скольжение) — патогномоничный феномен КП.</li>
+        <li><strong>T1/T2 картирование миокарда:</strong> выявляет инфильтрацию и отек; резкое повышение нативного T1 и внеклеточного объема (ECV) при амилоидозе; повышение T2 при саркоидозе/миокардите.</li>
+        <li><strong>Паттерны LGE миокарда при РКМП:</strong> амилоидоз — диффузное субэндокардиальное или трансмуральное LGE с феноменом аномального гашения миокарда (abnormal myocardial nulling); саркоидоз — пятнистое мезокардиальное или субэпикардиальное LGE (места прикрепления ПЖ); гемохроматоз — резкое падение T2* (перегрузка железом); идиопатическая РКМП — чаще без LGE.</li>
+      </ul>
+    </div>
+    <div class="card card-gold">
+      <h3>📡 Мультиспиральная КТ — эталон выявления кальциноза перикарда</h3>
+      <ul>
+        <li><strong>Кальциноз перикарда:</strong> КТ является непревзойденным методом верификации и топографической оценки кальцинатов — многократно превосходит ЭхоКГ и МРТ. Выявление массивного кальциноза в соответствующем клиническом контексте = подтвержденный КП (циркулярный кальциноз практически патогномоничен).</li>
+        <li><strong>Толщина перикарда:</strong> точное измерение; толщина &gt;4 мм подтверждает констрикцию.</li>
+        <li><strong>Анатомия коронарных артерий:</strong> КТ-коронарография или селективная КАГ (перед перикардэктомией) для исключения сопутствующей ИБС — частой коморбидности у кардиохирургических пациентов.</li>
+        <li><strong>Предоперационное планирование:</strong> архитектоника кальцинатов средостения, топографическое отношение кальциевых конгломератов к коронарным артериям и магистральным сосудам (критически важно при впаивании кальция в миокард и борозды сердца).</li>
+        <li><strong>Семиотика при РКМП:</strong> КТ демонстрирует тонкий перикард, массивную биатриальную дилатацию; при гемохроматозе возможно повышение плотности паренхимы печени и миокарда.</li>
+      </ul>
+      <div class="box box-teal"><strong>КТ vs МРТ:</strong> выбирайте КТ при подозрении на кальциноз и для хирургической навигации; выбирайте МРТ для оценки мягких тканей, активности воспаления перикарда, инфильтрации миокарда и в сомнительных случаях без кальциноза.</div>
+    </div>
+  </div>
+
+  <!-- Лабораторные маркеры -->
+  <div class="stitle">Биомаркеры и дифференциально-диагностические тесты</div>
+  <div class="card card-gold">
+    <h3>🧪 Сравнительная характеристика лабораторных маркеров</h3>
+    <div class="tw"><table>
+      <thead><tr>
+        <th class="th-neu">Биомаркер / Тест</th>
+        <th class="th-cp">Констриктивный перикардит (КП)</th>
+        <th class="th-rcm">Рестриктивная кардиомиопатия (РКМП)</th>
+        <th class="th-neu">Клиническое значение</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>BNP / NT-proBNP</strong></td>
+          <td class="cp-val">Нормальный или умеренно повышен (часто &lt;400 пг/мл)</td>
+          <td class="rcm-val">↑↑↑ Колоссально повышен (амилоидоз: часто &gt;1000–5000+ пг/мл)</td>
+          <td>Высокая дискриминационная сила: резко повышенный уровень BNP убедительно свидетельствует против КП в пользу РКМП</td></tr>
+        <tr><td><strong>Высокочувствительный тропонин (hs-TnI/TnT)</strong></td>
+          <td class="cp-val">Нормальный (если нет активного миоперикардита)</td>
+          <td class="rcm-val">↑ Повышен при амилоидозе, саркоидозе, гемохроматозе</td>
+          <td>Повышенный тропонин при РКМП отражает персистирующее повреждение и некробиоз кардиомиоцитов</td></tr>
+        <tr><td><strong>СРБ / СОЭ / Лейкоциты</strong></td>
+          <td class="cp-val">↑ Повышены при активном воспалительном КП</td>
+          <td class="rcm-val">Вариабельны — умеренно повышены при активном саркоидозе</td>
+          <td>Определяют показания к таргетной противовоспалительной терапии КП (колхицин, НПВП, ГКС)</td></tr>
+        <tr><td><strong>Электрофорез белков (SPEP) / Свободные легкие цепи (sFLC)</strong></td>
+          <td>Норма</td>
+          <td class="rcm-val">Патология при AL-амилоидозе (моноклональная секреция)</td>
+          <td>Обязательный первичный скрининг у всех пациентов с подозрением на РКМП для исключения онкогематологии</td></tr>
+        <tr><td><strong>Секвенирование гена TTR</strong></td>
+          <td>Норма</td>
+          <td class="rcm-val">Мутация при наследственном ATTR-амилоидозе (hATTR)</td>
+          <td>Определяет выбор таргетных препаратов (Tafamidis, Patisiran) и генетическое консультирование семьи</td></tr>
+        <tr><td><strong>Сывороточный ферритин / Насыщение трансферрина</strong></td>
+          <td>Норма</td>
+          <td class="rcm-val">↑↑ Резко повышены при первичном/вторичном гемохроматозе</td>
+          <td>Скрининг перегрузки железом; подтверждается генетическим тестом HFE или биопсией</td></tr>
+        <tr><td><strong>Уровень АПФ / БАЛ</strong></td>
+          <td>Норма</td>
+          <td class="rcm-val">↑ АПФ при активном саркоидозе (умеренная чувствительность)</td>
+          <td>ПЭТ/КТ с ¹⁸F-ФДГ значительно превосходит АПФ в диагностике кардиосаркоидоза</td></tr>
+        <tr><td><strong>Эозинофилы крови</strong></td>
+          <td>Норма</td>
+          <td class="rcm-val">↑↑ Эозинофилия при эндокардите Леффлера / ГЭС</td>
+          <td>Эозинофилия ≥1500/мкл при кардиальном синдроме = синдром Леффлера до доказательства обратного</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Красные флаги амилоидоза -->
+  <div class="card card-rcm" style="margin-top:0;margin-bottom:16px">
+    <h3>🚩 «Красные флаги» амилоидоза сердца — показания к целенаправленному скринингу</h3>
+    <div class="g2">
+      <div>
+        <strong style="color:var(--text)">Системные внесердечные проявления:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Двусторонний синдром запястного канала</strong> — особенно в анамнезе у мужчин старше 60 лет (за 5–10 лет до манифестации СН)</li>
+          <li><strong>Стеноз поясничного отдела позвоночного канала</strong> (отложение ATTR в желтой связке)</li>
+          <li><strong>Спонтанный разрыв сухожилия длинной головки бицепса</strong> (симптом Попая / «Popeye sign») без травмы</li>
+          <li><strong>Макроглоссия</strong> — увеличение языка с отпечатками зубов (патогномонично для AL-амилоидоза)</li>
+          <li><strong>Периорбитальная пурпура</strong> («глаза енота») — хрупкость капилляров при AL-амилоидозе</li>
+          <li><strong>Периферическая и вегетативная полинейропатия</strong> (ортостатическая гипотензия, диарея/запоры)</li>
+          <li><strong>Протеинурия нефротического уровня</strong> — почечный амилоидоз</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Кардиальные феномены:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Низкий вольтаж QRS на ЭКГ при утолщенных стенках ЛЖ</strong> — феномен вольтажно-массового несоответствия (~70% чувствительность)</li>
+          <li><strong>Псевдоинфарктные зубцы Q</strong> на ЭКГ в отсутствие стенозов коронарных артерий (нижние/передние отведения)</li>
+          <li><strong>Сохранность верхушечной деформации (Apical sparing)</strong> при Speckle-tracking ЭхоКГ</li>
+          <li><strong>Необъяснимая СНсФВ</strong> у пациентов старше 65 лет с утолщением стенок — ATTR-амилоидоз до исключения</li>
+          <li><strong>Утолщение створок клапанов</strong> + мелкозернистый «искрящийся» миокард на ЭхоКГ</li>
+          <li><strong>Сочетание с аортальным стенозом</strong> у пожилых пациентов (ATTR выявляется у ~15% больных, идущих на TAVI/SAVR)</li>
+          <li><strong>Тяжелая гипотензия при приеме иАПФ / БРА / БКК</strong> — амилоидное сердце крайне чувствительно к вазодилататорам</li>
+        </ul>
+        <div class="box box-teal" style="margin-top:10px"><strong>Правило сцинтиграфии с ⁹⁹ᵐTc-PYP:</strong> любой пациент ≥60 лет с необъяснимым утолщением стенок ЛЖ (≥12 мм) + клиникой СН → сцинтиграфия с пирофосфатом. Накопление радиофармпрепарата 2–3 степени при отсутствии моноклонального белка подтверждает транстиретиновый амилоидоз (ATTR) со 100% специфичностью без необходимости выполнения биопсии миокарда!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-rcm">
+    <h3>💎 Амилоидоз сердца — ведущая форма РКМП в современной кардиологии</h3>
+    <p style="margin-bottom:10px">Амилоидоз сердца стал наиболее диагностируемой формой РКМП. Выделяют две ключевые формы с принципиально разным прогнозом и терапией:</p>
+    <div class="g2">
+      <div>
+        <strong style="color:var(--rcm-l)">AL-амилоидоз (легкоцепочечный):</strong>
+        <ul style="margin-top:6px">
+          <li>Клон плазматических клеток костного мозга продуцирует аномальные легкие цепи иммуноглобулинов → токсические фибриллы амилоида инфильтрируют сердце, почки, периферические нервы, печень</li>
+          <li><strong>Прогноз:</strong> медиана выживаемости без лечения — 6–12 месяцев; более 5 лет на современной иммунохимиотерапии</li>
+          <li><strong>Лечение:</strong> таргетная химиотерапия клона (Daratumumab + Bortezomib + Dexamethasone ± Cyclophosphamide — протокол Dara-CyBorD); аутологичная трансплантация гемопоэтических стволовых клеток (ауто-ТГСК); трансплантация сердца возможна только после эрадикации гематологического клона</li>
+          <li><strong>Верификация:</strong> биопсия подкожно-жировой клетчатки передней брюшной стенки (чувствительность 70%); трепанобиопсия костного мозга; эндомиокардиальная биопсия; определение свободных легких цепей сыворотки крови</li>
+        </ul>
+        <div class="box box-rcm" style="margin-top:8px"><strong>Триада подозрения на AL-амилоидоз:</strong> макроглоссия, периорбитальная пурпура («глаза енота»), нефротический синдром на фоне рестриктивной дисфункции сердца = экстренное обследование у гематолога.</div>
+      </div>
+      <div>
+        <strong style="color:var(--rcm-l)">ATTR-амилоидоз (транстиретиновый):</strong>
+        <ul style="margin-top:6px">
+          <li>Диссоциация и аномальная агрегация мономеров транстиретина (TTR), синтезируемого печенью: дикий тип wtATTR (старческий системный амилоидоз, мужчины &gt;70 лет) либо мутантный наследственный hATTR (мутация Val122Ile или Val30Met)</li>
+          <li><strong>Прогноз:</strong> медиана выживаемости без лечения 2–6 лет; существенно продлевается патогенетическими препаратами</li>
+          <li><strong>Лечение:</strong> <strong>Tafamidis (Vyndaqel)</strong> — стабилизатор тетрамера TTR; достоверно снижает смертность и частоту госпитализаций (исследование ATTR-ACT, снижение относительного риска смерти на 30%); <strong>Patisiran / Inotersen / Vutrisiran</strong> — РНК-интерферирующие сайленсеры синтеза TTR; <strong>Acoramidis</strong> — стабилизатор тетрамера TTR нового поколения</li>
+          <li><strong>Неинвазивная диагностика:</strong> сцинтиграфия с ⁹⁹ᵐTc-PYP / DPD / HMDP — фиксация 2–3 степени при исключении моноклональной секреции подтверждает диагноз без инвазивной биопсии</li>
+        </ul>
+        <div class="box box-rcm" style="margin-top:8px"><strong>Клиническая революция Tafamidis:</strong> первый этиотропный препарат, изменивший прогноз при РКМП. Все пациенты &gt;60 лет с необъяснимым утолщением стенок ЛЖ (≥12 мм) и СНсФВ должны тестироваться на ATTR до того, как клиника будет ошибочно списана на «гипертоническое сердце».</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Эндомиокардиальная биопсия -->
+  <div class="card card-blue">
+    <h3>🔬 Эндомиокардиальная биопсия (ЭМБ) — показания и информативность</h3>
+    <div class="g2">
+      <div>
+        <strong style="color:var(--text)">Показания при подозрении на РКМП:</strong>
+        <ul style="margin-top:6px">
+          <li>Подтверждение амилоидоза (окраска Конго красным → яблочно-зеленое двойное лучепреломление в поляризованном свете; иммуногистохимия и масс-спектрометрия для типирования AL vs ATTR)</li>
+          <li>Верификация кардиосаркоидоза (неказеозные гранулемы) при недоступности экстракардиальных очагов</li>
+          <li>Диагностика гемохроматоза (окраска по Перлсу берлинской лазурью на железо)</li>
+          <li>Идиопатическая РКМП (характер и плотность фиброза)</li>
+          <li>Дифференциальная диагностика с латентным миокардитом</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Диагностическая точность и риски:</strong>
+        <ul style="margin-top:6px">
+          <li>Амилоидоз: чувствительность 90–100% (забор 4–6 биоптатов из межжелудочковой перегородки со стороны ПЖ)</li>
+          <li>Саркоидоз: чувствительность всего 20–40% из-за очагового характера поражения (биопсия под контролем ПЭТ/МРТ повышает информативность)</li>
+          <li>Гемохроматоз: высокая информативность (диффузное распределение железа)</li>
+          <li>Частота тяжелых осложнений: 0,5–1% (перфорация стенки ПЖ, тампонада сердца, АВ-блокада, повреждение трикуспидального клапана)</li>
+          <li>При КП биопсия НЕ ПОКАЗАНА — субстрат болезни локализован в перикарде, миокард интактен</li>
+        </ul>
+        <div class="box box-blue" style="margin-top:8px"><strong>Сначала биопсия подкожного жира:</strong> при подозрении на AL-амилоидоз пункционная биопсия подкожной клетчатки живота информативна в 70% случаев и избавляет от инвазивного риска биопсии сердца. При отрицательном результате и высокой настороженности переходят к ЭМБ.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Диагностический алгоритм -->
+  <div class="stitle">Пошаговый алгоритм диагностического поиска</div>
+  <div class="card card-gold">
+    <h3>📐 Практический алгоритм дифференциальной диагностики: КП vs РКМП</h3>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--cp-d);border:1px solid var(--cp);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cp-l);flex-shrink:0">1</div>
+        <div><strong style="color:var(--text)">Сбор анамнеза и углубленный физикальный осмотр</strong><br><span style="color:var(--muted);font-size:13px">Анамнез операций на сердце (АКШ/клапаны), лучевой терапии, туберкулеза, перикардита → повышает претестовую вероятность КП. Макроглоссия, пурпура век, нейропатия → AL-амилоидоз. Пожилой мужчина, стеноз аортального клапана, карпальный синдром → ATTR-амилоидоз. Семейный анамнез кардиомиопатий → генетическая РКМП.</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--cp-d);border:1px solid var(--cp);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cp-l);flex-shrink:0">2</div>
+        <div><strong style="color:var(--text)">Лабораторные маркеры: BNP/NT-proBNP, тропонин, SPEP/sFLC, ферритин</strong><br><span style="color:var(--muted);font-size:13px">Экстремально высокий BNP (&gt;1000–5000 пг/мл) свидетельствует о РКМП. Моноклональная секреция → гематологический протокол AL-амилоидоза. Высокий ферритин + насыщение трансферрина → скрининг гемохроматоза. Нормальный или умеренно повышенный BNP типичен для КП.</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--cp-d);border:1px solid var(--cp);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cp-l);flex-shrink:0">3</div>
+        <div><strong style="color:var(--text)">Трансторакальная ЭхоКГ с тканевой допплерографией (TDI) и деформацией</strong><br><span style="color:var(--muted);font-size:13px">Септальный bounce + септальная e' ≥8–9 см/с + вариация пика E МК ≥25% + утолщение перикарда → диагноз КП высоковероятен. Биатриальная дилатация + септальная e' &lt;5–6 см/с + E/e' &gt;15 + утолщение стенок миокарда + отсутствие bounce → диагноз РКМП. Speckle-tracking: симптом «apical sparing» указывает на амилоидоз.</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--cp-d);border:1px solid var(--cp);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cp-l);flex-shrink:0">4</div>
+        <div><strong style="color:var(--text)">МРТ сердца (CMR) и/или мультиспиральная КТ</strong><br><span style="color:var(--muted);font-size:13px">КТ: визуализация кальциноза перикарда (циркулярный кальциноз подтверждает КП). МРТ: анатомическая толщина перикарда, феномен сращения листков (Tagging), кино-МРТ bounce в реальном времени, оценка LGE перикарда (активное воспаление). Оценка LGE миокарда при РКМП (диффузное субэндокардиальное LGE при амилоидозе). Сцинтиграфия с ⁹⁹ᵐTc-PYP при подозрении на ATTR.</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rim)">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--cp-d);border:1px solid var(--cp);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cp-l);flex-shrink:0">5</div>
+        <div><strong style="color:var(--text)">Синхронная катетеризация полостей сердца (при сохранении сомнений)</strong><br><span style="color:var(--muted);font-size:13px">Синхронное измерение давлений ЛЖ/ПЖ при спонтанном дыхании: дыхательная диссоциация (ЛЖ↓ при ПЖ↑ на вдохе) = КП. Выравнивание диастолических давлений (КДД ЛЖ − КДД ПЖ &lt;5 мм рт. ст.) = КП. Конкордантность изменений + КДД ЛЖ &gt;&gt; КДД ПЖ = РКМП. Проба с волюмической нагрузкой при пограничных исходных показателях. Коронарография перед операцией.</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--cp-d);border:1px solid var(--cp);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--cp-l);flex-shrink:0">6</div>
+        <div><strong style="color:var(--text)">Биопсия миокарда (если подтверждена РКМП, но неясна этиология)</strong><br><span style="color:var(--muted);font-size:13px">Проведение эндомиокардиальной биопсии для типирования РКМП при неинформативности неинвазивного поиска. При подозрении на AL-амилоидоз — сначала аспирационная биопсия подкожного жира. Биопсия под контролем ПЭТ при саркоидозе. При подтверждении ATTR по ⁹⁹ᵐTc-PYP биопсия не требуется.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тактика лечения -->
+  <div class="stitle">Тактика лечения</div>
+  <div class="duel">
+    <div class="duel-cp">
+      <div class="duel-label">КП — Тактика лечения</div>
+      <h3>🔪 Радикальная перикардэктомия — единственный метод полного излечения</h3>
+      <ul>
+        <li><strong>Тотальная (радикальная) перикардэктомия:</strong> эталон хирургического лечения. Иссечение париетального и висцерального перикарда от диафрагмального до диафрагмального нерва («phrenic-to-phrenic») и от крупных сосудов основания сердца до диафрагмы. Частичная резекция неэффективна — оставление &gt;25% констриктивной ткани приводит к рецидиву сердечной недостаточности.</li>
+        <li><strong>Хирургический доступ:</strong> срединная стернотомия (метод выбора — обеспечивает полноценный доступ ко всем отделам сердца) либо передне-боковая торакотомия. Готовность к подключению аппарата искусственного кровообращения (ИК / CPB) обязательна — ИК необходим при массивных сращениях с коронарными артериями и истончении миокарда.</li>
+        <li><strong>Госпитальная летальность:</strong> 5–10% в общей популяции (в профильных экспертных центрах: 3–5%). Факторы высокого риска: постлучевой КП (сопутствующий лучевой фиброз миокарда), запущенная стадия болезни (сердечный индекс &lt;1,5 л/мин/м²), цирроз печени, массивный костный кальциноз с вовлечением коронарных артерий.</li>
+        <li><strong>Отдаленные результаты:</strong> у 70–90% пациентов отмечается стойкая нормализация гемодинамики и функционального класса. Нормализация давления наполнения может занимать 3–6 месяцев после операции (период ремоделирования деконстриктированного миокарда). 10-летняя выживаемость ~50–70%.</li>
+        <li><strong>Медикаментозная терапия (предоперационная / преходящий воспалительный КП):</strong>
+          <ul>
+            <li>НПВП (Ибупрофен 600 мг 3 р/сут) + Колхицин 0,5 мг 2 р/сут в течение 3 месяцев (профилактика рецидива и прогрессирования)</li>
+            <li>При наличии выраженного LGE перикарда на МРТ — курс интенсивной противовоспалительной терапии перед принятием решения об операции (транзиторный констриктивный перикардит может полностью регрессировать!)</li>
+            <li>Глюкокортикостероиды (преднизолон) при неэффективности НПВП или системных аутоиммунных заболеваниях</li>
+            <li>Туберкулезный КП: специфическая противотуберкулезная химиотерапия + преднизолон</li>
+          </ul>
+        </li>
+        <li><strong>Опасности фармакотерапии:</strong> массивная диуретическая терапия противопоказана (сердце критически преднагрузко-зависимо; чрезмерный диурез ведет к катастрофическому падению сердечного выброса). Исключить отрицательные инотропы и периферические вазодилататоры.</li>
+      </ul>
+      <div class="box box-cp" style="margin-top:10px"><strong>Оптимальные сроки операции:</strong> хирургическое вмешательство должно выполняться своевременно — при тяжелом кальцинозе, длительном анамнезе и постлучевом генезе результаты существенно хуже. Оперировать необходимо до развития вторичной миокардиальной атрофии и кардиогенного цирроза печени. Пациенты с подтвержденным КП и симптомами NYHA III–IV подлежат незамедлительному направлению в кардиохирургический стационар.</div>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">Rx</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-rcm">
+      <div class="duel-label">РКМП — Тактика лечения</div>
+      <h3>💊 Таргетная нозологическая и поддерживающая терапия</h3>
+      <ul>
+        <li><strong>Диуретики (основа симптоматического контроля):</strong> петлевые диуретики (фуросемид, торасемид) ± антагонисты минералокортикоидных рецепторов. Крайне осторожное титрование — передозировка снижает преднагрузку и ведет к гипотензии (ригидный миокард преднагрузко-зависим). Цель: стойкая эуволемия, а не форсированная дегидратация.</li>
+        <li><strong>Контроль частоты сердечных сокращений:</strong> целевая ЧСС 60–70 уд/мин — достаточная длительность диастолы необходима для наполнения ригидного желудочка. Бета-блокаторы или ивабрадин применяются с осторожностью. Тахикардия фатально укорачивает диастолическое наполнение.</li>
+        <li><strong>Антикоагулянтная терапия:</strong> Варфарин (целевой МНО 2,0–3,0) или ПОАК (DOAC) — показаны при фибрилляции предсердий (высокая частота тромбоэмболий), тромбозе ушка ЛП, а также при синдроме Леффлера и ЭМФ с внутриполостным тромбозом.</li>
+        <li><strong>Таргетная терапия амилоидоза:</strong>
+          <ul>
+            <li>AL-амилоидоз: схема Daratumumab + Bortezomib + Dexamethasone (D-VD) — терапия первой линии; трансплантация костного мозга (ауто-ТГСК) у сохранных пациентов</li>
+            <li>ATTR-амилоидоз: <strong>Tafamidis (Vyndaqel) 61 мг/сут</strong> (дикий тип и мутантные формы); Patisiran или Inotersen (hATTR с полинейропатией); Acoramidis</li>
+            <li>Блокаторы кальциевых каналов (БКК) СТРОГО ПРОТИВОПОКАЗАНЫ при амилоидозе (связываются с фибриллами амилоида, вызывают тяжелую сердечную недостаточность и АВ-блокады)</li>
+            <li>Дигоксин ПРОТИВОПОКАЗАН (связывается с амилоидом → тяжелая дигиталисная интоксикация даже в субтерапевтических дозах)</li>
+            <li>иАПФ / БРА часто вызывают глубокую ортостатическую гипотензию при AL-амилоидозе</li>
+          </ul>
+        </li>
+        <li><strong>Саркоидоз сердца:</strong> преднизолон 40 мг/сут с последующей медленной редукцией дозы в течение 6–12 месяцев. Имплантация ИКД (имплантируемого кардиовертера-дефибриллятора) при высоком риске ВСС (ЖТ, АВ-блокада II–III степени, обширное LGE). СРТ при блокаде ЛНПГ и низкой ФВ.</li>
+        <li><strong>Гемохроматоз:</strong> терапевтические кровопускания (еженедельные эксфузии до ферритина &lt;50 нг/мл) либо хелаторы железа (деферазирокс, дефероксамин). Возможно частичное обратное развитие кардиомиопатии при раннем начале.</li>
+        <li><strong>Синдром Леффлера / ГЭС:</strong> гидроксимочевина, иматиниб (при мутации FIP1L1-PDGFRA), глюкокортикостероиды; системная антикоагуляция для профилактики верхушечного тромбоза.</li>
+        <li><strong>Ортотопическая трансплантация сердца:</strong> показана при рефрактерной терминальной СН. При AL-амилоидозе требует предварительной эрадикации гематологического клона для предотвращения рецидива амилоидоза в донорском трансплантате. Применение аппаратов вспомогательного кровообращения ЛЖ (LVAD / АВЖ) резко ограничено из-за малых объемов полостей сердца и риска присасывания канюли («suction events»).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Клинические ошибки и ловушки -->
+  <div class="stitle">Клинические диагностические ловушки и критические ситуации</div>
+
+  <div class="card card-red" style="margin-bottom:16px">
+    <h3>⚠️ Типичные сценарии диагностических ошибок</h3>
+    <div class="tw"><table>
+      <thead><tr>
+        <th class="th-neu">Клиническая ситуация</th>
+        <th class="th-neu">В чем сложность диагностики</th>
+        <th class="th-neu">Правильная клиническая тактика</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Тяжелая трикуспидальная регургитация (ТР)</strong></td>
+          <td>Высокая волна v и крутой диастолический y-спад пульсации вен шеи симулируют клинику КП; выраженная дилатация НПВ и системный застой</td>
+          <td>ЭхоКГ: оценка анатомии ТК и систолической функции ПЖ. КП и вторичная ТР могут сочетаться. Катетеризация позволяет разграничить патологию.</td>
+        </tr>
+        <tr>
+          <td><strong>Фибрилляция предсердий (ФП)</strong></td>
+          <td>Маскирует респираторную вариацию допплеровских потоков (скорость волны E зависит от интервала RR, а не от фазы дыхания)</td>
+          <td>Усреднение не менее 10 последовательных комплексов; акцент на септальный bounce, TDI e′ и инвазивную гемодинамику вместо трансмитрального потока.</td>
+        </tr>
+        <tr>
+          <td><strong>Искусственная вентиляция легких (ИВЛ)</strong></td>
+          <td>Вентиляция с положительным давлением полностью инвертирует физиологию дыхания — все классические дыхательные критерии становятся неинформативными</td>
+          <td>Проведение допплерографии во время краткого теста спонтанного дыхания (ТСД / SBT); при невозможности — опора на МРТ, КТ или катетеризацию при спонтанном дыхании.</td>
+        </tr>
+        <tr>
+          <td><strong>ХОБЛ / тяжелая обструктивная патология легких</strong></td>
+          <td>Выраженные колебания внутригрудного давления вызывают большую вариабельность трансмитрального потока даже при здоровом перикарде; ложный «bounce»</td>
+          <td>Комплексный анализ: уровень ЦВД, толщина перикарда по МРТ, тканевой допплер TDI e′; инвазивная диссоциация систолических давлений.</td>
+        </tr>
+        <tr>
+          <td><strong>Ранее перенесенная кардиохирургическая операция (без КП)</strong></td>
+          <td>Рубцовые спайки перикарда могут вызывать феномен annulus reversus (септальная e′ ≥ латеральной e′) и утолщение листков без истинной гемодинамической констрикции</td>
+          <td>Требуется строгое подтверждение функциональной констрикции (респираторная диссоциация и выравнивание КДД при катетеризации); анатомии недостаточно.</td>
+        </tr>
+        <tr>
+          <td><strong>Постлучевая болезнь сердца (Radiation Heart Disease)</strong></td>
+          <td>Часто формирует смешанную патологию: сочетание констриктивного перикардита И лучевого интерстициального фиброза миокарда. e′ и вариация имеют промежуточные значения</td>
+          <td>МРТ сердца: дифференциация LGE перикарда и миокарда. Катетеризация с нагрузочной гидродинамической пробой. Низкий порог для биопсии миокарда.</td>
+        </tr>
+        <tr>
+          <td><strong>Кальциноз митрального кольца (MAC)</strong></td>
+          <td>Выраженное обызвествление фиброзного кольца механически блокирует движение латеральной части → избирательно снижает латеральную e′ → ложный annulus reversus</td>
+          <td>Оценка кальциноза створок и кольца на ЭхоКГ; МРТ перикарда; оценка дыхательной вариации E и инвазивных параметров.</td>
+        </tr>
+        <tr>
+          <td><strong>Гиповолемия, маскирующая констрикцию</strong></td>
+          <td>При выраженном дефиците ОЦК классические дыхательные колебания потоков и выравнивание давлений могут не регистрироваться</td>
+          <td>Повторная оценка после адекватной гидратации; инвазивный волюмический нагрузочный тест (инфузия 500–1000 мл изотонического раствора) выявляет скрытый КП.</td>
+        </tr>
+        <tr>
+          <td><strong>Терминальный амилоидоз со сближением диастолических давлений</strong></td>
+          <td>На поздних стадиях амилоидоза КДД ЛЖ и КДД ПЖ могут приближаться друг к другу, симулируя выравнивание давлений при КП</td>
+          <td>TDI e′ (экстремально низкая при амилоидозе); специфическое LGE миокарда на МРТ; сцинтиграфия с ⁹⁹ᵐTc-PYP; крайне высокий уровень BNP.</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="g2">
+    <div class="card card-red">
+      <h3>⚠️ Распространенные тактические ошибки</h3>
+      <ul>
+        <li><strong>Списание одышки после АКШ на «постоперационную слабость» без исключения КП:</strong> КП развивается в интервале от 6 месяцев до 15 лет после кардиохирургии. Любой пациент после стернотомии с набухшими шейными венами и одышкой требует ЭхоКГ и МРТ для исключения констрикции.</li>
+        <li><strong>Опора исключительно на нормальную толщину перикарда:</strong> до 20% больных с морфологически подтвержденным КП имеют нормальную толщину листков (&lt;2 мм) на ЭхоКГ. Гемодинамические маркеры (TDI e', респираторная вариация) неизмеримо надежнее миллиметров толщины.</li>
+        <li><strong>Интерпретация нормального BNP как абсолютного исключения РКМП:</strong> на ранних стадиях РКМП уровень BNP может быть умеренным. Именно экстремально высокий BNP свидетельствует против КП, но нормальный BNP требует критической верификации.</li>
+        <li><strong>Гиподиагностика амилоидоза у пациентов с «СНсФВ»:</strong> ATTR-амилоидоз маскируется под банальную гипертоническую СНсФВ. Всем пациентам &gt;60 лет с СНсФВ, утолщением стенок и низким вольтажом ЭКГ показан скрининг с ⁹⁹ᵐTc-PYP для назначения патогенетической терапии Тафамидисом.</li>
+        <li><strong>Ошибочное выполнение перикардэктомии больному с РКМП:</strong> резекция перикарда при рестриктивной кардиомиопатии абсолютно бесполезна, не устраняет гемодинамических нарушений и несет высокую операционную летальность. При любых сомнениях показана биопсия миокарда.</li>
+        <li><strong>Назначение блокаторов кальциевых каналов или дигоксина при амилоидозе:</strong> оба класса смертельно опасны — БКК усиливают сердечную недостаточность за счет токсического связывания с амилоидом, дигоксин провоцирует фатальные аритмии даже в терапевтических концентрациях.</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <h3>🎯 Ключевые клинические выводы</h3>
+      <ul>
+        <li><strong>TDI e' — самый мощный изолированный эхокардиографический маркер:</strong> e' ≥8–9 см/с указывает на КП (здоровый миокард); e' &lt;5–6 см/с указывает на РКМП (тяжело пораженный миокард). Этот показатель направляет всю диагностическую траекторию.</li>
+        <li><strong>Дыхательная диссоциация систолических давлений при катетеризации — золотой стандарт:</strong> на вдохе систолическое давление ЛЖ падает, а ПЖ возрастает = достоверный признак КП. Это прямое следствие патологической взаимозависимости желудочков.</li>
+        <li><strong>Феномен «Annulus Reversus» при КП:</strong> медиальная e' превышает или равна латеральной e' — высокоспецифичный признак констрикции (латеральное кольцо заблокировано фиброзом перикарда, перегородка подвижна).</li>
+        <li><strong>Выравнивание диастолических давлений ≠ симптом «квадратного корня»:</strong> симптом дип-плато (квадратный корень) встречается при ОБОИХ заболеваниях. Только выравнивание давлений (КДД ЛЖ − КДД ПЖ &lt;5 мм рт. ст.) специфично для КП.</li>
+        <li><strong>Сцинтиграфия с ⁹⁹ᵐTc-PYP = диагноз ATTR без биопсии:</strong> фиксация радиофармпрепарата 2–3 степени при исключении моноклонального белка подтверждает транстиретиновый амилоидоз со специфичностью &gt;99%.</li>
+        <li><strong>Ранняя перикардэктомия обеспечивает лучший прогноз:</strong> при развитии костного кальциноза с интимным вовлечением коронарных артерий операция становится технически рискованной. Пациентов следует оперировать до формирования вторичного цирроза печени.</li>
+        <li><strong>Тотальная, а не частичная резекция перикарда:</strong> неполная перикардэктомия — ведущая причина рецидива констрикции. Стандартом является резекция от диафрагмального до диафрагмального нерва. Подключение ИК обеспечивает радикальность в сложных анатомических ситуациях.</li>
+        <li><strong>Гемодинамическое восстановление после перикардэктомии отсрочено во времени:</strong> миокарду требуется от 3 до 6 месяцев для адаптации и ремоделирования после многолетнего сдавления. В этот период пациентам необходима симптоматическая терапия.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ЭКГ семиотика -->
+  <div class="stitle">ЭКГ-критерии</div>
+  <div class="duel">
+    <div class="duel-cp">
+      <div class="duel-label">КП — ЭКГ</div>
+      <ul>
+        <li><strong>Неспецифичность:</strong> строго патогномоничные электрокардиографические признаки отсутствуют</li>
+        <li><strong>Частый признак:</strong> диффузное снижение вольтажа зубцов QRS (фиброзная ткань перикарда и выпот экранируют электрический сигнал)</li>
+        <li><strong>Фибрилляция предсердий (ФП):</strong> частое позднее проявление диастолической гипертензии предсердий</li>
+        <li><strong>Аномалии зубца P:</strong> признаки перегрузки и дилатации ЛП (двугорбый P-mitrale во II отведении, выраженная отрицательная фаза в V1)</li>
+        <li><strong>Изменения реполяризации:</strong> диффузные неспецифические инверсии зубца T или уплощение</li>
+        <li><strong>Электрическая альтернация:</strong> наблюдается исключительно при сопутствующем массивном выпоте</li>
+      </ul>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">ЭКГ</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-rcm">
+      <div class="duel-label">РКМП — ЭКГ (нозологическая специфика)</div>
+      <ul>
+        <li><strong>Визитная карточка амилоидоза — вольтажно-массовая диссоциация:</strong> крайне низкий вольтаж QRS в стандартных отведениях при массивном утолщении стенок миокарда на ЭхоКГ (чувствительность ~70%)</li>
+        <li><strong>Псевдоинфарктный паттерн:</strong> патологические зубцы Q (особенно во II, III, aVF и V1–V3) в отсутствие стенозирующего коронарного атеросклероза (обусловлены амилоидным замещением миокарда)</li>
+        <li><strong>Нарушения проводимости (саркоидоз, амилоидоз):</strong> полная АВ-блокада, блокада ЛНПГ, блокада ПНПГ — частый первичный дебют кардиосаркоидоза; показание к ИКД</li>
+        <li><strong>Желудочковая тахикардия:</strong> пароксизмы ЖТ как манифестация саркоидоза сердца или гемохроматоза</li>
+        <li><strong>Фибрилляция предсердий:</strong> практически облигатна на развернутых стадиях из-за массивной дилатации предсердий</li>
+        <li><strong>Укорочение PR, дельта-волна:</strong> феномен псевдо-WPW при болезни Фабри и гликогенозах</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Финальная сводная таблица -->
+  <div class="card card-gold" style="margin-top:8px">
+    <h3>🏆 Итоговый дифференциально-диагностический компендиум</h3>
+    <div class="tw"><table>
+      <thead><tr>
+        <th class="th-neu">Метод исследования</th>
+        <th class="th-cp">Признаки в пользу констриктивного перикардита (КП)</th>
+        <th class="th-rcm">Признаки в пользу рестриктивной кардиомиопатии (РКМП)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>Анамнез</strong></td><td class="cp-val">Кардиохирургические операции, лучевая терапия, туберкулез, острый перикардит</td><td class="rcm-val">Стигмы амилоидоза, отягощенный семейный анамнез, системные болезни</td></tr>
+        <tr><td><strong>Физикальный осмотр</strong></td><td class="cp-val">Перикардиальный щелчок, глубокий y-спад, симптом Куссмауля, асцит</td><td class="rcm-val">Тоны S₃ и S₄, системные стигмы амилоидоза, кардиогенный отек легких</td></tr>
+        <tr><td><strong>BNP / NT-proBNP</strong></td><td class="cp-val">Нормальный или умеренно повышен (&lt;400 пг/мл)</td><td class="rcm-val">↑↑↑ Резко повышен (&gt;1000–5000+ пг/мл при амилоидозе)</td></tr>
+        <tr><td><strong>2D ЭхоКГ</strong></td><td class="cp-val">Утолщение перикарда, септальный bounce, нормальные стенки ЛЖ</td><td class="rcm-val">Тонкий перикард, утолщенные стенки, массивная биатриальная дилатация, «sparkling»</td></tr>
+        <tr><td><strong>Спектральный допплер</strong></td><td class="cp-val">Респираторная вариация пика E МК &gt;25%, пика E ТК &gt;40%</td><td class="rcm-val">Респираторная вариация пика E МК &lt;10%, высокое отношение E/e' &gt;15–20</td></tr>
+        <tr><td><strong>Тканевой допплер (TDI e')</strong></td><td class="cp-val">≥8–9 см/с (феномен Annulus reversus)</td><td class="rcm-val">&lt;5–6 см/с (глубоко угнетена во всех точках)</td></tr>
+        <tr><td><strong>Speckle-tracking стрэйн</strong></td><td class="cp-val">Сохранный продольный стрэйн (GLS в норме)</td><td class="rcm-val">↓ GLS; феномен верхушечного сохранения («Apical sparing») при амилоидозе</td></tr>
+        <tr><td><strong>КТ сердца</strong></td><td class="cp-val">Кальциноз перикарда, утолщение листков &gt;4 мм</td><td class="rcm-val">Тонкий нормальный перикард</td></tr>
+        <tr><td><strong>МРТ сердца (CMR)</strong></td><td class="cp-val">Утолщение перикарда, LGE перикарда, сращение листков (Tagging), кино-bounce</td><td class="rcm-val">Диффузное субэндокардиальное LGE миокарда при амилоидозе, очаговое при саркоидозе</td></tr>
+        <tr><td><strong>Сцинтиграфия ⁹⁹ᵐTc-PYP</strong></td><td>Накопление радиофармпрепарата отсутствует</td><td class="rcm-val">Накопление 2–3 степени = транстиретиновый амилоидоз (ATTR)</td></tr>
+        <tr><td><strong>Эндомиокардиальная биопсия</strong></td><td>Не показана (миокард интактен)</td><td class="rcm-val">Верифицирует этиологию и нозологический вариант РКМП</td></tr>
+        <tr><td><strong>Катетеризация: КДД</strong></td><td class="cp-val">Выравнивание давлений: КДД ЛЖ − КДД ПЖ &lt;5 мм рт. ст.</td><td class="rcm-val">Разрыв давлений: КДД ЛЖ &gt;&gt; КДД ПЖ (&gt;5 мм рт. ст.)</td></tr>
+        <tr><td><strong>Катетеризация: дыхание</strong></td><td class="cp-val">Дыхательная диссоциация (ЛЖ↓ при ПЖ↑ на вдохе)</td><td class="rcm-val">Конкордантность (давления меняются сонаправленно)</td></tr>
+        <tr><td><strong>Лечебная тактика</strong></td><td class="cp-val">Радикальная перикардэктомия (радикальное излечение)</td><td class="rcm-val">Патогенетическая терапия (Tafamidis, Dara-CyBorD) ± трансплантация сердца</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-teal" style="margin-top:12px">
+      <strong>Три ключевых вопроса клинического алгоритма при дифференциации КП и РКМП:</strong><br>
+      1. Изменен ли <strong>перикард</strong> (утолщение, кальциноз, активное воспаление по КТ/МРТ/ЭхоКГ)?<br>
+      2. Сохранена ли внутренняя релаксация <strong>миокарда</strong> (TDI септальная e' ≥8–9 см/с = КП; e' &lt;5–6 см/с = РКМП)?<br>
+      3. Имеется ли <strong>дыхательное разобщение</strong> давлений и патологическая желудочковая взаимозависимость (допплеровская вариация &gt;25% или инвазивная диссоциация систолических давлений = КП)?
+    </div>
+  </div>
+
+  <div class="footnote">
+    Основано на рекомендациях: Nishimura RA — NEJM 1996 (Constrictive vs Restrictive); Geske JB et al. — JACC 2013 (Haemodynamic Evaluation); Habib G et al. — ESC Guidelines for Pericardial Diseases 2015; Garcia MJ — JACC 2016 (Diastolic Function Assessment); Wechalekar AD et al. — Lancet 2016 (Cardiac Amyloidosis); Gillmore JD et al. — Circulation 2016 (PYP Scintigraphy ATTR); Maurer MS et al. — NEJM 2018 (ATTR-ACT Tafamidis Trial); Haley JH et al. — JASE 2002 (Echo CP vs RCM); Ling LH et al. — Circulation 1999 (Pericardiectomy Outcomes); Imazio M et al. — NEJM 2013 (Colchicine in Pericarditis); ESC/EACVI Guidelines 2022 (Diastolic Function); Клинические рекомендации МЗ РФ / РКО / АССХ по перикардитам и кардиомиопатиям. Предназначено для клинического и академического использования медицинскими специалистами.
+    <br><br>Клиническое образование по кардиохирургии и интенсивной терапии · StarleyBy · 2026
+  </div>
+</section>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const nbs  = document.querySelectorAll('.nb');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  nbs.forEach(n => n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</main>
+</body>
+</html>

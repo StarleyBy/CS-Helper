@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инфекции в кардиохирургии и антимикробная терапия | Руководство 2025</title>
+<style>
+:root{
+  --bg:#06101e;--bg2:#0b1a2e;--bg3:#101f34;--bg4:#162440;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.025);
+  --text:#dde8f8;--muted:#7a90b4;--dim:#3d5070;
+  --red:#e85555;--red-d:rgba(232,85,85,0.14);
+  --green:#3ecf7a;--green-d:rgba(62,207,122,0.12);
+  --blue:#4ea8f5;--blue-d:rgba(78,168,245,0.12);
+  --amber:#f5a623;--amber-d:rgba(245,166,35,0.12);
+  --teal:#2dd4bf;--teal-d:rgba(45,212,191,0.12);
+  --purple:#a78bfa;--purple-d:rgba(167,139,250,0.12);
+  --gold:#f0c040;--gold-d:rgba(240,192,64,0.1);
+  --pink:#f472b6;--pink-d:rgba(244,114,182,0.12);
+  --r:14px;--r2:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(240,192,64,.3);color:#fff}
+.hdr{position:sticky;top:0;z-index:300;background:rgba(6,16,30,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--rim)}
+.hdr-top{display:flex;align-items:center;padding:12px 24px;gap:12px}
+.logo{font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:17px;font-weight:800;color:var(--gold);line-height:1.1}
+.logo small{display:block;font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-weight:400;font-size:10px;color:var(--muted)}
+/* TAB GRID */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:2px solid var(--rim);
+  padding:14px 20px;
+  position:sticky;top:53px;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.tg-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  background:var(--bg3);
+  border:1px solid var(--rim);
+  border-radius:12px;
+  padding:10px 6px 8px;
+  cursor:pointer;
+  transition:all .18s;
+  min-height:64px;
+}
+.tg-btn:hover{
+  border-color:rgba(240,192,64,.4);
+  background:rgba(240,192,64,.06);
+}
+.tg-btn.active{
+  background:rgba(240,192,64,.14);
+  border-color:var(--gold);
+  box-shadow:0 0 0 1px var(--gold);
+}
+.tg-icon{font-size:18px;line-height:1}
+.tg-label{
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size:9.5px;font-weight:600;
+  color:var(--muted);
+  text-align:center;line-height:1.3;
+  letter-spacing:.01em;
+}
+.tg-btn.active .tg-label{color:var(--gold)}
+.tg-btn:hover .tg-label{color:var(--text)}
+/* MOBILE: 2 rows of 5 */
+@media(max-width:860px){
+  .tab-grid-wrap{
+    padding:10px 12px;
+    top:49px;
+  }
+  .tab-grid{
+    grid-template-columns:repeat(5,1fr);
+    gap:5px;
+  }
+  .tg-btn{
+    padding:8px 4px 6px;
+    min-height:56px;
+    border-radius:10px;
+  }
+  .tg-icon{font-size:16px}
+  .tg-label{font-size:9px}
+}
+@media(max-width:400px){
+  .tab-grid{grid-template-columns:repeat(5,1fr);gap:4px}
+  .tg-btn{min-height:52px;padding:6px 3px}
+  .tg-icon{font-size:15px}
+  .tg-label{font-size:8.5px}
+}
+.page{max-width:1440px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none}.tab.active{display:block}
+.sh{margin-bottom:28px}
+.sh h2{font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:28px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:800px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:20px;position:relative;overflow:hidden}
+.card h3{font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:16px;font-weight:700;margin-bottom:12px}
+.card p,.card li{color:var(--muted);font-size:13.5px;line-height:1.65}
+.card ul,.card ol{padding-left:17px}
+.card li{margin-bottom:4px}
+.card-red{border-top:3px solid var(--red)}.card-red h3{color:var(--red)}
+.card-green{border-top:3px solid var(--green)}.card-green h3{color:var(--green)}
+.card-blue{border-top:3px solid var(--blue)}.card-blue h3{color:var(--blue)}
+.card-amber{border-top:3px solid var(--amber)}.card-amber h3{color:var(--amber)}
+.card-teal{border-top:3px solid var(--teal)}.card-teal h3{color:var(--teal)}
+.card-purple{border-top:3px solid var(--purple)}.card-purple h3{color:var(--purple)}
+.card-gold{border-top:3px solid var(--gold)}.card-gold h3{color:var(--gold)}
+.pearl{background:var(--gold-d);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;margin:14px 0;font-size:13px;color:var(--text)}
+.pearl strong{color:var(--gold)}
+.warn{background:var(--amber-d);border-left:4px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;margin:14px 0;font-size:13px;color:var(--text)}
+.warn strong{color:var(--amber)}
+.alert{background:var(--red-d);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;margin:14px 0;font-size:13px;color:var(--text)}
+.alert strong{color:var(--red)}
+.tip{background:var(--blue-d);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;margin:14px 0;font-size:13px;color:var(--text)}
+.tip strong{color:var(--blue)}
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);color:var(--gold);font-weight:700;padding:9px 13px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em;white-space:nowrap}
+td{padding:8px 13px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.015)}
+td strong{color:var(--text)}
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:40px;margin:2px;letter-spacing:.05em}
+.bdg-r{background:var(--red-d);color:var(--red)}
+.bdg-g{background:var(--green-d);color:var(--green)}
+.bdg-b{background:var(--blue-d);color:var(--blue)}
+.bdg-a{background:var(--amber-d);color:var(--amber)}
+.bdg-t{background:var(--teal-d);color:var(--teal)}
+.bdg-p{background:var(--purple-d);color:var(--purple)}
+.bdg-gold{background:var(--gold-d);color:var(--gold)}
+.fm{font-family:'Courier New', Courier, monospace;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 14px;margin:10px 0;font-size:12.5px;color:var(--teal);display:block}
+.dv{height:1px;background:var(--rim);margin:28px 0}
+.tl-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--rim)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px}
+.tl-content h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.tl-content p{font-size:12.5px;color:var(--muted)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:12px 14px;text-align:center}
+.stat .val{font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:26px;font-weight:800;color:var(--gold)}
+.stat .lbl{font-size:10px;color:var(--dim);margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+.stat .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.algo{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r2);padding:20px;margin:16px 0}
+.algo-step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.algo-num{width:28px;height:28px;border-radius:50%;background:var(--gold-d);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.algo-text{font-size:13px;color:var(--muted)}.algo-text strong{color:var(--text)}
+.duke-box{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px;margin:10px 0}
+.duke-box h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.qs{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:22px;margin-bottom:18px}
+.qs h4{font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px}
+.qs h4 .qn{color:var(--gold);margin-right:8px}
+.qopts{display:flex;flex-direction:column;gap:7px}
+.qo{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 14px;cursor:pointer;font-size:13.5px;color:var(--muted);text-align:left;width:100%;transition:all .14s}
+.qo:hover{border-color:var(--gold);color:var(--text)}
+.qo.correct{background:var(--green-d);border-color:var(--green);color:var(--green)}
+.qo.wrong{background:var(--red-d);border-color:var(--red);color:var(--red)}
+.qo.reveal{background:var(--green-d);border-color:var(--green);color:var(--green)}
+.qo:disabled{cursor:default}
+.qexp{background:var(--gold-d);border:1px solid rgba(240,192,64,.2);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--text);margin-top:10px;display:none;line-height:1.6}
+.qexp.show{display:block}.qexp strong{color:var(--gold)}
+.qscore{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r2);padding:18px 22px;text-align:center;margin-bottom:22px}
+.qscore .big{font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:38px;font-weight:800;color:var(--gold)}
+.qprog{height:5px;background:var(--bg);border-radius:3px;margin:10px 0 4px;overflow:hidden}
+.qpbar{height:100%;background:linear-gradient(90deg,var(--green),var(--teal));border-radius:3px;transition:width .4s;width:0}
+.footnote{text-align:center;font-size:11.5px;color:var(--dim);padding:36px 20px 0;border-top:1px solid var(--rim);margin-top:60px}
+@media(max-width:860px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hdr-top{padding:9px 14px}
+  .page{padding:18px 14px 60px}
+  .sh h2{font-size:22px}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .algo{padding:14px}
+  .algo-step{gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo">🦠 Инфекции в кардиохирургии
+      <small>Возбудители · Антибиотики · Протоколы · 2025</small>
+    </div>
+  </div>
+</header>
+<div class="tab-grid-wrap">
+  <div class="tab-grid" id="tabGrid">
+    <button class="tg-btn active" onclick="gt(0,this)">
+      <span class="tg-icon">🦠</span>
+      <span class="tg-label">Возбудители</span>
+    </button>
+    <button class="tg-btn" onclick="gt(1,this)">
+      <span class="tg-icon">🫀</span>
+      <span class="tg-label">Эндокардит ИЭНК/ИЭПК</span>
+    </button>
+    <button class="tg-btn" onclick="gt(2,this)">
+      <span class="tg-icon">📋</span>
+      <span class="tg-label">Критерии Дьюка</span>
+    </button>
+    <button class="tg-btn" onclick="gt(3,this)">
+      <span class="tg-icon">🦴</span>
+      <span class="tg-label">Медиастинит</span>
+    </button>
+    <button class="tg-btn" onclick="gt(4,this)">
+      <span class="tg-icon">💨</span>
+      <span class="tg-label">ВАП и ОРИТ</span>
+    </button>
+    <button class="tg-btn" onclick="gt(5,this)">
+      <span class="tg-icon">⚡</span>
+      <span class="tg-label">ЭКС/ИКД и LVAD</span>
+    </button>
+    <button class="tg-btn" onclick="gt(6,this)">
+      <span class="tg-icon">💊</span>
+      <span class="tg-label">Антибиотики</span>
+    </button>
+    <button class="tg-btn" onclick="gt(7,this)">
+      <span class="tg-icon">📊</span>
+      <span class="tg-label">ТЛМ и мониторинг</span>
+    </button>
+    <button class="tg-btn" onclick="gt(8,this)">
+      <span class="tg-icon">🗺️</span>
+      <span class="tg-label">Эмпирические схемы</span>
+    </button>
+    <button class="tg-btn" onclick="gt(9,this)">
+      <span class="tg-icon">📝</span>
+      <span class="tg-label">Тест</span>
+    </button>
+  </div>
+</div>
+<main class="page">
+
+<!-- ═══ ВКЛАДКА 0: ВОЗБУДИТЕЛИ ═══ -->
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>🦠 Патогенная микрофлора в кардиохирургии</h2>
+    <p>Спектр возбудителей инфекций включает грамположительные кокки, грамотрицательные палочки, атипичные бактерии и грибы — каждый патоген обладает специфическими факторами вирулентности, профилем антибиотикорезистентности и характерными клиническими сценариями.</p>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="val">0,5–4%</div><div class="lbl">Частота медиастинита</div><div class="sub">После стернотомии</div></div>
+    <div class="stat"><div class="val">15–30%</div><div class="lbl">Культурально-негативный ИЭ</div><div class="sub">Среди всех причин</div></div>
+    <div class="stat"><div class="val">&gt;55%</div><div class="lbl">ВАП, вызванная МЛР-штаммами</div><div class="sub">После кардиохирургии</div></div>
+    <div class="stat"><div class="val">20–44%</div><div class="lbl">Полимикробный характер</div><div class="sub">При медиастините</div></div>
+    <div class="stat"><div class="val">18–38%</div><div class="lbl">Грамотрицательные изоляты</div><div class="sub">В структуре медиастинита</div></div>
+    <div class="stat"><div class="val">25–35%</div><div class="lbl">S. aureus</div><div class="sub">В этиологии ИЭНК</div></div>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>📋 Полная справочная таблица возбудителей</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Возбудитель</th><th>Окраска по Граму / морфология</th><th>Тип дыхания</th><th>Профиль резистентности</th><th>Факторы вирулентности</th><th>Типичный кардиохирургический сценарий</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S. aureus (MSSA / MRSA)</strong></td><td>Грам(+) кокки, скопления («гроздья»)</td><td>Факультативный анаэроб</td><td>MRSA (гены mecA/mecC), VISA, VRSA (редко); формирование биопленок на инородных материалах</td><td>TSST-1, лейкоцидин Пантона — Валентайна, белок A, биопленочный матрикс</td><td>Острый ИЭНК, нагноение стернотомной раны, инфекция ложа ЭКС, ранний ИЭПК, септические эмболии</td></tr>
+          <tr><td><strong>КоНС (S. epidermidis, S. haemolyticus)</strong></td><td>Грам(+) кокки, скопления</td><td>Факультативный анаэроб</td><td>&gt;70% метициллин-резистентны (MRSE); множественная лекарственная устойчивость (МЛР); ключевое: продукция биопленки</td><td>Слизевой полисахаридный слой (PIA), биопленка, локус icaABCD</td><td>Ранний ИЭПК (причина №1), инфекции ЭКС/ИКД (CIED), поздняя стернальная инфекция</td></tr>
+          <tr><td><strong>Стрептококки группы Viridans</strong><br><small>S. mitis, S. sanguinis, S. gordonii</small></td><td>Грам(+) кокки, цепочки</td><td>Факультативный анаэроб</td><td>Как правило, пенициллин-чувствительны; нарастает сниженная чувствительность у группы S. mitis</td><td>Адгезин FimA, декстран, стимуляция агрегации тромбоцитов</td><td>Подострый ИЭНК (оральная флора); 40–60% всех случаев внебольничного ИЭНК</td></tr>
+          <tr><td><strong>Enterococcus faecalis / faecium</strong></td><td>Грам(+) кокки, пары / короткие цепочки</td><td>Факультативный анаэроб</td><td>VRE (фенотипы vanA/vanB); природная резистентность к аминогликозидам; E. faecium значительно устойчивее</td><td>Агрегационная субстанция, цитолизин, желатиназа</td><td>Нозокомиальный ИЭ; мочевой / билиарный источник; 3-е место по частоте при ИЭНК</td></tr>
+          <tr><td><strong>Группа HACEK</strong><br><small>Haemophilus, Aggregatibacter, Cardiobacterium, Eikenella, Kingella</small></td><td>Грам(−) коккобациллы / палочки (привередливые)</td><td>Факультативный анаэроб</td><td>Нарастает продукция β-лактамаз; цефтриаксон — препарат первой линии</td><td>Медленный рост, положительная гемокультура на 5–7-е сутки</td><td>Около 5% случаев ИЭНК; неудовлетворительная санация полости рта; подозрение на культурально-негативный ИЭ</td></tr>
+          <tr><td><strong>Pseudomonas aeruginosa</strong></td><td>Грам(−) палочка</td><td>Облигатный аэроб</td><td>AmpC, БЛРС (ESBL), карбапенемазы (KPC, MBL, OXA); эффлюксные помпы; фенотипы MDR / XDR / DTR</td><td>Экзотоксин A, пиоцианин, альгинатная биопленка, жгутики</td><td>ВАП (№2 по частоте после Acinetobacter), медиастинит, инфекции карманов и канюль LVAD</td></tr>
+          <tr><td><strong>Acinetobacter baumannii</strong></td><td>Грам(−) коккобацилла</td><td>Облигатный аэроб</td><td>Карбапенемазы OXA-23/48, KPC; фенотипы XDR / PDR; выживает на сухих поверхностях до 3 недель</td><td>Белки внешней мембраны (OMP), биопленка, секвестрация железа</td><td>ВАП после кардиохирургических операций (~40%); вспышки в ОРИТ; инфекции насоса LVAD</td></tr>
+          <tr><td><strong>Klebsiella pneumoniae</strong></td><td>Грам(−) палочка, капсульная</td><td>Факультативный анаэроб</td><td>БЛРС (ESBL группы CTX-M), карбапенемазы KPC; гипервирулентные штаммы (hvKp) с гипермукоидностью</td><td>Полисахаридная капсула, сидерофоры (аэробактин)</td><td>БЛРС-медиастинит, ВАП, постоперационный сепсис, ранний ИЭПК</td></tr>
+          <tr><td><strong>Mycoplasma hominis</strong></td><td>Лишена клеточной стенки (плеоморфная)</td><td>Факультативный анаэроб</td><td>Природная устойчивость ко всем β-лактамам (нет мишени клеточной стенки); возможна резистентность к ФХ</td><td>Адгезины, уклонение от иммунного ответа, отсутствие клеточной стенки</td><td>Культурально-негативный медиастинит / остеит грудины после операций на открытом сердце</td></tr>
+          <tr><td><strong>Gordonia bronchialis</strong></td><td>Грам(+) палочка (слабокислотоустойчивая)</td><td>Аэроб</td><td>Вариабельная; свободноживущий актиномицет окружающей среды; требует длительной комбинированной АБТ</td><td>Богатая липидами клеточная стенка (миколовые кислоты); биопленка</td><td>Редкая глубокая инфекция стернальной раны, стернальный остеомиелит</td></tr>
+          <tr><td><strong>Nocardia farcinica</strong></td><td>Грам(+) нитчатая ветвящаяся (кислотоустойчивая)</td><td>Аэроб</td><td>N. farcinica устойчива к ко-тримоксазолу (TMP-SMX); активны линезолид и амикацин</td><td>Плазмиды вирулентности; диссеминация в легкие и ЦНС</td><td>Стернальная рана у пациентов с диабетом / иммуносупрессией; высокий риск гематогенной диссеминации</td></tr>
+          <tr><td><strong>Candida spp.</strong><br><small>C. albicans, C. parapsilosis, C. glabrata</small></td><td>Дрожжеподобные грибы / псевдогифы</td><td>Факультативный анаэроб</td><td>Формирование резистентности к азолам; C. glabrata / C. krusei — врожденная устойчивость к флуконазолу</td><td>Биопленки, инвазия гифами, секреторные протеиназы</td><td>Грибковый ИЭПК, инфекции ЭКС/ИКД (CIED), медиастинит на фоне иммунодефицита / ППП</td></tr>
+          <tr><td><strong>Bartonella henselae / quintana</strong></td><td>Грам(−) палочка (внутриклеточная)</td><td>Аэроб (привередливый)</td><td>Чувствительна к доксициклину, рифампицину, гентамицину; монотерапия β-лактамами неэффективна</td><td>Стимуляция ангиогенеза, внутриэритроцитарное выживание</td><td>Культурально-негативный ИЭНК; анамнез контакта с кошками / укусы блох; требуются серология и ПЦР</td></tr>
+          <tr><td><strong>Coxiella burnetii (лихорадка Ку)</strong></td><td>Облигатный внутриклеточный патоген</td><td>—</td><td>Серология с антигенами фазы I/II; ПЦР ткани клапана; кислотоустойчивая мелкая клеточная форма</td><td>Выживает в фаголизосомах; персистирующая хроническая инфекция</td><td>Культурально-негативный ИЭНК; хроническая лихорадка Ку; предрасполагающая патология клапанов</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pearl"><strong>Культурально-негативный ИЭ:</strong> До 30% всех случаев. Обязательно назначьте серологическое исследование на Bartonella, Coxiella (лихорадка Ку: титр IgG к антигенам фазы I &gt;1:800 — большой критерий Дьюка), Brucella, Mycoplasma. ПЦР иссеченной ткани клапана (16S рРНК + метагеномное секвенирование NGS) верифицирует этиологию примерно в 70% неясных культурально-отрицательных случаев.</div>
+  </div>
+  <div class="g2">
+    <div class="card card-blue">
+      <h3>🔵 Грамположительные микроорганизмы</h3>
+      <ul>
+        <li><strong>Кокки скоплениями («гроздья»):</strong> стафилококки (S. aureus, коагулазонегативные CoNS / КоНС)</li>
+        <li><strong>Кокки цепочками / парами:</strong> стрептококки, энтерококки</li>
+        <li><strong>Некислотоустойчивые палочки:</strong> Listeria (редко при кардиальной патологии)</li>
+        <li><strong>Слабокислотоустойчивые палочки:</strong> Nocardia, Gordonia, микобактерии</li>
+        <li><strong>Нитчатые ветвящиеся формы:</strong> Nocardia, Actinomyces</li>
+      </ul>
+      <div class="tip" style="margin-top:10px"><strong>Клеточная стенка:</strong> Толстый слой пептидогликана — мишень для β-лактамов (пенициллины, цефалоспорины, карбапенемы) и гликопептидов (ванкомицин, тейкопланин).</div>
+    </div>
+    <div class="card card-red">
+      <h3>🔴 Грамотрицательные микроорганизмы</h3>
+      <ul>
+        <li><strong>Порядок Enterobacterales:</strong> E. coli, Klebsiella, Enterobacter, Serratia, Proteus</li>
+        <li><strong>Неферментирующие бактерии (НГОБ):</strong> Pseudomonas, Acinetobacter, Stenotrophomonas</li>
+        <li><strong>Коккобациллы:</strong> Haemophilus, бактерии группы HACEK, Brucella</li>
+        <li><strong>Микроорганизмы без клеточной стенки:</strong> Mycoplasma (не окрашиваются по Граму, невидимы в мазке)</li>
+      </ul>
+      <div class="alert" style="margin-top:10px"><strong>Внешняя мембрана (ЛПС):</strong> Обеспечивает природную устойчивость грамотрицательных бактерий ко многим препаратам, действующим на грамположительную флору. Порины, помпы активного выброса (эффлюкс) и β-лактамазы формируют приобретенную полирезистентность.</div>
+    </div>
+    <div class="card card-amber">
+      <h3>⚡ Механизмы резистентности — экспресс-справочник</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Механизм</th><th>Ключевые возбудители</th><th>Поражаемые антибиотики</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MRSA (гены mecA / mecC, ПСБ2a)</strong></td><td>S. aureus, КоНС (S. epidermidis)</td><td>Все β-лактамы (кроме цефтаролина)</td></tr>
+            <tr><td><strong>БЛРС / ESBL (CTX-M, SHV, TEM)</strong></td><td>Klebsiella, E. coli, Enterobacter</td><td>Большинство цефалоспоринов и пенициллинов</td></tr>
+            <tr><td><strong>Карбапенемазы класса A (KPC)</strong></td><td>Klebsiella, E. coli, Enterobacter</td><td>Все β-лактамы, включая карбапенемы</td></tr>
+            <tr><td><strong>Металло-β-лактамазы (MBL: NDM, VIM, IMP)</strong></td><td>Pseudomonas, Klebsiella, Acinetobacter</td><td>Все карбапенемы и цефалоспорины (НЕ азтреонам)</td></tr>
+            <tr><td><strong>Оксациллиназы (OXA-23 / OXA-48)</strong></td><td>Acinetobacter, Klebsiella</td><td>Карбапенемы (различная степень гидролиза)</td></tr>
+            <tr><td><strong>AmpC (индуцибельные цефалоспориназы)</strong></td><td>Enterobacter, Pseudomonas, Serratia, Citrobacter</td><td>Цефалоспорины I–III поколений (активны цефепим, карбапенемы)</td></tr>
+            <tr><td><strong>VRE (опероны vanA / vanB)</strong></td><td>Enterococcus faecium, E. faecalis</td><td>Ванкомицин, тейкопланин (vanA)</td></tr>
+            <tr><td><strong>Эффлюксные помпы (MexAB-OprM)</strong></td><td>Pseudomonas aeruginosa</td><td>β-лактамы, фторхинолоны, макролиды</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-purple">
+      <h3>🍄 Грибковые патогены в кардиохирургии</h3>
+      <ul>
+        <li><strong>Candida albicans:</strong> Наиболее частая; биопленка на протезах клапанов; чувствительна к флуконазолу</li>
+        <li><strong>C. parapsilosis:</strong> Биопленки на ЭКС/ИКД и LVAD; может иметь сниженную чувствительность к эхинокандинам</li>
+        <li><strong>C. glabrata (Nakaseomyces):</strong> Устойчива к азолам; первая линия терапии — эхинокандины</li>
+        <li><strong>Aspergillus spp.:</strong> Редкий, но фатальный ИЭПК; ангиоинвазивный микоз; вориконазол + экстренная операция</li>
+        <li><strong>Факторы риска кандидемии:</strong> Полное парентеральное питание (ППП), антибиотики широкого спектра, иммуносупрессия, длительная ИВЛ/ОРИТ, заместительная почечная терапия (ЗПТ)</li>
+      </ul>
+      <div class="pearl"><strong>Грибковый ИЭПК:</strong> Госпитальная летальность &gt;50%. Хирургическое протезирование клапана обязательно в подавляющем большинстве случаев в комбинации с системной антимикотической терапией (эхинокандин или липосомальный амфотерицин B). Часто требуется пожизненная вторичная супрессивная профилактика.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 1: ЭНДОКАРДИТ ═══ -->
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🫀 Инфекционный эндокардит — ИЭНК против ИЭПК</h2>
+    <p>Инфекционный эндокардит сопровождается госпитальной летальностью 15–30%. Своевременная диагностика, адекватная таргетная этиотропная АБТ и экстренное хирургическое решение — краеугольные камни ведения пациентов.</p>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-blue">
+      <h3>Эндокардит нативного клапана (ИЭНК / NVE)</h3>
+      <div class="bdg bdg-b">Внебольничный</div><div class="bdg bdg-r">Нозокомиальный / катетерный</div>
+      <div class="tw" style="margin-top:12px">
+        <table>
+          <thead><tr><th>Возбудитель</th><th>Частота</th><th>Входные ворота / источник</th></tr></thead>
+          <tbody>
+            <tr><td>Стрептококки группы Viridans</td><td>40–60%</td><td>Полость рта, стоматологические манипуляции</td></tr>
+            <tr><td>S. aureus (MSSA / MRSA)</td><td>25–35%</td><td>Кожные покровы, в/в катетеры, инъекционные наркотики</td></tr>
+            <tr><td>Enterococcus spp.</td><td>~10%</td><td>ЖКТ, урогенитальный тракт, нозокомиальный источник</td></tr>
+            <tr><td>Группа HACEK</td><td>~5%</td><td>Оральная и респираторная флора</td></tr>
+            <tr><td>Streptococcus bovis / gallolyticus</td><td>5–8%</td><td>ЖКТ (онкопоиск: новообразования толстой кишки!)</td></tr>
+            <tr><td>Культурально-негативный</td><td>5–15%</td><td>Предшествующая АБТ, Bartonella, Coxiella</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pearl"><strong>S. bovis / gallolyticus:</strong> Всегда выполняйте колоноскопию — доказана стойкая ассоциация с колоректальными неоплазиями (аденомы, колоректальный рак).</div>
+    </div>
+    <div class="card card-red">
+      <h3>Эндокардит протезированного клапана (ИЭПК / PVE)</h3>
+      <div class="bdg bdg-r">Ранний &lt;12 месяцев</div><div class="bdg bdg-a">Поздний &gt;12 месяцев</div>
+      <div class="tw" style="margin-top:12px">
+        <table>
+          <thead><tr><th>Сроки возникновения</th><th>Основные возбудители</th><th>Прогноз</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Сверхранний (&lt;2 мес.)</strong></td><td>S. aureus, грамотрицательные палочки, грибы</td><td>Крайне неблагоприятный; летальность 40–80%</td></tr>
+            <tr><td><strong>Ранний (2–12 мес.)</strong></td><td>КоНС / CoNS (№1), S. aureus, Enterococcus</td><td>Летальность 20–40%</td></tr>
+            <tr><td><strong>Поздний (&gt;12 мес.)</strong></td><td>Стрептококки группы Viridans, S. aureus</td><td>Летальность 10–20% (сходно с ИЭНК)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert"><strong>Хирургическая неотложность при раннем ИЭПК:</strong> Паравальвулярный абсцесс, дегисценция протеза, фистулы, персистирующая бактериемия, возникновение АВ-блокады — прямые показания к экстренной реоперации.</div>
+    </div>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>💊 Режимы таргетной этиотропной АБТ — рекомендации ESC / AHA 2023–2025</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Возбудитель</th><th>Схема при ИЭНК (NVE)</th><th>Схема при ИЭПК (PVE)</th><th>Длительность ИЭНК</th><th>Длительность ИЭПК</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Пенициллин-чувствительные стрептококки</strong><br><small>МПК ≤0,125 мг/л</small></td><td>Бензилпенициллин 12–18 млн ЕД/сут постоянной инфузией ИЛИ Цефтриаксон 2 г в/в каждые 24 ч</td><td>Пенициллин / Цефтриаксон + Гентамицин 3 мг/кг/сут (первые 2 нед.)</td><td>4 недели</td><td>6 недель</td></tr>
+          <tr><td><strong>Стрептококки со сниженной чувствительностью</strong><br><small>МПК 0,125–2 мг/л</small></td><td>Пенициллин 24 млн ЕД/сут + Гентамицин 3 мг/кг/сут × 2 нед., далее пенициллин монотерапия</td><td>Та же схема + продление гентамицина до 4 недель</td><td>4 недели</td><td>6 недель</td></tr>
+          <tr><td><strong>MSSA (S. aureus)</strong></td><td>Оксациллин / Флуклоксациллин 12 г/сут (по 2 г каждые 4 ч) ± Гентамицин (синергидная доза 3–5 дней только)</td><td>Оксациллин / Флуклоксациллин 12 г/сут + Рифампицин 900 мг/сут (в 2–3 приема) + Гентамицин × 2 нед.</td><td>4–6 недель</td><td>≥6 недель</td></tr>
+          <tr><td><strong>MRSA / MR-CoNS (MRSE)</strong></td><td>Ванкомицин 30–60 мг/кг/сут (целевой ТЛМ: AUC/MIC 400–600 мг·ч/л)</td><td>Ванкомицин + Рифампицин 900 мг/сут + Гентамицин × 2 недели</td><td>6 недель</td><td>≥6 недель</td></tr>
+          <tr><td><strong>Enterococcus faecalis</strong><br><small>чувствителен к пенициллину</small></td><td>Ампициллин 12 г/сут (по 2 г каждые 4 ч) + Цефтриаксон 4 г/сут (по 2 г каждые 12 ч) ИЛИ Ампициллин + Гентамицин</td><td>Аналогично ИЭНК; при нефротоксичности или высоком уровне резистентности — комбинация с цефтриаксоном предпочтительна</td><td>4–6 недель</td><td>6 недель</td></tr>
+          <tr><td><strong>VRE (E. faecium)</strong></td><td>Линезолид 600 мг в/в каждые 12 ч ИЛИ Даптомицин 10–12 мг/кг/сут</td><td>Линезолид или Даптомицин (высокие дозы) ± Рифампицин (при чувствительности)</td><td>≥6 недель</td><td>≥8 недель</td></tr>
+          <tr><td><strong>Бактерии группы HACEK</strong></td><td>Цефтриаксон 2 г в/в каждые 24 ч (избегать гентамицина из-за нефротоксичности)</td><td>Цефтриаксон 2 г в/в каждые 24 ч</td><td>4 недели</td><td>6 недель</td></tr>
+          <tr><td><strong>Candida spp. / Грибковый ИЭПК</strong></td><td>Микафунгин 150 мг/сут ИЛИ Липосомальный амфотерицин B 3–5 мг/kg/сут</td><td>Эхинокандин (ступенчатый переход на флуконазол при чувствительности) + обязательное хирургическое протезирование</td><td>≥6 недель + операция</td><td>Пожизненная вторичная профилактика</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card card-red">
+    <h3>🔪 Показания к хирургическому лечению ИЭ (Класс I ESC — Экстренные и неотложные)</h3>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--red-d);color:var(--red)">!</div><div class="tl-content"><h4>Сердечная недостаточность (СН) — операция в течение 24 ч</h4><p>Острая тяжелая аортальная или митральная регургитация вследствие деструкции створок → отек легких, кардиогенный шок. Самое частое показание.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--red-d);color:var(--red)">!</div><div class="tl-content"><h4>Неконтролируемая инфекция</h4><p>Паравальвулярный абсцесс, внутрисердечные фистулы, дегисценция протеза. Персистенция ИЭПК на фоне адекватной АБТ &gt;7–10 суток.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--amber-d);color:var(--amber)">↺</div><div class="tl-content"><h4>Профилактика тромбоэмболий</h4><p>Подвижные вегетации &gt;10 мм (особенно на передней створке митрального клапана). Повторные эмболии на фоне адекватной АБТ — операция в первые 48 ч.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--amber-d);color:var(--amber)">↺</div><div class="tl-content"><h4>Грибковый или МЛР-ассоциированный ИЭПК</h4><p>ИЭПК, вызванный Candida, Aspergillus: эффективность одной АБТ &lt;50%. Хирургическое иссечение + антимикотик абсолютно обязательны.</p></div></div>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Признаки высокого риска, требующие ранней хирургии:</strong>
+        <ul style="margin-top:8px;font-size:13px;color:var(--muted)">
+          <li style="padding:6px 0;border-bottom:1px solid var(--rim)">🔴 ИЭПК, вызванный S. aureus (летальность без операции ~70%)</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--rim)">🔴 Перианнулярное распространение — абсцесс, ложная аневризма, фистула</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--rim)">🟡 Впервые возникшая АВ-блокада / нарушения проводимости (абсцесс МЖП)</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--rim)">🟡 Персистирующая бактериемия &gt;5–7 суток на фоне таргетной терапии</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--rim)">🟡 Вегетации &gt;10 мм после первого документированного эмболического эпизода</li>
+          <li style="padding:6px 0">🟠 Стратификация операционного риска по шкалам EuroSCORE II / STS</li>
+        </ul>
+        <div class="pearl" style="margin-top:10px"><strong>Мультидисциплинарная бригада по эндокардиту (Endocarditis Team, ESC 2023 Класс I):</strong> Кардиолог, кардиохирург, клинический микробиолог / фармаколог, инфекционист, невролог, специалист по лучевой диагностике — обязательны для ведения всех пациентов в экспертных центрах.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 2: КРИТЕРИИ ДЬЮКА ═══ -->
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>📋 Модифицированные критерии Дьюка — диагностика ИЭ</h2>
+    <p>Чувствительность составляет около 80% для определенного ИЭ нативных клапанов. При ИЭПК, инфекциях ЭКС/ИКД (CIED) и культурально-отрицательных формах чувствительность снижается. Всегда сопоставляйте критерии с клинической картиной и экспертной визуализацией.</p>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-red">
+      <h3>🔴 Большие критерии</h3>
+      <div class="duke-box">
+        <h4 style="color:var(--red)">1. Положительная гемокультура</h4>
+        <ul style="font-size:13px;color:var(--muted);padding-left:16px">
+          <li>Типичные возбудители в ≥2 раздельно взятых пробах крови: S. aureus, стрептококки группы Viridans, S. gallolyticus, группа HACEK, Enterococcus (внебольничный, без первичного очага)</li>
+          <li>Стойкая бактериемия (один и тот же микроорганизм) с интервалом ≥12 ч, ЛИБО во всех 3 (или в большинстве из ≥4) пробах, взятых с интервалом ≥1 ч</li>
+          <li>Однократный высев Coxiella burnetii ИЛИ титр антител IgG фазы I &gt;1:800</li>
+        </ul>
+      </div>
+      <div class="duke-box">
+        <h4 style="color:var(--red)">2. Данные поражения эндокарда</h4>
+        <ul style="font-size:13px;color:var(--muted);padding-left:16px">
+          <li><strong>ЭхоКГ:</strong> Вегетации, абсцесс, псевдоаневризма, внутрисердечная фистула, перфорация створок, новая дегисценция протеза</li>
+          <li><strong>Впервые возникшая клапанная регургитация</strong> (усиления ранее существовавшего шума недостаточно)</li>
+          <li><strong>Патологическое накопление ¹⁸F-ФДГ при ПЭТ/КТ</strong> в зоне протезированного клапана, имплантированного &gt;3 месяцев назад</li>
+          <li><strong>Парапротезная фистула / затек контраста по данным КТ сердца</strong></li>
+          <li><strong>ОФЭКТ/КТ с мечеными ауторадиолейкоцитами</strong> с очаговым накоплением (альтернатива ПЭТ)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-blue">
+      <h3>🔵 Малые критерии</h3>
+      <div class="duke-box">
+        <ul style="font-size:13px;color:var(--muted);padding-left:16px;line-height:1.9">
+          <li><strong>Предрасполагающие факторы:</strong> Заболевания сердца (пороки, клапанные протезы, ВПС, перенесенный ИЭ, имплантированные ЭКС/ИКД) ИЛИ инъекционная наркомания</li>
+          <li><strong>Лихорадка:</strong> Температура тела &gt;38,0°C</li>
+          <li><strong>Сосудистые феномены:</strong> Артериальные эмболии, септические инфаркты легких, микотические аневризмы, внутричерепные кровоизлияния, кровоизлияния в конъюнктиву, пятна Джейнуэя</li>
+          <li><strong>Иммунологические феномены:</strong> Гломерулонефрит, узелки Ослера, пятна Рота, положительный ревматоидный фактор</li>
+          <li><strong>Микробиологические данные:</strong> Положительная гемокультура, не отвечающая требованиям большого критерия, либо серологическое подтверждение активной инфекции, согласующейся с ИЭ</li>
+          <li><strong>Новые критерии ESC 2023:</strong> Экстракардиальные очаги накопления ¹⁸F-ФДГ при ПЭТ/КТ (септические эмболии), очаги церебральной и висцеральной эмболии по данным МРТ/КТ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>📊 Диагностические пороги по критериям Дьюка</h3>
+    <div class="g3" style="margin-top:12px">
+      <div class="stat" style="border:2px solid var(--red)">
+        <div class="val" style="color:var(--red)">ДОСТОВЕРНЫЙ</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">2 Больших<br>ИЛИ 1 Большой + 3 Малых<br>ИЛИ 5 Малых<br>ИЛИ Патоморфологическое подтверждение</div>
+      </div>
+      <div class="stat" style="border:2px solid var(--amber)">
+        <div class="val" style="color:var(--amber)">ВОЗМОЖНЫЙ</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">1 Большой + 1 Малый<br>ИЛИ 3 Малых критерия</div>
+      </div>
+      <div class="stat" style="border:2px solid var(--green)">
+        <div class="val" style="color:var(--green)">ОТВЕРГНУТЫЙ</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6">Альтернативный диагноз<br>ИЛИ Купирование за ≤4 сут. АБТ<br>ИЛИ Отсутствие данных при операции / аутопсии</div>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:16px"><strong>Диагностические ограничения:</strong> Критерии Дьюка пропускают около 20% истинных случаев ИЭ. При ИЭПК, инфекциях электродов ЭКС, правосердечном ИЭ и инфекциях, вызванных Coxiella / Bartonella, чувствительность критериев существенно снижена. Необходимы мультимодальная визуализация и клиническое суждение.</div>
+  </div>
+  <div class="g2">
+    <div class="card card-teal">
+      <h3>🔬 Методы инструментальной визуализации при ИЭ — 2025</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Метод</th><th>Чувствительность</th><th>Оптимальное применение</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ТТ-ЭхоКГ (трансторакальная)</strong></td><td>50–70% при ИЭНК</td><td>Первая линия при любом подозрении на ИЭ; функция ЛЖ, гемодинамика</td></tr>
+            <tr><td><strong>ЧП-ЭхоКГ (чреспищеводная)</strong></td><td>85–95%</td><td>Золотой стандарт; ИЭПК, вегетации, абсцессы, фистулы, дооперационная оценка</td></tr>
+            <tr><td><strong>¹⁸F-ФДГ ПЭТ/КТ</strong></td><td>73–82% при ИЭПК</td><td>ИЭПК и инфекции ЭКС/ИКД при сомнительной ЭхоКГ; системные эмболии; имплантат &gt;3 мес.</td></tr>
+            <tr><td><strong>КТ-ангиография сердца</strong></td><td>85–92% (абсцессы)</td><td>Паравальвулярные абсцессы, ложные аневризмы, анатомия коронарных артерий перед операцией</td></tr>
+            <tr><td><strong>ОФЭКТ/КТ с лейкоцитами</strong></td><td>64–89%</td><td>Инфекции кардиостимуляторов (CIED), ИЭПК при недоступности ПЭТ/КТ</td></tr>
+            <tr><td><strong>МРТ головного мозга (DWI)</strong></td><td>Высокая</td><td>«Немые» церебральные эмболии (30–80% пациентов с ИЭ); микотические аневризмы; оценка перед ИК</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-amber">
+      <h3>🔬 Протокол забора гемокультуры при подозрении на ИЭ</h3>
+      <div class="algo">
+        <div class="algo-step"><div class="algo-num">1</div><div class="algo-text"><strong>Забор 3 флаконов (пар):</strong> из 3 раздельных венепункций — строго до начала антибактериальной терапии</div></div>
+        <div class="algo-step"><div class="algo-num">2</div><div class="algo-text"><strong>Интервал времени:</strong> Раздельные заборы с интервалом ≥1 часа (при стабильном состоянии) для подтверждения персистирующей бактериемии</div></div>
+        <div class="algo-step"><div class="algo-num">3</div><div class="algo-text"><strong>Объем крови:</strong> По 10 мл во флакон (аэробный + анаэробный); 20 мл на пару — решающий фактор чувствительности</div></div>
+        <div class="algo-step"><div class="algo-num">4</div><div class="algo-text"><strong>При отрицательном результате на 5-е сутки:</strong> Продленная инкубация на обогащенных средах; протокол HACEK; серология Bartonella; титр IgG к антигенам Coxiella I/II фазы</div></div>
+        <div class="algo-step"><div class="algo-num">5</div><div class="algo-text"><strong>ПЦР иссеченного клапана:</strong> ПЦР 16S рРНК + метагеномное секвенирование NGS — этиологическая верификация в ~70% культурально-негативных случаев</div></div>
+      </div>
+      <div class="pearl"><strong>Никогда не откладывайте операцию</strong> ради ожидания результатов посевов при гемодинамической нестабильности, формировании абсцесса или рефрактерном отеке легких — оперируйте экстренно и направляйте ткань на ПЦР и посев.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 3: МЕДИАСТИНИТ ═══ -->
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>🦴 Постстернотомный медиастинит и инфекции хирургической раны</h2>
+    <p>Глубокая инфекция области хирургического вмешательства (ГИОХВ / DSWI / медиастинит) развивается с частотой 0,5–4%; летальность при МЛР-штаммах достигает 10–50%. Требует агрессивного хирургического дебридмента и таргетной системной АБТ не менее 4–6 недель.</p>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="val">0,5–4%</div><div class="lbl">Частота после стернотомии</div></div>
+    <div class="stat"><div class="val">10–50%</div><div class="lbl">Летальность при МЛР/XDR</div></div>
+    <div class="stat"><div class="val">18–38%</div><div class="lbl">Грамотрицательная флора</div></div>
+    <div class="stat"><div class="val">20–44%</div><div class="lbl">Полимикробные ассоциации</div></div>
+    <div class="stat"><div class="val">&lt;14 дн.</div><div class="lbl">Медиана манифестации</div></div>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>📊 Классификация стернальных инфекций по El Oakley — Wright</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Тип</th><th>Клиническая форма</th><th>Характеристика поражения</th><th>Хирургическая тактика</th></tr></thead>
+        <tbody>
+          <tr><td><strong>I</strong></td><td>Поверхностная раневая инфекция</td><td>Поражение кожи и подкожной клетчатки, грудина интактна, стабильна</td><td>Ревизия раны, местное лечение, в/в АБТ, закрытое проточное дренирование</td></tr>
+          <tr><td><strong>II</strong></td><td>Глубокая стернальная инфекция (без медиастинита)</td><td>Вовлечение грудины (нестабильность, прорезывание проволочных швов), переднее средостение интактно</td><td>Удаление несостоятельных швов, остеосинтез грудины + системная АБТ</td></tr>
+          <tr><td><strong>IIIa</strong></td><td>Ранний медиастинит (&lt;2 недель) без забора ВГА</td><td>Истинная инфекция средостения в ранние сроки, реваскуляризация без внутренних грудных артерий</td><td>Радикальный дебридмент + первичное закрытие с проточным дренированием или NPWT (VAC) + АБТ 4–6 нед.</td></tr>
+          <tr><td><strong>IIIb</strong></td><td>Ранний медиастинит (&lt;2 недель) с забором ВГА (LIMA/RIMA)</td><td>Высокий риск деваскуляризации грудины и повреждения маммарокоронарных шунтов</td><td>Дебридмент + оментопластика на сосудистой ножке или мышечный лоскут + АБТ</td></tr>
+          <tr><td><strong>IVa</strong></td><td>Медиастинит после повторной операции (рестернотомии)</td><td>Инфекция средостения после повторных вмешательств на открытом сердце</td><td>Агрессивный хирургический дебридмент + пластика перемещенными мышечными лоскутами</td></tr>
+          <tr><td><strong>IVb</strong></td><td>Медиастинит после рестернотомии + билатеральная ВГА</td><td>Критическая ишемия грудины, максимальная хирургическая сложность</td><td>Многоэтапная тактика + длительная вакуум-терапия (NPWT) + пластика лоскутами + продленная АБТ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-blue">
+      <h3>💊 Антибактериальная терапия по возбудителям</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Возбудитель</th><th>Препарат первого выбора</th><th>Альтернатива</th><th>Длительность</th></tr></thead>
+          <tbody>
+            <tr><td>MSSA</td><td>Оксациллин / Флуклоксациллин 12 г/сут в/в</td><td>Цефазолин 2 г каждые 8 ч</td><td>4–6 недель</td></tr>
+            <tr><td>MRSA</td><td>Ванкомицин (целевой AUC/MIC 400–600)</td><td>Линезолид 600 мг каждые 12 ч</td><td>6 недель</td></tr>
+            <tr><td>КоНС / CoNS (метициллин-резистентные)</td><td>Ванкомицин + Рифампицин</td><td>Линезолид или Даптомицин</td><td>6 недель</td></tr>
+            <tr><td>Pseudomonas aeruginosa</td><td>Пиперациллин-тазобактам 4,5 г каждые 6 ч ИЛИ Меропенем 1–2 г каждые 8 ч</td><td>Цефепим 2 г каждые 8 ч + ципрофлоксацин</td><td>4–6 недель</td></tr>
+            <tr><td>БЛРС (ESBL) Klebsiella / E. coli</td><td>Меропенем 1–2 г каждые 8 ч продленной инфузией</td><td>Цефтазидим-авибактам (при KPC)</td><td>4–6 недель</td></tr>
+            <tr><td>XDR Acinetobacter baumannii</td><td>Колистин + Меропенем в высоких дозах + Тигециклин</td><td>Комбинации на основе ампициллина-сульбактама / цефидерокол</td><td>≥6 недель</td></tr>
+            <tr><td>Mycoplasma hominis</td><td>Моксифлоксацин 400 мг/сут в/в</td><td>Доксициклин 100 мг каждые 12 ч или клиндамицин</td><td>4–6 недель</td></tr>
+            <tr><td>Gordonia bronchialis</td><td>Левофлоксацин + Амикацин (с учетом чувствительности)</td><td>Линезолид или карбапенемы</td><td>≥6 недель</td></tr>
+            <tr><td>Nocardia farcinica</td><td>Ко-тримоксазол (высокие дозы) + Амикацин</td><td>Линезолид или имипенем</td><td>6–12 месяцев</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert"><strong>Внимание к Mycoplasma hominis:</strong> НЕ растет на стандартных средах для крови и раневого отделяемого, лишена клеточной стенки, абсолютно невидима при окраске по Граму. Требует специального жидкого микоплазменного бульона с инкубацией 7–14 дней или ПЦР. Всегда исключайте при «стерильных» посткардиохирургических медиастинитах.</div>
+    </div>
+    <div class="card card-amber">
+      <h3>⚕️ Факторы риска и предоперационная профилактика</h3>
+      <strong style="color:var(--text);font-size:13px">Модифицируемые факторы риска:</strong>
+      <ul style="margin-top:8px">
+        <li>Сахарный диабет (HbA1c &gt;7,0%) — повышает риск медиастинита более чем в 2 раза</li>
+        <li>Ожирение (ИМТ &gt;35 кг/м²) — обширная подкожная клетчатка, натяжение краев раны</li>
+        <li>Билатеральный забор внутренних грудных артерий (BIMA) — деваскуляризация грудины</li>
+        <li>Рестернотомия / повторные вмешательства на открытом сердце</li>
+        <li>Длительное время искусственного кровообращения (ИК &gt;150 мин)</li>
+        <li>Синдром малого сердечного выброса в послеоперационном периоде</li>
+        <li>Экстренность операции, массивный объем трансфузии компонентов крови</li>
+      </ul>
+      <strong style="color:var(--text);font-size:13px;display:block;margin-top:14px">Профилактический комплекс мер (STS / WHO):</strong>
+      <ul>
+        <li>Предоперационная деколонизация назального носительства MRSA (мупироцин интраназально + мытье с хлоргексидином 5 дней)</li>
+        <li>Обработка операционного поля спиртовым 2% раствором хлоргексидина глюконата (доказано превосходит повидон-йод)</li>
+        <li>Цефазолин за 30–60 мин до разреза; повторное введение каждые 4 ч операции; ванкомицин только при подтвержденном носительстве MRSA</li>
+        <li>Периоперационный гликемический контроль — целевой уровень 7,8–10,0 ммоль/л (140–180 мг/дл)</li>
+        <li>Стандартизированная техника стернотомии и оценка жесткости фиксации грудины перед экстубацией</li>
+      </ul>
+      <div class="pearl"><strong>Длительность антибиотикопрофилактики:</strong> Однократная доза или завершение строго в пределах 24 часов после операции (рекомендации STS). Продление профилактики НЕ снижает риск ГИОХВ и провоцирует селекцию резистентных штаммов.</div>
+    </div>
+  </div>
+  <div class="card card-teal">
+    <h3>🔪 Хирургическое лечение медиастинита — ключевые принципы</h3>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--teal-d);color:var(--teal)">1</div><div class="tl-content"><h4>Радикальный дебридмент</h4><p>Полное иссечение нежизнеспособных костных фрагментов грудины, некротизированных хрящей и удаление всей несостоятельной проволоки. Полнота санации — ключевой фактор выживания.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--teal-d);color:var(--teal)">2</div><div class="tl-content"><h4>NPWT (вакуум-терапия раны, VAC)</h4><p>Терапия отрицательным давлением — купирует отек, стимулирует микроциркуляцию и образование грануляционной ткани. Служит идеальным мостом к реконструкции.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--teal-d);color:var(--teal)">3</div><div class="tl-content"><h4>Реконструкция дефекта</h4><p>Пластика лоскутом большой грудной мышцы (наиболее частая); транспозиция большого сальника на ножке (мощный ангиогенез и антибактериальная защита); лоскуты прямой мышцы живота.</p></div></div>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Предикторы исхода:</strong>
+        <ul style="margin-top:8px;font-size:13px;color:var(--muted)">
+          <li>Время от дебюта до ревизии — каждые 24 часа задержки достоверно ухудшают прогноз</li>
+          <li>Грамотрицательная и полимикробная этиология → более высокая летальность</li>
+          <li>Радикальность первичной хирургической санации</li>
+          <li>Адекватный выбор и приживаемость васкуляризированного лоскута</li>
+          <li>Минимум 4–6 недель системной внутривенной этиотропной АБТ после санации</li>
+        </ul>
+        <div class="warn" style="margin-top:12px"><strong>Критическое правило:</strong> Неадекватная стартовая антибиотикотерапия (недостаточный спектр или задержка) при грамотрицательном медиастините — независимый фактор госпитальной летальности. Эмпирический охват ОБЯЗАН включать антисинегнойные препараты и покрытие MRSA до получения результатов бактериологического посева.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 4: ВАП И ОРИТ ═══ -->
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>💨 ВАП и нозокомиальные инфекции в ОРИТ</h2>
+    <p>Вентилятор-ассоциированная пневмония (ВАП) — ведущая инфекционная причина летальности в кардиохирургической реанимации. После операций с ИК доминируют грамотрицательные микроорганизмы с множественной устойчивостью — на долю Acinetobacter baumannii приходится до 40% всех изолятов.</p>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="val">~90%</div><div class="lbl">Грамотрицательная ВАП</div><div class="sub">В кардиохирургическом ОРИТ</div></div>
+    <div class="stat"><div class="val">40%</div><div class="lbl">Acinetobacter</div><div class="sub">В этиологии ВАП после ИК</div></div>
+    <div class="stat"><div class="val">&gt;55%</div><div class="lbl">МЛР / XDR возбудители</div><div class="sub">Среди всех штаммов ВАП</div></div>
+    <div class="stat"><div class="val">≥48 ч</div><div class="lbl">Критерий ВАП</div><div class="sub">Нахождения на ИВЛ до дебюта</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-red">
+      <h3>🦠 Возбудители ВАП и стратификация риска полирезистентности</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Возбудитель</th><th>Частота (кардио-ОРИТ)</th><th>Проблемы резистентности</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Acinetobacter baumannii</strong></td><td>~40%</td><td>Фенотипы XDR/PDR; карбапенемазы OXA-23/48; персистирует на поверхностях до 3 недель</td></tr>
+            <tr><td><strong>Pseudomonas aeruginosa</strong></td><td>~25%</td><td>MDR/XDR/DTR; металло-β-лактамазы, эффлюкс (MexAB-OprM), утрата порина OprD</td></tr>
+            <tr><td><strong>Klebsiella pneumoniae</strong></td><td>~15%</td><td>БЛРС (ESBL), карбапенемазы KPC; гипервирулентные штаммы (hvKp)</td></tr>
+            <tr><td><strong>Enterobacter spp.</strong></td><td>~10%</td><td>Индуцибельные хромосомные β-лактамазы AmpC; риск селекции резистентности на фоне цефалоспоринов</td></tr>
+            <tr><td><strong>S. aureus (MRSA)</strong></td><td>~10%</td><td>Метициллин-резистентность — показание к ванкомицину или линезолиду</td></tr>
+            <tr><td><strong>Stenotrophomonas maltophilia</strong></td><td>~5%</td><td>Природная устойчивость к карбапенемам; препарат выбора — ко-тримоксазол (TMP-SMX)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <strong style="color:var(--text);font-size:13px;display:block;margin-top:12px">Факторы риска полирезистентной флоры (МЛР-ВАП):</strong>
+      <ul style="margin-top:6px">
+        <li>Предшествующая терапия антибиотиками широкого спектра за последние 90 дней</li>
+        <li>Продолжительность искусственного кровообращения (ИК) ≥151 минуты</li>
+        <li>Послеоперационное острое почечное повреждение (ОПП / AKI) и проведение ЗПТ</li>
+        <li>Продленная искусственная вентиляция легких (ИВЛ &gt;72 часов)</li>
+        <li>Наличие назогастрального зонда, повторные интубации трахеи, трахеостомия</li>
+        <li>Колонизация полирезистентными микроорганизмами по данным локального микробиологического мониторинга</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>💊 Алгоритм эмпирической терапии ВАП</h3>
+      <div class="algo">
+        <div class="algo-step"><div class="algo-num">★</div><div class="algo-text"><strong>Старт в течение 1 часа</strong> от установления диагноза ВАП / сепсиса. СТРОГО ДО первой дозы АБТ выполнить забор бронхоальвеолярного лаважа (БАЛ) или трахеального аспирата.</div></div>
+        <div class="algo-step"><div class="algo-num">1</div><div class="algo-text"><strong>Низкий риск МЛР, ранняя ВАП (&lt;5 суток ИВЛ):</strong><br>Пиперациллин-тазобактам 4,5 г каждые 6 ч в/в<br>ИЛИ Цефтазидим 2 г каждые 8 ч<br>ИЛИ Левофлоксацин 750 мг каждые 24 ч</div></div>
+        <div class="algo-step"><div class="algo-num">2</div><div class="algo-text"><strong>Высокий риск МЛР / септический шок:</strong><br>Меропенем 1–2 г каждые 8 ч (продленная 3-часовая инфузия) + Ципрофлоксацин 400 мг каждые 8 ч или Амикацин 15–20 мг/кг/сут<br>+ ДОБАВИТЬ Линезолид (600 мг каждые 12 ч) или Ванкомицин при риске MRSA (положительный назальный скрининг, предшествующая колонизация, вспышка в ОРИТ)</div></div>
+        <div class="algo-step"><div class="algo-num">3</div><div class="algo-text"><strong>Подозрение на XDR Acinetobacter / карбапенем-резистентную флору:</strong><br>Колистин (нагрузочная доза 9 млн МЕ → 4,5 млн МЕ каждые 12 ч) + Меропенем 2 г каждые 8 ч продленной инфузией + Тигециклин (нагрузка 100 мг → 50 мг каждые 12 ч)<br>ИЛИ схемы на основе ампициллина-сульбактама в высоких дозах ± ингаляционный колистин как адъювант</div></div>
+        <div class="algo-step"><div class="algo-num">↓</div><div class="algo-text"><strong>Деэскалация через 48–72 ч</strong> строго по результатам микробиологического посева и антибиотикограммы. Целевая общая продолжительность: 7–8 суток (при неферментирующих бактериях или медленном ответе: 10–14 суток).</div></div>
+      </div>
+      <div class="pearl"><strong>Ингаляционная антибиотикотерапия (адъювантно):</strong> Небулизация колистина или тобрамицина при МЛР-грамотрицательной ВАП создает сверхвысокие концентрации в дыхательных путях при минимальной системной токсичности. Является дополнением, но НЕ заменой системной терапии!</div>
+    </div>
+  </div>
+  <div class="card card-amber" style="margin-bottom:18px">
+    <h3>🛡️ Профилактический комплекс мер против ВАП (VAP Prevention Bundle)</h3>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <strong style="color:var(--text)">Обязательный протокол ухода (IHI / SHEA):</strong>
+        <ul style="margin-top:8px">
+          <li>Подъем головного конца кровати на 30–45° непрерывно</li>
+          <li>Ежедневное прекращение седации (SAT) + оценка готовности к экстубации и тест спонтанного дыхания (SBT)</li>
+          <li>Деконтаминация полости рта: обработка 0,12% раствором хлоргексидина каждые 6 ч (в кардиохирургии снижает частоту ВАП на ~35%)</li>
+          <li>Постоянная аспирация секрета из надманжеточного пространства (эндотрахеальные трубки с каналом субглоточной аспирации)</li>
+          <li>Минимизация необоснованной смены дыхательных контуров; отказ от рутинного назначения ингибиторов протонной помпы без показаний</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Селективная деконтаминация (СДПТ / SDD и СДР / SOD):</strong>
+        <ul style="margin-top:8px">
+          <li>СДПТ (SDD): местная паста в ротоглотку + невсасывающиеся антибиотики энтерально + короткий системный курс цефотаксима — достоверно снижает частоту ВАП и летальность в кардио-ОРИТ (NNT ~15)</li>
+          <li>СДР (SOD, только оральная деконтаминация): более безопасный вариант в условиях умеренной резистентности</li>
+          <li>Дискуссионность: риск селекции штаммов в отделениях с исходно высокой распространенностью экстремально резистентных штаммов</li>
+        </ul>
+        <div class="warn" style="margin-top:10px"><strong>Микробиологический скрининг:</strong> Еженедельный посев трахеального аспирата у пациентов на продленной ИВЛ выявляет бессимптомную колонизацию МЛР-патогенами за 3–5 дней до клинической манифестации, обеспечивая идеальный выбор эмпирической схемы при сепсисе.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card card-purple">
+    <h3>🏥 Другие нозокомиальные инфекции в кардиохирургическом ОРИТ</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Инфекционный процесс</th><th>Частые возбудители</th><th>Ключевые клинические аспекты</th><th>Терапевтическая стратегия</th></tr></thead>
+        <tbody>
+          <tr><td><strong>КАИК (CLABSI)</strong><br><small>Катетер-ассоциированная инфекция кровотока</small></td><td>КоНС, S. aureus, Candida spp., Enterococcus</td><td>Центральные венозные катетеры; бедренный доступ &gt; подключичного/яремного; ежедневная оценка необходимости стояния линии</td><td>Немедленное удаление катетера; Ванкомицин ± антимикотик; при бактериемии S. aureus (SAB): не менее 14 дней от первого отрицательного посева крови</td></tr>
+          <tr><td><strong>КАИМП (CAUTI)</strong><br><small>Катетер-ассоциированная инфекция мочевых путей</small></td><td>E. coli, Klebsiella, Pseudomonas, Candida</td><td>Удаление уретрального катетера в кратчайшие сроки; категорический запрет на лечение бессимптомной бактериурии</td><td>Замена/удаление катетера; антибиотики только при системной воспалительной реакции / лихорадке</td></tr>
+          <tr><td><strong>ИОХВ (SSI)</strong><br><small>Инфекция области хирургического вмешательства</small></td><td>S. aureus, КоНС (поверхностные); грамотрицательные палочки (глубокие)</td><td>Четкое разграничение поверхностной и глубокой форм определяет показания к повторной стернотомии</td><td>Разведение краев раны, хирургическая ревизия, эвакуация гематомы, таргетная системная АБТ</td></tr>
+          <tr><td><strong>C. difficile-ассоциированный колит (CDI)</strong></td><td>Clostridioides difficile</td><td>Развивается после массивной антибиотикотерапии; токсины A/B методом ПЦР/ИХА; прием ИПП увеличивает риск</td><td>Немедленная отмена триггерных антибиотиков; Ванкомицин внутрь (per os) 125 мг каждые 6 ч ИЛИ Фидаксомицин 200 мг каждые 12 ч × 10 дней</td></tr>
+          <tr><td><strong>Бактериемия после рестернотомии</strong></td><td>S. epidermidis, S. aureus, Enterobacterales</td><td>Контаминация при экстренной ревизии средостения по поводу кровотечения; посев всех катетеров и дренажей</td><td>Ванкомицин + цефепим эмпирически до получения результатов микробиологического исследования</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 5: ЭКС/ИКД И LVAD ═══ -->
+<section class="tab" id="t5">
+  <div class="sh">
+    <h2>⚡ Инфекции электронных сердечных устройств (ЭКС/ИКД/CIED) и LVAD</h2>
+    <p>Инфекции CIED варьируют от локального нагноения кармана до жизнеугрожающего электродного эндокардита. Полное удаление системы обязательно в подавляющем большинстве случаев — консервативная терапия одними антибиотиками излечивает &lt;25% пациентов.</p>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-blue">
+      <h3>📟 Классификация инфекций ЭКС/ИКД (CIED)</h3>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--green-d);color:var(--green)">1</div><div class="tl-content"><h4>Инфекция ложа (кармана) устройства</h4><p>Локальная гиперемия, отек, флюктуация, свищ в проекции генератора. Электроды интактны. Возбудители: S. aureus, КоНС. Требуется полное удаление устройства и электродов с последующей реимплантацией в новой анатомической зоне.</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--amber-d);color:var(--amber)">2</div><div class="tl-content"><h4>CIED-ассоциированная бактериемия</h4><p>Положительные гемокультуры при отсутствии другого первичного очага у пациента с имплантированным устройством. Бактериемия S. aureus — абсолютное показание к эксплантации. ЧП-ЭхоКГ и ПЭТ/КТ для выявления вегетаций на электродах.</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--red-d);color:var(--red)">3</div><div class="tl-content"><h4>Электродный инфекционный эндокардит (CDIE)</h4><p>Вегетации на эндокардиальных электродах кардиостимулятора / дефибриллятора или структурах трехстворчатого клапана. Летальность 10–30%. Полное удаление системы обязательно — трансвенозная экстракция (TLE) или хирургически при вегетациях &gt;25 мм.</p></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--red-d);color:var(--red)">4</div><div class="tl-content"><h4>Пролежень (эрозия) ложа / хронический свищ</h4><p>Обнажение корпуса стимулятора или электрода через кожу = всегда инфицировано биопленкой. Лечение антибиотиками без удаления обречено на рецидив. Показано обязательное удаление.</p></div></div>
+    </div>
+    <div class="card card-red">
+      <h3>💊 Режимы антибиотикотерапии при инфекциях CIED</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Возбудитель</th><th>Схема антибиотикотерапии</th><th>Длительность после экстракции</th></tr></thead>
+          <tbody>
+            <tr><td>КоНС (метициллин-резистентные)</td><td>Ванкомицин ± Рифампицин</td><td>10–14 дней (только карман); 4–6 недель (электроды / CDIE)</td></tr>
+            <tr><td>S. aureus (MSSA)</td><td>Оксациллин / Флуклоксациллин 12 г/сут</td><td>≥2 недель (бактериемия без эндокардита); 6 недель (CDIE)</td></tr>
+            <tr><td>S. aureus (MRSA)</td><td>Ванкомицин (целевой ТЛМ: AUC 400–600 мг·ч/л)</td><td>≥2 недель (бактериемия); 6 недель (CDIE)</td></tr>
+            <tr><td>Грамотрицательные бактерии</td><td>По данным чувствительности (цефтриаксон, пиперациллин-тазобактам, меропенем)</td><td>4–6 недель</td></tr>
+            <tr><td>Культурально-негативная форма</td><td>Ванкомицин + Цефтриаксон</td><td>4–6 недель</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert" style="margin-top:10px"><strong>Тактика экстракции электродов:</strong> Трансвенозная экстракция (TLE) предпочтительна при сроке имплантации &lt;1–2 лет или размере вегетаций &lt;25 мм. Открытое кардиохирургическое удаление показано при: неудаче TLE, вегетациях &gt;25 мм (риск фатальной ТЭЛА), тяжелой сопутствующей клапанной деструкции.</div>
+      <div class="pearl"><strong>Сроки реимплантации нового устройства:</strong> Не ранее чем через 72 часа (при локальной инфекции кармана) и не ранее 14 дней (при бактериемии / CDIE) после первого стерильного посева крови. При стимулятор-зависимости — временная наружная стимуляция через контралатеральный яремный доступ.</div>
+    </div>
+  </div>
+  <div class="card card-purple">
+    <h3>🤖 Инфекции левожелудочковых аппаратов кровообращения (LVAD, классификация ISHLT)</h3>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--green-d);color:var(--green)">L1</div><div class="tl-content"><h4>Инфекция кабеля питания (Driveline)</h4><p>Локальное воспаление в месте выхода кабеля — самая частая инфекция LVAD. Патогены: S. aureus (№1), Pseudomonas aeruginosa. Местная обработка + системная таргетная АБТ.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--amber-d);color:var(--amber)">L2</div><div class="tl-content"><h4>Инфекция ложа (кармана) насоса</h4><p>Скопление инфицированной жидкости вокруг корпуса насоса. Более тяжелая форма. Часто требует ревизии раны или замены аппарата / экстренной трансплантации сердца. Длительная супрессивная АБТ.</p></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--red-d);color:var(--red)">L3</div><div class="tl-content"><h4>Эндокардит насоса / канюли LVAD</h4><p>Формирование вегетаций на приточной/отточной канюле или роторе насоса. Летальность &gt;50%. Показана срочная замена насоса или экстренная трансплантация сердца.</p></div></div>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Принципы ведения инфекций LVAD:</strong>
+        <ul style="margin-top:8px">
+          <li>Длительная пожизненная супрессивная АБТ у пациентов, которым не планируется трансплантация (невозможность удаления устройства)</li>
+          <li>Стратегия разрушения биопленок: комбинации с рифампицином, промывание свищевых ходов кабеля растворами с ЭДТА</li>
+          <li>Грибковая инфекция LVAD (Candida): Эхинокандин системно + замена насоса в процессе трансплантации</li>
+          <li>Патогены высокого риска: S. aureus и Pseudomonas aeruginosa — ассоциированы с тромбозом насоса, ОНМК и смертью</li>
+          <li>Еженедельный осмотр выхода кабеля; немедленный забор гемокультур при появлении субфебрилитета</li>
+        </ul>
+        <div class="warn" style="margin-top:10px"><strong>ВА-ЭКМО и инфекции:</strong> Контур ЭКМО колонизируется биопленкой в течение нескольких суток. Candida spp. и КоНС — основные возбудители. Необходим регулярный микробиологический мониторинг портов контура. Персистирующая бактериемия на ЭКМО требует контроля источника — замена всех инвазивных сосудистых катетеров и смена контура ЭКМО при подтверждении его инфицирования.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 6: АНТИБИОТИКИ ═══ -->
+<section class="tab" id="t6">
+  <div class="sh">
+    <h2>💊 Антимикробные препараты — дозирование, спектр и кардиохирургические аспекты</h2>
+    <p>Полный справочник по антибактериальным средствам: режимы дозирования, ФК/ФД-мишени (PK/PD), мониторинг токсичности и критические лекарственные взаимодействия в кардиохирургии и интенсивной терапии.</p>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>📋 Полное клинико-фармакологическое руководство</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Класс / Препарат</th><th>Спектр активности</th><th>Стандартная доза в/в (взрослые)</th><th>ФК/ФД мишень (PK/PD)</th><th>Особенности в кардиохирургии и токсичность</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Антистафилококковые пенициллины</strong><br>Оксациллин, Флуклоксациллин, Нафциллин</td><td>MSSA, стрептококки — достоверно превосходят ванкомицин по эффективности при MSSA-инфекциях</td><td>Флуклоксациллин 2 г каждые 4 ч (12 г/сут в/в); Оксациллин 2 г каждые 4 ч (до 12 г/сут)</td><td>%fT&gt;MIC; постоянная инфузия оптимизирует концентрацию при эндокардите</td><td>Препарат первого выбора при подтвержденном MSSA — снижает летальность по сравнению с ванкомицином. Нафциллин: гипокалиемия, гепатотоксичность. Противопоказаны при анафилаксии на пенициллины.</td></tr>
+          <tr><td><strong>Аминопенициллины + ингибиторы</strong><br>Ампициллин-сульбактам, Пиперациллин-тазобактам</td><td>Ампициллин: энтерококки, стрептококки, Listeria. Пип-Тазо: дополнительно Pseudomonas, анаэробы, вариабельно БЛРС</td><td>Ампициллин 2 г каждые 4 ч; Пип-Тазо 4,5 г каждые 6 ч в/в (при МЛР — 4-часовая продленная инфузия)</td><td>%fT&gt;MIC (цель — 100% интервала дозирования)</td><td>Комбинация Пип-Тазо + Ванкомицин резко повышает нефротоксичность (риск ОПП в 2–3 раза выше, чем ванкомицин моно) — целесообразно заменить на цефепим. Сульбактам обладает собственной активностью против Acinetobacter baumannii.</td></tr>
+          <tr><td><strong>Цефалоспорины III–IV поколений</strong><br>Цефтриаксон, Цефепим, Цефтазидим</td><td>Цефтриаксон: HACEK, стрептококки, Enterobacterales (не синегнойная). Цефепим/Цефтазидим: активны против Pseudomonas</td><td>Цефтриаксон 2 г каждые 24 ч; Цефепим 2 г каждые 8 ч; Цефтазидим 2 г каждые 8 ч</td><td>%fT&gt;MIC (стремиться к 100% времени при тяжелом сепсисе)</td><td>Цефепим: риск нейротоксичности (энцефалопатия, миоклонус, судороги) при кумуляции на фоне ОПП — коррекция дозы при СКФ &lt;50 мл/мин. Цефтриаксон: билиарный сладж, не требует коррекции дозы при почечной недостаточности.</td></tr>
+          <tr><td><strong>Карбапенемы</strong><br>Меропенем, Имипенем-циластатин, Эртапенем</td><td>БЛРС-продуценты (ESBL), Pseudomonas (НЕ эртапенем), анаэробы — максимально широкий спектр среди β-лактамов</td><td>Меропенем 1–2 г каждые 8 ч (при МЛР — 2 г инфузией в течение 3 ч каждые 8 ч); Имипенем 500 мг каждые 6 ч; Эртапенем 1 г каждые 24 ч</td><td>%fT&gt;MIC; продленная инфузия обеспечивает &gt;80% fT&gt;MIC для микроорганизмов с пограничной МПК</td><td>Имипенем повышает риск судорожного синдрома, особенно при нарушении функции почек — в кардио-ОРИТ предпочтителен меропенем. Эртапенем НЕ действует на Pseudomonas aeruginosa — противопоказан при ВАП и медиастините. Рутинный избыточный прием карбапенемов провоцирует селекцию KPC/NDM-штаммов.</td></tr>
+          <tr><td><strong>Ингибиторозащищенные цефалоспорины нового поколения</strong><br>Цефтазидим-авибактам (CZA), Цефтолозан-тазобактам (C/T), Имипенем-релебактам, Цефидерокол</td><td>KPC / OXA-48 Klebsiella (CZA), карбапенем-резистентная P. aeruginosa с трудноизлечимой устойчивостью DTR (C/T), металло-β-лактамазы MBL (цефидерокол)</td><td>CZA 2,5 г каждые 8 ч; C/T 1,5 г каждые 8 ч; Цефидерокол 2 г каждые 8 ч (требуется почечная коррекция)</td><td>%fT&gt;MIC; внедряется терапевтический лекарственный мониторинг</td><td>Резерв исключительно для верифицированных карбапенем-резистентных инфекций. К CZA описана селекция мутаций гена KPC с развитием резистентности. Цефидерокол конъюгирован с сидерофором — переносится через порины железа («троянский конь»), активен против MBL. Обязательна консультация клинического фармаколога.</td></tr>
+          <tr><td><strong>Гликопептиды</strong><br>Ванкомицин, Тейкопланин</td><td>MRSA, коагулазонегативные стафилококки (MRSE), Enterococcus faecalis (не VRE vanA), C. difficile (только перорально)</td><td>Ванкомицин: насыщающая доза 25–30 мг/кг → ТЛМ-контролируемое введение каждые 8–12 ч или постоянная инфузия. Тейкопланин: 6 мг/кг каждые 12 ч × 3 дозы, затем 1 раз в сутки</td><td>AUC₂₄/MIC 400–600 мг·ч/л (отказ от изолированного мониторинга остаточной концентрации trough)</td><td>Нефротоксичность (дозозависимая, резко возрастает при комбинации с пиперациллином-тазобактамом). «Синдром красного человека» — псевдоаллергическая реакция дегрануляции тучных клеток при быстрой инфузии (скорость не более 10 мг/мин). Тейкопланин менее нефротоксичен, вводится 1 раз в сутки — удобен для амбулаторного долечивания ИЭ.</td></tr>
+          <tr><td><strong>Оксазолидиноны</strong><br>Линезолид, Тедизолид</td><td>MRSA, VRE, полирезистентные стрептококки; превосходное проникновение в легочную ткань (препарат выбора при MRSA-ВАП)</td><td>Линезолид 600 мг в/в или внутрь каждые 12 ч (биодоступность 100%); Тедизолид 200 мг 1 раз в сутки</td><td>AUC₂₄/MIC &gt;100; время-зависимый эффект</td><td>Миелосупрессия (тромбоцитопения при курсе &gt;14 дней) — еженедельный контроль ОАК. Серотониновый синдром при сочетании с СИОЗС, СИОЗСН, трамадолом (линезолид — неселективный ингибитор МАО-A). Периферическая и зрительная нейропатия при длительном применении. Лактат-ацидоз (редко). Превосходит ванкомицин при ВАП за счет высокой концентрации в альвеолярной жидкости.</td></tr>
+          <tr><td><strong>Липопептиды</strong><br>Даптомицин</td><td>MRSA, VRE, эндокардит правых камер; КАТЕГОРИЧЕСКИ НЕЭФФЕКТИВЕН ПРИ ПНЕВМОНИИ (инактивируется легочным сурфактантом)</td><td>Бактериемия: 6–8 мг/кг каждые 24 ч; Инфекционный эндокардит / тяжелые инфекции: 10–12 мг/кг каждые 24 ч</td><td>Cmax/MIC &gt;60–70; AUC/MIC</td><td>Инактивируется сурфактантом легких — категорически запрещен при пневмонии. Мониторинг уровня КФК (креатинфосфокиназы) еженедельно (риск миопатии и рабдомиолиза — потенцируется статинами; обязательно временно отменить статины). Эозинофильная пневмония (редко). Для предотвращения развития резистентности при эндокардите комбинируют с фосфомицином или β-лактамами.</td></tr>
+          <tr><td><strong>Аминогликозиды</strong><br>Гентамицин, Тобрамицин, Амикацин</td><td>Синергизм с пенициллинами против грамположительных бактерий (энтерококки, стрептококки, стафилококки); компонент комбинированной терапии против Pseudomonas и Enterobacterales; амикацин активен против устойчивых к гентамицину штаммов</td><td>Синергидная доза гентамицина при ИЭ: 3 мг/кг/сут (короткий курс ≤3–5 дней); Амикацин при МЛР-инфекциях: 15–20 мг/кг/сут однократно</td><td>Cmax/MIC ≥8–10 (при однократном суточном введении); соотношение пик/спад при синергидной терапии</td><td>Нефротоксичность (поражение проксимальных канальцев, дозозависимая) — избегать при ОПП/ХБП; ограничивать курс синергизма при ИЭ до 3–5 дней. Ототоксичность (вестибулярная и слуховая, часто необратимая). Номограмма Хартфорда для режима 1 раз в сутки. Обязателен ТЛМ.</td></tr>
+          <tr><td><strong>Фторхинолоны</strong><br>Ципрофлоксацин, Левофлоксацин, Моксифлоксацин</td><td>Ципрофлоксацин/левофлоксацин: Pseudomonas aeruginosa; HACEK; атипичные возбудители (Legionella, Mycoplasma hominis); моксифлоксацин перекрывает анаэробы</td><td>Ципрофлоксацин 400 мг каждые 8 ч в/в; Левофлоксацин 750 мг каждые 24 ч; Моксифлоксацин 400 мг каждые 24 ч</td><td>AUC/MIC &gt;125 для грамотрицательных; Cmax/MIC &gt;10</td><td>Удлинение интервала QTc (моксифлоксацин &gt; левофлоксацин &gt; ципрофлоксацин) — крайняя осторожность при приеме амиодарона, соталола; мониторинг ЭКГ. Тендиниты и разрыв сухожилий (риск выше у пожилых и на фоне ГКС). Высокий уровень популяционной резистентности. Риск колита C. difficile.</td></tr>
+          <tr><td><strong>Полимиксины</strong><br>Колистин (полимиксин E), Полимиксин B</td><td>XDR / PDR грамотрицательные бактерии (Acinetobacter baumannii, Pseudomonas aeruginosa, Klebsiella pneumoniae) — препараты глубокого резерва</td><td>Колистин: насыщающая доза 9 млн МЕ → поддерживающая 4,5 млн МЕ каждые 12 ч (коррекция по клиренсу). Полимиксин B: 1,5–2,5 мг/кг/сут в 2 введения</td><td>fAUC/MIC; концентрационно-зависимый бактерицидный эффект</td><td>Нефротоксичность достигает 30–60% (дозолимитирующий фактор). Нейротоксичность (парестезии, нервно-мышечная блокада). Полимиксин B менее нефротоксичен, чем колистин, и не требует коррекции при ХБП. СТРОГО в комбинациях (монотерапия быстро ведет к селекции устойчивости). Ежедневный контроль креатинина и диуреза.</td></tr>
+          <tr><td><strong>Рифампицин</strong></td><td>Стафилококки в составе биопленок (протезы клапанов, кабели LVAD, электроды ЭКС); ТОЛЬКО В КОМБИНАЦИЯХ</td><td>900 мг/сут в/в или внутрь в 2–3 приема (по 300 мг каждые 8 ч или 450 мг каждые 12 ч)</td><td>Только комбинированная терапия — монотерапия вызывает мутацию rpoB и резистентность за считанные дни</td><td>Мощнейший индуктор изоферментов CYP3A4 и CYP2C9: ускоряет метаболизм варфарина → резкое падение МНО → катастрофический риск тромбоза механического протеза клапана! Снижает концентрацию ПОАК (апиксабан, ривароксабан) на 50–75% — комбинация противопоказана. Снижает уровень амиодарона, такролимуса, циклоспорина. Окрашивание биологических жидкостей в оранжевый цвет. Гепатотоксичность. Ежедневный контроль МНО при старте и отмене.</td></tr>
+          <tr><td><strong>Антимикотики — эхинокандины</strong><br>Микафунгин, Каспофунгин, Анидулафунгин</td><td>Candida spp. (включая штаммы C. glabrata и C. krusei, резистентные к азолам); НЕ активны против Aspergillus в монотерапии; НЕ действуют на Cryptococcus</td><td>Микафунгин 150 мг каждые 24 ч (при эндокардите); Каспофунгин: нагрузка 70 мг → 50 мг/сут; Анидулафунгин: 200 мг → 100 мг/сут</td><td>AUC/MIC; фунгицидное действие в отношении Candida</td><td>Отличный профиль безопасности; мониторинг печеночных ферментов. Внимание: у C. parapsilosis возможно природное снижение чувствительности к эхинокандинам (определять МПК). Препараты первого выбора при инвазивном кандидозе и кандидозном эндокардите в ОРИТ (с последующим ступенчатым переходом на флуконазол при стабильности и чувствительности).</td></tr>
+          <tr><td><strong>Антимикотики — азолы</strong><br>Флуконазол, Вориконазол, Изавуконазол</td><td>Флуконазол: C. albicans, C. tropicalis (ступенчатая терапия). Вориконазол: инвазивный аспергиллез (препарат выбора). Изавуконазол: аспергиллез, мукормикоз</td><td>Флуконазол 400–800 мг/сут; Вориконазол: насыщение 6 мг/кг каждые 12 ч (2 дозы) → 4 мг/кг каждые 12 ч; Изавуконазол 200 мг каждые 8 ч (6 доз) → 200 мг/сут</td><td>Вориконазол: целевая остаточная концентрация (trough) 1–6 мг/л; Позаконазол: trough &gt;0,7 мг/л</td><td>Вориконазол: преходящие зрительные галлюцинации и фотопсии, удлинение QTc, гепатотоксичность, выраженный полиморфизм метаболизма (CYP2C19). АБСОЛЮТНОЕ ПРОТИВОПОКАЗАНИЕ: Вориконазол + Рифампицин (концентрация вориконазола падает на 96%). Резкое повышение уровней такролимуса и циклоспорина.</td></tr>
+          <tr><td><strong>Липосомальный амфотерицин B (L-AmB)</strong></td><td>Candida, Aspergillus, Mucorales, Cryptococcus — максимально широкий фунгицидный спектр</td><td>3–5 мг/кг/сут в/в капельно (аспергиллез); 5–10 мг/кг/сут (мукормикоз)</td><td>Концентрационно-зависимый эффект; накопление в тканях</td><td>Существенно менее нефротоксичен, чем обычный дезоксихолат амфотерицина B, но требует премедикации (парацетамол, антигистаминные, гидрокортизон) и гидратации. Вызывает тяжелую гипокалиемию и гипомагниемию — агрессивное возмещение электролитов. Препарат выбора при подозрении на инвазивный микоз с вовлечением биопленок при неэффективности эхинокандинов.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card card-teal">
+    <h3>🎯 Экспресс-матрица спектра активности</h3>
+    <div class="g4" style="margin-top:12px">
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.05em">ОХВАТ MRSA</div>
+        <span class="bdg bdg-g">Ванкомицин</span><span class="bdg bdg-g">Линезолид</span><span class="bdg bdg-g">Даптомицин</span><span class="bdg bdg-g">Тедизолид</span><span class="bdg bdg-a">Цефтаролин</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Цефазолин ✗</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Карбапенемы ✗</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.05em">PSEUDOMONAS</div>
+        <span class="bdg bdg-g">Пип-Тазо</span><span class="bdg bdg-g">Цефтазидим</span><span class="bdg bdg-g">Цефепим</span><span class="bdg bdg-g">Меропенем</span><span class="bdg bdg-g">Ципрофлоксацин</span><span class="bdg bdg-g">C/T</span><span class="bdg bdg-g">Колистин</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Эртапенем ✗</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Цефтриаксон ✗</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.05em">БЛРС / ESBL</div>
+        <span class="bdg bdg-g">Меропенем</span><span class="bdg bdg-g">Эртапенем</span><span class="bdg bdg-g">CZA</span><span class="bdg bdg-a">Пип-Тазо*</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Цефалоспорины ✗</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Пенициллины ✗</span>
+        <div style="font-size:10px;color:var(--dim);margin-top:6px">*Только при МПК ≤1 мг/л и легком течении</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:8px;letter-spacing:.05em">ОХВАТ VRE</div>
+        <span class="bdg bdg-g">Линезолид</span><span class="bdg bdg-g">Даптомицин</span><span class="bdg bdg-g">Тедизолид</span><span class="bdg bdg-a">Тигециклин</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Ванкомицин ✗</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Пенициллины ✗</span><span class="bdg" style="background:var(--red-d);color:var(--red)">Цефалоспорины ✗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 7: ТЛМ И МОНИТОРИНГ ═══ -->
+<section class="tab" id="t7">
+  <div class="sh">
+    <h2>📊 Терапевтический лекарственный мониторинг (ТЛМ) и безопасность</h2>
+    <p>Современное дозирование на основе байесовского моделирования вытесняет устаревший контроль только по остаточной концентрации (trough). ТЛМ максимизирует клиническую эффективность, минимизирует токсичность и жизненно необходим кардиохирургическим пациентам с нестабильной фармакокинетикой (инфузионная нагрузка, синдром капиллярной утечки, ИК, ОПП, ЗПТ).</p>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>🎯 Целевые параметры ТЛМ — полное клиническое руководство</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Препарат</th><th>ФК/ФД параметр</th><th>Стандартный целевой диапазон</th><th>Целевой уровень при ИЭ / тяжелом сепсисе</th><th>Время забора проб крови</th><th>Методика расчета и комментарий</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ванкомицин</strong></td><td>AUC₂₄/MIC</td><td>AUC 400–600 мг·ч/л</td><td>Тот же диапазон 400–600 (не превышать &gt;600!)</td><td>2 точки: через 1–2 ч после окончания инфузии (пик) + перед следующим введением (спад)</td><td>Байесовские программы адаптивного дозирования. Контроль только остаточной концентрации (15–20 мг/л) устарел и ведет к гипердиагностике нефротоксичности.</td></tr>
+          <tr><td><strong>Аминогликозиды (1 раз в сутки)</strong></td><td>Cmax/MIC</td><td>Пик ≥10× МПК; концентрация через 8 ч по номограмме Хартфорда</td><td>Cmax/MIC ≥10; удлинение межинтервального промежутка при ОПП</td><td>Через 8 ч после начала инфузии (номограмма Хартфорда); перед повторным введением при риске кумуляции</td><td>Номограмма Хартфорда; индивидуальное фармакокинетическое моделирование при нарушении функции почек. Целевой пик амикацина: 56–64 мг/л (доза 20 мг/кг).</td></tr>
+          <tr><td><strong>Аминогликозиды (синергизм при ИЭ)</strong></td><td>Cmax/MIC</td><td>Пик гентамицина 3–5 мг/л; остаточная концентрация &lt;1 мг/л</td><td>Короткий курс ≤3–5 суток; немедленная отмена при приросте креатинина</td><td>Через 30 мин после окончания инфузии (пик) + непосредственно перед следующей дозой (спад)</td><td>Традиционный контроль остаточной концентрации и пика. Отмена при снижении клиренса креатинина.</td></tr>
+          <tr><td><strong>Меропенем (продленная инфузия при МЛР)</strong></td><td>%fT&gt;MIC</td><td>&gt;40% fT&gt;MIC (для чувствительных штаммов)</td><td>&gt;80–100% fT&gt;MIC при МПК 2–8 мг/л (МЛР): 2 г в течение 3 ч каждые 8 ч</td><td>В середине инфузии + перед следующим введением (методом ВЭЖХ/МС-МС)</td><td>ТЛМ в специализированных центрах при верифицированных изолятах с пограничной чувствительностью.</td></tr>
+          <tr><td><strong>Линезолид</strong></td><td>AUC₂₄/MIC</td><td>AUC/MIC &gt;100; остаточная концентрация (Cmin) &gt;2 мг/л</td><td>Мониторинг при длительности &gt;14 суток, тяжелом ожирении или проведении ЗПТ</td><td>Перед очередным введением препарата (Cmin)</td><td>ТЛМ предотвращает развитие тромбоцитопении и нейропатии при длительных курсах.</td></tr>
+          <tr><td><strong>Даптомицин</strong></td><td>AUC/MIC + Cmax/MIC</td><td>Cmax/MIC &gt;60–70; остаточная концентрация Cmin &lt;24,3 мг/л</td><td>Высокие дозы (10–12 мг/кг) при ИЭ; еженедельный мониторинг уровня КФК</td><td>Остаточная концентрация перед введением + пиковая концентрация</td><td>Еженедельный контроль уровня сывороточной КФК строго обязателен независимо от дозы.</td></tr>
+          <tr><td><strong>Вориконазол</strong></td><td>Остаточная концентрация (Cmin)</td><td>1–6 мг/л</td><td>&gt;2 мг/л при генерализованном инвазивном аспергиллезе</td><td>Остаточная концентрация после достижения равновесного состояния (4–5-е сутки)</td><td>Высокая межиндивидуальная вариабельность (генетический полиморфизм CYP2C19). При концентрации &gt;6 мг/л — резкий скачок гепато- и нейротоксичности.</td></tr>
+          <tr><td><strong>Позаконазол</strong></td><td>Остаточная концентрация (Cmin)</td><td>&gt;0,7 мг/л (профилактика)</td><td>&gt;1,5 мг/л (лечение инвазивного аспергиллеза)</td><td>Перед введением на 5–7-е сутки терапии</td><td>Суспензия зависит от pH желудка и приема жирной пищи; таблетки с замедленным высвобождением или в/в форма обеспечивают стабильный уровень.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-red">
+      <h3>⚠️ Жизнеугрожающие лекарственные взаимодействия в кардиологии</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Антибиотик</th><th>Кардиологический препарат</th><th>Механизм взаимодействия</th><th>Клиническая тактика</th></tr></thead>
+          <tbody>
+            <tr><td>Рифампицин</td><td>Варфарин</td><td>Мощная индукция CYP2C9 → ускорение клиренса варфарина → резкое снижение МНО → тромбоз механического протеза</td><td>Ежедневный контроль МНО; увеличение дозы варфарина в 2–5 раз. ВНИМАНИЕ: при отмене рифампицина МНО взлетает — своевременно снизить дозу варфарина!</td></tr>
+            <tr><td>Рифампицин</td><td>ПОАК (апиксабан, ривароксабан, дабигатран)</td><td>Индукция P-гликопротеина и CYP3A4 → падение концентрации ПОАК на 50–75%</td><td>Категорически избегать сочетания; перевести пациента на контролируемую терапию АВК (варфарин) или НФГ</td></tr>
+            <tr><td>Рифампицин</td><td>Амиодарон</td><td>Снижение концентрации амиодарона в крови → срыв ритма, фибрилляция предсердий, ЖТ</td><td>Мониторинг ритма, коррекция дозы или замена антибиотика на не взаимодействующий</td></tr>
+            <tr><td>Фторхинолоны (мокси-, левофлоксацин)</td><td>Амиодарон, соталол</td><td>Суммарное удлинение интервала QTc → пируэтная тахикардия (Torsades de Pointes)</td><td>Избегать комбинации; при безальтернативности — мониторинг монитора ЭКГ, поддержание K⁺ &gt;4,5 ммоль/л, Mg²⁺ &gt;1,0 ммоль/л</td></tr>
+            <tr><td>Ванкомицин + Пиперациллин-тазобактам</td><td>—</td><td>Синергидная тубулярная нефротоксичность (риск ОПП в 2–3 раза выше монотерапии)</td><td>Заменить пиперациллин-тазобактам на цефепим или меропенем при совместном назначении с ванкомицином; ежедневный контроль креатинина</td></tr>
+            <tr><td>Линезолид</td><td>СИОЗС, СИОЗСН, трамадол</td><td>Ингибирование МАО-A → развитие серотонинового синдрома (гипертермия, клонус, ригидность, спутанность)</td><td>Отмена серотонинергических антидепрессантов до начала курса линезолида; при невозможности — выбор даптомицина</td></tr>
+            <tr><td>Даптомицин</td><td>Статины (аторвастатин, розувастатин)</td><td>Суммарная токсичность в отношении скелетных мышц → резкий подъем КФК, рабдомиолиз</td><td>ВРЕМЕННО ОТМЕНИТЬ прием всех статинов на весь период терапии даптомицином; возобновить после завершения курса</td></tr>
+            <tr><td>Вориконазол</td><td>Рифампицин</td><td>Падение концентрации вориконазола на 96% вследствие колоссальной индукции CYP2C19/3A4</td><td><strong>АБСОЛЮТНОЕ ПРОТИВОПОКАЗАНИЕ</strong> — совместный прием запрещен; заменить на липосомальный амфотерицин B</td></tr>
+            <tr><td>Вориконазол</td><td>Такролимус / Циклоспорин</td><td>Ингибирование CYP3A4 → токсический подъем концентрации ингибиторов кальциневрина</td><td>Снизить дозу такролимуса/циклоспорина на 50–75%; мониторинг концентрации иммуносупрессора каждые 48 ч</td></tr>
+            <tr><td>Макролиды (кларитро-, азитромицин)</td><td>Амиодарон, дигоксин</td><td>Удлинение интервала QTc + блокада P-gp → двукратный подъем уровня дигоксина в плазме</td><td>Контроль ЭКГ и концентрации дигоксина; для перекрытия атипичной флоры предпочесть доксициклин</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-amber">
+      <h3>🔬 Коррекция доз при ОПП и различных режимах ЗПТ</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Препарат</th><th>ОПП без диализа</th><th>Интермиттирующий гемодиализ (ИГД)</th><th>ПЗПТ (CVVH / CVVHDF)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ванкомицин</strong></td><td>Удлинение интервала; расчет по AUC</td><td>Нагрузочная доза; дополнительное введение после сеанса ИГД</td><td>Удлинение интервала (каждые 24–48 ч) строго под контролем ТЛМ</td></tr>
+            <tr><td><strong>Меропенем</strong></td><td>Снижение разовой дозы по СКФ</td><td>500 мг каждые 12 ч + доза после сеанса ИГД</td><td>1–2 г каждые 12 ч (клиренс зависит от скорости потока диализата/ультрафильтрата)</td></tr>
+            <tr><td><strong>Пиперациллин-тазобактам</strong></td><td>Максимум 2,25 г каждые 6 ч при СКФ &lt;20</td><td>2,25 г каждые 8 ч + доза после сеанса диализа</td><td>4,5 г каждые 8 ч (при высоких скоростях потока ПЗПТ)</td></tr>
+            <tr><td><strong>Колистин</strong></td><td>Значительное снижение дозы по клиренсу</td><td>Дополнительная доза после сеанса ИГД</td><td>Сложная фармакокинетика — расчет с клиническим фармакологом + ТЛМ</td></tr>
+            <tr><td><strong>Даптомицин</strong></td><td>Удлинение интервала до 48 ч при СКФ &lt;30</td><td>6–10 мг/кг после каждого сеанса ИГД (3 раза в неделю)</td><td>Стандартная доза каждые 24–48 ч; еженедельный контроль КФК</td></tr>
+            <tr><td><strong>Линезолид</strong></td><td>Коррекции дозы не требуется</td><td>Дополнительное введение 200 мг после сеанса ИГД</td><td>Стандартная доза 600 мг каждые 12 ч (кумуляция метаболитов — контроль ОАК)</td></tr>
+            <tr><td><strong>Флуконазол</strong></td><td>Снижение дозы на 50% при СКФ &lt;50</td><td>100% суточной дозы после каждого сеанса диализа</td><td>400–800 мг каждые 24 ч (активно удаляется фильтрами)</td></tr>
+            <tr><td><strong>Цефтриаксон</strong></td><td>Коррекции дозы не требуется</td><td>Коррекции дозы не требуется</td><td>Коррекции не требуется (доминирует печеночный клиренс)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pearl"><strong>Влияние мембран при ПЗПТ:</strong> Высокопоточные полисульфоновые мембраны при продленной вено-венозной гемофильтрации элиминируют ванкомицин, меропенем и аминогликозиды с высокой вариабельностью в зависимости от скорости ультрафильтрации. Обязательно привлекайте клинического фармаколога для коррекции доз с использованием байесовских моделей.</div>
+    </div>
+  </div>
+  <div class="card card-green">
+    <h3>🏥 Мониторинг и купирование нежелательных реакций</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Нежелательная реакция</th><th>Причинные антибиотики</th><th>Методы раннего выявления</th><th>Клиническая тактика</th></tr></thead>
+        <tbody>
+          <tr><td>Нефротоксичность (ОПП)</td><td>Ванкомицин, аминогликозиды, колистин, амфотерицин B, комбинация Пип-Тазо + ванкомицин</td><td>Ежедневный уровень креатинина сыворотки, темп диуреза, электролиты</td><td>Коррекция дозы/интервала; адекватная гидратация; переход на менее нефротоксичный аналог (цефепим, линезолид)</td></tr>
+          <tr><td>Удлинение интервала QTc</td><td>Фторхинолоны (моксифлоксацин), азитромицин, вориконазол, триазолы</td><td>ЭКГ исходно и через 48 ч; QTc &gt;500 мс или прирост &gt;60 мс = критерий отмены</td><td>Немедленная отмена препарата; коррекция уровня калия и магния; исключение других препаратов, удлиняющих QTc</td></tr>
+          <tr><td>Миелосупрессия (тромбоцитопения)</td><td>Линезолид (при курсе ≥14 суток), ко-тримоксазол, ганцикловир</td><td>ОАК еженедельно; при тромбоцитах &lt;100 × 10⁹/л — оценка отмены</td><td>Переход на даптомицин или цефтаролин; при агранулоцитозе — стимуляторы колоний (G-CSF)</td></tr>
+          <tr><td>Серотониновый синдром</td><td>Линезолид (ингибитор МАО-A) + СИОЗС/СИОЗСН/трамадол</td><td>Критерии Хантера: клонус, ажитация, потливость, гипертермия, гиперрефлексия</td><td>Немедленная отмена всех серотонинергических средств; ципрогептадин; бензодиазепины; перевод на ИВЛ при гипертермии</td></tr>
+          <tr><td>Гепатотоксичность</td><td>Рифампицин, азоловые антимикотики, пиперациллин-тазобактам</td><td>Печеночные пробы (АЛТ, АСТ, билирубин); АЛТ &gt;5× ВГН — повод для отмены</td><td>Отмена гепатотоксичного агента; мониторинг коагулограммы; подбор альтернативной схемы</td></tr>
+          <tr><td>C. difficile-ассоциированный колит</td><td>Фторхинолоны, клиндамицин, карбапенемы, цефалоспорины</td><td>Токсины A/B C. difficile методом ПЦР; лейкоцитоз &gt;15 × 10⁹/л, креатинин ×1,5 = тяжелый колит</td><td>Отмена провоцирующего антибиотика; Ванкомицин внутрь по 125 мг каждые 6 ч × 10 дней или Фидаксомицин 200 мг каждые 12 ч</td></tr>
+          <tr><td>Гипокалиемия и гипомагниемия</td><td>Амфотерицин B (канальцевая токсичность), пиперациллин-тазобактам</td><td>Ежедневный биохимический анализ крови; ЭКГ-контроль</td><td>Агрессивная внутривенная поляризующая коррекция; замена амфотерицина на эхинокандины</td></tr>
+          <tr><td>Миопатия / подъем КФК</td><td>Даптомицин (особенно в комбинации со статинами); колистин</td><td>Уровень КФК еженедельно; подъем КФК &gt;5× ВГН или боли в мышцах = немедленная отмена</td><td>Отмена даптомицина и статинов; инфузионная терапия; перевод на линезолид для покрытия грамположительной флоры</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 8: ЭМПИРИЧЕСКИЕ ПРОТОКОЛЫ ═══ -->
+<section class="tab" id="t8">
+  <div class="sh">
+    <h2>🗺️ Протоколы эмпирической антибактериальной терапии — 2025</h2>
+    <p>Протоколы стратифицированы по ведущим клиническим синдромам в кардиохирургии. Должны адаптироваться под локальный микробиологический паспорт стационара. Обязательна деэскалация через 48–72 часа по результатам микробиологического исследования.</p>
+  </div>
+  <div class="card card-gold" style="margin-bottom:18px">
+    <h3>⚡ Сепсис неясного генеза в кардио-ОРИТ — алгоритм принятия решений (Sepsis-3)</h3>
+    <div class="algo">
+      <div class="algo-step"><div class="algo-num">?</div><div class="algo-text"><strong>Оценка риска полирезистентности (МЛР):</strong> Предшествующий прием антибиотиков (&lt;90 дней), пребывание в ОРИТ &gt;5 суток, известная колонизация МЛР-штаммами, ИК &gt;150 мин, ОПП / ЗПТ, назогастральный зонд, повторные интубации → <strong>ВЫСОКИЙ РИСК МЛР</strong> при наличии ≥2 факторов.</div></div>
+      <div class="algo-step"><div class="algo-num">1</div><div class="algo-text"><strong>НИЗКИЙ риск МЛР + гемодинамическая стабильность:</strong><br>Пиперациллин-тазобактам 4,5 г каждые 6 ч в/в + Ванкомицин при риске MRSA (положительный скрининг, наличие ЭКС/протеза клапана)<br>ИЛИ Цефепим 2 г каждые 8 ч ± Ванкомицин</div></div>
+      <div class="algo-step"><div class="algo-num">2</div><div class="algo-text"><strong>ВЫСОКИЙ риск МЛР ИЛИ септический шок (Sepsis-3):</strong><br>Меропенем 2 г каждые 8 ч в/в (продленная 3-часовая инфузия) + Ванкомицин (с контролем по AUC/MIC) + рассмотреть Амикацин 20 мг/кг однократно при подозрении на синегнойную палочку / ацинетобактер.<br>ДОБАВИТЬ эхинокандин (микафунгин 150 мг или каспофунгин 70/50 мг) при: парентеральном питании, иммуносупрессии, мультифокальной колонизации Candida, предшествующей АБТ широкого спектра ≥7 суток.</div></div>
+      <div class="algo-step"><div class="algo-num">3</div><div class="algo-text"><strong>Подозрение на карбапенем-резистентные грамотрицательные бактерии (CRGNB / CRE):</strong><br>Цефтазидим-авибактам 2,5 г каждые 8 ч (при KPC / OXA-48) ИЛИ Цефидерокол 2 г каждые 8 ч (при MBL) + Колистин (по локальному протоколу) + СРОЧНАЯ консультация клинического фармаколога.</div></div>
+      <div class="algo-step"><div class="algo-num">↓</div><div class="algo-text"><strong>Через 48–72 часа:</strong> Оценка посевов. ДЕЭСКАЛАЦИЯ до максимально узкого эффективного спектра. Отмена дублирующих препаратов. Пересмотр показаний к противогрибковой терапии.</div></div>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:18px">
+    <div class="card card-red">
+      <h3>🫀 Эмпирические протоколы при инфекционном эндокардите</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Клинический сценарий</th><th>Схема антибактериальной терапии</th><th>Примечания и особенности</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ИЭНК — внебольничный, низкий риск MRSA</strong></td><td>Ампициллин 2 г каждые 4 ч + Оксациллин / Флуклоксациллин 2 г каждые 4 ч + Гентамицин 3 мг/кг/сут</td><td>Охватывает стрептококки, MSSA, энтерококки; гентамицин отменить строго на 3–5-е сутки</td></tr>
+            <tr><td><strong>ИЭНК — нозокомиальный / высокий риск MRSA</strong></td><td>Ванкомицин 30 мг/кг/сут (целевой AUC 400–600) + Цефтриаксон 2 г каждые 24 ч</td><td>Цефтриаксон обеспечивает перекрытие группы HACEK и части энтерококков</td></tr>
+            <tr><td><strong>Ранний ИЭПК (&lt;12 месяцев) — риск КоНС / MRSA</strong></td><td>Ванкомицин + Рифампицин 900 мг/сут (в 2–3 приема) + Гентамицин × первые 2 недели</td><td>Классическая тройная терапия; рифампицин назначается для воздействия на биопленку протеза</td></tr>
+            <tr><td><strong>Поздний ИЭПК (&gt;12 месяцев) — низкий риск МЛР</strong></td><td>Ампициллин + Цефтриаксон ± Гентамицин</td><td>Аналогично ИЭНК; гентамицин исключить при нарушении функции почек</td></tr>
+            <tr><td><strong>Культурально-негативный ИЭ — подозрение на HACEK / Bartonella / Coxiella</strong></td><td>Цефтриаксон 2 г каждые 24 ч + Доксициклин 100 мг каждые 12 ч</td><td>Забор серологии на Bartonella, Coxiella; при операции — иссеченную ткань на ПЦР 16S рРНК</td></tr>
+            <tr><td><strong>Подозрение на грибковый ИЭПК</strong></td><td>Микафунгин 150 мг/сут ИЛИ Липосомальный амфотерицин B 3–5 мг/кг/сут</td><td>Срочный созыв кардиохирургического консилиума; операция в сочетании с антимикотиком обязательна</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-blue">
+      <h3>🦴 Эмпирические протоколы при медиастините</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Клинический сценарий</th><th>Схема терапии</th><th>Примечания</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ранняя поверхностная / глубокая ИОХВ (&lt;7 дней), низкий риск МЛР</strong></td><td>Цефазолин 2 г каждые 8 ч + Ванкомицин при риске MRSA</td><td>Перекрытие грамположительной флоры; деэскалация после исключения грамотрицательных бактерий</td></tr>
+            <tr><td><strong>Нозокомиальный медиастинит ОРИТ / высокий риск МЛР</strong></td><td>Ванкомицин + Пиперациллин-тазобактам 4,5 г каждые 6 ч ИЛИ Меропенем 1–2 г каждые 8 ч</td><td>Эмпирический охват MRSA + БЛРС-энтеробактерий + синегнойной палочки</td></tr>
+            <tr><td><strong>Культурально-отрицательный медиастинит (риск Mycoplasma)</strong></td><td>Моксифлоксацин 400 мг/сут в/в + Ванкомицин</td><td>Специфический посев на микоплазменные среды + ПЦР ткани раны</td></tr>
+            <tr><td><strong>Вспышка / колонизация XDR Acinetobacter</strong></td><td>Колистин + Меропенем в высоких дозах (продленная инфузия) + Тигециклин</td><td>Возможны комбинации с ампициллином-сульбактамом; участие клинического фармаколога</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-amber">
+      <h3>💨 Эмпирические протоколы при ВАП</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Группа риска</th><th>Режим АБТ</th><th>Длительность</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ранняя ВАП (&lt;5 суток ИВЛ), нет риска МЛР</strong></td><td>Пиперациллин-тазобактам 4,5 г каждые 6 ч ИЛИ Цефтазидим 2 г каждые 8 ч ИЛИ Левофлоксацин 750 мг/сут</td><td>7–8 суток при стойкой положительной динамике</td></tr>
+            <tr><td><strong>Поздняя ВАП / высокий риск МЛР</strong></td><td>Меропенем 1–2 г каждые 8 ч (3 ч инфузия) + Амикацин 20 мг/кг/сут ± Линезолид (при риске MRSA)</td><td>8–14 суток в зависимости от элиминации возбудителя</td></tr>
+            <tr><td><strong>XDR Acinetobacter baumannii</strong></td><td>Колистин системно + Колистин ингаляционно + Меропенем в высоких дозах + Тигециклин</td><td>Не менее 14 суток; обязательный ТЛМ и контроль функции почек</td></tr>
+            <tr><td><strong>Stenotrophomonas maltophilia</strong></td><td>Ко-тримоксазол (TMP-SMX) 15 мг/кг/сут по триметоприму в/в или внутрь + Левофлоксацин</td><td>10–14 суток (природная устойчивость ко всем карбапенемам)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-teal">
+      <h3>🏥 Протокол периоперационной антибиотикопрофилактики</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Клиническая ситуация</th><th>Препарат</th><th>Доза</th><th>Сроки введения и повторные дозы</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Стандартная кардиохирургическая операция</strong></td><td>Цефазолин</td><td>2 г в/в (3 г при массе тела &gt;120 кг)</td><td>За 30–60 мин до кожного разреза; повторно каждые 4 ч операции; СТРОГО СТОП через 24 ч</td></tr>
+            <tr><td><strong>Носитель MRSA (назальный скрининг +)</strong></td><td>Цефазолин + Ванкомицин</td><td>Цефазолин 2 г + Ванкомицин 15 мг/кг</td><td>Ванкомицин инфузией за 120 мин до разреза; цефазолин за 30–60 мин до разреза</td></tr>
+            <tr><td><strong>Аллергия на пенициллин (не анафилактическая)</strong></td><td>Цефуроксим или Цефазолин</td><td>1,5 г или 2 г в/в</td><td>Перекрестная аллергия &lt;2% — цефалоспорины I–II поколений, как правило, безопасны</td></tr>
+            <tr><td><strong>Тяжелая анафилаксия на пенициллины в анамнезе</strong></td><td>Ванкомицин ± Гентамицин</td><td>Ванкомицин 15 мг/кг + Гентамицин 1,5 мг/кг</td><td>Ванкомицин инфузией за 120 мин до разреза; гентамицин за 30 мин до разреза</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pearl"><strong>Длительность профилактики:</strong> Однократная доза или строго не более 24 часов после завершения вмешательства (рекомендации STS / EACTS). Продление антибиотикопрофилактики НЕ уменьшает частоту инфекций раны и стимулирует полирезистентность.</div>
+    </div>
+  </div>
+  <div class="card card-gold">
+    <h3>🗺️ Экспресс-справочник: какой антибиотик выбрать при каждом возбудителе</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Возбудитель</th><th>Препарат первого выбора</th><th>Эффективная альтернатива</th><th>КАТЕГОРИЧЕСКИ НЕ ИСПОЛЬЗОВАТЬ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>MSSA</strong></td><td>Оксациллин / Флуклоксациллин</td><td>Цефазолин; Ванкомицин (только при истинной аллергии)</td><td>Ванкомицин при подтвержденной чувствительности к метициллину (худшая выживаемость по данным РКИ)</td></tr>
+          <tr><td><strong>MRSA</strong></td><td>Ванкомицин (с контролем по AUC/MIC)</td><td>Линезолид, Даптомицин (НЕ при пневмонии!), Цефтаролин</td><td>Цефалоспорины I–IV поколений, карбапенемы в монотерапии</td></tr>
+          <tr><td><strong>КоНС (метициллин-резистентные) — ИЭПК</strong></td><td>Ванкомицин + Рифампицин + Гентамицин × 2 нед.</td><td>Линезолид + Рифампицин (при подтвержденной чувствительности)</td><td>Рифампицин в монотерапии (селекция мутаций rpoB за 48–72 часа)</td></tr>
+          <tr><td><strong>Стрептококки (пенициллин-чувствительные)</strong></td><td>Бензилпенициллин / Цефтриаксон</td><td>Ванкомицин (при тяжелой аллергии)</td><td>Аминогликозиды в монотерапии (нет активности)</td></tr>
+          <tr><td><strong>Enterococcus faecalis (не VRE)</strong></td><td>Ампициллин + Цефтриаксон</td><td>Ванкомицин + Гентамицин</td><td>Любые цефалоспорины в монотерапии (природная устойчивость!)</td></tr>
+          <tr><td><strong>VRE (Enterococcus faecium)</strong></td><td>Линезолид</td><td>Даптомицин в высоких дозах (10–12 мг/кг/сут)</td><td>Ванкомицин, все пенициллины, все цефалоспорины</td></tr>
+          <tr><td><strong>Бактерии группы HACEK</strong></td><td>Цефтриаксон 2 г/сут × 4–6 недель</td><td>Ампициллин (если доказано отсутствие β-лактамаз) или Ципрофлоксацин</td><td>Аминогликозиды в монотерапии (высокая нефротоксичность, низкая эффективность)</td></tr>
+          <tr><td><strong>БЛРС (ESBL) Klebsiella / E. coli</strong></td><td>Меропенем</td><td>Цефтазидим-авибактам, Эртапенем (если исключена Pseudomonas)</td><td>Цефалоспорины (гидролизуются), Пип-Тазо (нестабилен при тяжелом сепсисе)</td></tr>
+          <tr><td><strong>Pseudomonas aeruginosa (МЛР)</strong></td><td>Цефтолозан-тазобактам ИЛИ Цефтазидим-авибактам</td><td>Цефепим + аминогликозид; Колистин (резерв)</td><td>Эртапенем (природная резистентность!)</td></tr>
+          <tr><td><strong>XDR Acinetobacter baumannii</strong></td><td>Колистин + Меропенем в высоких дозах + Тигециклин</td><td>Схемы на основе сульбактама; Цефидерокол</td><td>Монотерапия любым единичным антибиотиком</td></tr>
+          <tr><td><strong>Candida spp. (кандидемия / ИЭПК)</strong></td><td>Микафунгин / Каспофунгин</td><td>Липосомальный амфотерицин B (биопленка); Флуконазол (только ступенчато)</td><td>Флуконазол при C. glabrata и C. krusei; любые азолы при Candida auris</td></tr>
+          <tr><td><strong>Aspergillus spp.</strong></td><td>Вориконазол + L-AmB (комбинация при фульминантном течении)</td><td>Изавуконазол; Липосомальный амфотерицин B монотерапия</td><td>Флуконазол (нет активности!); монотерапия эхинокандинами</td></tr>
+          <tr><td><strong>Mycoplasma hominis</strong></td><td>Моксифлоксацин 400 мг/сут</td><td>Доксициклин, Клиндамицин</td><td>Все β-лактамы (пенициллины, цефалоспорины, карбапенемы — нет мишени)</td></tr>
+          <tr><td><strong>Coxiella burnetii (лихорадка Ку, ИЭ)</strong></td><td>Доксициклин 200 мг/сут + Гидроксихлорохин 600 мг/сут ≥18 месяцев</td><td>Фторхинолон + Доксициклин</td><td>Монотерапия доксициклином; любые β-лактамы</td></tr>
+          <tr><td><strong>Bartonella spp. (эндокардит)</strong></td><td>Доксициклин + Гентамицин × 2 нед., затем Доксициклин + Рифампицин × 3 месяца</td><td>Азитромицин (меньшая доказательная база)</td><td>Цефалоспорины в монотерапии; стандартные β-лактамы</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ВКЛАДКА 9: ТЕСТ ═══ -->
+<section class="tab" id="t9">
+  <div class="sh">
+    <h2>📝 Клинический тест — проверка экспертных знаний</h2>
+    <p>12 клинически ориентированных ситуационных задач: микробиология, критерии Дьюка, выбор антибактериальной терапии, лекарственные взаимодействия и терапия инфекций, вызванных полирезистентными возбудителями в кардиохирургии.</p>
+  </div>
+  <div class="qscore">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Правильные ответы</div>
+    <div class="big" id="qscr">0 / 12</div>
+    <div class="qprog"><div class="qpbar" id="qpbar"></div></div>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:10px" id="qmsg">Ответьте на вопросы ниже</div>
+    <button onclick="qreset()" style="background:var(--bg3);border:1px solid var(--rim);color:var(--muted);border-radius:var(--r);padding:7px 18px;cursor:pointer;font-size:12px">↺ Сбросить тест</button>
+  </div>
+
+  <div class="qs" id="q0"><h4><span class="qn">В1.</span> Эндокардит протезированного клапана, вызванный S. aureus — в гемокультуре выделен MSSA. Какой режим терапии является ПРЕПАРАТОМ ВЫБОРА (не альтернативой)?</h4><div class="qopts"><button class="qo" onclick="qa(0,0)">A. Ванкомицин 30 мг/кг/сут в монотерапии</button><button class="qo" onclick="qa(0,1)">B. Оксациллин / Флуклоксациллин 12 г/сут + Рифампицин + Гентамицин</button><button class="qo" onclick="qa(0,2)">C. Даптомицин 10 мг/кг/сут</button><button class="qo" onclick="qa(0,3)">D. Линезолид 600 мг каждые 12 ч</button></div><div class="qexp" id="qe0"><strong>✅ B — Оксациллин / Флуклоксациллин + Рифампицин + Гентамицин</strong><br>При подтвержденном MSSA-ИЭПК антистафилококковые пенициллины имеют рекомендацию Класса I — в рандомизированных исследованиях доказано их превосходство над ванкомицином: более низкая летальность, ускоренная эрадикация бактериемии и меньшая нефротоксичность. Рифампицин добавляется для проникновения в биопленку на поверхности протеза клапана. Гентамицин назначается только на первые 2 недели (синергидный эффект). Ванкомицин резервируется исключительно при истинной аллергии на пенициллины или верифицированном MRSA.</div></div>
+
+  <div class="qs" id="q1"><h4><span class="qn">В2.</span> Какова ведущая причина (этиология №1) раннего эндокардита протезированного клапана (&lt;12 месяцев после имплантации)?</h4><div class="qopts"><button class="qo" onclick="qa(1,0)">A. Стрептококки группы Viridans</button><button class="qo" onclick="qa(1,1)">B. S. aureus (MRSA)</button><button class="qo" onclick="qa(1,2)">C. Коагулазонегативные стафилококки (КоНС / CoNS)</button><button class="qo" onclick="qa(1,3)">D. Enterococcus faecalis</button></div><div class="qexp" id="qe1"><strong>✅ C — КоНС (преимущественно Staphylococcus epidermidis)</strong><br>Коагулазонегативные стафилококки вызывают 30–40% всех случаев раннего ИЭПК. Они интраоперационно контаминируют протез и адгезируют благодаря синтезу полисахаридного межклеточного адгезина (PIA), кодируемого локусом icaABCD. Более 70% изолятов метициллин-резистентны. При позднем ИЭПК (&gt;12 месяцев) спектр возбудителей сменяется в сторону стрептококков и S. aureus, аналогично эндокардиту нативных клапанов.</div></div>
+
+  <div class="qs" id="q2"><h4><span class="qn">В3.</span> Фермер, имеющий постоянный контакт с крупным рогатым скотом, госпитализирован с культурально-отрицательным эндокардитом. Какой патоген необходимо целенаправленно исключать в первую очередь?</h4><div class="qopts"><button class="qo" onclick="qa(2,0)">A. Bartonella henselae (болезнь кошачьих царапин)</button><button class="qo" onclick="qa(2,1)">B. Бактерии группы HACEK (замедленный рост)</button><button class="qo" onclick="qa(2,2)">C. Coxiella burnetii (возбудитель лихорадки Ку)</button><button class="qo" onclick="qa(2,3)">D. Mycoplasma pneumoniae</button></div><div class="qexp" id="qe2"><strong>✅ C — Coxiella burnetii (лихорадка Ку)</strong><br>Крупный и мелкий рогатый скот — главный природный резервуар Coxiella burnetii. Это облигатный внутриклеточный микроорганизм, который НЕ растет на стандартных гемокультуральных средах. Диагностика: титр фазово-специфических антител IgG к антигенам фазы I &gt;1:800 — Большой критерий Дьюка по гайдлайнам ESC 2023. Лечение: Доксициклин 200 мг/сут + Гидроксихлорохин 600 мг/сут длительностью не менее 18 месяцев. Bartonella связывается с контактом с кошками/блохами (B. henselae) или педикулезом/асоциальным образом жизни (B. quintana).</div></div>
+
+  <div class="qs" id="q3"><h4><span class="qn">В4.</span> Пациенту с MRSA-эндокардитом протезированного клапана назначен даптомицин. Какой сопутствующий кардиологический препарат ОБЯЗАТЕЛЬНО временно отменить?</h4><div class="qopts"><button class="qo" onclick="qa(3,0)">A. Амиодарон 200 мг/сут</button><button class="qo" onclick="qa(3,1)">B. Аторвастатин 40 мг/сут</button><button class="qo" onclick="qa(3,2)">C. Цефтриаксон 2 г/сут</button><button class="qo" onclick="qa(3,3)">D. Метопролол 50 мг каждые 12 ч</button></div><div class="qexp" id="qe3"><strong>✅ B — Статины (Аторвастатин)</strong><br>Даптомицин способен вызывать токсическую миопатию и рабдомиолиз — риск многократно потенцируется при совместном применении с ингибиторами ГМГ-КоА-редуктазы (статинами). Все статины должны быть полностью отменены на время курса даптомицина. Дополнительно помните: (1) Даптомицин инактивируется сурфактантом — не применим при пневмонии; (2) При эндокардите требуются высокие дозы (10–12 мг/кг/сут); (3) Контроль КФК еженедельно (отмена при КФК &gt;5× ВГН).</div></div>
+
+  <div class="qs" id="q4"><h4><span class="qn">В5.</span> После кардиохирургической операции у пациента развился медиастинит; посевы на стандартных питательных средах остаются стерильными на 7-е сутки. Какой возбудитель вероятнее всего пропущен и какова правильная тактика?</h4><div class="qopts"><button class="qo" onclick="qa(4,0)">A. MRSA — стандартные среды всегда его определяют</button><button class="qo" onclick="qa(4,1)">B. Mycoplasma hominis — назначить специальный бульонный посев на микоплазмы и моксифлоксацин</button><button class="qo" onclick="qa(4,2)">C. Pseudomonas — запросить специальный агар МакКонки</button><button class="qo" onclick="qa(4,3)">D. Gordonia — требуется исключительно окраска по Цилю — Нельсену</button></div><div class="qexp" id="qe4"><strong>✅ B — Mycoplasma hominis</strong><br>Mycoplasma hominis: (1) лишена клеточной стенки → не визуализируется при окраске по Граму; (2) НЕ растет на кровяном, шоколадном агаре и агаре МакКонки; (3) обладает природной устойчивостью ко ВСЕМ β-лактамам; (4) требует специального бульона с инкубацией 7–14 дней или ПЦР. Препарат выбора: моксифлоксацин 400 мг/сут в/в (наилучшая доказательная база) или доксициклин 100 мг каждые 12 ч в течение 4–6 недель.</div></div>
+
+  <div class="qs" id="q5"><h4><span class="qn">В6.</span> Какой из перечисленных признаков относится к БОЛЬШИМ критериям Дьюка по обновленным рекомендациям ESC 2023?</h4><div class="qopts"><button class="qo" onclick="qa(5,0)">A. Лихорадка с температурой тела &gt;38,0°C</button><button class="qo" onclick="qa(5,1)">B. Наличие инъекционной наркомании в анамнезе</button><button class="qo" onclick="qa(5,2)">C. Патологическое накопление ¹⁸F-ФДГ при ПЭТ/КТ вокруг протеза клапана, имплантированного &gt;3 месяцев назад</button><button class="qo" onclick="qa(5,3)">D. Пятна Джейнуэя при физикальном осмотре</button></div><div class="qexp" id="qe5"><strong>✅ C — Патологическое накопление ¹⁸F-ФДГ при ПЭТ/КТ (в зоне протеза клапана)</strong><br>В гайдлайнах ESC 2015 и 2023 гг. аномальное накопление радиофармпрепарата при ¹⁸F-ФДГ ПЭТ/КТ вокруг протезированного клапана (имплантированного более 3 месяцев назад) получило статус БОЛЬШОГО критерия поражения эндокарда. ОФЭКТ/КТ с мечеными ауторадиолейкоцитами также признана эквивалентным большим критерием. Лихорадка, наркомания, пятна Джейнуэя, узелки Ослера и пятна Рота — это МАЛЫЕ критерии.</div></div>
+
+  <div class="qs" id="q6"><h4><span class="qn">В7.</span> Пациенту с MRSA-эндокардитом протеза клапана к ванкомицину добавлен рифампицин. На 3-й неделе терапии наступает клиническое ухудшение. Какова наиболее вероятная микробиологическая причина?</h4><div class="qopts"><button class="qo" onclick="qa(6,0)">A. Нефротоксичность ванкомицина — потеря эффективности из-за ОПП</button><button class="qo" onclick="qa(6,1)">B. Селекция резистентности к рифампицину у штамма стафилококка во время терапии</button><button class="qo" onclick="qa(6,2)">C. Рифампицин аутоиндуцировал собственный метаболизм — концентрация упала</button><button class="qo" onclick="qa(6,3)">D. Ошибочный выбор — следовало изначально использовать линезолид</button></div><div class="qexp" id="qe6"><strong>✅ B — Формирование резистентности к рифампицину</strong><br>Стафилококки (как CoNS, так и S. aureus) обладают феноменальной способностью быстро формировать устойчивость к рифампицину за счет точечных мутаций в гене rpoB (кодирующем β-субъединицу РНК-полимеразы). Даже при комбинации с ванкомицином этот риск сохраняется. При ухудшении состояния: срочный повторный забор крови и определение чувствительности к рифампицину. При подтверждении мутации — переход на комбинацию линезолида с даптомицином или резервные схемы.</div></div>
+
+  <div class="qs" id="q7"><h4><span class="qn">В8.</span> Пациенту с механическим протезом клапана, получающему варфарин, по поводу ИЭПК назначен рифампицин. Что произойдет с показателем МНО?</h4><div class="qopts"><button class="qo" onclick="qa(7,0)">A. МНО повысится — действие варфарина усилится (риск тромбоза снизится)</button><button class="qo" onclick="qa(7,1)">B. МНО резко снизится — рифампицин индуцирует метаболизм варфарина → катастрофический риск тромбоза протеза</button><button class="qo" onclick="qa(7,2)">C. Существенных изменений не будет — рифампицин не влияет на варфарин</button><button class="qo" onclick="qa(7,3)">D. МНО будет непредсказуемо колебаться, но обычно нарастает через неделю</button></div><div class="qexp" id="qe7"><strong>✅ B — МНО резко снизится (катастрофический риск тромбоза)</strong><br>Рифампицин — мощнейший индуктор изоферментов цитохрома P450 (включая CYP2C9, метаболизирующий S-варфарин) и P-гликопротеина. Это многократно ускоряет клиренс варфарина: антикоагулянтный эффект исчезает, МНО падает до субтерапевтических цифр, создавая смертельную угрозу тромбоза механического клапана. Тактика: ежедневный контроль МНО, увеличение дозы варфарина в 2–5 раз. ПРЕДОСТЕРЕЖЕНИЕ: при отмене рифампицина индукция ферментов угасает за 1–2 недели — дозу варфарина необходимо заблаговременно снизить, иначе разовьется фатальное кровотечение.</div></div>
+
+  <div class="qs" id="q8"><h4><span class="qn">В9.</span> Какой из перечисленных карбапенемов КАТЕГОРИЧЕСКИ ПРОТИВОПОКАЗАН для лечения ВАП, вызванной Pseudomonas aeruginosa?</h4><div class="qopts"><button class="qo" onclick="qa(8,0)">A. Меропенем</button><button class="qo" onclick="qa(8,1)">B. Эртапенем</button><button class="qo" onclick="qa(8,2)">C. Имипенем-циластатин</button><button class="qo" onclick="qa(8,3)">D. Дорипенем</button></div><div class="qexp" id="qe8"><strong>✅ B — Эртапенем</strong><br>Эртапенем обладает ПРИРОДНОЙ НЕЭФФЕКТИВНОСТЬЮ в отношении Pseudomonas aeruginosa и Acinetobacter baumannii. У синегнойной палочки отсутствует пориновый белок OprD, через который проникает эртапенем, а также активно функционируют помпы MexAB-OprM. Эртапенем категорически запрещено применять при синегнойных инфекциях, ВАП и медиастинитах. Меропенем, имипенем, цефепим, пиперациллин-тазобактам и цефтазидим сохраняют антисинегнойную активность.</div></div>
+
+  <div class="qs" id="q9"><h4><span class="qn">В10.</span> Какова современная целевая фармакокинетическая мишень терапевтического лекарственного мониторинга ванкомицина (вместо одного показателя trough)?</h4><div class="qopts"><button class="qo" onclick="qa(9,0)">A. Остаточная концентрация (trough) 15–20 мг/л (традиционная мишень)</button><button class="qo" onclick="qa(9,1)">B. Отношение суточной площади под кривой к МПК (AUC₂₄/MIC) 400–600 мг·ч/л (консенсус ASHP/IDSA 2020)</button><button class="qo" onclick="qa(9,2)">C. Пиковая концентрация &gt;40 мг/л</button><button class="qo" onclick="qa(9,3)">D. Достаточно поддерживать остаточную концентрацию &gt;10 мг/л при всех инфекциях</button></div><div class="qexp" id="qe9"><strong>✅ B — Отношение AUC₂₄/MIC 400–600 мг·ч/л</strong><br>В совместном консенсусном руководстве ASHP/IDSA/SIDP 2020 года мониторинг исключительно по остаточной концентрации (trough) официально признан устаревшим. Обоснование: остаточная концентрация 15–20 мг/л часто ведет к передозировке (AUC &gt;600–700) и провоцирует острое почечное повреждение, не увеличивая клиническую эффективность. Рекомендовано использовать расчет AUC₂₄/MIC в диапазоне 400–600 мг·ч/л с помощью байесовского программного обеспечения по двум концентрациям (пик + спад).</div></div>
+
+  <div class="qs" id="q10"><h4><span class="qn">В11.</span> У пациента с имплантированным 2 года назад постоянным электрокардиостимулятором верифицирована бактериемия MRSA. Какова правильная тактика ведения?</h4><div class="qopts"><button class="qo" onclick="qa(10,0)">A. Внутривенная терапия ванкомицином 6 недель — антибиотиков достаточно, систему сохранить</button><button class="qo" onclick="qa(10,1)">B. Полная эксплантация всей системы (электроды + генератор) + АБТ; реимплантация не ранее 14 дней чистых посевов</button><button class="qo" onclick="qa(10,2)">C. Удалить только корпус стимулятора из кармана, электроды оставить — этого достаточно</button><button class="qo" onclick="qa(10,3)">D. Наблюдение и контроль ЧП-ЭхоКГ через 1 неделю — удалять только при обнаружении вегетаций</button></div><div class="qexp" id="qe10"><strong>✅ B — Полное удаление системы + системная АБТ; отсроченная реимплантация</strong><br>Бактериемия S. aureus при наличии имплантированного кардиостимулятора/дефибриллятора — абсолютное показание к полному удалению всей системы (генератор + ВСЕ электроды). Причины: (1) S. aureus контаминирует электроды более чем в 50% случаев; (2) эффективность одних антибиотиков без удаления &lt;25% из-за биопленки; (3) персистенция и рецидив бактериемии жизнеугрожающи. Длительность АБТ: ≥2 недель от первого стерильного посева (при неосложненной форме) и ≥6 недель при эндокардите. Реимплантация — не ранее 14 дней в новом анатомическом ложе.</div></div>
+
+  <div class="qs" id="q11"><h4><span class="qn">В12.</span> Какая комбинация противомикробных препаратов является АБСОЛЮТНЫМ ПРОТИВОПОКАЗАНИЕМ из-за практически полной фармакокинетической нейтрализации эффекта?</h4><div class="qopts"><button class="qo" onclick="qa(11,0)">A. Ванкомицин + Пиперациллин-тазобактам</button><button class="qo" onclick="qa(11,1)">B. Вориконазол + Рифампицин</button><button class="qo" onclick="qa(11,2)">C. Линезолид + Ванкомицин</button><button class="qo" onclick="qa(11,3)">D. Меропенем + Колистин</button></div><div class="qexp" id="qe11"><strong>✅ B — Вориконазол + Рифампицин</strong><br>Рифампицин индуцирует ферменты CYP2C19 и CYP3A4, метаболизирующие вориконазол, снижая концентрацию вориконазола в плазме более чем на 96% (вплоть до неопределяемых величин). Это делает противогрибковую терапию полностью неэффективной и внесено в официальные инструкции как АБСОЛЮТНОЕ ПРОТИВОПОКАЗАНИЕ. При необходимости сочетания антимикотика (аспергиллез) и рифампицина (биопленки стафилококка) вориконазол заменяют на липосомальный амфотерицин B или изавуконазол. Ванкомицин + пиперациллин-тазобактам увеличивает риск ОПП, но не нейтрализует эффект; меропенем + колистин — стандартная комбинация при XDR-инфекциях.</div></div>
+</section>
+
+<div class="footnote">
+  📚 Источники: Клинические рекомендации Общества инфекционистов и кардиологов (ESC Guidelines on Infective Endocarditis 2023; AHA/IDSA 2025); Практические рекомендации ФАР и РКО по сепсису и инфекциям в хирургии; Руководства IDSA по нозокомиальной и ИВЛ-ассоциированной пневмонии; Консенсус ASHP/IDSA/SIDP по мониторингу ванкомицина 2020; Руководство ISHLT по инфекциям искусственных желудочков сердца (LVAD) 2020; Рекомендации STS по профилактике инфекций области хирургического вмешательства в кардиохирургии. Всегда учитывайте локальный микробиологический паспорт стационара и консультируйтесь с клиническим фармакологом в сложных клинических случаях.
+  <br><br>Создано для кардиохирургов, реаниматологов и клинических фармакологов · StarleyBy · 2025
+</div>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const tgBtns=document.querySelectorAll('.tg-btn');
+function gt(i,b){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgBtns.forEach(n=>n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  // scroll to content start (below sticky nav)
+  const page=document.querySelector('.page');
+  if(page){const y=page.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:y,behavior:'smooth'});}
+  else{window.scrollTo({top:0,behavior:'smooth'});}
+}
+const TOTAL=12;
+let sc=new Array(TOTAL).fill(null);
+// correct answer indices (0=A,1=B,2=C,3=D)
+// Q1:B=1, Q2:C=2, Q3:C=2, Q4:B=1, Q5:B=1, Q6:C=2, Q7:B=1, Q8:B=1, Q9:B=1, Q10:B=1, Q11:B=1, Q12:B=1
+const correct=[1,2,2,1,1,2,1,1,1,1,1,1];
+function qa(qi,ci){
+  if(sc[qi]!==null)return;
+  const q=document.getElementById('q'+qi);
+  const opts=q.querySelectorAll('.qo');
+  const exp=document.getElementById('qe'+qi);
+  opts.forEach(o=>o.disabled=true);
+  const ok=ci===correct[qi];
+  sc[qi]=ok;
+  opts[ci].classList.add(ok?'correct':'wrong');
+  if(!ok)opts[correct[qi]].classList.add('reveal');
+  exp.classList.add('show');
+  qupdate();
+}
+function qupdate(){
+  const ans=sc.filter(s=>s!==null).length;
+  const right=sc.filter(s=>s===true).length;
+  document.getElementById('qscr').textContent=right+' / '+ans;
+  document.getElementById('qpbar').style.width=(right/TOTAL*100)+'%';
+  const msgs=['Ответьте на вопросы ниже','Продолжайте!','Хороший прогресс!','Отличный результат!','Превосходно! 🏆'];
+  document.getElementById('qmsg').textContent=ans===TOTAL?
+    (right>=10?'🏆 Великолепно! '+right+'/12':'✅ Завершено: '+right+'/12 — ознакомьтесь с пояснениями выше'):
+    msgs[Math.min(Math.floor(right/3),4)];
+}
+function qreset(){
+  sc=new Array(TOTAL).fill(null);
+  document.querySelectorAll('.qo').forEach(o=>{o.classList.remove('correct','wrong','reveal');o.disabled=false});
+  document.querySelectorAll('.qexp').forEach(e=>e.classList.remove('show'));
+  document.getElementById('qscr').textContent='0 / 12';
+  document.getElementById('qpbar').style.width='0';
+  document.getElementById('qmsg').textContent='Ответьте на вопросы ниже';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Временная наружная электрокардиостимуляция – Клиническое руководство</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09100f;--bg2:#0f1a18;--bg3:#152320;--bg4:#1c2e2a;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.03);
+  --text:#e4ede8;--muted:#6e8c80;--dim:#3a5048;
+  --blue:#4898e0;--blue-l:#7ab8f0;--blue-d:rgba(72,152,224,0.13);--blue-b:rgba(72,152,224,0.30);
+  --teal:#2ab89a;--teal-d:rgba(42,184,154,0.12);--teal-b:rgba(42,184,154,0.30);
+  --red:#e85050;--red-d:rgba(232,80,80,0.12);--red-b:rgba(232,80,80,0.30);
+  --gold:#e8c050;--gold-d:rgba(232,192,80,0.12);
+  --green:#3ec870;--green-d:rgba(62,200,112,0.12);
+  --amber:#d4892a;--amber-l:#f5b85a;--amber-d:rgba(212,137,42,0.13);--amber-b:rgba(212,137,42,0.30);
+  --violet:#9060d4;--violet-l:#b890f8;--violet-d:rgba(144,96,212,0.13);
+  --display:'Playfair Display',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65;overflow-x:hidden}
+::selection{background:rgba(72,152,224,.3)}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(160deg,#060e0c 0%,#0d1a16 55%,#121f1b 100%);border-bottom:1px solid var(--rim);padding:28px 22px 24px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 15% 50%,rgba(72,152,224,.10) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 85% 50%,rgba(42,184,154,.08) 0%,transparent 60%);pointer-events:none}
+.hdr-inner{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.hdr-eyebrow{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hdr-title{font-family:var(--display);font-size:clamp(22px,5vw,36px);font-weight:800;line-height:1.15;letter-spacing:-.01em;color:var(--blue-l)}
+.hdr-sub{font-size:13px;color:var(--muted);margin-top:10px;max-width:680px;line-height:1.55}
+.hdr-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hdr-pill{font-size:11px;font-weight:600;padding:4px 12px;border-radius:30px;letter-spacing:.03em}
+.pill-blue{background:var(--blue-d);color:var(--blue-l);border:1px solid var(--blue-b)}
+.pill-teal{background:var(--teal-d);color:var(--teal);border:1px solid var(--teal-b)}
+.pill-red{background:var(--red-d);color:var(--red);border:1px solid var(--red-b)}
+.pill-amber{background:var(--amber-d);color:var(--amber-l);border:1px solid var(--amber-b)}
+
+/* ── NAV ── */
+.nav-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:11px 16px;position:sticky;top:0;z-index:200}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:960px;margin:0 auto}
+.nb{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 4px 7px;cursor:pointer;transition:all .16s;font-family:var(--sans)}
+.nb:hover{border-color:rgba(72,152,224,.4);background:rgba(72,152,224,.06)}
+.nb.active{background:rgba(72,152,224,.13);border-color:var(--blue)}
+.nb-icon{font-size:17px;line-height:1}
+.nb-lbl{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.nb.active .nb-lbl{color:var(--blue-l)}.nb:hover .nb-lbl{color:var(--text)}
+
+/* ── PAGE ── */
+.page{max-width:960px;margin:0 auto;padding:22px 18px 70px}
+.tab{display:none}.tab.active{display:block}
+
+/* ── SECTION HEADER ── */
+.sh{margin-bottom:20px}
+.sh h2{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.sh p{color:var(--muted);font-size:13px;margin-top:5px}
+.stitle{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 12px;padding-left:10px;border-left:2px solid var(--blue)}
+.dv{height:1px;background:var(--rim);margin:22px 0}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+
+/* ── CARDS ── */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:16px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.6}
+.card ul,.card ol{padding-left:16px}.card li{margin-bottom:5px}.card li strong{color:var(--text)}
+.card-blue{border-top:3px solid var(--blue)}.card-blue h3{color:var(--blue-l)}
+.card-teal{border-top:3px solid var(--teal)}.card-teal h3{color:var(--teal)}
+.card-gold{border-top:3px solid var(--gold)}.card-gold h3{color:var(--gold)}
+.card-red{border-top:3px solid var(--red)}.card-red h3{color:var(--red)}
+.card-amber{border-top:3px solid var(--amber)}.card-amber h3{color:var(--amber-l)}
+.card-violet{border-top:3px solid var(--violet)}.card-violet h3{color:var(--violet-l)}
+
+/* ── ALERT BOXES ── */
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-blue{background:var(--blue-d);border-left:3px solid var(--blue)}
+.box-teal{background:var(--teal-d);border-left:3px solid var(--teal)}
+.box-gold{background:var(--gold-d);border-left:3px solid var(--gold)}
+.box-red{background:var(--red-d);border-left:3px solid var(--red)}
+.box-amber{background:var(--amber-d);border-left:3px solid var(--amber)}
+.box-green{background:var(--green-d);border-left:3px solid var(--green)}
+.box-violet{background:var(--violet-d);border-left:3px solid var(--violet)}
+.box strong{font-weight:700}
+.box-blue strong{color:var(--blue-l)}.box-teal strong{color:var(--teal)}.box-gold strong{color:var(--gold)}.box-red strong{color:var(--red)}.box-amber strong{color:var(--amber-l)}
+
+/* ── TABLES ── */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);font-weight:700;padding:8px 11px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em;white-space:nowrap;color:var(--muted)}
+th.th-b{color:var(--blue-l)}th.th-t{color:var(--teal)}th.th-a{color:var(--amber-l)}th.th-r{color:var(--red)}
+td{padding:8px 11px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+td.v-b{color:var(--blue-l);font-weight:600}td.v-t{color:var(--teal);font-weight:600}td.v-r{color:var(--red);font-weight:600}td.v-a{color:var(--amber-l);font-weight:600}td.v-g{color:var(--gold);font-weight:600}
+tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,255,255,.02)}td strong{color:var(--text)}
+
+/* ── BADGES ── */
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:30px;margin:1px;letter-spacing:.04em}
+.bdg-b{background:var(--blue-d);color:var(--blue-l)}.bdg-t{background:var(--teal-d);color:var(--teal)}
+.bdg-r{background:var(--red-d);color:var(--red)}.bdg-a{background:var(--amber-d);color:var(--amber-l)}
+.bdg-g{background:var(--gold-d);color:var(--gold)}.bdg-v{background:var(--violet-d);color:var(--violet-l)}
+
+/* ── MONO CODE BLOCK ── */
+.fm{font-family:var(--mono);font-size:12.5px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:9px 13px;margin:8px 0;color:var(--teal);display:block;white-space:pre}
+
+/* ── STEP LIST ── */
+.steps{counter-reset:step;padding:0;list-style:none}
+.steps li{counter-increment:step;display:flex;gap:12px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.steps li::before{content:counter(step);flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--blue-d);border:1px solid var(--blue-b);color:var(--blue-l);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps li strong{color:var(--text)}
+
+/* ── DUAL PANEL (comparison) ── */
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border-radius:var(--r2);overflow:hidden;border:1px solid var(--rim);margin-bottom:18px}
+.duel-a{background:linear-gradient(160deg,var(--bg3) 0%,rgba(72,152,224,.06) 100%);padding:20px 18px;border-right:1px solid var(--rim)}
+.duel-b{background:linear-gradient(200deg,var(--bg3) 0%,rgba(42,184,154,.06) 100%);padding:20px 18px;border-left:1px solid var(--rim)}
+.duel-mid{background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;gap:6px;padding:10px 0}
+.duel-mid-dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.duel-mid-lbl{font-family:var(--mono);font-size:8px;font-weight:700;color:var(--dim);letter-spacing:.06em;writing-mode:vertical-lr;text-orientation:mixed;transform:rotate(180deg)}
+.duel-label-a{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px}
+.duel-label-b{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.duel-a h3{font-size:15px;font-weight:700;color:var(--blue-l);margin-bottom:8px}
+.duel-b h3{font-size:15px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.duel-a p,.duel-a li,.duel-b p,.duel-b li{font-size:13px;color:var(--muted);line-height:1.6}
+.duel ul{padding-left:15px}.duel li{margin-bottom:4px}.duel li strong{color:var(--text)}
+@media(max-width:640px){.duel{grid-template-columns:1fr}.duel-mid{flex-direction:row;width:100%;height:32px;padding:0 10px}.duel-mid-lbl{writing-mode:horizontal-tb;transform:none}.duel-a{border-right:none;border-bottom:1px solid var(--rim)}.duel-b{border-left:none}}
+
+/* ── PARAM ROW ── */
+.param-row{display:grid;grid-template-columns:170px 130px 1fr;gap:0;border-bottom:1px solid var(--rim);padding:0}
+.param-row:last-child{border-bottom:none}
+.pr-name{padding:9px 12px;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--blue-l);background:var(--bg3);border-right:1px solid var(--rim)}
+.pr-val{padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--teal);border-right:1px solid var(--rim)}
+.pr-note{padding:9px 12px;font-size:12.5px;color:var(--muted)}
+
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:24px 0 0;border-top:1px solid var(--rim);margin-top:36px}
+@media(max-width:500px){.nav-grid{grid-template-columns:repeat(5,1fr)}.nb-lbl{font-size:8.5px}.hdr{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-eyebrow">Кардиохирургия · Реанимация и интенсивная терапия · Кардиология · Неотложная медицина</div>
+    <h1 class="hdr-title">Временная электрокардиостимуляция</h1>
+    <div class="hdr-sub">Клиническое руководство — показания, режимы стимуляции, определение порогов захвата и чувствительности, АВ-синхрония, механический захват, анализ ЭКГ и устранение сбоев, ведение пациентов в кардиохирургии и протоколы экстренной помощи. Для ОРИТ кардиохирургического профиля, кардиологических отделений и экстренной медицины.</div>
+    <div class="hdr-pills">
+      <span class="hdr-pill pill-blue">Режимы и параметры</span>
+      <span class="hdr-pill pill-teal">Пороги и настройка</span>
+      <span class="hdr-pill pill-amber">Устранение сбоев</span>
+      <span class="hdr-pill pill-red">Экстренная ЭКС / ЧПЭС</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<div class="nav-wrap">
+  <div class="nav-grid">
+    <button class="nb active" onclick="gt(0,this)"><span class="nb-icon">⚡</span><span class="nb-lbl">Показания и режимы</span></button>
+    <button class="nb" onclick="gt(1,this)"><span class="nb-icon">🔧</span><span class="nb-lbl">Настройка и параметры</span></button>
+    <button class="nb" onclick="gt(2,this)"><span class="nb-icon">🫀</span><span class="nb-lbl">АВ-синхрония и захват</span></button>
+    <button class="nb" onclick="gt(3,this)"><span class="nb-icon">📈</span><span class="nb-lbl">ЭКГ и траблшутинг</span></button>
+    <button class="nb" onclick="gt(4,this)"><span class="nb-icon">🏥</span><span class="nb-lbl">Особые случаи и безопасность</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 0 · ПОКАЗАНИЯ И РЕЖИМЫ СТИМУЛЯЦИИ
+══════════════════════════════════════════════════════════ -->
+<section class="tab active" id="t0">
+  <div class="sh"><h2>⚡ Показания и режимы стимуляции</h2><p>Показания к стимуляции, выбор оптимального режима и номенклатурный код NBG (NASPE/BPEG).</p></div>
+
+  <!-- Indications 3-column -->
+  <div class="stitle">Показания к временной электрокардиостимуляции</div>
+  <div class="g3">
+    <div class="card card-red">
+      <h3>🚨 Экстренные показания</h3>
+      <ul>
+        <li><strong>Гемодинамически нестабильная брадикардия</strong>, рефрактерная к атропину и симпатомиметикам</li>
+        <li><strong>Полная АВ-блокада (III ст.)</strong> с желудочковым выскальзывающим ритмом &lt;45 уд/мин и гипотензией</li>
+        <li><strong>Асистолия &gt;3 с</strong> или симптомные синусовые паузы</li>
+        <li><strong>АВ-блокада II ст. Мобитц II</strong> с широким комплексом QRS или гемодинамическим компромиссом</li>
+        <li><strong>Альтернирующая блокада ножек пучка Гиса</strong> / билатеральная блокада с синкопальными состояниями</li>
+      </ul>
+      <div class="box box-red"><strong>Примечание:</strong> Временная ЭКС не показана при асистолии, рефрактерной к СЛР, если не выявлена потенциально обратимая этиологическая причина.</div>
+    </div>
+    <div class="card card-blue">
+      <h3>🏥 Кардиохирургия и послеоперационный период</h3>
+      <ul>
+        <li><strong>Транзиторные нарушения проводимости</strong> после клапанной коррекции (ПАК, ПМК) или АКШ</li>
+        <li>АВ-узловая брадикардия, ускоренный идиовентрикулярный ритм, полная поперечная блокада сердца</li>
+        <li><strong>Узловой (нодальный) ритм</strong> — предсердная стимуляция восстанавливает АВ-синхронию и сердечный выброс</li>
+        <li>Суправентрикулярные тахиаритмии (сверхчастая подавляющая стимуляция / overdrive pacing)</li>
+        <li>Профилактическая страховочная стимуляция через миокардиальные (эпикардиальные) электроды (предсердные — справа от грудины, желудочковые — слева)</li>
+        <li>Впервые возникшая БЛНПГ / полная АВ-блокада после TAVI (до 25% случаев)</li>
+      </ul>
+      <div class="box box-blue"><strong>Эпикардиальные электроды:</strong> Пороги захвата прогрессивно возрастают в послеоперационном периоде из-за отека и фибринообразования. Электроды удаляют при стойком собственном ритме (обычно через несколько суток). Порог &gt;10 мА к 4–5 суткам является частой находкой.</div>
+    </div>
+    <div class="card card-teal">
+      <h3>🎯 Прочие клинические ситуации</h3>
+      <ul>
+        <li><strong>Сверхчастая подавляющая стимуляция:</strong> Трепетание предсердий, АВУРТ (режим AOO, частота до 800 мин⁻¹)</li>
+        <li><strong>Паузозависимая веретенообразная ЖТ (Torsades de pointes):</strong> Увеличение частоты до 90–110 уд/мин для укорочения интервала QT и подавления TdP</li>
+        <li><strong>ГКМП:</strong> Укорочение АВ-задержки для снижения градиента в ВТЛЖ (исторический метод; требует оценки специалиста)</li>
+        <li><strong>Купирование ЖТ:</strong> Сверхчастая стимуляция через желудочковый электрод (в современной практике применяется редко)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modes table -->
+  <div class="stitle">Восемь режимов стимуляции — номенклатура NBG</div>
+  <div class="card card-blue">
+    <h3>📋 Код NBG (NASPE/BPEG Generic Code)</h3>
+    <div class="g2" style="margin-bottom:14px">
+      <div class="box box-blue" style="margin:0">
+        <strong>Позиция I</strong> — Стимулируемая камера: <strong>A</strong> = Предсердие · <strong>V</strong> = Желудочек · <strong>D</strong> = Обе (Dual) · <strong>O</strong> = Нет
+      </div>
+      <div class="box box-teal" style="margin:0">
+        <strong>Позиция II</strong> — Детектируемая камера: <strong>A</strong> = Предсердие · <strong>V</strong> = Желудочек · <strong>D</strong> = Обе (Dual) · <strong>O</strong> = Нет
+      </div>
+      <div class="box box-amber" style="margin:0">
+        <strong>Позиция III</strong> — Ответ на детекцию: <strong>I</strong> = Ингибирование · <strong>T</strong> = Триггер (запуск) · <strong>D</strong> = Двойной (I+T) · <strong>O</strong> = Нет
+      </div>
+      <div class="box box-violet" style="margin:0">
+        <strong>Позиция IV</strong> — Частотная адаптация: <strong>R</strong> = Адаптивный к нагрузке · <strong>O</strong> = Нет
+      </div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th class="th-b">Режим</th><th>А-стим</th><th>А-сенс</th><th>V-стим</th><th>V-сенс</th><th style="min-width:260px">Клиническое применение</th></tr></thead>
+      <tbody>
+        <tr><td><span class="bdg bdg-b">DDD</span></td><td class="v-t">ДА</td><td class="v-t">ДА</td><td class="v-t">ДА</td><td class="v-t">ДА</td><td>Полная двухкамерная стимуляция «по требованию». Физиологическая АВ-синхрония — золотой стандарт при полной АВ-блокаде с сохранным синусовым узлом.</td></tr>
+        <tr><td><span class="bdg bdg-b">DDI</span></td><td class="v-t">ДА</td><td class="v-t">ДА</td><td class="v-t">ДА</td><td class="v-t">ДА</td><td>Детекция в предсердии ингибирует импульсы в обеих камерах, но не запускает желудочковую стимуляцию (без трекинга). Оптимален при предсердных тахиаритмиях (предотвращает тахикардию от стимулятора).</td></tr>
+        <tr><td><span class="bdg bdg-b">DVI</span></td><td class="v-t">ДА</td><td class="v-r">НЕТ</td><td class="v-t">ДА</td><td class="v-t">ДА</td><td>Стимуляция предсердий и желудочков без детекции предсердной активности. В современной практике вытеснен режимами DDI и DDD из-за риска предсердной конкуренции.</td></tr>
+        <tr><td><span class="bdg bdg-r">DOO</span></td><td>ДА <span class="bdg bdg-r">асинхр</span></td><td class="v-r">НЕТ</td><td>ДА <span class="bdg bdg-r">асинхр</span></td><td class="v-r">НЕТ</td><td>Фиксированная асинхронная двухкамерная стимуляция — электрокоагуляция, электромагнитные помехи (ЭМП), глубокая брадикардия. Кнопка EMERGENCY включает DOO на 80 уд/мин / 20 мА. Риск феномена «R-на-T»!</td></tr>
+        <tr><td><span class="bdg bdg-b">VVI</span></td><td class="v-r">НЕТ</td><td class="v-r">НЕТ</td><td class="v-t">ДА</td><td class="v-t">ДА</td><td>Желудочковая стимуляция «по требованию». Базовый страховочный режим — надежен и безопасен, но лишен гемодинамического преимущества АВ-синхронии.</td></tr>
+        <tr><td><span class="bdg bdg-r">VOO</span></td><td class="v-r">НЕТ</td><td class="v-r">НЕТ</td><td>ДА <span class="bdg bdg-r">асинхр</span></td><td class="v-r">НЕТ</td><td>Фиксированная асинхронная желудочковая стимуляция — только при недостоверной детекции или во время хирургической электрокоагуляции. Риск «R-на-T».</td></tr>
+        <tr><td><span class="bdg bdg-b">AAI</span></td><td class="v-t">ДА</td><td class="v-t">ДА</td><td class="v-r">НЕТ</td><td class="v-r">НЕТ</td><td>Предсердная стимуляция «по требованию» — изолированная дисфункция синусового узла (СССУ) при доказанном интактном АВ-проведении.</td></tr>
+        <tr><td><span class="bdg bdg-a">AOO</span></td><td>ДА <span class="bdg bdg-r">асинхр</span></td><td class="v-r">НЕТ</td><td class="v-r">НЕТ</td><td class="v-r">НЕТ</td><td>Асинхронная предсердная стимуляция — залповая сверхчастая стимуляция (burst) для купирования трепетания предсердий / СВТ через Меню №3 (до 800 мин⁻¹).</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-teal"><strong>Залповая стимуляция (Burst pacing):</strong> Высокочастотная стимуляция предсердий (до 800 мин⁻¹) в режиме AOO для купирования трепетания предсердий / СВТ — доступ через Меню №3 (RAP). Дефибриллятор обязан быть наготове!</div>
+  </div>
+
+  <!-- Mode selection algorithm -->
+  <div class="stitle">Алгоритм выбора режима электрокардиостимуляции</div>
+  <div class="card card-teal">
+    <h3>🌳 Какой режим выбрать?</h3>
+    <code class="fm">Функция синусового узла сохранена?
+│
+├── ДА
+│     Есть АВ-блокада?
+│     ├── ДА  →  DDD  (последовательная АВ-стимуляция, физиологическая)
+│     └── НЕТ →  AAI  (предсердная «по требованию»)
+│
+└── НЕТ (остановка / выраженная дисфункция синусового узла)
+      Требуется стимуляция обеих камер?
+      ├── ДА  →  DDD или DDI
+      └── НЕТ →  VVI  (только желудочковая «по требованию»)
+
+Предсердная тахиаритмия (ФП / ТП)?       →  DDI или VVI
+Электромагнитные помехи (ЭМП, коагуляция)? →  VOO / DOO</code>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 1 · НАСТРОЙКА И ПАРАМЕТРЫ
+══════════════════════════════════════════════════════════ -->
+<section class="tab" id="t1">
+  <div class="sh"><h2>🔧 Настройка и параметры</h2><p>Определение порогов стимуляции и чувствительности, диапазоны параметров и протокол ежедневного контроля.</p></div>
+
+  <!-- Parameters table -->
+  <div class="stitle">Регулируемые параметры стимулятора</div>
+  <div class="card card-blue">
+    <h3>📊 Диапазоны параметров и клиническое титрование</h3>
+    <div class="tw"><table>
+      <thead><tr><th class="th-b">Параметр</th><th class="th-t">Диапазон</th><th class="th-a">Стартовое значение</th><th>Клинические примечания</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Базовая частота (уд/мин)</strong></td><td class="v-t">30–200</td><td class="v-a">70–80 (взрослые)<br>100–120 (дети)</td><td>Устанавливают на 10–20 уд/мин выше собственной ЧСС. Постепенно снижают при отлучении от ЭКС.</td></tr>
+        <tr><td><strong>Выходной ток предсердий (мА)</strong></td><td class="v-t">0.1–20</td><td class="v-a">10 мА</td><td>Начинают с высокого уровня; титруют вниз до порога захвата; устанавливают рабочий уровень ≥2× от порога захвата.</td></tr>
+        <tr><td><strong>Выходной ток желудочков (мА)</strong></td><td class="v-t">0.1–20</td><td class="v-a">10 мА</td><td>Устанавливают ≥2× от порога захвата (порог безопасности: 2–3-кратный запас по току). Фиксированный минимум 5 мА не универсален — предпочтительна индивидуальная титрация.</td></tr>
+        <tr><td><strong>Предсердная чувствительность (мВ)</strong></td><td class="v-t">0.4–10</td><td class="v-a">2.0 мВ</td><td>Меньшее значение = выше чувствительность аппарата. Устанавливают на ½ от амплитуды детектируемого зубца P.</td></tr>
+        <tr><td><strong>Желудочковая чувствительность (мВ)</strong></td><td class="v-t">0.8–20</td><td class="v-a">4.0 мВ</td><td>Устанавливают на ½ от амплитуды детектируемого зубца R (обычно 3–5 мВ). Чрезмерная чувствительность (малые мВ) → гиперсенсинг.</td></tr>
+        <tr><td><strong>АВ-задержка (мс)</strong></td><td class="v-t">20–300 / авто 50–250</td><td class="v-a">150 мс или авто</td><td>Удлинение (180–200 мс) позволяет сохранить собственное проведение. Укорочение АВ-задержки при ГКМП — историческая методика.</td></tr>
+        <tr><td><strong>PVARP (мс)</strong></td><td class="v-t">150–500</td><td class="v-a">250 мс</td><td>Постжелудочковый рефрактерный период предсердий. Блокирует детекцию ретроградных зубцов P → предотвращает пейсмейкерную тахикардию (PMT).</td></tr>
+        <tr><td><strong>Верхняя частота трекинга (уд/мин)</strong></td><td class="v-t">80–230 / авто</td><td class="v-a">130 уд/мин</td><td>Ограничивает предельную частоту желудочковой стимуляции в режиме DDD при синусовой тахикардии.</td></tr>
+        <tr><td><strong>Длительность импульса (мс)</strong></td><td class="v-t">Фиксированная</td><td class="v-a">A 1.0 мс, V 1.5 мс</td><td>Заводская калибровка, пользователем не регулируется.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-red"><strong>Важно:</strong> Проверку порогов чувствительности и захвата следует проводить ежедневно и после любого изменения положения электродов. Категорически запрещено снижать выходной ток при проверке чувствительности у кардиостимулятор-зависимых пациентов — риск асистолии!</div>
+  </div>
+
+  <!-- Setup steps -->
+  <div class="stitle">Первичная настройка — определение порогов захвата и чувствительности</div>
+  <div class="duel">
+    <div class="duel-a">
+      <div class="duel-label-a">Пошагово — Порог захвата (Capture Threshold)</div>
+      <ol class="steps">
+        <li>Подключите электроды к разъемам с цветовой маркировкой (красный = желудочковый, желтый = предсердный; предсердные электроды выведены справа от грудины, желудочковые — слева).</li>
+        <li>Установите режим DDD или VVI. Базовая частота 70–80 уд/мин (выше спонтанного ритма).</li>
+        <li>Задайте <strong>высокий стартовый выходной ток</strong> (10–20 мА на желудочки, 10 мА на предсердия) для гарантированного первичного захвата.</li>
+        <li>Подтвердите захват по ЭКГ: за каждым спайком следует <strong>широкий комплекс QRS</strong> (желудочки) или <strong>зубец P</strong> (предсердия).</li>
+        <li>Плавно <strong>уменьшайте выходной ток</strong> до момента исчезновения комплексов на ЭКГ → зафиксируйте <em>порог захвата</em> (мА). Титрование сверху вниз — стандартный безопасный подход.</li>
+        <li>Установите рабочий выходной ток с запасом безопасности: <strong>≥2× от порога захвата</strong> (порог безопасности: 2–3-кратный запас) по протоколу отделения.</li>
+      </ol>
+      <div class="box box-teal" style="margin-top:12px"><strong>Типичные пороги:</strong> Трансвенозный эндокардиальный электрод в верхушке ПЖ: 0.5–1.5 мА · Миокардиальные (эпикардиальные) электроды: 1–5 мА · К 4–5 суткам могут превышать 10 мА.</div>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">настройка</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-b">
+      <div class="duel-label-b">Пошагово — Порог чувствительности (Sensing Threshold)</div>
+      <ol class="steps">
+        <li>Установите базовую частоту на 10 уд/мин ниже собственного ритма пациента, чтобы проявились спонтанные комплексы.</li>
+        <li>Если клинически безопасно (нет зависимости от ЭКС), выходной ток можно временно уменьшить. <strong>Категорически запрещено при полной АВ-блокаде и у стимулятор-зависимых пациентов!</strong></li>
+        <li>Увеличивайте порог чувствительности (вращение против часовой стрелки / рост мВ), пока индикатор Sense не перестанет мигать → точка гипосенсинга.</li>
+        <li>Плавно повышайте чувствительность (вращение по часовой стрелке / снижение мВ), пока индикатор Sense не начнет устойчиво мигать на каждый собственный зубец → <em>порог чувствительности</em>.</li>
+        <li>Установите рабочую чувствительность равной <strong>½ от порогового значения</strong> (например, при пороге 2 мВ установите 1 мВ для 2-кратного запаса безопасности).</li>
+      </ol>
+      <div class="box box-red" style="margin-top:12px"><strong>Гиперсенсинг</strong> вызывает ложное подавление стимуляции — катастрофично у зависимых пациентов (асистолия). <strong>Гипосенсинг</strong> ведет к асинхронной стимуляции с риском фибрилляции желудочков («R-на-T»).</div>
+    </div>
+  </div>
+
+  <!-- Daily checks -->
+  <div class="stitle">Ежедневный контроль параметров и документация</div>
+  <div class="card card-gold">
+    <h3>📋 Протокол ежедневного мониторинга ЭКС</h3>
+    <div class="g2">
+      <ul>
+        <li>Оцените собственный ритм, временно <strong>снизив частоту стимуляции</strong> (НЕ уменьшайте выходной ток!)</li>
+        <li>Проверьте порог захвата — подтвердите, что рабочий ток составляет ≥2× от порога</li>
+        <li>Проверьте порог чувствительности — подтвердите запас безопасности (½ от пороговых мВ)</li>
+        <li>Осмотрите фиксацию и механическую надежность разъемов и проводников</li>
+      </ul>
+      <ul>
+        <li>Проверьте заряд элемента питания (9 В; замена еженедельно для щелочных, раз в 16 суток для литиевых)</li>
+        <li>Задокументируйте АВ-задержку, PVARP, наличие слияния комплексов (fusion) или асинхронии</li>
+        <li>Выполните полный контроль после любой транспортировки, процедуры и дефибрилляции</li>
+        <li>Обязательно повторите проверку после любой репозиции электродов</li>
+      </ul>
+    </div>
+    <div class="box box-amber" style="margin-top:8px"><strong>Пренебрежение ежедневным контролем порогов — наиболее частая причина нераспознанной потери захвата (loss of capture)!</strong></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 2 · АВ-СИНХРОНИЯ И МЕХАНИЧЕСКИЙ ЗАХВАТ
+══════════════════════════════════════════════════════════ -->
+<section class="tab" id="t2">
+  <div class="sh"><h2>🫀 АВ-синхрония и захват</h2><p>Физиология предсердно-желудочковой синхронии и критически важное различие между электрическим и механическим захватом.</p></div>
+
+  <!-- AV synchrony -->
+  <div class="stitle">Значение АВ-синхронии — особенно в кардиохирургии</div>
+  <div class="duel">
+    <div class="duel-a">
+      <div class="duel-label-a">Физиологическое значение</div>
+      <ul>
+        <li><strong>Вклад предсердий (atrial kick):</strong> Систола предсердий обеспечивает 20–30% конечно-диастолического наполнения желудочков — критично при диастолической дисфункции и сниженном комплаенсе миокарда.</li>
+        <li><strong>Сердечный выброс:</strong> Утрата АВ-синхронии (например, при стимуляции в режиме VVI) снижает сердечный выброс на 15–25% у кардиохирургических пациентов.</li>
+        <li><strong>Послеоперационный период:</strong> После пережатия аорты и кардиоплегии миокард ригиден (ишемически-реперфузионный отек) — зависимость от предсердной преднагрузки резко возрастает.</li>
+        <li><strong>Узловой (нодальный) ритм:</strong> Крайне частая находка после АКШ и клапанной коррекции; предсердная стимуляция с частотой чуть выше узлового ритма восстанавливает АВ-синхронию без желудочковой диссинхронии и достоверно улучшает гемодинамику.</li>
+      </ul>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">АВ-синхр</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-b">
+      <div class="duel-label-b">DDD против VVI — Клинический выбор</div>
+      <ul>
+        <li><strong>Режим DDD предпочтителен:</strong> Сохранная функция синусового узла, АВ-блокада, гемодинамическая нестабильность, состояние после операций на открытом сердце при наличии миокардиальных электродов, полная поперечная блокада после ПАК или АКШ.</li>
+        <li><strong>Режим VVI допустим:</strong> Необходима только базовая желудочковая страховка, отсутствие предсердных электродов или фоновая постоянная фибрилляция/трепетание предсердий.</li>
+      </ul>
+      <div class="box box-teal" style="margin-top:10px"><strong>Оптимизируйте АВ-задержку</strong> до 150–180 мс. Чрезмерно короткая: обрывает наполнение желудочков. Чрезмерно длинная: возникает интерференция с собственным проведением и псевдосливные комплексы.</div>
+      <div class="box box-blue" style="margin-top:8px"><strong>После TAVI:</strong> Новая блокада ЛНПГ или полная АВ-блокада развивается у 15–25% пациентов → временная трансвенозная ЭКС до восстановления проводимости или имплантации постоянного ЭКС.</div>
+    </div>
+  </div>
+
+  <!-- Electrical vs mechanical capture -->
+  <div class="stitle">Электрический захват против механического захвата — фундаментальное различие</div>
+  <div class="card card-red">
+    <h3>⚠️ Ключевой принцип безопасного ведения электрокардиостимуляции</h3>
+    <div class="g2" style="margin-bottom:16px">
+      <div>
+        <p style="color:var(--blue-l);font-weight:700;margin-bottom:8px">⚡ Электрический захват</p>
+        <ul>
+          <li>Спайк стимулятора сопровождается широким комплексом QRS (желудочки) или зубцом P (предсердия) на ЭКГ</li>
+          <li>Подтверждает успешную деполяризацию миокарда импульсом тока</li>
+          <li><strong>НЕ ГАРАНТИРУЕТ эффективного сокращения сердца и ударного объема!</strong></li>
+        </ul>
+      </div>
+      <div>
+        <p style="color:var(--teal);font-weight:700;margin-bottom:8px">💓 Механический захват</p>
+        <ul>
+          <li>Фактическое механическое сокращение миокарда, формирующее сердечный выброс и пульсовую волну</li>
+          <li><strong>Требует обязательного раздельного подтверждения</strong> при любой нестабильности гемодинамики</li>
+          <li>Методы подтверждения: пальпация пульса на крупных артериях, пульсовая волна инвазивного АД, плетизмограмма пульсоксиметра или прикроватная ЭхоКГ (POCUS)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-red"><strong>⚠️ При электромеханической диссоциации (ЭМД / PEA) на мониторе виден электрический захват при полном отсутствии сердечного выброса!</strong> Наличие комплекса QRS на мониторе недостаточно — всегда верифицируйте механический захват по пульсу или кривой инвазивного АД у нестабильных пациентов.</div>
+
+    <!-- SVG diagram -->
+    <svg viewBox="0 0 700 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;margin:18px auto;display:block;">
+      <!-- Panel 1: Electrical + Mechanical -->
+      <rect x="10" y="10" width="210" height="155" rx="12" fill="rgba(42,184,154,0.08)" stroke="rgba(42,184,154,0.4)" stroke-width="1.5"/>
+      <text x="115" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2ab89a" font-family="IBM Plex Mono, monospace">✔ ЭЛЕКТРИЧ. + МЕХАНИЧ.</text>
+      <line x1="48" y1="105" x2="48" y2="58" stroke="#e85050" stroke-width="2.5"/>
+      <line x1="48" y1="58" x2="50" y2="105" stroke="#e85050" stroke-width="2.5"/>
+      <polyline points="66,105 76,105 84,58 92,138 100,105 130,105" fill="none" stroke="#4898e0" stroke-width="2.5"/>
+      <line x1="130" y1="105" x2="205" y2="105" stroke="#4898e0" stroke-width="1.5"/>
+      <text x="115" y="142" text-anchor="middle" font-size="11" fill="#2ab89a" font-family="IBM Plex Sans, sans-serif">Спайк → QRS</text>
+      <text x="115" y="157" text-anchor="middle" font-size="11" fill="#2ab89a" font-family="IBM Plex Sans, sans-serif">+ отчетливый пульс</text>
+      <!-- Panel 2: Electrical only (PEA) -->
+      <rect x="243" y="10" width="214" height="155" rx="12" fill="rgba(232,192,80,0.08)" stroke="rgba(232,192,80,0.4)" stroke-width="1.5"/>
+      <text x="350" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e8c050" font-family="IBM Plex Mono, monospace">⚠ ТОЛЬКО ЭЛЕКТРИЧ. (ЭМД)</text>
+      <line x1="278" y1="105" x2="278" y2="58" stroke="#e85050" stroke-width="2.5"/>
+      <line x1="278" y1="58" x2="280" y2="105" stroke="#e85050" stroke-width="2.5"/>
+      <polyline points="296,105 306,105 314,58 322,138 330,105 358,105" fill="none" stroke="#4898e0" stroke-width="2.5"/>
+      <line x1="358" y1="105" x2="448" y2="105" stroke="#4898e0" stroke-width="1.5"/>
+      <text x="350" y="142" text-anchor="middle" font-size="11" fill="#e8c050" font-family="IBM Plex Sans, sans-serif">Комплекс QRS есть</text>
+      <text x="350" y="157" text-anchor="middle" font-size="11" fill="#e8c050" font-family="IBM Plex Sans, sans-serif">— пульс отсутствует</text>
+      <!-- Panel 3: No capture -->
+      <rect x="479" y="10" width="212" height="155" rx="12" fill="rgba(232,80,80,0.08)" stroke="rgba(232,80,80,0.4)" stroke-width="1.5"/>
+      <text x="585" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e85050" font-family="IBM Plex Mono, monospace">✖ НЕТ ЗАХВАТА (LOSS)</text>
+      <line x1="514" y1="105" x2="514" y2="58" stroke="#e85050" stroke-width="2.5"/>
+      <line x1="514" y1="58" x2="516" y2="105" stroke="#e85050" stroke-width="2.5"/>
+      <line x1="530" y1="105" x2="683" y2="105" stroke="#4898e0" stroke-width="1.5"/>
+      <text x="585" y="142" text-anchor="middle" font-size="11" fill="#e85050" font-family="IBM Plex Sans, sans-serif">Только спайки</text>
+      <text x="585" y="157" text-anchor="middle" font-size="11" fill="#e85050" font-family="IBM Plex Sans, sans-serif">— нет QRS, нет пульса</text>
+    </svg>
+  </div>
+
+  <!-- Transcutaneous pacing -->
+  <div class="stitle">Чрескожная электрокардиостимуляция — переходный мост к стабильному доступу</div>
+  <div class="duel">
+    <div class="duel-a">
+      <div class="duel-label-a">Техника и параметры</div>
+      <ul>
+        <li><strong>Расположение электродов-пластин:</strong> Передне-заднее предпочтительно (меньший порог захвата); передне-боковое допустимо.</li>
+        <li>Стартуют с силы тока 40–80 мА; увеличивают с шагом 10 мА до появления широкого комплекса QRS на ЭКГ.</li>
+        <li>Типичный ток захвата: 50–100 мА; может потребоваться до 150–200 мА.</li>
+        <li>Частота: 60–80 уд/мин при брадикардии; 90–110 уд/мин при TdP.</li>
+        <li>Может быть неэффективна при выраженной гипотермии (&lt;30°C) — требуется активное согревание.</li>
+      </ul>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">ЧЭКС</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-b">
+      <div class="duel-label-b">Ключевые клинические аспекты</div>
+      <ul>
+        <li><strong>Всегда проверяйте механический захват</strong> по пульсу на бедренной артерии или артериальной линии — сокращения мышц груди могут имитировать комплекс QRS на ЭКГ.</li>
+        <li>Обязательно обеспечьте <strong>анальгезию и седацию</strong> (морфин 1–2 мг + мидазолам 1–2 мг в/в) — чрескожная стимуляция крайне болезненна.</li>
+        <li>Чрескожная стимуляция является <em>временной мерой</em> — немедленно организуйте трансвенозную или эпикардиальную ЭКС.</li>
+      </ul>
+      <div class="box box-red" style="margin-top:10px"><strong>Сокращения скелетных мышц</strong> при чрескожной ЭКС могут создавать артефакты, идентичные комплексам QRS на мониторе, создавая ложную иллюзию захвата. Проверяйте механический захват только по пульсу на артериях или кривой инвазивного АД!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 3 · ЭКГ И ТРАБЛШУТИНГ
+══════════════════════════════════════════════════════════ -->
+<section class="tab" id="t3">
+  <div class="sh"><h2>📈 ЭКГ и устранение сбоев (Траблшутинг)</h2><p>Диагностика и устранение проблем стимуляции — нарушения генерации импульса, захвата и чувствительности.</p></div>
+
+  <!-- ECG patterns table -->
+  <div class="stitle">ЭКГ-паттерны — распознавание сбоев стимуляции</div>
+  <div class="card card-blue">
+    <h3>🔍 Картина на ЭКГ и ее клиническое значение</h3>
+    <div class="tw"><table>
+      <thead><tr><th class="th-b" style="min-width:200px">ЭКГ-картина</th><th class="th-r">Проблема</th><th>Механизм</th><th class="th-t">Тактика действий</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Спайк нанесен, комплекс QRS отсутствует</strong></td><td class="v-r">Нарушение захвата (Failure to capture)</td><td>Порог стимуляции превышен; смещение (дислокация) электрода; <strong>гиперкалиемия</strong> (главная электролитная причина!); ацидоз; ишемия; отек миокарда</td><td class="v-t">Увеличить силу тока (мА); рентген-контроль положения электрода; экстренно определить электролиты — в первую очередь исключить <strong>гиперкалиемию</strong></td></tr>
+        <tr><td><strong>Нет спайков стимулятора при брадикардии (в режиме Demand)</strong></td><td class="v-r">Гиперсенсинг (Oversensing)</td><td>Стимулятор ингибируется паразитными сигналами — зубец T, миопотенциалы скелетных мышц, перекрестные помехи (cross-talk), электромагнитные наводки</td><td class="v-t">Уменьшить чувствительность (увеличить порог в мВ); проверить целостность кабелей; при гиперсенсинге зубца T → удлинить PVARP</td></tr>
+        <tr><td><strong>Спайк наносится после или внутрь собственного QRS</strong></td><td class="v-r">Гипосенсинг (Undersensing)</td><td>Собственный зубец R не распознается → стимуляция вслепую → конкуренция ритмов → риск феномена «R-на-T» и ФЖ</td><td class="v-t">Увеличить чувствительность (уменьшить значение в мВ); заново переопределить порог чувствительности</td></tr>
+        <tr><td><strong>Узкий QRS после предсердного спайка, желудочковый спайк отсутствует</strong></td><td class="v-t">Интактное АВ-проведение (норма)</td><td>Собственное АВ-проведение опережает запрограммированную АВ-задержку стимулятора</td><td class="v-t">Вмешательство не требуется; можно удлинить АВ-задержку для поддержки собственного проведения</td></tr>
+        <tr><td><strong>Комплекс QRS за каждым спайком, пульс не определяется</strong></td><td class="v-r">Электрический захват без механического (ЭМД / PEA)</td><td>Электрическая деполяризация миокарда без эффективного сокращения</td><td class="v-t">Подтвердить по артериальной линии / ЭхоКГ; протокол СЛР, экстренно устранить обратимые причины (тампонада, пневмоторакс, гиповолемия)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Troubleshooting table -->
+  <div class="stitle">Систематический алгоритм устранения сбоев</div>
+  <div class="box box-teal" style="margin-bottom:14px"><strong>Порядок диагностики:</strong> Нарушение генерации импульса (Failure to pace) → Нарушение захвата (Failure to capture) → Нарушение чувствительности (Failure to sense). При сомнениях в правильности детекции временно переключите стимулятор в режим VOO/DOO для обеспечения перфузии (учитывая риск «R-на-T»).</div>
+  <div class="card card-amber">
+    <h3>🔧 Руководство по устранению неполадок</h3>
+    <div class="tw"><table>
+      <thead><tr><th class="th-a" style="min-width:180px">Проблема</th><th>Возможные причины</th><th class="th-t">Неотложные действия</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Отсутствие спайков стимулятора</strong></td><td>Разряд батареи; отошедший контакт разъема; аппарат выключен; обрыв или перелом проводника</td><td class="v-t">Заменить батарею 9 В; проверить плотность всех контактов; увеличить частоту выше собственного ритма для проверки формирования спайков</td></tr>
+        <tr><td><strong>Спайки есть, нет захвата</strong></td><td>Дислокация электрода; высокий порог (отек, фиброз); малая сила тока; <strong>гиперкалиемия</strong> или ацидоз; острая ишемия миокарда</td><td class="v-t">Увеличить выходной ток (до максимума 20 мА на желудочках); рентген ОГК для контроля электрода; экстренно исключить гиперкалиемию</td></tr>
+        <tr><td><strong>Гипосенсинг</strong> (спайки наносятся невзирая на ритм)</td><td>Слишком низкая чувствительность (число мВ завышено); перелом электрода; плохой контакт с миокардом; инфаркт в зоне контакта</td><td class="v-t">Повысить чувствительность (снизить мВ) до стабильного мигания индикатора Sense на каждый спонтанный комплекс QRS</td></tr>
+        <tr><td><strong>Гиперсенсинг</strong> (нет импульсов при брадикардии)</td><td>Слишком высокая чувствительность (число мВ занижено); детекция зубца T; миопотенциалы грудных мышц; перекрестные наводки</td><td class="v-t">Снизить чувствительность (увеличить мВ); при гиперсенсинге зубца T → удлинить PVARP или временно перейти в VVI/асинхронный режим</td></tr>
+        <tr><td><strong>Пейсмейкерная тахикардия (PMT)</strong></td><td>Ретроградно проведенный зубец P воспринимается предсердным каналом → запускает желудочковый спайк на верхней частоте трекинга</td><td class="v-t">Удлинить PVARP (с 250 до 350 мс) или переключить в DDI. Прикладывание магнита к наружным временным стимуляторам действует непредсказуемо и не является стандартом.</td></tr>
+        <tr><td><strong>Стимуляция диафрагмы (икота, подергивания)</strong></td><td>Высокий выходной ток; близкое расположение электрода к левому диафрагмальному нерву (эпикардиальные электроды на ЛЖ)</td><td class="v-t">Уменьшить силу тока, если сохраняется достаточный запас захвата (≥2×); при необходимости переместить электрод</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- Clinical scenarios -->
+  <div class="stitle">Параметры стимуляции по клиническим сценариям</div>
+  <div class="g2">
+    <div class="card card-blue">
+      <h3>🫀 Синдром слабости синусового узла (интактное АВ-проведение)</h3>
+      <ul>
+        <li>Режим: <strong>AAI</strong> или DDD (при пограничном АВ-проведении)</li>
+        <li>Базовая частота: 60–80 уд/мин</li>
+        <li>Выходной ток предсердий: ≥2× от порога (обычно 5–8 мА)</li>
+        <li>Предсердная чувствительность: 0.5–1.5 мВ (½ от амплитуды P)</li>
+        <li>АВ-задержка: удлиненная (200 мс) для сохранения собственного желудочкового проведения</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3>🫀 Полная АВ-блокада (АВ-диссоциация)</h3>
+      <ul>
+        <li>Режим: <strong>DDD</strong> (предпочтителен) или VVI (базовая страховка)</li>
+        <li>Базовая частота: 70–90 уд/мин; титровать до гемодинамической стабильности</li>
+        <li>АВ-задержка: 120–180 мс (захват желудочков раньше выскальзывающего ритма)</li>
+        <li>Верхняя частота трекинга: 110–120 уд/мин (профилактика блокады 2:1)</li>
+        <li>При возникновении PMT → удлинить PVARP до 350 мс или перейти на DDI</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <h3>🏥 Кардиохирургия (эпикардиальные электроды)</h3>
+      <ul>
+        <li>Режим: <strong>DDD</strong> или DDI (АВ-последовательная стимуляция)</li>
+        <li>Базовая частота: 80–90 уд/мин исходно, далее постепенное отлучение</li>
+        <li>АВ-задержка: 150 мс (или авто-режим)</li>
+        <li>Выходной ток: старт с 10 мА; рабочий уровень ≥2× от порога; предсердный максимум 10 мА</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>⚡ Сверхчастая стимуляция (Overdrive) — ТП / СВТ</h3>
+      <ul>
+        <li>Режим: <strong>AOO</strong> через Меню №3 (залповая стимуляция [burst] 80–800 мин⁻¹)</li>
+        <li>Установить частоту залпа на 10–30% выше частоты предсердного ритма</li>
+        <li>Подать импульсный залп длительностью 5–15 с; заново оценить ритм</li>
+      </ul>
+      <div class="box box-red"><strong>Риск проведения на желудочки с высокой частотой или индукции ФП.</strong> Дефибриллятор обязан быть полностью готов рядом с пациентом!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 4 · ОСОБЫЕ СЛУЧАИ И БЕЗОПАСНОСТЬ
+══════════════════════════════════════════════════════════ -->
+<section class="tab" id="t4">
+  <div class="sh"><h2>🏥 Особые ситуации, экстренная стимуляция и безопасность</h2><p>Кардиохирургический протокол, пируэтная тахикардия, экстренный режим DOO, профилактика микрошока и дефибрилляция.</p></div>
+
+  <!-- Post-cardiac surgery -->
+  <div class="stitle">Послеоперационный кардиохирургический период — специфические ситуации</div>
+  <div class="duel">
+    <div class="duel-a">
+      <div class="duel-label-a">АВ-блокада, узловой ритм, TAVI</div>
+      <ul>
+        <li><strong>АВ-блокада после ПАК:</strong> Распространенное осложнение из-за анатомической близости проводящей системы к фиброзному кольцу аортального клапана. Стимуляция DDD восстанавливает АВ-синхронию и сердечный выброс.</li>
+        <li><strong>Узловой (нодальный) ритм:</strong> Предсердная стимуляция с частотой 80–90 уд/мин (чуть выше частоты узла) восстанавливает предсердный вклад и существенно улучшает гемодинамику после ИК.</li>
+        <li><strong>После TAVI:</strong> Новая блокада ЛНПГ или полная АВ-блокада развивается в 15–25% случаев — временная трансвенозная ЭКС до восстановления проводимости или имплантации постоянного ЭКС.</li>
+      </ul>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">после ОП</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-b">
+      <div class="duel-label-b">Миокардиальные электроды и техника удаления</div>
+      <ul>
+        <li><strong>Анатомическое выведение:</strong> Предсердные электроды выводятся справа от грудины, желудочковые — слева.</li>
+        <li>Применяйте <strong>плавную непрерывную умеренную тракцию</strong> — немедленно прекратите тракцию при сопротивлении (риск разрыва миокарда и гемоперикарда!).</li>
+        <li>Строгое динамическое наблюдение в течение <strong>2–4 часов после удаления</strong> на предмет признаков тампонады (гипотензия, набухание шейных вен, парадоксальный пульс, приглушение тонов сердца).</li>
+        <li>Держите набор для <strong>экстренного перикардиоцентеза</strong> в немедленной доступности у постели больного.</li>
+        <li>При малейшей нестабильности гемодинамики после удаления — экстренная прикроватная ЭхоКГ (POCUS).</li>
+      </ul>
+      <div class="box box-red" style="margin-top:10px"><strong>Опасность тампонады сердца:</strong> Разрыв миокарда при удалении эпикардиальных электродов встречается редко, но несет фатальную угрозу. Никогда не применяйте силу против сопротивления тканевых сращений!</div>
+    </div>
+  </div>
+
+  <!-- TdP -->
+  <div class="stitle">Временная электрокардиостимуляция при пируэтной ЖТ (Torsades de pointes)</div>
+  <div class="card card-violet">
+    <h3>⚡ Паузозависимая веретенообразная ЖТ (TdP) — протокол овердрайв-стимуляции</h3>
+    <div class="g2">
+      <div>
+        <p style="color:var(--violet-l);font-weight:600;margin-bottom:8px">Стратегия электрокардиостимуляции</p>
+        <ul>
+          <li>Увеличить частоту стимуляции желудочков до <strong>90–110 уд/мин</strong> для укорочения интервала QT и подавления паузозависимой эктопии</li>
+          <li>Режим: <strong>VVI</strong> или DDD в зависимости от состояния АВ-проведения</li>
+          <li>Стимуляция является лишь временным стабилизирующим мостом — необходимо параллельно устранять первопричину удлинения QT</li>
+        </ul>
+      </div>
+      <div>
+        <p style="color:var(--teal);font-weight:600;margin-bottom:8px">Одновременное этиотропное лечение</p>
+        <ul>
+          <li><strong>Гипомагниемия:</strong> В/в магния сульфат 2 г за 10–15 минут (с последующей инфузией)</li>
+          <li><strong>Гипокалиемия:</strong> Целевой уровень калия в плазме K⁺ ≥4.5–5.0 ммоль/л</li>
+          <li><strong>QT-удлиняющие препараты:</strong> Немедленно отменить все причинные средства (антиаритмики IA/III классов, макролиды, фторхинолоны, антиэметики, нейролептики)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency DOO / RAP -->
+  <div class="stitle">Экстренная асинхронная стимуляция (DOO) и сверхчастая стимуляция предсердий (ЧПЭС / RAP)</div>
+  <div class="duel">
+    <div class="duel-a">
+      <div class="duel-label-a">Экстренная клавиша — Режим DOO</div>
+      <ul>
+        <li>Нажатие клавиши <strong>EMERGENCY</strong> → немедленный переход в режим DOO на параметрах <strong>80 уд/мин / 20 мА</strong></li>
+        <li>Показания: внезапная потеря захвата, терминальная брадикардия или асистолия</li>
+        <li>Режим DOO полностью игнорирует любую детекцию → высокий риск нанесения стимула в уязвимую фазу T («R-на-T») с индукцией фибрилляции желудочков. Использовать только при реальной угрозе жизни!</li>
+        <li>Выход из режима DOO: повторное нажатие клавиши или выбор любого другого режима</li>
+        <li><strong>Всегда подтверждайте механический захват</strong> по пульсу или артериальной линии сразу после включения</li>
+      </ul>
+      <div class="box box-red" style="margin-top:10px"><strong>Режим DOO не предназначен для рутинной стимуляции при брадикардии!</strong> Это сугубо аварийный режим. Феномен «R-на-T» провоцирует фибрилляцию желудочков. Используйте исключительно при полной недостоверности детекции или в критических ситуациях.</div>
+    </div>
+    <div class="duel-mid"><div class="duel-mid-dot"></div><div class="duel-mid-lbl">экстренно</div><div class="duel-mid-dot"></div></div>
+    <div class="duel-b">
+      <div class="duel-label-b">RAP — Сверхчастая предсердная стимуляция</div>
+      <ul>
+        <li>Доступ через <strong>Меню №3</strong> (меню RAP — Rapid Atrial Pacing)</li>
+        <li>Регулируемая частота: <strong>80–800 мин⁻¹</strong> в режиме AOO или DDD</li>
+        <li>Сверхчастая подавляющая стимуляция (overdrive) для купирования трепетания предсердий / СВТ</li>
+        <li>Подача залпа длительностью 5–15 с с последующей немедленной оценкой восстановившегося ритма</li>
+        <li>Дефибриллятор обязан быть включен и готов рядом — риск проведения на желудочки с высокой ЧСС или индукции ФП</li>
+      </ul>
+      <div class="box box-amber" style="margin-top:10px"><strong>Батарея:</strong> Заменяйте элемент питания 9 В при первом появлении индикатора разряда (щелочная батарея: 7–9 суток работы; литиевая: до 16 суток). Всегда устанавливайте новую батарею при подключении аппарата новому пациенту!</div>
+    </div>
+  </div>
+
+  <!-- Special situations -->
+  <div class="stitle">Особые клинические ситуации</div>
+  <div class="g3">
+    <div class="card card-teal">
+      <h3>👶 Педиатрическая практика</h3>
+      <ul>
+        <li>Электроды малого диаметра (4–5 Fr) или специализированные миокардиальные проводники</li>
+        <li>Более высокая базовая ЧСС: новорожденные 120–150 уд/мин, младенцы 100–140 уд/мин, дети старшего возраста 80–100 уд/мин</li>
+        <li>Меньший порог стимуляции — стартовать с 2 мА на желудочках</li>
+        <li>Тщательная настройка чувствительности — избегать гиперсенсинга высокоамплитудных детских QRS и зубцов T</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>⚡ Электрокоагуляция / ЭМП</h3>
+      <ul>
+        <li>Переведите аппарат в режим <strong>VOO или DOO</strong> перед началом электрокоагуляции</li>
+        <li>Предпочтителен ручной выбор режима — реакция на магнит вариабельна и ненадежна у наружных временных генераторов</li>
+        <li>После завершения электрохирургии верните режим «по требованию» и заново проверьте пороги захвата и чувствительности</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <h3>🏥 ВАБК и безопасность при МРТ</h3>
+      <ul>
+        <li>Аппарат ВАБК может принимать спайки стимулятора за комплекс QRS → переключите триггер синхронизации ВАБК на артериальное давление (Pressure Trigger)</li>
+        <li>Наружные генераторы ЭКС и миокардиальные электроды: <strong>МРТ-несовместимы (MRI-unsafe)</strong></li>
+        <li>При абсолютной необходимости МРТ неснимаемые эпикардиальные электроды срезают вровень с кожей</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Safety -->
+  <div class="stitle">Безопасность и профилактика микрошока</div>
+  <div class="card card-red">
+    <h3>⚠️ Защита от микрошока и проведение дефибрилляции</h3>
+    <div class="g2">
+      <div>
+        <p style="color:var(--red);font-weight:600;margin-bottom:8px">Профилактика микрошока</p>
+        <ul>
+          <li>У пациентов с интракардиальными проводниками ток силой всего <strong>10 мкА</strong>, приложенный непосредственно к миокарду, способен вызвать фибрилляцию желудочков</li>
+          <li>Используйте только <strong>изолированные кабели пациента</strong>, сертифицированные для ЭКС</li>
+          <li>Все подключенное электрооборудование должно быть подключено к общей шине защитного заземления</li>
+          <li>Изолируйте свободные клеммы электродов <strong>непроводящими защитными колпачками</strong></li>
+          <li>Снимайте статическое электричество перед контактом с клеммами (коснитесь металлического каркаса кровати)</li>
+        </ul>
+      </div>
+      <div>
+        <p style="color:var(--amber-l);font-weight:600;margin-bottom:8px">Дефибрилляция при установленном стимуляторе</p>
+        <ul>
+          <li>Располагайте электроды дефибриллятора на расстоянии <strong>≥15 см</strong> от генератора ЭКС и проводников</li>
+          <li>По возможности отключите кабель от наружного стимулятора перед нанесением разряда</li>
+          <li>Обязательно перепроверьте пороги захвата и чувствительности после дефибрилляции — пороги могут транзиторно возрасти</li>
+          <li>Наружный генератор имеет встроенную диодную защиту от дефибрилляционных перенапряжений</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    Источники: LITFL (Transcutaneous, Epicardial, Transvenous Pacing), Deranged Physiology (Sensitivity &amp; Output Testing), Клинические рекомендации РКО / ВНОА по электрокардиостимуляции, Bojar (Manual of Perioperative Care in Adult Cardiac Surgery), Marino (The ICU Book), база данных FDA MAUDE по инцидентам с ЭКС. Всегда руководствуйтесь утвержденным клиническим протоколом отделения и инструкцией производителя оборудования.<br><br>
+    Кардиохирургическое клиническое руководство · StarleyBy · 2025
+  </div>
+</section>
+
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const nbs  = document.querySelectorAll('.nb');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  nbs.forEach(n => n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

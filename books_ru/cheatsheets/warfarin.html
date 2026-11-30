@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+metadata:
+  title: "Варфарин в кардиохирургии – Инициация, мониторинг, реверсия, периоперационное ведение"
+  tags: [warfarin, anticoagulation, inr, reversal, pcc, bridging, mechanical valve, cardiac surgery]
+  visible: true
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Антикоагулянтная терапия варфарином в кардиохирургии | Инициация · Мониторинг · Реверсия · Периоперационное ведение</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080f1a;--bg2:#0d1826;--bg3:#111f30;--bg4:#162438;
+  --rim:rgba(255,255,255,.07);--text:#d8e8f8;--muted:#6a88a8;--dim:#3a5068;
+  --teal:#00c8b0;--teal-d:rgba(0,200,176,.12);--teal-b:rgba(0,200,176,.28);
+  --amber:#f0a030;--amber-d:rgba(240,160,48,.13);
+  --red:#f05060;--red-d:rgba(240,80,96,.13);
+  --green:#30c878;--green-d:rgba(48,200,120,.12);
+  --blue:#4898e0;--blue-d:rgba(72,152,224,.12);
+  --purple:#a060f0;--purple-d:rgba(160,96,240,.13);
+  --gold:#e8c050;--gold-d:rgba(232,192,80,.12);
+  --mono:'Space Mono',Consolas,Monaco,monospace;--sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(0,200,176,.3)}
+
+.hdr{background:linear-gradient(135deg,#06100e 0%,#0a1a18 50%,#0d2020 100%);border-bottom:1px solid var(--rim);padding:22px 18px 18px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(0,200,176,.15) 0%,transparent 70%);pointer-events:none}
+.hdr-title{font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:.04em;color:var(--teal);text-shadow:0 0 30px rgba(0,200,176,.4);position:relative}
+.hdr-sub{font-size:12px;color:var(--muted);margin-top:5px;position:relative}
+.hdr-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;position:relative}
+.bdg{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.03em}
+.bdg-t{background:var(--teal-d);color:var(--teal);border:1px solid var(--teal-b)}
+.bdg-r{background:var(--red-d);color:var(--red);border:1px solid rgba(240,80,96,.25)}
+.bdg-a{background:var(--amber-d);color:var(--amber);border:1px solid rgba(240,160,48,.25)}
+.bdg-g{background:var(--green-d);color:var(--green);border:1px solid rgba(48,200,120,.25)}
+.bdg-p{background:var(--purple-d);color:var(--purple);border:1px solid rgba(160,96,240,.25)}
+.bdg-b{background:var(--blue-d);color:var(--blue);border:1px solid rgba(72,152,224,.25)}
+
+.nav-wrap{background:var(--bg2);border-bottom:1px solid var(--rim);padding:10px 14px;position:sticky;top:0;z-index:200}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:900px;margin:0 auto}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:8px 3px 6px;cursor:pointer;transition:all .16s}
+.nb:hover{border-color:var(--teal-b);background:var(--teal-d)}
+.nb.active{background:var(--teal-d);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.nb-icon{font-size:16px;line-height:1}
+.nb-lbl{font-size:9px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25;letter-spacing:.02em}
+.nb.active .nb-lbl{color:var(--teal)}.nb:hover .nb-lbl{color:var(--text)}
+
+.page{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:16px}
+.sh h2{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--teal);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.sh p{color:var(--muted);font-size:12.5px;margin-top:4px}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:14px}
+.card h3{font-size:13.5px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.card p,.card li{color:var(--muted);font-size:13px;line-height:1.65}
+.card ul,.card ol{padding-left:16px}.card li{margin-bottom:5px}.card li strong{color:var(--text)}
+
+.box{border-radius:var(--r);padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.box-t{background:var(--teal-d);border-left:3px solid var(--teal)}
+.box-r{background:var(--red-d);border-left:3px solid var(--red)}
+.box-a{background:var(--amber-d);border-left:3px solid var(--amber)}
+.box-g{background:var(--green-d);border-left:3px solid var(--green)}
+.box-b{background:var(--blue-d);border-left:3px solid var(--blue)}
+.box-p{background:var(--purple-d);border-left:3px solid var(--purple)}
+.box-gold{background:var(--gold-d);border-left:3px solid var(--gold)}
+.box strong{font-weight:700}
+.box-t strong{color:var(--teal)}.box-r strong{color:var(--red)}.box-a strong{color:var(--amber)}
+.box-g strong{color:var(--green)}.box-b strong{color:var(--blue)}.box-gold strong{color:var(--gold)}
+
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--bg3);color:var(--teal);font-weight:700;padding:8px 10px;text-align:left;border-bottom:1px solid var(--rim);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,200,176,.03)}
+td strong{color:var(--text)}
+.td-hold{color:var(--red)!important;font-weight:700}
+.td-ok{color:var(--green)!important;font-weight:700}
+.td-caution{color:var(--amber)!important;font-weight:700}
+
+.stitle{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;padding-left:10px;border-left:2px solid var(--teal)}
+.footnote{text-align:center;font-size:11px;color:var(--dim);padding:18px 0 0;border-top:1px solid var(--rim);margin-top:28px}
+.class-b{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;margin:1px;display:inline-block}
+.cb1{background:rgba(48,200,120,.2);color:var(--green)}.cb2a{background:rgba(72,152,224,.2);color:var(--blue)}
+.cb2b{background:rgba(240,160,48,.2);color:var(--amber)}.cb3{background:rgba(240,80,96,.2);color:var(--red)}
+
+/* Calculator styles */
+.calc-wrap{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:14px}
+.calc-wrap h3{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em;margin-bottom:12px}
+.cinp{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r);padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none;width:100%;transition:border-color .15s}
+.cinp:focus{border-color:var(--teal)}
+.csel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r);padding:8px 10px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none;width:100%;cursor:pointer}
+.csel:focus{border-color:var(--teal)}
+.clbl{font-size:10.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.calc-fld{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r);padding:11px}
+.calc-btn{width:100%;background:var(--teal-d);border:1px solid var(--teal);border-radius:var(--r);padding:11px;color:var(--teal);font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.06em;transition:all .15s}
+.calc-btn:hover{background:rgba(0,200,176,.2)}
+.calc-result{display:none;margin-top:14px}
+.result-box{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:16px 18px}
+
+.chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:14px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r);padding:10px 12px;cursor:pointer;transition:all .15s}
+.chk-item:hover{border-color:var(--teal-b)}
+.chk-item.sel{background:var(--teal-d);border-color:var(--teal)}
+.chk-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);cursor:pointer;flex-shrink:0;margin-top:2px}
+.chk-item label{font-size:12.5px;color:var(--muted);cursor:pointer;line-height:1.5}
+.chk-item.sel label{color:var(--text)}
+.chk-pts{font-family:var(--mono);font-size:10px;color:var(--teal);font-weight:700;margin-left:auto;padding-left:6px;flex-shrink:0}
+
+/* Step indicators */
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rim)}
+.step:last-child{border-bottom:none}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--teal-d);border:1px solid var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:var(--teal);flex-shrink:0}
+.step-body h4{color:var(--text);font-size:13.5px;margin-bottom:3px}
+.step-body p{color:var(--muted);font-size:12.5px}
+
+/* INR severity colors in tables */
+.inr-ok{color:var(--green);font-weight:700}
+.inr-warn{color:var(--amber);font-weight:700}
+.inr-high{color:var(--red);font-weight:700}
+
+@media(max-width:600px){
+  .hdr-title{font-size:14px}
+  .nav-grid{grid-template-columns:repeat(5,1fr)}
+  .nb-lbl{font-size:8px}
+}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-title">💊 АНТИКОАГУЛЯНТНАЯ ТЕРАПИЯ ВАРФАРИНОМ В КАРДИОХИРУРГИИ</div>
+  <div class="hdr-sub">Инициация · Мониторинг · Реверсия МНО · Периоперационное ведение · Межлекарственные взаимодействия · Клинические шкалы</div>
+  <div class="hdr-badges">
+    <span class="bdg bdg-t">Протоколы инициации</span>
+    <span class="bdg bdg-r">Реверсия и 4-ФКПК</span>
+    <span class="bdg bdg-a">Периоперационный «мостик»</span>
+    <span class="bdg bdg-g">Целевое МНО по показаниям</span>
+    <span class="bdg bdg-p">Калькуляторы рисков</span>
+    <span class="bdg bdg-b">Лекарственные взаимодействия</span>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-grid">
+    <button class="nb active" onclick="gt(0,this)"><span class="nb-icon">📅</span><span class="nb-lbl">Инициация</span></button>
+    <button class="nb" onclick="gt(1,this)"><span class="nb-icon">🩸</span><span class="nb-lbl">Реверсия</span></button>
+    <button class="nb" onclick="gt(2,this)"><span class="nb-icon">🎯</span><span class="nb-lbl">Цели и шкалы</span></button>
+    <button class="nb" onclick="gt(3,this)"><span class="nb-icon">🔄</span><span class="nb-lbl">Периоперационно</span></button>
+    <button class="nb" onclick="gt(4,this)"><span class="nb-icon">🧮</span><span class="nb-lbl">Калькуляторы</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<!-- ════ TAB 0: ИНИЦИАЦИЯ ════ -->
+<section class="tab active" id="t0">
+  <div class="sh"><h2>📅 Протоколы инициации терапии варфарином</h2>
+  <p>Стандартный протокол против протокола низких доз на основе факторов индивидуальной чувствительности. Все протоколы требуют ежедневного контроля МНО.</p></div>
+
+  <div class="box box-a" style="margin-bottom:16px">
+    <strong>⚠️ Используйте протокол НИЗКИХ ДОЗ при наличии ЛЮБОГО из следующих факторов:</strong><br>
+    Пожилой и старческий возраст (&gt;75 лет) · Низкая масса тела / синдром старческой астении (хрупкость) · Пожилые женщины астенического телосложения · Нарушение функции печени (любой степени) ·
+    Снижение функции почек (оценивать по рСКФ/КК, а не только по изолированному креатинину сыворотки — рСКФ &lt;30 мл/мин свидетельствует о выраженной гиперчувствительности) ·
+    Сопутствующий прием взаимодействующих препаратов (амиодарон, азоловые антимикотики, метронидазол, ко-тримоксазол [TMP-SMX]) · Гипоальбуминемия ·
+    Высокий исходный риск кровотечений · Исходное МНО &gt;1,2
+  </div>
+
+  <div class="g2">
+    <div class="card" style="border-top:3px solid var(--teal)">
+      <h3 style="color:var(--teal)">📅 Стандартная инициация (нет факторов чувствительности)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>День</th><th>МНО</th><th>Доза (мг)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Исходное</td><td><strong>5 мг</strong></td></tr>
+          <tr><td rowspan="3"><strong>2</strong></td><td>&lt;1,5</td><td>5 мг</td></tr>
+          <tr><td>1,5–1,9</td><td class="td-caution">2,5 мг</td></tr>
+          <tr><td>&gt;2,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>3</strong></td><td>&lt;1,5</td><td>7,5 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>5 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-caution">2,5 мг</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>4</strong></td><td>&lt;1,5</td><td>10 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>7,5 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-caution">5 мг</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>5</strong></td><td>&lt;1,5</td><td>10 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>10 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-caution">5 мг</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>6</strong></td><td>&lt;1,5</td><td>12,5 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>10 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-caution">5 мг</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:11.5px;color:var(--dim)">ПРОПУСК = пропустить прием варфарина; возобновить прием при МНО &lt;3,0 в сниженной дозе. Целевое МНО 2,0–3,0, если для конкретного показания не установлен иной диапазон.</p>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--amber)">
+      <h3 style="color:var(--amber)">📉 Протокол низких доз (факторы чувствительности / высокий риск кровотечений)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>День</th><th>МНО</th><th>Доза (мг)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Исходное</td><td><strong>2,5 мг</strong></td></tr>
+          <tr><td rowspan="3"><strong>2</strong></td><td>&lt;1,5</td><td>2,5 мг</td></tr>
+          <tr><td>1,5–1,9</td><td class="td-caution">1,25 мг</td></tr>
+          <tr><td>&gt;2,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>3</strong></td><td>&lt;1,5</td><td>5 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>2,5 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>4</strong></td><td>&lt;1,5</td><td>7,5 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>5 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>5</strong></td><td>&lt;1,5</td><td>10 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>5 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+          <tr><td rowspan="4"><strong>6</strong></td><td>&lt;1,5</td><td>10 мг</td></tr>
+          <tr><td>1,5–1,9</td><td>7,5 мг</td></tr>
+          <tr><td>2,0–3,0</td><td class="td-caution">2,5 мг</td></tr>
+          <tr><td>&gt;3,0</td><td class="td-hold">ПРОПУСК</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:11.5px;color:var(--dim)">ПРОПУСК = пропустить дозу; при МНО &lt;3,0 продолжить титрование осторожными шагами под ежедневным лабораторным контролем.</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--teal)">
+    <h3 style="color:var(--teal)">📊 График мониторинга МНО</h3>
+    <div class="g2">
+      <div>
+        <strong style="color:var(--text);font-size:13px">Частота контроля:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Ежедневно</strong> в период инициации до достижения стабильного целевого диапазона</li>
+          <li><strong>2–3 раза в неделю</strong> в течение первых 1–2 недель после достижения цели</li>
+          <li><strong>Еженедельно</strong> при стабильном МНО в 2–3 последовательных анализах</li>
+          <li><strong>Каждые 2–4 недели</strong> при стабильной подобранной поддерживающей дозе</li>
+          <li><strong>Максимальный интервал: 4 недели</strong> у высококомплаентных стабильных пациентов</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box box-a">
+          <strong>Готовность к увеличению интервала мониторинга</strong> зависит от совокупности факторов, а не только от «2 дней подряд в целевом диапазоне»:<br>
+          <ul style="margin-top:6px;padding-left:14px">
+            <li>Клиническое показание и степень риска (например, механический клапан требует надежного подтверждения)</li>
+            <li>Стационарные условия против амбулаторного наблюдения</li>
+            <li>Этап отмены сопутствующего гепаринового «мостика»</li>
+            <li>Наличие взаимодействующих лекарственных препаратов</li>
+            <li>Функция печени и стабильность нутритивного статуса</li>
+            <li>Темп изменения МНО (устойчивый тренд против продолжающегося прироста)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--teal)">⚙️ Алгоритм быстрой инициации — пошагово</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Исходная оценка</h4><p>МНО, ОАК, печеночные трансаминазы, функция почек (КК/рСКФ). Выявление факторов гиперчувствительности. Анализ сопутствующей терапии на предмет взаимодействий.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Выбор протокола</h4><p>Нет факторов чувствительности → Стандартный (День 1: 5 мг). Наличие хотя бы одного фактора → Протокол низких доз (День 1: 2,5 мг). Предпочтителен прием в вечернее время (17:00–18:00).</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Ежедневное дозирование под контролем МНО</h4><p>Следуйте таблицам Дней 1–6 выше. Пропустите прием при МНО &gt;3,0; возобновите при &lt;3,0 со снижением суточной дозы на 10–25%.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Поддерживающая терапия</h4><p>При стабильном МНО в целевом диапазоне — переход на поддерживающую дозу (обычно 2,5–10 мг/сут). Постепенное увеличение интервалов контроля (см. выше). Коррекция дозы: изменение на 10–20% от общей недельной дозы.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Обучение пациента при выписке</h4><p>Стабильное потребление витамина K с пищей, прием в одно время вечером, индивидуальный график контроля МНО, контакты экстренной связи, карточка пациента на антикоагулянтах, категорический отказ от приема НПВП без согласования.</p></div></div>
+  </div>
+</section>
+
+<!-- ════ TAB 1: РЕВЕРСИЯ ════ -->
+<section class="tab" id="t1">
+  <div class="sh"><h2>🩸 Протоколы реверсии МНО</h2>
+  <p>Дифференцированный подход по тяжести кровотечения. Тактика принципиально различается при бессимптомном повышении МНО и активном кровотечении.</p></div>
+
+  <!-- БЕССИМПТОМНОЕ ПОВЫШЕНИЕ МНО -->
+  <div class="stitle">Повышение МНО без признаков кровотечения</div>
+  <div class="card" style="border-top:3px solid var(--teal)">
+    <h3 style="color:var(--teal)">📋 Повышенное МНО — без активного кровотечения</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Диапазон МНО</th><th>Тактика / Вмешательство</th><th>Контроль</th></tr></thead>
+      <tbody>
+        <tr><td><span class="inr-warn">3,5–4,9</span></td>
+          <td>Снизить следующую дозу на 10–20% или пропустить 1 прием. Витамин K не показан, за исключением крайне высокого риска кровотечений.</td>
+          <td>Повторный контроль МНО через 24–48 ч</td></tr>
+        <tr><td><span class="inr-warn">5,0–8,9</span></td>
+          <td>Пропустить прием варфарина на 1–2 дня. <strong>Рассмотреть пероральный прием витамина K 1–2,5 мг</strong> при повышенном риске кровотечений, планируемом неотложном вмешательстве или у пожилых/хрупких пациентов. Не является строго обязательным для всех пациентов при данном уровне МНО.</td>
+          <td>Повторный контроль МНО через 24 ч</td></tr>
+        <tr><td><span class="inr-high">9,0–20,0</span></td>
+          <td>Отменить прием варфарина. Витамин K 2,5–5 мг внутрь (перорально). Более экстренная коррекция, если предстоит неотложное вмешательство.</td>
+          <td>Повторный контроль МНО через 6–12 ч</td></tr>
+        <tr><td><span class="inr-high">&gt;20,0</span></td>
+          <td>Отменить прием варфарина. Витамин K 5–10 мг внутрь. Рассмотреть в/в введение витамина K 5–10 мг (медленная инфузия за 30 мин) при необходимости быстрой коррекции. Мониторинг анафилаксии (редко при медленной в/в инфузии).</td>
+          <td>Повторный контроль МНО через 4–6 ч</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-t"><strong>Пути введения витамина K:</strong> Пероральный витамин K имеет предсказуемую абсорбцию и предпочтителен при неэкстренной реверсии. В/в введение витамина K (фитоменадион) обеспечивает более быструю и полную нейтрализацию в течение 6–12 ч, но сопряжено с редким риском анафилактоидных реакций — инфузия строго медленно за ≥30 мин. Подкожное (п/к) введение не рекомендуется из-за вариабельной и непредсказуемой биодоступности.</div>
+  </div>
+
+  <!-- АКТИВНОЕ КРОВОТЕЧЕНИЕ -->
+  <div class="stitle">Активное кровотечение — дифференцированный подход по тяжести</div>
+
+  <div class="box box-r" style="margin-bottom:14px">
+    <strong>⚠️ Ключевой принцип:</strong> 4-ФКПК НЕ показан при любом активном кровотечении. Тактика строго зависит от тяжести геморрагического синдрома. Необоснованное применение 4-ФКПК резко повышает тромботический риск (ТГВ, ТЭЛА, артериальные тромбозы) — что представляет особую опасность у пациентов с механическими протезами клапанов.
+  </div>
+
+  <div class="g2">
+    <div class="card" style="border-top:3px solid var(--amber)">
+      <h3 style="color:var(--amber)">🟡 Малое кровотечение</h3>
+      <p style="margin-bottom:10px;font-size:12.5px;color:var(--muted)">Носовые кровотечения, кровоточивость десен, небольшие ссадины/порезы, микро- или умеренная макрогематурия</p>
+      <ul>
+        <li>Пропустить прием или временно снизить дозу варфарина</li>
+        <li>Местные мероприятия по гемостазу</li>
+        <li>Контроль МНО и действия по таблице бессимптомного повышения МНО</li>
+        <li>Пероральный витамин K 1–2,5 мг при выраженном повышении МНО</li>
+        <li><strong>4-ФКПК НЕ показан при малых кровотечениях</strong></li>
+        <li>Возобновление в сниженной дозе после стойкой остановки кровотечения</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:3px solid var(--red)">
+      <h3 style="color:var(--red)">🔴 Клинически значимое / Большое кровотечение</h3>
+      <p style="margin-bottom:10px;font-size:12.5px;color:var(--muted)">ЖКТ кровотечение, гематурия, требующая вмешательства, обширная гематома, послеоперационное кровотечение</p>
+      <ul>
+        <li>Немедленно отменить прием варфарина</li>
+        <li>Витамин K 5–10 мг в/в медленно (инфузия не менее 30 мин)</li>
+        <li><strong>4-ФКПК: рассмотреть при клинически значимом кровотечении на фоне повышенного МНО</strong>, особенно если требуется срочная реверсия или при гемодинамической нестабильности — не назначается автоматически во всех случаях</li>
+        <li>СЗП 15–30 мл/кг только при отсутствии 4-ФКПК (медленный эффект, риск перегрузки объемом)</li>
+        <li>Местный/хирургический контроль источника (эндоскопия, рентгенэндоваскулярная эмболизация, ревизия раны) имеет первостепенное значение</li>
+        <li>Контроль МНО каждые 30–60 мин до стабильного уровня</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--red)">
+    <h3 style="color:var(--red)">🆘 Жизнеугрожающее кровотечение / Внутричерепное кровоизлияние (ВЧК)</h3>
+    <div class="box box-r" style="margin-top:0"><strong>Требуются немедленные скоординированные действия — при ВЧК дорога каждая минута</strong></div>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <ol style="padding-left:16px">
+          <li style="margin-bottom:8px"><strong style="color:var(--text)">Немедленно отменить варфарин</strong></li>
+          <li style="margin-bottom:8px"><strong style="color:var(--text)">Витамин K 10 мг в/в</strong> медленная инфузия за 30 мин (строго обязательно — предотвращает рикошетный рост МНО после прекращения действия 4-ФКПК)</li>
+          <li style="margin-bottom:8px"><strong style="color:var(--text)">4-факторный концентрат протромбинового комплекса (4-ФКПК)</strong> (см. таблицу дозирования ниже) — препарат первой линии при жизнеугрожающих кровотечениях</li>
+          <li style="margin-bottom:8px">СЗП 15–30 мл/кг ТОЛЬКО при недоступности 4-ФКПК</li>
+          <li style="margin-bottom:8px">Контроль МНО через 15–30 мин после инфузии 4-ФКПК; цель — максимально быстрая коррекция</li>
+          <li style="margin-bottom:8px">Экстренная консультация нейрохирурга / рентгенэндоваскулярного хирурга / хирурга для остановки кровотечения</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box box-a">
+          <strong>Целевое МНО после введения 4-ФКПК:</strong> Стремиться к быстрой коррекции, как правило, до ≤1,5 при больших и жизнеугрожающих кровотечениях в соответствии с локальным протоколом. Повторный анализ МНО проводят вскоре после завершения инфузии 4-ФКПК. Конкретная цель может варьировать в зависимости от показания и локальной практики — уровень ≤1,5 является общепринятым практическим ориентиром, но не абсолютным универсальным стандартом.
+        </div>
+        <div class="box box-r">
+          <strong>rFVIIa (эптаког альфа) — НЕ является рутинной альтернативой 4-ФКПК:</strong> Рекомбинантный фактор VIIa не рекомендуется для стандартной реверсии варфарина. Он несет высокий риск артериальных и венозных тромбозов и не превосходит 4-ФКПК по эффективности. Препарат не должен использоваться как замена 4-ФКПК. Любое исключительное применение в качестве терапии спасения требует консилиума с гематологом или специалистом по гемостазу.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ДОЗИРОВАНИЕ 4-ФКПК -->
+  <div class="stitle">Дозирование 4-факторного концентрата протромбинового комплекса (4-ФКПК: Kcentra / Beriplex / Octaplex)</div>
+  <div class="card" style="border-top:3px solid var(--red)">
+    <h3 style="color:var(--red)">⚖️ 4-ФКПК — Дозирование по массе тела</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Исходное МНО</th><th>Доза (МЕ/кг по фактору IX)</th><th>Максимальная доза</th></tr></thead>
+      <tbody>
+        <tr><td class="inr-warn">2,0–4,0</td><td><strong>25 МЕ/кг</strong></td><td>2 500 МЕ</td></tr>
+        <tr><td class="inr-high">4,0–6,0</td><td><strong>35 МЕ/кг</strong></td><td>3 500 МЕ</td></tr>
+        <tr><td class="inr-high">&gt;6,0</td><td><strong>50 МЕ/кг</strong></td><td>5 000 МЕ</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box box-t"><strong>Одновременное в/в введение витамина K строго обязательно</strong> — 4-ФКПК обеспечивает лишь временную реверсию (период полувыведения факторов II и X составляет часы); витамин K восстанавливает эндогенный синтез факторов свертывания и предотвращает возобновление действия варфарина. Без витамина K неизбежен рикошетный рост МНО по мере утилизации введенных экзогенных факторов.</div>
+    <div class="box box-a">
+      <strong>3-факторный и 4-факторный ФКПК — принципиальное различие:</strong><br>
+      <strong>4-факторный ФКПК</strong> (Kcentra [США], Beriplex [Европа/РФ], Octaplex, Cofact) содержит факторы II, VII, IX, X, а также регуляторные протеины C и S — <strong>препарат первого выбора</strong> для реверсии варфарина при наличии.<br>
+      <strong>3-факторный ФКПК</strong> (например, Profilnine SD, Bebulin — в зависимости от доступности) содержит факторы II, IX, X, но <strong>практически не содержит фактор VII</strong> — менее эффективен для реверсии варфарина в качестве монотерапии; может потребовать дополнительного введения СЗП для восполнения фактора VII. Доступность препаратов зависит от страны — всегда уточняйте локальный формуляр.<br>
+      СЗП: универсальный резервный метод, но требует введения больших объемов (15–30 мл/кг), медленно действует, несет риск объемной перегрузки (TACO) и трансфузионных реакций (TRALI).
+    </div>
+  </div>
+
+  <!-- ВОЗОБНОВЛЕНИЕ ВАРФАРИНА -->
+  <div class="stitle">Возобновление приема варфарина после реверсии</div>
+  <div class="card">
+    <h3 style="color:var(--teal)">🔄 Когда возобновлять антикоагулянтную терапию</h3>
+    <div class="box box-r">
+      <strong>Достижение МНО &lt;1,5 само по себе НЕ является универсальным критерием для возобновления варфарина.</strong> Решение базируется на сопоставлении рисков:
+    </div>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <strong style="color:var(--text)">Факторы в пользу более раннего возобновления:</strong>
+        <ul style="margin-top:6px">
+          <li>Высокий тромбоэмболический риск (механический клапан, недавний ТГВ/ТЭЛА, ФП с высоким баллом по CHA₂DS₂-VASc)</li>
+          <li>Надежно устраненный/контролируемый источник кровотечения (эндоскопия, хирургия)</li>
+          <li>Экстракраниальное кровотечение с достигнутым стабильным гемостазом</li>
+          <li>Нежизнеугрожающий характер перенесенного эпизода</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Факторы в пользу отсроченного возобновления:</strong>
+        <ul style="margin-top:6px">
+          <li>Внутричерепное кровоизлияние — обычно отсрочка на 7–14+ дней; индивидуальное решение совместно с нейрохирургом</li>
+          <li>Продолжающееся или не полностью остановленное кровотечение</li>
+          <li>Высокий риск рецидива кровотечения (неустранимый источник, тяжелая коагулопатия)</li>
+          <li>Недавнее обширное хирургическое вмешательство</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-t" style="margin-top:10px">
+      <strong>Принцип:</strong> Антикоагулянтная терапия возобновляется, когда достигнут адекватный хирургический/биологический гемостаз, а баланс тромбоэмболического риска и риска повторного кровотечения склоняется в пользу антикоагуляции. Сроки строго индивидуальны в зависимости от локализации кровотечения и показания. Начинают с низкой дозы (2,5 мг) с последующим титрованием по МНО. Обоснование решения о возобновлении обязательно фиксируется в медицинской документации.
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 2: ЦЕЛИ И ШКАЛЫ ════ -->
+<section class="tab" id="t2">
+  <div class="sh"><h2>🎯 Целевое МНО по показаниям и клинические шкалы рисков</h2>
+  <p>Целевые диапазоны МНО в зависимости от клинического показания с доказательной базой. Шкалы CHA₂DS₂-VASc и HAS-BLED для стратификации риска инсульта и кровотечений при ФП.</p></div>
+
+  <!-- МЕХАНИЧЕСКИЕ КЛАПАНЫ -->
+  <div class="stitle">Механические протезы клапанов — целевые уровни МНО</div>
+  <div class="box box-r" style="margin-bottom:14px">
+    <strong>⚠️ Диапазон МНО 3,0–4,0 НЕ является универсальной рекомендацией для всех механических клапанов.</strong> Целевое МНО строго зависит от поколения протеза, его анатомической позиции и индивидуальных факторов риска. Использование необоснованно высокого целевого диапазона повышает риск кровотечений без пропорционального снижения риска тромбоэмболий у современных двустворчатых протезов.
+  </div>
+
+  <div class="tw" style="margin-bottom:16px"><table>
+    <thead><tr>
+      <th>Тип протеза и позиция</th>
+      <th>Без факторов риска</th>
+      <th>С факторами риска*</th>
+      <th>Доказательная база / Источник</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Современный двустворчатый — аортальная позиция</strong><br><span style="font-size:11px;color:var(--dim)">(St. Jude Medical, Carbomedics, On-X)</span></td>
+        <td class="td-ok">МНО 2,0–3,0<br><span style="font-size:11px">(цель 2,5)</span></td>
+        <td class="td-caution">МНО 2,5–3,5<br><span style="font-size:11px">(цель 3,0)</span></td>
+        <td style="font-size:11.5px">AHA/ACC 2021; ESC 2021</td>
+      </tr>
+      <tr>
+        <td><strong>Аортальный протез On-X</strong><br><span style="font-size:11px;color:var(--dim)">(через 3 месяца стабильного состояния)</span></td>
+        <td class="td-ok">МНО 1,5–2,0<br><span style="font-size:11px">(исследование PROACT — отобранные пациенты)</span></td>
+        <td class="td-ok">МНО 2,0–3,0</td>
+        <td style="font-size:11.5px">Исследование PROACT; строгие критерии включения</td>
+      </tr>
+      <tr>
+        <td><strong>Современный двустворчатый — митральная позиция</strong></td>
+        <td class="td-caution">МНО 2,5–3,5<br><span style="font-size:11px">(цель 3,0)</span></td>
+        <td class="td-caution">МНО 3,0–4,0<br><span style="font-size:11px">(цель 3,5)</span></td>
+        <td style="font-size:11.5px">AHA/ACC 2021; ESC 2021</td>
+      </tr>
+      <tr>
+        <td><strong>Однодисковый наклонный (Medtronic Hall) — любая позиция</strong><br><span style="font-size:11px;color:var(--dim)">(раннее поколение)</span></td>
+        <td class="td-caution">Аортальный: МНО 2,5–3,5<br>Митральный: МНО 3,0–4,0</td>
+        <td class="td-high">Митральный: МНО 3,0–4,0</td>
+        <td style="font-size:11.5px">Рекомендации производителя + ESC 2021</td>
+      </tr>
+      <tr>
+        <td><strong>Шариковый / Starr-Edwards</strong><br><span style="font-size:11px;color:var(--dim)">(исторический тип, максимальный риск)</span></td>
+        <td colspan="2" class="td-caution">МНО 3,0–4,0 (все позиции)</td>
+        <td style="font-size:11.5px">ESC/EACTS 2021</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:11.5px;color:var(--dim);margin-bottom:14px">*Дополнительные факторы риска: тромбоэмболия в анамнезе на фоне антикоагулянтной терапии, гиперкоагуляционное состояние, ФП, систолическая дисфункция ЛЖ (ФВ &lt;35%), дилатация ЛП (&gt;50 мм), феномен спонтанного эхоконтрастирования. Каждый фактор смещает целевой уровень вверх в пределах указанного диапазона, а не автоматически переводит в диапазон 3,0–4,0.</p>
+
+  <!-- ДРУГИЕ ПОКАЗАНИЯ -->
+  <div class="stitle">Другие клинические показания</div>
+  <div class="tw"><table>
+    <thead><tr><th>Показание</th><th>Целевое МНО</th><th>Примечания</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Фибрилляция предсердий (неклапанная)</strong></td><td class="td-ok">2,0–3,0 (цель 2,5)</td><td>ПОАК предпочтительнее варфарина у большинства пациентов с неклапанной ФП; варфарин показан при противопоказаниях к ПОАК или предпочтении пациента</td></tr>
+      <tr><td><strong>ТГВ / ТЭЛА (острый период)</strong></td><td class="td-ok">2,0–3,0</td><td>Инициация с перекрытием («мостиком») НМГ или НФГ до достижения терапевтического МНО в течение 2 дней подряд; минимальная длительность 3 месяца</td></tr>
+      <tr><td><strong>Тромбоз левого желудочка</strong></td><td class="td-ok">2,0–3,0</td><td>Обычно 3–6 месяцев; повторная оценка после подтверждения лизиса тромба по данным визуализации (ЭхоКГ/МРТ)</td></tr>
+      <tr><td><strong>Биологический протез клапана (первые 3 месяца после операции)</strong></td><td class="td-ok">2,0–3,0</td><td>Рекомендации ESC и AHA поддерживают краткосрочную антикоагулянтную терапию после имплантации биопротеза; через 3 месяца — переход на ацетилсалициловую кислоту (АСК), если нет иных показаний к ОАК</td></tr>
+      <tr>
+        <td><strong>Биологический протез клапана + ФП</strong></td>
+        <td class="td-ok">2,0–3,0</td>
+        <td><strong>Выбор антикоагулянта зависит от типа биопротеза, срока после операции, характера ФП и факторов пациента.</strong> ПОАК все чаще становятся предпочтительными при биопротезе + ФП (исследование RIVER: эдоксабан не уступал варфарину). Данный целевой уровень применяется, если выбран варфарин.</td>
+      </tr>
+      <tr><td><strong>Антифосфолипидный синдром (тройная позитивность)</strong></td><td class="td-caution">от 2,0–3,0 до 3,0–4,0</td><td>Варфарин превосходит ривароксабан (исследования RAPS, TRAPS) при тройном позитивном АФС; более высокий целевой диапазон (3,0–4,0) рекомендуется при рецидивирующих тромбозах на фоне адекватной терапии</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- ШКАЛЫ -->
+  <div class="stitle">Клинические шкалы рисков</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--blue)">🔹 CHA₂DS₂-VASc — Риск инсульта (при неревматической ФП)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Критерий</th><th>Баллы</th></tr></thead>
+        <tbody>
+          <tr><td><strong>C</strong> — Застойная сердечная недостаточность / дисфункция ЛЖ</td><td>1</td></tr>
+          <tr><td><strong>H</strong> — Артериальная гипертензия</td><td>1</td></tr>
+          <tr><td><strong>A₂</strong> — Возраст ≥75 лет</td><td>2</td></tr>
+          <tr><td><strong>D</strong> — Сахарный диабет</td><td>1</td></tr>
+          <tr><td><strong>S₂</strong> — Инсульт / ТИА / системная тромбоэмболия в анамнезе</td><td>2</td></tr>
+          <tr><td><strong>V</strong> — Сосудистое заболевание (инфаркт миокарда, ЗПА, бляшка в аорте)</td><td>1</td></tr>
+          <tr><td><strong>A</strong> — Возраст 65–74 года</td><td>1</td></tr>
+          <tr><td><strong>Sc</strong> — Категория пола: женский</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <div class="box box-b">
+        <strong>Пороговые значения для назначения антикоагулянтов (ESC 2020):</strong><br>
+        • 0 баллов (мужчины) или 1 балл (женский пол как единственный фактор): антикоагуляция не рекомендуется<br>
+        • 1 балл (мужчины): индивидуальное решение — рассмотреть назначение антикоагулянта<br>
+        • ≥2 баллов (мужчины) или ≥3 баллов (женщины с учетом балла за пол): оральные антикоагулянты (ОАК) рекомендованы<br><br>
+        <strong>Примечание:</strong> Оральная антикоагуляция показана при достаточно высоком риске тромбоэмболий. Промежуточные баллы требуют индивидуальной оценки соотношения пользы снижения риска инсульта и риска кровотечений. Женский пол является модификатором риска, а не самостоятельным фактором — 1 балл у женщин (только за счет пола) сам по себе не требует назначения ОАК.
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">🔹 HAS-BLED — Риск кровотечений на фоне антикоагулянтной терапии при ФП</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Критерий</th><th>Баллы</th></tr></thead>
+        <tbody>
+          <tr><td><strong>H</strong> — Артериальная гипертензия (неконтролируемое САД &gt;160 мм рт. ст.)</td><td>1</td></tr>
+          <tr><td><strong>A</strong> — Нарушение функции почек (диализ, трансплантация или креатинин &gt;200 мкмоль/л)</td><td>1</td></tr>
+          <tr><td><strong>A</strong> — Нарушение функции печени (цирроз, билирубин &gt;2× ВГН, АСТ/АЛТ &gt;3× ВГН)</td><td>1</td></tr>
+          <tr><td><strong>S</strong> — Инсульт в анамнезе</td><td>1</td></tr>
+          <tr><td><strong>B</strong> — Кровотечение в анамнезе или предрасположенность к нему</td><td>1</td></tr>
+          <tr><td><strong>L</strong> — Лабильное МНО (время в терапевтическом диапазоне TTR &lt;60%)</td><td>1</td></tr>
+          <tr><td><strong>E</strong> — Пожилой возраст (старше 65 лет)</td><td>1</td></tr>
+          <tr><td><strong>D</strong> — Препараты (антиагреганты/НПВП) или алкоголь (≥8 порций/нед)</td><td>1 или 2</td></tr>
+        </tbody>
+      </table></div>
+      <div class="box box-a">
+        <strong>Балл ≥3 = Высокий риск кровотечений</strong> — этот результат служит поводом для коррекции модифицируемых факторов риска, а НЕ для отказа от антикоагуляции. Геморрагический риск всегда сопоставляется с тромбоэмболическим (CHA₂DS₂-VASc). Большинство пациентов с высоким баллом HAS-BLED все равно получают чистую клиническую выгоду от терапии ОАК при повышенном балле CHA₂DS₂-VASc.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 3: ПЕРИОПЕРАЦИОННОЕ ВЕДЕНИЕ ════ -->
+<section class="tab" id="t3">
+  <div class="sh"><h2>🔄 Периоперационное ведение антикоагулянтной терапии</h2>
+  <p>Индивидуализированная тактика периоперационного «мостика» — решение НЕ является универсальным. Определяется типом протеза, позицией, тромбоэмболическим риском и риском кровотечения вмешательства.</p></div>
+
+  <div class="box box-r" style="margin-bottom:16px">
+    <strong>⚠️ Принципиально: «Мостиковая» терапия (bridging) требуется далеко не всем пациентам на варфарине.</strong> Исследование BRIDGE (2015) убедительно доказало, что применение «мостика» с НМГ у пациентов с ФП при плановых вмешательствах сопровождалось достоверным увеличением частоты больших кровотечений без снижения риска артериальных тромбоэмболий. Решение о назначении «мостика» должно приниматься строго индивидуально на основании стратификации риска: типа и позиции протеза, сопутствующих факторов риска и риска кровотечения конкретной операции. Далеко не всем пациентам с механическим аортальным клапаном требуется «мостик».
+  </div>
+
+  <!-- СХЕМА ПРИНЯТИЯ РЕШЕНИЯ -->
+  <div class="card" style="border-top:3px solid var(--amber)">
+    <h3 style="color:var(--amber)">📐 Алгоритм индивидуального принятия решения о периоперационном «мостике»</h3>
+    <div class="g2">
+      <div>
+        <strong style="color:var(--text);font-size:13px">Шаг 1 — Оценка тромбоэмболического риска:</strong>
+        <div class="tw" style="margin-top:8px"><table>
+          <thead><tr><th>Категория риска</th><th>Клинические характеристики</th><th>Тактика «мостика»</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span style="color:var(--red);font-weight:700">ВЫСОКИЙ</span></td>
+              <td>
+                • Механический митральный протез (любого типа)<br>
+                • Шариковый или однодисковый клапан (любой позиции)<br>
+                • Механический аортальный клапан + ≥1 фактор риска (ТЭ в анамнезе, ФП, ФВ&lt;35%, &gt;1 механического протеза)<br>
+                • Инсульт / ТИА в предшествующие 6 месяцев<br>
+                • Ревматический митральный порок
+              </td>
+              <td style="color:var(--red);font-weight:700">«Мостик» в целом рекомендуется</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--amber);font-weight:700">УМЕРЕННЫЙ</span></td>
+              <td>
+                • Двустворчатый механический аортальный протез + 1 дополнительный фактор риска (не множественные)<br>
+                • Неклапанная ФП с CHA₂DS₂-VASc 4–6<br>
+                • ВТЭО в предшествующие 3–12 месяцев
+              </td>
+              <td style="color:var(--amber);font-weight:700">Индивидуально — сопоставить с риском кровотечения процедуры</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--green);font-weight:700">НИЗКИЙ</span></td>
+              <td>
+                • Современный двустворчатый механический аортальный клапан (St. Jude Medical, Carbomedics) — БЕЗ дополнительных факторов риска<br>
+                • Неклапанная ФП с CHA₂DS₂-VASc ≤3<br>
+                • ВТЭО &gt;12 месяцев назад без признаков персистирующего риска
+              </td>
+              <td style="color:var(--green);font-weight:700">«Мостик» чаще всего НЕ требуется — отмена варфарина с возобновлением после операции</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <strong style="color:var(--text);font-size:13px">Шаг 2 — Оценка риска кровотечения при вмешательстве:</strong>
+        <div class="box box-t" style="margin-top:8px">
+          <strong>Вмешательства с низким риском кровотечений</strong> (часто допустимо выполнение на фоне терапевтического МНО):<br>
+          Экстракция зубов, хирургия катаракты, дерматологические манипуляции, рутинная эндоскопия ЖКТ, диагностическая колоноскопия без полипэктомии, имплантация ЭКС/ИКД (у отобранных пациентов)
+        </div>
+        <div class="box box-a">
+          <strong>Вмешательства с высоким риском кровотечений</strong> (требуется отмена варфарина):<br>
+          Обширные абдоминальные и торакальные операции, нейрохирургия, урологические операции, резекция кишечника, кардиохирургические вмешательства, эндопротезирование суставов, эндоскопическая полипэктомия
+        </div>
+        <div class="box box-b">
+          <strong>Шаг 3 — Выбор препарата для «мостика»: НМГ или НФГ:</strong><br>
+          • НМГ (эноксапарин 1 мг/кг 2 раза/сут) предпочтителен — амбулаторно, предсказуемо, без обязательного рутинного мониторинга (контроль анти-Xa активности при почечной недостаточности)<br>
+          • НФГ предпочтителен: механический митральный протез + очень высокий риск, почечная недостаточность (КК &lt;30 мл/мин), необходимость быстрой нейтрализации действия (экстренная хирургия)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПРОТОКОЛ «МОСТИКА» ДЛЯ ВЫСОКОГО РИСКА -->
+  <div class="card" style="border-top:3px solid var(--red)">
+    <h3 style="color:var(--red)">🔴 Протокол «мостика» у пациентов высокого риска</h3>
+    <div class="g2">
+      <div>
+        <strong style="color:var(--text)">Предоперационный этап:</strong>
+        <ul style="margin-top:6px">
+          <li><strong>Отмена варфарина за 5 дней до операции</strong> (День −5)</li>
+          <li>Контроль МНО в День −2: если МНО все еще &gt;1,5, рассмотреть малые дозы перорального витамина K (1 мг)</li>
+          <li>Начать терапевтические дозы НМГ (эноксапарин 1 мг/кг 2 раза/сут или дальтепарин 100 МЕ/кг 2 раза/сут), когда МНО снизится &lt;2,0 (обычно День −3)</li>
+          <li><strong>Последняя доза НМГ: за 24 ч до вмешательства</strong> (при режиме 2 раза/сут → последняя доза утром в День −1)</li>
+          <li>При инфузии НФГ: остановка за 4–6 ч до операции; подтвердить АЧТВ &lt;50 с перед процедурой</li>
+          <li>Контроль МНО в день операции: целевой уровень &lt;1,5</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--text)">Послеоперационный этап:</strong>
+        <ul style="margin-top:6px">
+          <li>Возобновить прием варфарина через <strong>12–24 ч после операции</strong> при стабильном гемостазе (или в исходной дозе вечером в день операции)</li>
+          <li>Возобновить терапевтический «мостик» НМГ через 24–48 ч после операции (через 48–72 ч при вмешательствах с высоким риском кровотечений)</li>
+          <li>Продолжать введение НМГ до достижения терапевтического МНО (≥2 последовательных измерений в целевом диапазоне)</li>
+          <li>Контроль МНО каждые 2–3 дня до стабильного терапевтического уровня</li>
+          <li>При нейроаксиальной (спинальной/эпидуральной) анестезии: строго соблюдать регламентированные временные интервалы (рекомендации ASRA/ФАР) — введение НМГ не ранее чем через 12–24 ч после манипуляции / удаления катетера</li>
+        </ul>
+        <div class="box box-a" style="margin-top:8px">
+          <strong>Проведение «мостика» с НФГ при механическом митральном протезе:</strong><br>
+          В/в инфузия НФГ с целевым АЧТВ 60–80 с. Остановка инфузии НФГ за 4 ч до операции. Возобновление через 12–24 ч после операции при стабильном гемостазе. Рассмотреть мониторинг анти-Xa активности у пациентов с ожирением или почечной недостаточностью.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВЗАИМОДЕЙСТВИЯ -->
+  <div class="stitle">Взаимодействия: лекарства, пища и растительные препараты</div>
+  <div class="box box-t" style="margin-bottom:14px">
+    <strong>Базовый принцип:</strong> Наиболее клинически значимый диетический фактор — <strong>стабильность потребления витамина K</strong>, а не полный отказ от зеленых овощей. Пациенты должны поддерживать постоянный (а не нулевой) уровень витамина K в рационе. Резкие изменения (например, внезапный переход на диету с зелеными смузи или резкое ее прекращение) вызывают непредсказуемые колебания МНО. Тотальное исключение зелени из рациона не рекомендуется.
+  </div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--red)">🔺 Клинически значимое ↑ МНО (сильные взаимодействия)</h3>
+      <ul>
+        <li><strong>Амиодарон</strong> — мощный ингибитор CYP2C9; эффект может нарастать в течение 2–6 недель и сохраняться месяцами; снизить дозу варфарина на 30–50% при старте терапии</li>
+        <li><strong>Метронидазол / Тинидазол</strong> — выраженное ингибирование CYP2C9; даже короткий курс может удвоить МНО</li>
+        <li><strong>Ко-тримоксазол (TMP-SMX)</strong> — ингибирование CYP2C9 + антагонизм фолатов; контроль МНО через 3–5 дней от начала</li>
+        <li><strong>Азоловые антимикотики</strong> (флуконазол, итраконазол, вориконазол) — мощное ингибирование CYP2C9/CYP3A4</li>
+        <li><strong>Ципрофлоксацин</strong> — умеренный эффект; контроль МНО через 3–5 дней после начала</li>
+        <li><strong>Ацетилсалициловая кислота (АСК) / НПВП</strong> — фармакодинамическое взаимодействие (↑ риска кровотечений без влияния на МНО); резко повышают риск тяжелых ЖКТ кровотечений</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green)">🔻 Клинически значимое ↓ МНО (сильные взаимодействия)</h3>
+      <ul>
+        <li><strong>Рифампицин</strong> — мощный индуктор CYP2C9; может потребоваться увеличение дозы варфарина в 2–3 раза; полный эффект развивается через 2 недели; опасен резким ростом МНО при отмене</li>
+        <li><strong>Карбамазепин / Фенитоин / Фенобарбитал</strong> — мощная индукция микросомальных ферментов печени</li>
+        <li><strong>Колестирамин / Колесевелам</strong> — связывают варфарин в просвете ЖКТ, нарушая абсорбцию; прием варфарина за 1 ч до или через 4 ч после секвестрантов</li>
+        <li><strong>Нафциллин / Диклоксациллин</strong> — индукция CYP2C9</li>
+        <li><strong>Зверобой (Hypericum perforatum)</strong> — мощный индуктор CYP2C9 и P-gp; непредсказуемый и длительный эффект</li>
+        <li><strong>Пищевой витамин K</strong> — резкие изменения в диете (например, бесконтрольный прием БАД с витамином K); цель — стабильность рациона, а не запреты</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">⚠️ Вариабельные и менее предсказуемые взаимодействия</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Эти взаимодействия описаны в литературе, но их клиническая выраженность вариабельна — рекомендуется более частый контроль МНО, а не превентивное изменение дозы:</p>
+      <ul>
+        <li><strong>Рыбий жир / омега-3</strong> — легкий антиагрегантный эффект + возможное незначительное ↑ МНО; клиническая значимость умеренная</li>
+        <li><strong>Грейпфрут</strong> — ингибирование CYP3A4; минимальный эффект на варфарин (метаболизирующийся главным образом CYP2C9)</li>
+        <li><strong>Манго</strong> — ограниченные данные; контроль МНО при регулярном потреблении</li>
+        <li><strong>Женьшень</strong> — возможное ↓ МНО за счет индукции ферментов; эффект вариабелен</li>
+        <li><strong>Клюквенный сок</strong> — возможное ↑ МНО (ингибирование CYP2C9); избегать потребления в больших количествах</li>
+        <li><strong>Симвастатин / Ловастатин</strong> — умеренное ингибирование CYP2C9; контроль МНО через 1–2 недели после назначения статина</li>
+        <li><strong>Авокадо</strong> — содержит витамин K; в больших объемах может снижать МНО; поддерживать стабильность рациона</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--teal)">🧾 Памятка пациенту при выписке (Чек-лист)</h3>
+    <div class="g2">
+      <ul>
+        <li>Принимать варфарин <strong>в одно и то же время каждый день</strong> (предпочтительно вечером, в 17:00–18:00)</li>
+        <li>Не удваивать дозу при пропуске приема — немедленно связаться с лечащим врачом</li>
+        <li>Поддерживать <strong>стабильное</strong> потребление продуктов с витамином K (не менять резко количество зелени в рационе)</li>
+        <li>Незамедлительно сообщать о любых признаках кровоточивости: гематурия, дегтеобразный стул, необычные гематомы, носовые кровотечения, кровоточивость десен, кровохарканье</li>
+        <li>Использовать мягкую зубную щетку и электрическую бритву. Не принимать НПВП без согласования с врачом.</li>
+        <li>Всегда носить с собой карточку пациента на варфарине и актуальный список принимаемых препаратов</li>
+        <li>Ограничить алкоголь до ≤1 порции/сут (острый прием алкоголя тормозит метаболизм варфарина; хронический — индуцирует)</li>
+        <li>Информировать ВСЕХ врачей и стоматологов о приеме варфарина перед любыми назначениями или процедурами</li>
+      </ul>
+      <div>
+        <div class="box box-r"><strong>Экстренная помощь — немедленно обратиться к врачу при:</strong> Внезапной интенсивной головной боли, нарушениях зрения, слабости/онемении конечностей (подозрение на ВЧК) · Рвоте кофейной гущей или кровью · Черном дегтеобразном или с примесью крови стуле · Падении с травмой головы (риск ВЧК сохраняется даже при кажущейся легкости удара)</div>
+        <div class="box box-t"><strong>Напоминание о контроле МНО:</strong> Никогда не пропускайте плановые анализы МНО. Держите под рукой телефон кабинета антикоагулянтной терапии / лечащего врача. Сообщайте о любых новых назначенных или безрецептурных препаратах (включая витамины и БАД) до начала их приема.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TAB 4: КАЛЬКУЛЯТОРЫ ════ -->
+<section class="tab" id="t4">
+  <div class="sh"><h2>🧮 Клинические калькуляторы и алгоритмы принятия решений</h2>
+  <p>Интерактивные инструменты: Помощник по целевому МНО при механических протезах · Алгоритм реверсии варфарина · Оценка необходимости периоперационного «мостика»</p></div>
+
+  <!-- TOOL 1: Помощник по целевому МНО при механических протезах -->
+  <div class="calc-wrap">
+    <h3>🫀 Целевое МНО и рекомендации по «мостику» при протезировании клапанов</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Выберите характеристики клапанного протеза и сопутствующие факторы риска для расчета индивидуального целевого диапазона МНО и тактики периоперационного «мостика».</p>
+    <div class="calc-grid">
+      <div class="calc-fld">
+        <label class="clbl">Поколение протеза</label>
+        <select class="csel" id="mv-gen" onchange="calcMV()">
+          <option value="">— Выберите —</option>
+          <option value="bileaflet_modern">Современный двустворчатый (St. Jude Medical, Carbomedics, Regent)</option>
+          <option value="onx">Двустворчатый On-X</option>
+          <option value="tilting">Однодисковый наклонный (Medtronic Hall, Björk-Shiley)</option>
+          <option value="caged">Шариковый (Starr-Edwards)</option>
+          <option value="bio">Биологический протез</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Позиция протеза</label>
+        <select class="csel" id="mv-pos" onchange="calcMV()">
+          <option value="">— Выберите —</option>
+          <option value="aortic">Аортальная</option>
+          <option value="mitral">Митральная</option>
+          <option value="tricuspid">Трикуспидальная</option>
+          <option value="double">Двухклапанное протезирование (аортальный + митральный)</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Клинический контекст</label>
+        <select class="csel" id="mv-ctx" onchange="calcMV()">
+          <option value="chronic">Хронический / стабильный (длительный прием варфарина)</option>
+          <option value="early">Ранний послеоперационный период (&lt;3 месяцев)</option>
+        </select>
+      </div>
+    </div>
+    <div style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--amber);letter-spacing:.08em;margin-bottom:8px">ДОПОЛНИТЕЛЬНЫЕ ФАКТОРЫ РИСКА (отметьте все подходящие)</div>
+    <div class="chk-grid" id="mv-risks">
+      <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" class="mv-risk"><label>Тромбоэмболия в анамнезе на фоне адекватной антикоагуляции</label><span class="chk-pts">Высокий</span></div>
+      <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" class="mv-risk"><label>Фибрилляция предсердий (постоянная или пароксизмальная)</label><span class="chk-pts">+1</span></div>
+      <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" class="mv-risk"><label>Дисфункция ЛЖ (ФВ &lt;35%)</label><span class="chk-pts">+1</span></div>
+      <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" class="mv-risk"><label>Дилатация ЛП (&gt;50 мм) или феномен спонтанного эхоконтрастирования</label><span class="chk-pts">+1</span></div>
+      <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" class="mv-risk"><label>Более одного механического клапана</label><span class="chk-pts">Высокий</span></div>
+      <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" class="mv-risk"><label>Гиперкоагуляционное состояние (АФС, злокачественное новообразование, тромбофилия)</label><span class="chk-pts">Высокий</span></div>
+    </div>
+    <button class="calc-btn" onclick="calcMV()">▶ РАССЧИТАТЬ ЦЕЛЕВОЕ МНО И РЕКОМЕНДАЦИИ ПО «МОСТИКУ»</button>
+    <div class="calc-result" id="mv-result"></div>
+  </div>
+
+  <!-- TOOL 2: Алгоритм реверсии варфарина -->
+  <div class="calc-wrap">
+    <h3>🩸 Алгоритм реверсии варфарина</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Введите значение МНО и статус кровотечения для получения стратифицированных рекомендаций по тактике реверсии.</p>
+    <div class="calc-grid">
+      <div class="calc-fld">
+        <label class="clbl">Текущее МНО</label>
+        <input type="number" class="cinp" id="rev-inr" min="1" max="30" step="0.1" placeholder="например, 6.5" onchange="calcRev()">
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Статус кровотечения</label>
+        <select class="csel" id="rev-bleed" onchange="calcRev()">
+          <option value="none">Нет активного кровотечения</option>
+          <option value="minor">Малое кровотечение (локальное, гемодинамически незначимое)</option>
+          <option value="major">Большое / клинически значимое кровотечение</option>
+          <option value="life">Жизнеугрожающее кровотечение / внутричерепное кровоизлияние</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Неотложное вмешательство в ближайшие 24 ч?</label>
+        <select class="csel" id="rev-proc" onchange="calcRev()">
+          <option value="no">Не планируется</option>
+          <option value="yes">Да — планируется срочное / экстренное вмешательство</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Показание к терапии варфарином</label>
+        <select class="csel" id="rev-ind" onchange="calcRev()">
+          <option value="af">Фибрилляция предсердий</option>
+          <option value="mech">Механический протез клапана</option>
+          <option value="vte">ТГВ / ТЭЛА</option>
+          <option value="other">Другое показание</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcRev()">▶ ПОЛУЧИТЬ РЕКОМЕНДАЦИИ ПО РЕВЕРСИИ</button>
+    <div class="calc-result" id="rev-result"></div>
+  </div>
+
+  <!-- TOOL 3: Оценка необходимости периоперационного «мостика» -->
+  <div class="calc-wrap">
+    <h3>🔄 Помощник по периоперационному «мостику»</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Определите необходимость периоперационного «мостика» и сформируйте индивидуальный план ведения пациента.</p>
+    <div class="calc-grid">
+      <div class="calc-fld">
+        <label class="clbl">Показание к антикоагулянтной терапии</label>
+        <select class="csel" id="br-ind" onchange="calcBridge()">
+          <option value="">— Выберите —</option>
+          <option value="mech_mitral">Механический митральный клапан</option>
+          <option value="mech_ao_rf">Механический аортальный клапан + факторы риска</option>
+          <option value="mech_ao_no">Современный двустворчатый аортальный клапан — БЕЗ факторов риска</option>
+          <option value="af_high">ФП — CHA₂DS₂-VASc ≥4 (высокий риск)</option>
+          <option value="af_low">ФП — CHA₂DS₂-VASc ≤3 (низкий/умеренный риск)</option>
+          <option value="vte_recent">ВТЭО в предшествующие 3 месяца</option>
+          <option value="vte_old">ВТЭО &gt;3 месяцев назад</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Риск кровотечения вмешательства</label>
+        <select class="csel" id="br-proc" onchange="calcBridge()">
+          <option value="low">Низкий (стоматология, катаракта, малая эндоскопия)</option>
+          <option value="high">Высокий (полостная хирургия, нейрохирургия, урология)</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Функция почек</label>
+        <select class="csel" id="br-renal" onchange="calcBridge()">
+          <option value="normal">Норма / легкое снижение (КК ≥30 мл/мин)</option>
+          <option value="severe">Тяжелая недостаточность (КК &lt;30 мл/мин) — осторожность с НМГ</option>
+        </select>
+      </div>
+      <div class="calc-fld">
+        <label class="clbl">Недавний инсульт / ТИА?</label>
+        <select class="csel" id="br-stroke" onchange="calcBridge()">
+          <option value="no">Нет инсульта / ТИА в недавнем анамнезе</option>
+          <option value="yes">Да — в предшествующие 6 месяцев</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcBridge()">▶ СФОРМИРОВАТЬ ПЛАН «МОСТИКА»</button>
+    <div class="calc-result" id="br-result"></div>
+  </div>
+
+  <div class="footnote">
+    Источники: Клинические рекомендации AHA/ACC 2021 по клапанным порокам сердца · Рекомендации ESC/EACTS 2021 по клапанным порокам сердца · Исследование BRIDGE (Douketis et al., NEJM 2015) · Рекомендации AHA/ASA 2019 по инсульту · Bojar RM — Manual of Perioperative Care in Adult Cardiac Surgery 6th ed. (Приложения 8, 9, 10, 11) · Исследование PROACT (клапан On-X) · Клинические рекомендации ESC 2020 по ФП. Предназначено для образовательных целей — клинические решения должны приниматься на основе врачебного суждения и локальных протоколов учреждения.
+  </div>
+</section>
+
+<script>
+// ── НАВИГАЦИЯ ──────────────────────────────────────────────────────────
+const tabs = document.querySelectorAll('.tab');
+const nbs  = document.querySelectorAll('.nb');
+function gt(i, b) {
+  tabs.forEach(t => t.classList.remove('active'));
+  nbs.forEach(n => n.classList.remove('active'));
+  tabs[i].classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleChk(el) {
+  const cb = el.querySelector('input[type=checkbox]');
+  if (!cb) return;
+  cb.checked = !cb.checked;
+  el.classList.toggle('sel', cb.checked);
+}
+
+// ── ИНСТРУМЕНТ 1: ЦЕЛЕВОЕ МНО ПРИ МЕХАНИЧЕСКИХ КЛАПАНАХ ───────────────
+function calcMV() {
+  const gen  = document.getElementById('mv-gen').value;
+  const pos  = document.getElementById('mv-pos').value;
+  const ctx  = document.getElementById('mv-ctx').value;
+  const risks = document.querySelectorAll('.mv-risk:checked').length;
+  const highRisk = document.querySelectorAll('.mv-risk:checked');
+  let hasHighRF = false;
+  highRisk.forEach(cb => {
+    const label = cb.closest('.chk-item').querySelector('label').textContent;
+    if (label.includes('Тромбоэмболия') || label.includes('Более одного') || label.includes('Гиперкоагуляционное') ||
+        label.includes('Prior thromboembolism') || label.includes('More than one') || label.includes('Hypercoagulable')) {
+      hasHighRF = true;
+    }
+  });
+
+  if (!gen || !pos) return;
+  const r = document.getElementById('mv-result');
+  r.style.display = 'block';
+
+  let target = '', bridging = '', notes = [], color = 'var(--teal)';
+
+  // Биологический протез
+  if (gen === 'bio') {
+    target = ctx === 'early' ? 'МНО 2,0–3,0 (первые 3 месяца после операции)' : 'Ацетилсалициловая кислота 75–100 мг/сут (через 3 месяца, при отсутствии ФП)';
+    bridging = 'Для биопротезов в большинстве случаев проведение «мостика» не требуется. При сопутствующей ФП: оцените риск инсульта независимо по шкале CHA₂DS₂-VASc.';
+    color = 'var(--green)';
+    notes = [
+      'При сопутствующей ФП: выбор антикоагулянта (ПОАК против варфарина) зависит от типа клапана и срока после операции',
+      'Спустя 3 месяца после операции при отсутствии других показаний к ОАК: монотерапия АСК является стандартом'
+    ];
+  }
+  // Протокол On-X
+  else if (gen === 'onx' && pos === 'aortic' && ctx !== 'early' && risks === 0) {
+    target = 'МНО 1,5–2,0 (исследование PROACT — отобранные пациенты низкого риска, после ≥3 месяцев стабильности)';
+    color = 'var(--green)';
+    bridging = 'Низкий тромбоэмболический риск — при большинстве процедур «мостик» НЕ требуется.';
+    notes = [
+      'Критерии включения PROACT: аортальный клапан On-X, отсутствие ФП, ФВ >30%, нет тромбоэмболий в анамнезе, единственный механический протез',
+      'Подтвердите соответствие критериям с лечащей командой; при несоблюдении всех критериев целевое МНО составляет стандартные 2,0–3,0'
+    ];
+  }
+  // Шариковый клапан (Starr-Edwards)
+  else if (gen === 'caged') {
+    target = 'МНО 3,0–4,0 (все позиции)';
+    color = 'var(--red)';
+    bridging = 'ТРЕБУЕТСЯ «МОСТИК» — крайне высокий тромбоэмболический риск. Используйте лечебные дозы НФГ или НМГ.';
+    notes = [
+      'Шариковые протезы обладают максимальной тромбогенностью среди всех механических клапанов',
+      'Период отмены антикоагуляции должен быть сведен к абсолютному минимуму — проконсультируйтесь со специалистом'
+    ];
+  }
+  // Однодисковый наклонный (Medtronic Hall)
+  else if (gen === 'tilting') {
+    target = (pos === 'mitral' || pos === 'tricuspid' || pos === 'double') ? 'МНО 3,0–4,0' : 'МНО 2,5–3,5';
+    color = 'var(--amber)';
+    bridging = 'ТРЕБУЕТСЯ «МОСТИК» — высокий тромбоэмболический риск. Используйте лечебные дозы НМГ или НФГ.';
+    notes = [
+      'Однодисковые наклонные клапаны обладают более высокой тромбогенностью, чем современные двустворчатые',
+      'При однодисковом клапане в митральной позиции у пациентов очень высокого риска инфузия НФГ предпочтительнее НМГ'
+    ];
+  }
+  // Современный двустворчатый протез
+  else if (gen === 'bileaflet_modern') {
+    if (pos === 'mitral' || pos === 'tricuspid') {
+      target = risks === 0 ? 'МНО 2,5–3,5 (цель 3,0)' : 'МНО 3,0–4,0 (цель 3,5)';
+      color = 'var(--amber)';
+      bridging = '«МОСТИК» РЕКОМЕНДОВАН — митральная позиция несет более высокий тромбоэмболический риск по сравнению с аортальной.';
+      notes = [
+        'Механический митральный клапан: высокий тромбоэмболический риск независимо от поколения протеза',
+        'Рассмотрите инфузию НФГ при очень высоком риске (ТЭ в анамнезе, низкая ФВ ЛЖ, многоклапанное протезирование)'
+      ];
+    } else if (pos === 'double') {
+      target = 'МНО 3,0–4,0 (цель 3,5)';
+      color = 'var(--red)';
+      bridging = '«МОСТИК» РЕКОМЕНДОВАН — двухклапанное протезирование несет суммированный высокий риск.';
+      notes = ['Двухклапанное протезирование: стратифицируется по уровню риска механического митрального клапана'];
+    } else { // Аортальный клапан
+      if (hasHighRF || risks >= 2) {
+        target = 'МНО 2,5–3,5 (цель 3,0)';
+        color = 'var(--amber)';
+        bridging = 'ИНДИВИДУАЛЬНО: умеренно-высокий риск — «мостик» рекомендован при вмешательствах с высоким риском кровотечения; при процедурах с низким риском — решение индивидуально.';
+        notes = [
+          'Несколько факторов риска смещают стратификацию в категорию «мостик рекомендован»',
+          'Рассмотрите применение НФГ при тромбоэмболии в анамнезе или сочетании множественных факторов риска'
+        ];
+      } else if (risks === 1) {
+        target = 'МНО 2,5–3,5 (цель 3,0)';
+        color = 'var(--amber)';
+        bridging = 'УМЕРЕННЫЙ РИСК: сопоставьте с риском кровотечения операции. Низкий риск кровотечения → возможно проведение без «мостика». Высокий риск кровотечения → «мостик» с НМГ.';
+        notes = ['Данные исследования BRIDGE (пациенты с ФП) не могут быть полностью экстраполированы на механические протезы — руководствуйтесь клиническим суждением'];
+      } else {
+        target = 'МНО 2,0–3,0 (цель 2,5)';
+        color = 'var(--green)';
+        bridging = 'НИЗКИЙ РИСК: Для современного двустворчатого аортального клапана без дополнительных факторов риска «мостик» чаще всего НЕ требуется. Отмена варфарина за 5 дней до операции, возобновление после вмешательства.';
+        notes = [
+          'Ключевой клинический факт: далеко не всем пациентам с механическим аортальным клапаном требуется «мостик»',
+          'Убедитесь в отсутствии скрытых дополнительных факторов риска перед отказом от «мостика»',
+          'Своевременно возобновите прием варфарина после операции при достижении надежного гемостаза'
+        ];
+      }
+    }
+  }
+
+  r.innerHTML = `
+  <div class="result-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+      <div style="font-family:var(--mono);font-size:20px;font-weight:700;color:${color}">${target || 'См. примечания'}</div>
+    </div>
+    <div class="box" style="background:rgba(0,200,176,.08);border-left:3px solid ${color};margin-bottom:10px">
+      <strong>Рекомендация по «мостику»:</strong> ${bridging}
+    </div>
+    ${notes.length ? `<ul style="font-size:12.5px;color:var(--muted);padding-left:16px">${notes.map(n=>`<li style="margin-bottom:5px">${n}</li>`).join('')}</ul>` : ''}
+    <div style="font-size:11px;color:var(--dim);margin-top:10px;padding-top:8px;border-top:1px solid var(--rim)">
+      На основе рекомендаций AHA/ACC 2021 и ESC 2021 по клапанным порокам сердца. Всегда согласовывайте тактику с локальным протоколом учреждения и лечащим кардиологом/кардиохирургом. Индивидуальные особенности пациента могут преобладать над общими рекомендациями.
+    </div>
+  </div>`;
+}
+
+// ── ИНСТРУМЕНТ 2: АЛГОРИТМ РЕВЕРСИИ ВАРФАРИНА ───────────────────────
+function calcRev() {
+  const inr   = parseFloat(document.getElementById('rev-inr').value) || null;
+  const bleed = document.getElementById('rev-bleed').value;
+  const proc  = document.getElementById('rev-proc').value;
+  const ind   = document.getElementById('rev-ind').value;
+  if (!inr) { alert('Пожалуйста, введите текущее значение МНО.'); return; }
+
+  const r = document.getElementById('rev-result');
+  r.style.display = 'block';
+
+  let steps = [], color = 'var(--teal)', title = '';
+  const mechValve = ind === 'mech';
+
+  if (bleed === 'life') {
+    color = 'var(--red)';
+    title = '🆘 ЖИЗНЕУГРОЖАЮЩЕЕ КРОВОТЕЧЕНИЕ — Требуются немедленные действия';
+    steps = [
+      'Немедленно отменить прием варфарина',
+      'Витамин K 10 мг в/в медленная инфузия за 30 мин (строго обязательно — предотвращает рикошетное повышение МНО)',
+      `4-факторный ФКПК (Octaplex / Beriplex / Kcentra): ${inr < 4 ? '25 МЕ/кг (макс. 2 500 МЕ)' : inr < 6 ? '35 МЕ/кг (макс. 3 500 МЕ)' : '50 МЕ/кг (макс. 5 000 МЕ)'}`,
+      'Контроль МНО через 15–30 мин после инфузии 4-ФКПК; цель — максимально быстрая коррекция (как правило, ≤1,5 по локальному протоколу)',
+      'СЗП 15–30 мл/кг ТОЛЬКО при недоступности 4-ФКПК',
+      'rFVIIa (эптаког альфа): НЕ рекомендуется как стандартная альтернатива 4-ФКПК — требует консилиума специалистов',
+      'Экстренная консультация нейрохирурга / рентгенэндоваскулярного хирурга / хирурга для остановки кровотечения',
+      `Возобновление антикоагуляции: сроки зависят от локализации кровотечения и показания${mechValve ? ' — пациенты с механическими протезами имеют крайне высокий риск тромбоэмболии при перерыве в терапии; обязателен консилиум с кардиологом' : '. Возобновлять при достижении надежного гемостаза, когда тромбоэмболический риск превышает риск рецидива кровотечения'}`
+    ];
+  } else if (bleed === 'major') {
+    color = 'var(--red)';
+    title = '🔴 БОЛЬШОЕ КРОВОТЕЧЕНИЕ — Неотложная реверсия';
+    steps = [
+      'Немедленно отменить прием варфарина',
+      'Витамин K 5–10 мг в/в медленно за 30 мин',
+      `4-факторный ФКПК: рассмотреть при гемодинамической значимости / выраженном повышении МНО (${inr < 4 ? '25 МЕ/кг' : inr < 6 ? '35 МЕ/кг' : '50 МЕ/кг'}) — НЕ назначается автоматически всем пациентам с большим кровотечением`,
+      'Местный/хирургический контроль источника имеет решающее значение: эндоскопия, интервенционная радиология, хирургия',
+      'Контроль МНО каждые 30–60 мин до стабильного уровня',
+      mechValve ? '⚠️ Механический клапан: очень высокий риск ТЭ при длительном перерыве — минимизировать период без варфарина, согласовать сроки возобновления с кардиологом' : 'Возобновить антикоагулянтную терапию при надежном гемостазе, когда баланс ТЭ/рецидива кровотечения свидетельствует в пользу возобновления'
+    ];
+  } else if (bleed === 'minor') {
+    color = 'var(--amber)';
+    title = '🟡 МАЛОЕ КРОВОТЕЧЕНИЕ — Консервативная тактика';
+    steps = [
+      'Пропустить прием или снизить дозу варфарина',
+      'Местные гемостатические мероприятия',
+      `МНО ${inr}: ${inr < 5 ? 'снизить дозу на 10–20%' : inr < 9 ? 'пропустить 1–2 приема; пероральный витамин K 1–2,5 мг при высоком риске кровотечения' : 'отменить прием; витамин K 2,5–5 мг внутрь; контроль через 6–12 ч'}`,
+      '4-ФКПК НЕ показан при малых кровотечениях',
+      'Повторный контроль МНО через 24–48 ч',
+      'Возобновить прием в меньшей дозе после купирования кровотечения; выявить устранимую причину'
+    ];
+  } else {
+    // Нет кровотечения
+    color = 'var(--teal)';
+    title = proc === 'yes' ? '⚡ НЕТ КРОВОТЕЧЕНИЯ — Планируется неотложное вмешательство' : '📋 НЕТ КРОВОТЕЧЕНИЯ — Тактика при повышенном МНО';
+    if (proc === 'yes') {
+      steps = [
+        `Текущее МНО ${inr} — планируется срочное вмешательство`,
+        inr > 8 ? 'Витамин K 5–10 мг в/в (инфузия за 30 мин) — необходима быстрая коррекция' : inr > 4 ? 'Витамин K 2,5–5 мг внутрь для ускоренной коррекции' : 'Витамин K 1–2,5 мг внутрь',
+        inr > 8 ? 'Рассмотреть 4-ФКПК, если вмешательство предстоит через 2–4 ч и МНО критически повышено' : 'Если вмешательство предстоит через 6–12 ч, а МНО остается повышенным после перорального витамина K: рассмотреть в/в введение витамина K',
+        'Контроль МНО через 4–6 ч после в/в витамина K; через 6–12 ч после перорального приема',
+        'Целевое МНО ≤1,5 перед вмешательством с высоким риском кровотечения'
+      ];
+    } else {
+      const actions = {
+        low: (inr < 4 ? 'Снизить дозу на 10–20% или пропустить 1 дозу; контроль через 24–48 ч' :
+              inr < 5 ? 'Пропустить прием на 1–2 дня; контроль через 24 ч' :
+              inr < 9 ? 'Отменить прием варфарина; витамин K 1–2,5 мг внутрь; контроль через 24 ч' :
+              inr < 20 ? 'Отменить прием варфарина; витамин K 2,5–5 мг внутрь; контроль через 6–12 ч' :
+                         'Отменить прием варфарина; витамин K 5–10 мг внутрь; рассмотреть в/в витамин K; контроль через 4–6 ч')
+      };
+      steps = [
+        `МНО ${inr} — нет признаков активного кровотечения`,
+        actions.low,
+        'Выявить причину гиперкоагуляции/повышения МНО: новые лекарства, изменения в диете, интеркуррентные заболевания, нарушение режима приема',
+        mechValve ? 'Механический клапан: избегать длительного пребывания МНО ниже целевого — своевременно возобновить прием варфарина при снижении МНО' : 'Возобновить прием варфарина в сниженной дозе при приближении МНО к терапевтическому диапазону'
+      ];
+    }
+  }
+
+  r.innerHTML = `
+  <div class="result-box">
+    <div style="font-size:14px;font-weight:700;color:${color};margin-bottom:12px">${title}</div>
+    <ol style="padding-left:18px">
+      ${steps.map((s,i) => `<li style="margin-bottom:8px;font-size:13px;color:var(--muted)">${s}</li>`).join('')}
+    </ol>
+    <div style="font-size:11px;color:var(--dim);margin-top:10px;padding-top:8px;border-top:1px solid var(--rim)">
+      Клиническая поддержка принятия решений — всегда сопоставляйте с полной клинической картиной и локальными протоколами учреждения.
+    </div>
+  </div>`;
+}
+
+// ── ИНСТРУМЕНТ 3: ПОМОЩНИК ПО «МОСТИКУ» ────────────────────────────
+function calcBridge() {
+  const ind    = document.getElementById('br-ind').value;
+  const proc   = document.getElementById('br-proc').value;
+  const renal  = document.getElementById('br-renal').value;
+  const stroke = document.getElementById('br-stroke').value;
+  if (!ind) return;
+
+  const r = document.getElementById('br-result');
+  r.style.display = 'block';
+
+  const risk = {
+    'mech_mitral': 'high',
+    'mech_ao_rf': 'high',
+    'mech_ao_no': 'low',
+    'af_high': 'high',
+    'af_low': 'low',
+    'vte_recent': 'high',
+    'vte_old': 'low'
+  }[ind] || 'mod';
+
+  const effectiveRisk = stroke === 'yes' ? 'high' : risk;
+  const needsBridging = effectiveRisk === 'high' && proc === 'high';
+  const maySkip = effectiveRisk === 'low' || proc === 'low';
+
+  let decision = '', color = '', agent = '', preOp = [], postOp = [], special = [];
+
+  if (ind === 'mech_ao_no' || (ind === 'af_low' && proc === 'high')) {
+    color = 'var(--green)';
+    decision = '✅ «МОСТИК» НЕ ТРЕБУЕТСЯ';
+    agent = 'Отмена варфарина за 5 дней до операции; возобновление после вмешательства при надежном гемостазе.';
+    preOp = [
+      'День −5: Отмена варфарина',
+      'День −2: Контроль МНО; если >1,5, рассмотреть малые дозы перорального витамина K (1 мг)',
+      'День 0: Подтвердить МНО <1,5 перед вмешательством'
+    ];
+    postOp = [
+      'Возобновить прием варфарина вечером в день операции или на следующее утро при стабильном гемостазе',
+      'Ежедневный контроль МНО до достижения целевого диапазона',
+      '«Мостик» с НМГ не требуется'
+    ];
+    special = [
+      'Доказательная база: исследование BRIDGE (ФП, плановые вмешательства) — отказ от «мостика» снизил частоту кровотечений без увеличения числа инсультов',
+      'Для двустворчатого аортального клапана БЕЗ факторов риска: применяется тот же принцип',
+      'Главное: своевременно возобновить прием варфарина после операции'
+    ];
+  } else if (effectiveRisk === 'high' && proc === 'high') {
+    color = 'var(--red)';
+    decision = '🔴 «МОСТИК» РЕКОМЕНДОВАН';
+    agent = renal === 'severe'
+      ? 'НФГ (предпочтителен при тяжелой почечной недостаточности — КК <30 мл/мин)'
+      : ind === 'mech_mitral'
+        ? 'НФГ предпочтителен (механический митральный клапан — очень высокий риск) или НМГ при невозможности мониторинга НФГ'
+        : 'НМГ: эноксапарин 1 мг/кг 2 раза/сут (или дальтепарин 100 МЕ/кг 2 раза/сут)';
+    preOp = [
+      'День −5: Отмена варфарина',
+      'День −3 (когда МНО <2,0): Начать терапевтические дозы НМГ или НФГ',
+      renal === 'severe' ? 'НФГ в/в: целевое АЧТВ 60–80 с' : 'НМГ: эноксапарин 1 мг/кг 2 раза/сут подкожно',
+      'День −1: Последняя доза НМГ за 24 ч до процедуры (режим 2 раза/сут → последняя доза утром). При инфузии НФГ: остановка за 4–6 ч.',
+      'День 0: Подтвердить МНО <1,5; АЧТВ <50 с (при терапии НФГ)'
+    ];
+    postOp = [
+      'Возобновить прием варфарина через 12–24 ч после операции при стабильном гемостазе',
+      'Возобновить НМГ или НФГ через 24–48 ч после операции (через 48–72 ч при высоком риске кровотечений)',
+      'Продолжать «мостик» до терапевтического МНО в 2 последовательных анализах подряд',
+      'Контроль МНО каждые 2–3 дня в период проведения «мостика»'
+    ];
+    special = [
+      stroke === 'yes' ? '⚠️ Недавний инсульт в течение 6 месяцев: крайне высокий риск — минимизировать период без антикоагуляции; обязательны консультации невролога и кардиолога' : '',
+      ind === 'mech_mitral' ? 'Механический митральный протез: «мостик» с НФГ предпочтителен у пациентов очень высокого риска; НМГ допустим при невозможности рутинного контроля НФГ' : '',
+      renal === 'severe' ? 'Тяжелая почечная недостаточность: элиминация НМГ преимущественно почечная — использовать НФГ под контролем АЧТВ; при применении НМГ обязателен контроль анти-Xa активности' : ''
+    ].filter(Boolean);
+  } else {
+    color = 'var(--amber)';
+    decision = '⚡ ИНДИВИДУАЛЬНО — Ситуация умеренного риска';
+    agent = 'Терапевтические дозы НМГ при принятии решения о проведении «мостика»';
+    preOp = [
+      'Тщательно оценить риск кровотечения при планируемом вмешательстве',
+      'При низком риске кровотечения: возможно проведение без отмены или с минимальным перерывом',
+      'При высоком риске кровотечения: рассмотреть «мостик» с НМГ по стандартному протоколу'
+    ];
+    postOp = [
+      'Своевременно возобновить прием варфарина при стабильном гемостазе',
+      'Повторно оценить необходимость «мостика» в послеоперационном периоде на основе реального гемостаза'
+    ];
+    special = [
+      'Сопоставьте тромбоэмболический риск с риском хирургического кровотечения',
+      'Обсудите тактику с оперирующим хирургом, кардиологом и пациентом',
+      'Зафиксируйте обоснование решения в медицинской документации'
+    ];
+  }
+
+  r.innerHTML = `
+  <div class="result-box">
+    <div style="font-size:14px;font-weight:700;color:${color};margin-bottom:12px">${decision}</div>
+    <div class="box" style="background:rgba(0,0,0,.15);border-left:3px solid ${color};margin-bottom:12px">
+      <strong>Препарат «мостика»:</strong> ${agent}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px">
+      <div style="background:var(--bg3);border-radius:var(--r);padding:12px">
+        <div style="font-family:var(--mono);font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:8px">ПРЕДОПЕРАЦИОННО</div>
+        <ol style="padding-left:15px;font-size:12.5px;color:var(--muted);line-height:1.9">${preOp.map(s=>`<li>${s}</li>`).join('')}</ol>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--r);padding:12px">
+        <div style="font-family:var(--mono);font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:8px">ПОСЛЕОПЕРАЦИОННО</div>
+        <ol style="padding-left:15px;font-size:12.5px;color:var(--muted);line-height:1.9">${postOp.map(s=>`<li>${s}</li>`).join('')}</ol>
+      </div>
+    </div>
+    ${special.length ? `<div style="background:var(--bg3);border-radius:var(--r);padding:12px;font-size:12.5px;color:var(--amber)">${special.map(s=>`⚡ ${s}`).join('<br>')}</div>` : ''}
+    <div style="font-size:11px;color:var(--dim);margin-top:10px;padding-top:8px;border-top:1px solid var(--rim)">
+      На основе рекомендаций AHA/ACC 2021 по клапанным порокам сердца, ESC 2021, исследования BRIDGE. Индивидуальные решения могут отличаться — всегда согласовывайте тактику с кардиологом, гематологом и оперирующим хирургом.
+    </div>
+  </div>`;
+}
+</script>
+</main>
+</body>
+</html>

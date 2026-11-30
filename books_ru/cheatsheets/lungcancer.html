@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стадирование рака легкого по TNM — 9-е издание (IASLC) | Клинический справочник</title>
+<style>
+/* ─── TOKENS ───────────────────────────────────────────────────── */
+:root {
+  --bg:#070d1a;--bg2:#0d1627;--bg3:#111e35;--bg4:#162440;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.025);
+  --text:#e2eaf8;--muted:#7b90b8;--dim:#4a5a78;
+
+  --gold:#f0c040;--gold2:#c99a20;
+  --red:#e85555;--red-dim:rgba(232,85,85,0.15);
+  --green:#42c47a;--green-dim:rgba(66,196,122,0.12);
+  --blue:#4c9fff;--blue-dim:rgba(76,159,255,0.12);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);
+  --teal:#2dd4bf;--teal-dim:rgba(45,212,191,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+
+  --r:14px;--r2:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(240,192,64,.3);color:#fff}
+
+/* ─── HEADER ───────────────────────────────────────────────────── */
+.header{position:sticky;top:0;z-index:300;background:rgba(7,13,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rim)}
+.header-inner{display:flex;align-items:center;padding:12px 24px;gap:12px}
+.logo{font-size:17px;font-weight:800;color:var(--gold);line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+
+/* TAB GRID */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:2px solid var(--rim);
+  padding:14px 20px;
+  position:sticky;top:53px;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.tg-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  background:var(--bg3);
+  border:1px solid var(--rim);
+  border-radius:12px;
+  padding:10px 6px 8px;
+  cursor:pointer;
+  transition:all .18s;
+  min-height:64px;
+}
+.tg-btn:hover{border-color:rgba(240,192,64,.4);background:rgba(240,192,64,.06)}
+.tg-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tg-icon{font-size:18px;line-height:1}
+.tg-label{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;letter-spacing:.01em}
+.tg-btn.active .tg-label{color:var(--gold)}
+.tg-btn:hover .tg-label{color:var(--text)}
+
+@media(max-width:860px){
+  .tab-grid-wrap{padding:10px 12px;top:49px}
+  .tab-grid{grid-template-columns:repeat(5,1fr)}
+  .tg-btn{padding:8px 4px 6px;min-height:56px;border-radius:10px}
+  .tg-icon{font-size:16px}
+  .tg-label{font-size:9px}
+}
+@media(max-width:400px){
+  .tab-grid{gap:4px}
+  .tg-btn{min-height:52px;padding:6px 3px}
+  .tg-icon{font-size:15px}
+  .tg-label{font-size:8.5px}
+}
+
+.page{max-width:1440px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:28px}
+.sh h2{font-size:28px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:800px}
+
+/* ─── GRID HELPERS ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+
+/* ─── CARD ──────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:var(--glass);pointer-events:none}
+.card-title{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-accent-red .card-title{color:var(--red)}
+.card-accent-green .card-title{color:var(--green)}
+.card-accent-blue .card-title{color:var(--blue)}
+.card-accent-amber .card-title{color:var(--amber)}
+.card-accent-teal .card-title{color:var(--teal)}
+.card-accent-purple .card-title{color:var(--purple)}
+.card-accent-gold .card-title{color:var(--gold)}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.7}
+.card ul,.card ol{padding-left:18px}
+.card li{margin-bottom:5px}
+.card-accent-red{border-top:3px solid var(--red)}
+.card-accent-green{border-top:3px solid var(--green)}
+.card-accent-blue{border-top:3px solid var(--blue)}
+.card-accent-amber{border-top:3px solid var(--amber)}
+.card-accent-teal{border-top:3px solid var(--teal)}
+.card-accent-purple{border-top:3px solid var(--purple)}
+.card-accent-gold{border-top:3px solid var(--gold)}
+
+/* ─── PEARL / ALERT ─────────────────────────────────────────────── */
+.pearl{background:rgba(240,192,64,0.07);border:1px solid rgba(240,192,64,0.25);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.pearl strong{color:var(--gold)}
+.alert-red{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-red strong{color:var(--red)}
+.alert-blue{background:var(--blue-dim);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-blue strong{color:var(--blue)}
+.alert-green{background:var(--green-dim);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-green strong{color:var(--green)}
+
+/* ─── TABLE ──────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);color:var(--gold);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em}
+td{padding:9px 14px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.up{color:var(--red)}.dn{color:var(--green)}.nc{color:var(--muted)}
+td strong{color:var(--text)}
+
+/* ─── BADGE ──────────────────────────────────────────────────────── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:40px;letter-spacing:.06em;margin-right:4px;margin-bottom:4px}
+.badge-red{background:var(--red-dim);color:var(--red)}
+.badge-green{background:var(--green-dim);color:var(--green)}
+.badge-blue{background:var(--blue-dim);color:var(--blue)}
+.badge-amber{background:var(--amber-dim);color:var(--amber)}
+.badge-teal{background:var(--teal-dim);color:var(--teal)}
+.badge-gold{background:rgba(240,192,64,0.12);color:var(--gold)}
+.badge-purple{background:var(--purple-dim);color:var(--purple)}
+
+.divider{height:1px;background:var(--rim);margin:32px 0}
+
+/* ─── PARAMETER STRIP (glance card) ─────────────────────────────── */
+.glance-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.glance-pill{background:var(--bg3);border:1px solid var(--rim);border-radius:40px;padding:8px 16px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.glance-pill b{color:var(--text)}
+.glance-pill .arrow-up{color:var(--red)}
+.glance-pill .arrow-dn{color:var(--green)}
+
+/* ─── EFFECT TREE ────────────────────────────────────────────────── */
+.tree{font-family:'Courier New', Courier, monospace;font-size:13px;line-height:1.9;background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);padding:18px 22px;color:var(--muted);overflow-x:auto;white-space:pre}
+.tree .node{color:var(--text)}
+.tree .up{color:var(--red)}.tree .dn{color:var(--green)}
+
+/* ─── INTERACTIVE SIM ────────────────────────────────────────────── */
+.sim-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;margin-bottom:24px}
+.sim-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.canvas-wrap{background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+canvas{display:block;max-width:100%;height:auto}
+.sliders{display:flex;flex-direction:column;gap:16px;min-width:230px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mode-btn{background:var(--bg3);border:1px solid var(--rim);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s}
+.mode-btn:hover{border-color:var(--gold);color:var(--text)}
+.mode-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);color:var(--gold)}
+.sl-row{display:flex;flex-direction:column;gap:6px}
+.sl-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text)}
+.sl-label span:last-child{font-family:'Courier New', Courier, monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:4px;cursor:pointer}
+.diag-box{margin-top:16px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px 18px}
+.diag-box .dline{font-size:12.5px;margin-bottom:6px;color:var(--muted)}
+.diag-box .dline b{color:var(--gold)}
+.diag-box .dline:last-child{margin-bottom:0}
+
+/* ─── DECISION TREE TOOL ─────────────────────────────────────────── */
+.dt-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px}
+.dt-q{font-size:16px;color:var(--text);margin-bottom:16px;font-weight:600}
+.dt-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.dt-opt{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 16px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;text-align:left;width:100%}
+.dt-opt:hover{border-color:var(--gold);color:var(--text)}
+.dt-result{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:16px 20px;margin-top:8px}
+.dt-result.res-ok{border-color:var(--green);background:var(--green-dim)}
+.dt-result.res-caution{border-color:var(--amber);background:var(--amber-dim)}
+.dt-result.res-no{border-color:var(--red);background:var(--red-dim)}
+.dt-trail{font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+.dt-restart{margin-top:14px;background:var(--bg4);border:1px solid var(--rim);border-radius:var(--r);padding:8px 16px;cursor:pointer;color:var(--muted);font-size:12.5px}
+.dt-restart:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ─── CALCULATORS ────────────────────────────────────────────────── */
+.calc-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:18px 20px}
+.calc-card h4{font-size:13.5px;color:var(--gold);margin-bottom:12px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}
+.calc-row label{flex:1;color:var(--muted)}
+.calc-row input{width:90px;background:var(--bg);border:1px solid var(--rim);border-radius:6px;padding:5px 8px;color:var(--text);font-family:'Courier New', Courier, monospace;font-size:12.5px}
+.calc-out{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px;font-family:'Courier New', Courier, monospace;font-size:14px;color:var(--gold);text-align:center}
+.calc-out .unit{font-size:10px;color:var(--dim);display:block;margin-top:2px}
+
+.formula{font-family:'Courier New', Courier, monospace;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:12px 18px;margin:12px 0;font-size:13px;color:var(--teal);display:block}
+
+/* ─── KEY POINTS LIST ────────────────────────────────────────────── */
+.kp-list{list-style:none;padding:0;margin:0}
+.kp-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rim);font-size:14px;color:var(--muted)}
+.kp-list li:last-child{border-bottom:none}
+.kp-list .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px}
+
+/* ─── FLOW / ALGORITHM DIAGRAM ───────────────────────────────────── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0}
+.flow-step{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 18px;font-size:13px;color:var(--text);text-align:center;min-width:220px}
+.flow-step.warn{border-color:var(--red);background:var(--red-dim);color:var(--red)}
+.flow-arrow{color:var(--dim);font-size:16px;line-height:1}
+
+.footnote{text-align:center;font-size:12px;color:var(--dim);padding:40px 20px 0;border-top:1px solid var(--rim);margin-top:60px}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .g12,.g21{grid-template-columns:1fr}
+  .sim-top{grid-template-columns:1fr}
+  .sliders{flex-direction:column}
+  .header-inner{padding:10px 16px}
+  .page{padding:20px 16px 60px}
+  .sh h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      🫁 Рак легкого: TNM
+      <small>9-е издание (IASLC, действует с января 2025 г.) — Справочник по стадированию и тактике лечения</small>
+    </div>
+  </div>
+</header>
+
+<div class="tab-grid-wrap">
+  <div class="tab-grid" id="tabGrid">
+    <button class="tg-btn active" onclick="gt(0,this)"><span class="tg-icon">⚡</span><span class="tg-label">Краткий обзор</span></button>
+    <button class="tg-btn" onclick="gt(1,this)"><span class="tg-icon">🔴</span><span class="tg-label">Т — Первичная опухоль</span></button>
+    <button class="tg-btn" onclick="gt(2,this)"><span class="tg-icon">🟡</span><span class="tg-label">N — Регионарные лимфоузлы</span></button>
+    <button class="tg-btn" onclick="gt(3,this)"><span class="tg-icon">🔵</span><span class="tg-label">M — Отдаленные метастазы</span></button>
+    <button class="tg-btn" onclick="gt(4,this)"><span class="tg-icon">📊</span><span class="tg-label">Группировка стадий</span></button>
+    <button class="tg-btn" onclick="gt(5,this)"><span class="tg-icon">🩺</span><span class="tg-label">Лечение по стадиям</span></button>
+    <button class="tg-btn" onclick="gt(6,this)"><span class="tg-icon">🧩</span><span class="tg-label">Особые ситуации</span></button>
+    <button class="tg-btn" onclick="gt(7,this)"><span class="tg-icon">🔬</span><span class="tg-label">Обследование и стадирование</span></button>
+    <button class="tg-btn" onclick="gt(8,this)"><span class="tg-icon">📈</span><span class="tg-label">Прогноз</span></button>
+    <button class="tg-btn" onclick="gt(9,this)"><span class="tg-icon">🧮</span><span class="tg-label">Калькулятор и инструменты</span></button>
+  </div>
+</div>
+
+<main class="page">
+
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>⚡ Краткий обзор TNM рака легкого</h2>
+    <p>9-е издание классификации (IASLC) стало официальным стандартом стадирования с <strong style="color:var(--text)">1 января 2025 года</strong>, заменив 8-е издание. TNM 9 обеспечивает единую анатомическую систему стадирования, применимую также к МРЛ и нейроэндокринным опухолям легкого (включая типичные карциноиды), однако эти нозологии имеют собственные <strong style="color:var(--text)">гистоспецифические алгоритмы ведения</strong>, существенно отличающиеся от НМРЛ (см. раздел <em>Лечение по стадиям</em>). Данная система <strong style="color:var(--text)">не</strong> применяется к саркомам и лимфомам легкого.</p>
+  </div>
+
+  <div class="g21">
+    <div class="card card-accent-gold">
+      <div class="card-title">🆕 Ключевые отличия от 8-го издания</div>
+      <div class="tbl-wrap" style="margin:0 0 14px">
+        <table>
+          <tr><th>Компонент</th><th>Изменения</th></tr>
+          <tr><td><strong>T</strong></td><td>Без изменений</td></tr>
+          <tr><td><strong>N</strong></td><td><strong style="color:var(--gold)">Разделение N2</strong> на N2a (поражение одной ипсилатеральной медиастинальной/субкаринальной станции) и N2b (поражение нескольких станций)</td></tr>
+          <tr><td><strong>M</strong></td><td><strong style="color:var(--gold)">Разделение M1c</strong> на M1c1 (множественные метастазы в пределах одной системы органов) и M1c2 (множественные метастазы в нескольких системах органов)</td></tr>
+        </table>
+      </div>
+      <div class="pearl"><strong>Практическое следствие:</strong> эти два разделения перераспределяют комбинации T/N между стадиями IIA, IIB, IIIA и IIIB. Границы стадий 0, IA1–IB, IIIC и IV в остальном не изменились. В валидационных когортах около четверти пациентов прежней стадии IIB перешли в IIA, а прежние IIIA/IIIB более четко разделились по одно- или многостанционному поражению N2.</div>
+    </div>
+
+    <div class="card card-accent-blue">
+      <div class="card-title">📋 Префиксы стадирования — указывайте обязательно</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><td><strong>c</strong> — клиническое</td><td>Все данные до начала лечения (осмотр, визуализация, биопсия)</td></tr>
+          <tr><td><strong>p</strong> — патоморфологическое</td><td>Только по результатам резекции; вне хирургического материала не используется</td></tr>
+          <tr><td><strong>y</strong> — рестадирование</td><td>После проведенной терапии — ycTNM (без операции) или ypTNM (после резекции)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Пример: <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--teal)">pT1cN0M0</code> — патоморфологическая стадия после резекции, опухоль 2–3 см, без метастазов в лимфоузлы и отдаленных метастазов → Стадия IA3.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-title">T — Первичная опухоль</div>
+      <p>Размер инвазивного компонента (≤1, 1–2, 2–3, 3–4, 4–5, 5–7, &gt;7 см) <strong style="color:var(--text)">или</strong> специфическая инвазия соседних структур — в зависимости от того, какой критерий дает более высокую категорию.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">N — Регионарные лимфоузлы</div>
+      <p>Анатомический уровень поражения (ипсилатеральные корневые → ипсилатеральные медиастинальные → контралатеральные/надключичные) <strong style="color:var(--text)">плюс</strong>, начиная с 9-го издания, количество пораженных медиастинальных станций (одна или несколько).</p>
+    </div>
+    <div class="card">
+      <div class="card-title">M — Отдаленные метастазы</div>
+      <p>Внутригрудное распространение (M1a) vs. внегрудное (M1b/c); среди внегрудных поражений различают одиночный метастаз (M1b), множественные метастазы в одной системе органов (M1c1) и в нескольких системах органов (M1c2), что становится все более значимым при обсуждении локальной консолидирующей терапии.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Клиническое значение у постели больного:</strong> стадия по TNM является главным фактором выбора лечебной стратегии при раке легкого — она определяет, будет ли базовым подходом хирургическое вмешательство, комбинированное лечение (операция + системная терапия), радикальная химиолучевая терапия или только системная терапия. Вкладка <em>Лечение по стадиям</em> соотносит каждую стадию с современным стандартом ведения.</div>
+</section>
+
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🔴 T — Первичная опухоль: критерии размеров, инвазия</h2>
+    <p>Категория T присваивается по <strong style="color:var(--text)">наивысшему применимому дескриптору T</strong> — критерии размера и инвазии оцениваются совместно, и небольшая опухоль, соответствующая критерию инвазии определенной структуры, стадируется по этому критерию независимо от размера (например, малая опухоль с инвазией средостения все равно относится к T4).</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Категории T по размеру опухоли</div>
+    <svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<defs><style>.tlab{font-family:Segoe UI, sans-serif;}</style></defs>
+<rect x="20.0" y="40" width="128.3" height="60" rx="8" fill="#22c55e" opacity="0.85"/>
+<text class="tlab" x="84.1" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T1a</text>
+<text class="tlab" x="84.1" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">≤1 см</text>
+<line x1="151.3" y1="30" x2="151.3" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="154.3" y="40" width="128.3" height="60" rx="8" fill="#4ade80" opacity="0.85"/>
+<text class="tlab" x="218.4" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T1b</text>
+<text class="tlab" x="218.4" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">&gt;1–2 см</text>
+<line x1="285.6" y1="30" x2="285.6" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="288.6" y="40" width="128.3" height="60" rx="8" fill="#a3e635" opacity="0.85"/>
+<text class="tlab" x="352.7" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T1c</text>
+<text class="tlab" x="352.7" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">&gt;2–3 см</text>
+<line x1="419.9" y1="30" x2="419.9" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="422.9" y="40" width="128.3" height="60" rx="8" fill="#facc15" opacity="0.85"/>
+<text class="tlab" x="487.0" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T2a</text>
+<text class="tlab" x="487.0" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">&gt;3–4 см</text>
+<line x1="554.1" y1="30" x2="554.1" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="557.1" y="40" width="128.3" height="60" rx="8" fill="#fb923c" opacity="0.85"/>
+<text class="tlab" x="621.3" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T2b</text>
+<text class="tlab" x="621.3" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">&gt;4–5 см</text>
+<line x1="688.4" y1="30" x2="688.4" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="691.4" y="40" width="128.3" height="60" rx="8" fill="#f87171" opacity="0.85"/>
+<text class="tlab" x="755.6" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T3</text>
+<text class="tlab" x="755.6" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">&gt;5–7 см</text>
+<line x1="822.7" y1="30" x2="822.7" y2="108" stroke="#4a5a78" stroke-width="1"/>
+<rect x="825.7" y="40" width="128.3" height="60" rx="8" fill="#ef4444" opacity="0.85"/>
+<text class="tlab" x="889.9" y="75" font-size="22" font-weight="800" fill="#0b1220" text-anchor="middle">T4</text>
+<text class="tlab" x="889.9" y="122" font-size="13" fill="#cdd6e6" text-anchor="middle">&gt;7 см</text>
+<text class="tlab" x="20" y="20" font-size="12" fill="#7b90b8">Размер = наибольший диаметр инвазивного компонента</text>
+<text class="tlab" x="20" y="152" font-size="12" fill="#7b90b8">Любая из этих категорий повышается при наличии специфических критериев инвазии (см. ниже), независимо от размера</text>
+</svg>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">T1 — детализация</div>
+      <p>Опухоль, окруженная легочной тканью или висцеральной плеврой, без инвазии проксимальнее долевого бронха.</p>
+      <ul>
+        <li><strong style="color:var(--text)">T1mi</strong> — минимально инвазивная аденокарцинома (инвазивный компонент ≤5 мм в пределах преимущественно лепидного очага / очага по типу «матового стекла» ≤30 мм)</li>
+        <li><strong style="color:var(--text)">T1a</strong> — ≤1 см</li>
+        <li><strong style="color:var(--text)">T1b</strong> — &gt;1–2 см</li>
+        <li><strong style="color:var(--text)">T1c</strong> — &gt;2–3 см</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">T2 — детализация</div>
+      <p>Любой ОДИН из следующих признаков:</p>
+      <ul>
+        <li><strong style="color:var(--text)">T2a</strong>: &gt;3–4 см, <strong>или</strong> инвазия висцеральной плевры, <strong>или</strong> вовлечение главного бронха (без поражения карины), <strong>или</strong> ателектаз / обструктивный пневмонит, распространяющийся на корень легкого</li>
+        <li><strong style="color:var(--text)">T2b</strong>: &gt;4–5 см (при наличии или отсутствии вышеуказанных признаков)</li>
+      </ul>
+      <div class="pearl" style="margin:10px 0 0"><strong>Примечание:</strong> вовлечение главного бронха соответствует T2 <em>независимо от расстояния до карины</em> — прежнее правило «2 см от карины» из более ранних изданий больше не применяется.</div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">T3 — любой ОДИН из признаков:</div>
+      <ul>
+        <li>&gt;5–7 см в наибольшем измерении</li>
+        <li>Инвазия париетальной плевры или грудной стенки</li>
+        <li>Инвазия перикарда, диафрагмального нерва или непарной вены</li>
+        <li>Инвазия грудных нервных корешков (T1/T2) или звездчатого ганглия</li>
+        <li>Отдельный опухолевый узел (узлы) в <strong style="color:var(--text)">той же доле</strong>, что и первичная опухоль</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">T4 — любой ОДИН из признаков:</div>
+      <ul>
+        <li>&gt;7 см в наибольшем измерении</li>
+        <li>Инвазия средостения, тимуса, трахеи, карины, возвратного гортанного нерва, блуждающего нерва, пищевода или диафрагмы</li>
+        <li>Инвазия сердца, магистральных сосудов, интраперикардиальных отделов легочной артерии/вен, супрааортальных артерий, плечеголовных вен, подключичных сосудов, тела позвонка, дуги позвонка, позвоночного канала, шейных нервных корешков или плечевого сплетения</li>
+        <li>Отдельный опухолевый узел (узлы) в <strong style="color:var(--text)">другой доле ипсилатерального легкого</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Схема — структуры-мишени инвазии, определяющие T3 vs. T4</div>
+    <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto">
+<defs><style>.lab{font-family:Segoe UI, sans-serif;fill:#cdd6e6;font-size:13px}.labh{font-family:Segoe UI, sans-serif;font-size:12px;font-weight:700}</style></defs>
+<path d="M 150 60 Q 90 60 80 160 L 70 460 Q 70 540 160 560 L 740 560 Q 830 540 830 460 L 820 160 Q 810 60 750 60 Z" fill="none" stroke="#4a5a78" stroke-width="2"/>
+<path d="M 95 120 Q 450 102 805 120" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 165 Q 450 147 805 165" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 210 Q 450 192 805 210" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 255 Q 450 237 805 255" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 300 Q 450 282 805 300" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 345 Q 450 327 805 345" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 390 Q 450 372 805 390" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<path d="M 95 435 Q 450 417 805 435" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+<rect x="435" y="70" width="30" height="470" rx="10" fill="#1e293b" stroke="#4a5a78" stroke-width="1.5"/>
+<text class="lab" x="450" y="45" text-anchor="middle" fill="#94a3b8">Тело позвонка</text>
+<path d="M 170 130 Q 120 200 130 350 Q 140 450 220 470 Q 300 460 320 380 Q 330 250 300 150 Q 260 110 170 130 Z" fill="#1e293b" opacity="0.5" stroke="#4a5a78"/>
+<path d="M 730 130 Q 780 200 770 350 Q 760 450 680 470 Q 600 460 580 380 Q 570 250 600 150 Q 640 110 730 130 Z" fill="#1e293b" opacity="0.5" stroke="#4a5a78"/>
+<rect x="435" y="95" width="30" height="90" rx="8" fill="#334155" stroke="#64748b"/>
+<path d="M 435 185 Q 400 210 340 240 M 465 185 Q 500 210 560 240" fill="none" stroke="#64748b" stroke-width="16" stroke-linecap="round"/>
+<path d="M 400 260 Q 360 240 340 290 Q 330 340 400 400 Q 450 430 500 400 Q 570 340 560 290 Q 540 240 500 260 Q 470 245 450 260 Q 430 245 400 260 Z" fill="#7f1d1d" opacity="0.55" stroke="#ef4444" stroke-width="1.5"/>
+<text class="labh" x="450" y="335" text-anchor="middle" fill="#fca5a5">Сердце /</text>
+<text class="labh" x="450" y="350" text-anchor="middle" fill="#fca5a5">перикард</text>
+<rect x="470" y="190" width="14" height="260" rx="6" fill="#475569" opacity="0.8"/>
+<path d="M 420 130 Q 450 90 500 110 Q 540 130 520 170 Q 500 200 460 190" fill="none" stroke="#60a5fa" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+<text class="lab" x="560" y="105" fill="#93c5fd">Магистральные сосуды /</text>
+<text class="lab" x="560" y="120" fill="#93c5fd">аорта</text>
+<path d="M 90 470 Q 450 520 810 470" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0.85"/>
+<text class="labh" x="450" y="545" text-anchor="middle" fill="#fbbf24">Диафрагма</text>
+<text class="lab" x="60" y="300" fill="#fcd34d" transform="rotate(-90 60 300)" text-anchor="middle">Париетальная плевра / грудная стенка</text>
+<ellipse cx="185" cy="95" rx="35" ry="16" fill="#ef4444" opacity="0.4"/>
+<text class="lab" x="185" y="70" text-anchor="middle" fill="#fca5a5">Плечевое сплетение /</text>
+<text class="lab" x="185" y="83" text-anchor="middle" fill="#fca5a5">подключичные сосуды</text>
+<text class="lab" x="315" y="230" fill="#fbbf24">Диафрагм. нерв /</text>
+<text class="lab" x="315" y="245" fill="#fbbf24">непарная вена</text>
+<text class="lab" x="500" y="150" fill="#fca5a5">Трахея / карина /</text>
+<text class="lab" x="500" y="165" fill="#fca5a5">ВГН / блужд. нерв</text>
+<circle cx="230" cy="230" r="10" fill="#f87171"/>
+<circle cx="250" cy="290" r="6" fill="#fca5a5"/>
+<text class="lab" x="145" y="410" fill="#fca5a5">Отдельный очаг в</text>
+<text class="lab" x="145" y="425" fill="#fca5a5">той же доле = T3</text>
+<circle cx="650" cy="230" r="10" fill="#ef4444"/>
+<circle cx="700" cy="400" r="6" fill="#f87171"/>
+<text class="lab" x="630" y="440" fill="#f87171">Очаг в другой доле</text>
+<text class="lab" x="630" y="455" fill="#f87171">того же легкого = T4</text>
+<rect x="620" y="500" width="16" height="16" rx="3" fill="#f59e0b" opacity="0.85"/>
+<text class="lab" x="644" y="513" fill="#e2eaf8">Объект инвазии T3</text>
+<rect x="620" y="525" width="16" height="16" rx="3" fill="#ef4444" opacity="0.85"/>
+<text class="lab" x="644" y="538" fill="#e2eaf8">Объект инвазии T4</text>
+</svg>
+    <p style="margin-top:14px;color:var(--dim);font-size:11.5px">Оригинальная учебная схема — предназначена для наглядной ориентации и не заменяет оценку данных КТ/МРТ.</p>
+  </div>
+
+  <div class="alert-blue" style="margin-top:20px"><strong>Правила стадирования инвазии:</strong> прямое прорастание первичной опухоли в соседнюю структуру оценивается как T (не M); прямое прорастание в лимфатический узел оценивается как N; прямое прорастание во внегрудной орган (например, в печень через диафрагму) оценивается как T4, а <strong>не</strong> M1.</div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-teal">
+    <div class="card-title">Субсолидные очаги (по типу «матового стекла» / частично солидные)</div>
+    <p>В протоколе лучевой диагностики необходимо указывать <strong style="color:var(--text)">оба</strong> размера: общий размер очага и, при наличии, размер солидного компонента, измеренные на смежных тонких срезах (&lt;1,5 мм) КТ в легочном окне.</p>
+    <div class="tbl-wrap" style="margin:12px 0 0">
+      <table>
+        <tr><th>КТ-картина</th><th>Правило стадирования</th></tr>
+        <tr><td><strong>Чистое «матовое стекло» (GGO), ≤30 мм</strong></td><td>Классифицируется по общему размеру; максимум cTis</td></tr>
+        <tr><td><strong>Чистое «матовое стекло» (GGO), &gt;30 мм</strong></td><td>Минимум cT1a, независимо от чисто «матового» или частично солидного характера</td></tr>
+        <tr><td><strong>Частично солидный, общий ≤30 мм, солидный ≤5 мм</strong></td><td>cT1mi (минимально инвазивная)</td></tr>
+        <tr><td><strong>Частично солидный, общий &gt;30 мм, солидный ≤5 мм</strong></td><td>cT1a (определяется общим размером, т.к. превышает 30 мм)</td></tr>
+        <tr><td><strong>Частично солидный, солидный компонент 11–20 мм</strong></td><td>cT1b</td></tr>
+        <tr><td><strong>Частично солидный, солидный компонент 21–30 мм</strong></td><td>cT1c</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px">Предполагается, что солидный компонент соответствует гистологически инвазивной части опухоли — именно поэтому <strong style="color:var(--text)">клиническое (рентгенологическое)</strong> стадирование частично солидного очага определяется размером солидного компонента, а не общим размером. <strong style="color:var(--text)">Патоморфологическое стадирование после резекции отличается</strong>: категория pT устанавливается по фактически измеренному инвазивному компоненту при гистологии, а не по предоперационной оценке солидного компонента на КТ — эти значения могут различаться, и после операции pT имеет приоритет над cT.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Множественные очаги поражения — какое правило применять</div>
+    <div class="g4">
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">1. Синхронные первичные опухоли</p>
+        <p style="font-size:13px;color:var(--muted)">Биологически независимые опухоли — каждая стадируется <strong style="color:var(--text)">отдельно</strong>, со своим полным TNM.</p>
+      </div>
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">2. Отдельные узлы одной опухоли</p>
+        <p style="font-size:13px;color:var(--muted)">В той же доле → T3. В другой доле того же легкого → T4. В контралатеральном легком → M1a. Единые категории N/M для всех очагов.</p>
+      </div>
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">3. Мультифокальные GGO/лепидные</p>
+        <p style="font-size:13px;color:var(--muted)">Категория T определяется по наиболее крупному/продвинутому (доминантному) очагу; множественность обозначается как (#/m) — напр., 3 очага = (3/m).</p>
+      </div>
+      <div>
+        <p style="color:var(--gold);font-weight:600;margin-bottom:6px">4. Диффузная пневмониеподобная форма</p>
+        <p style="font-size:13px;color:var(--muted)">В той же доле → T3. На той же стороне в другой доле → T4. Контралатерально → M1a.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>🟡 N — Лимфоузлы: N1, N2a, N2b, N3, станции</h2>
+    <p>Категория N зависит от анатомического компартмента — <strong style="color:var(--text)">и, начиная с 9-го издания, от количества пораженных медиастинальных станций.</strong> Это самое существенное изменение новой редакции.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Карта лимфатических узлов IASLC — схема</div>
+    <svg viewBox="0 0 960 650" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:680px;display:block;margin:0 auto">
+<defs><style>.lab{font-family:Segoe UI, sans-serif;fill:#cdd6e6;font-size:12px}.stn{font-family:Segoe UI, sans-serif;font-size:11px;font-weight:800;fill:#0b1220}</style></defs>
+<path d="M 150 70 Q 90 70 80 170 L 70 470 Q 70 550 160 570 L 740 570 Q 830 550 830 470 L 820 170 Q 810 70 750 70 Z" fill="none" stroke="#334155" stroke-width="2"/>
+<path d="M 170 140 Q 120 210 130 360 Q 140 460 220 480 Q 300 470 320 390 Q 330 260 300 160 Q 260 120 170 140 Z" fill="#1e293b" opacity="0.4"/>
+<path d="M 730 140 Q 780 210 770 360 Q 760 460 680 480 Q 600 470 580 390 Q 570 260 600 160 Q 640 120 730 140 Z" fill="#1e293b" opacity="0.4"/>
+<rect x="435" y="110" width="30" height="95" rx="8" fill="#334155" stroke="#64748b"/>
+<path d="M 435 205 Q 390 230 330 260 M 465 205 Q 510 230 570 260" fill="none" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
+<circle cx="400" cy="55" r="22" fill="#ef4444" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="400" y="59" text-anchor="middle">1</text>
+<text class="lab" x="330" y="58" text-anchor="end">Нижние шейные /</text>
+<text class="lab" x="330" y="72" text-anchor="end">надключичные</text>
+<circle cx="478" cy="100" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="478" y="104" text-anchor="middle">2R</text>
+<circle cx="422" cy="100" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="422" y="104" text-anchor="middle">2L</text>
+<circle cx="510" cy="140" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="510" y="144" text-anchor="middle">3A</text>
+<circle cx="390" cy="175" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="390" y="179" text-anchor="middle">3P</text>
+<circle cx="490" cy="195" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="490" y="199" text-anchor="middle">4R</text>
+<circle cx="410" cy="195" r="16" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="410" y="199" text-anchor="middle">4L</text>
+<circle cx="370" cy="220" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="370" y="224" text-anchor="middle">5</text>
+<circle cx="345" cy="195" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="345" y="199" text-anchor="middle">6</text>
+<circle cx="450" cy="250" r="18" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="450" y="254" text-anchor="middle">7</text>
+<circle cx="470" cy="320" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="470" y="324" text-anchor="middle">8</text>
+<circle cx="470" cy="400" r="14" fill="#f59e0b" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="470" y="404" text-anchor="middle">9</text>
+<circle cx="340" cy="250" r="16" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="340" y="254" text-anchor="middle">10R</text>
+<circle cx="560" cy="250" r="16" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="560" y="254" text-anchor="middle">10L</text>
+<circle cx="280" cy="300" r="12" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="280" y="304" text-anchor="middle">11</text>
+<circle cx="250" cy="350" r="11" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="250" y="354" text-anchor="middle">12</text>
+<circle cx="620" cy="300" r="12" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="620" y="304" text-anchor="middle">11</text>
+<circle cx="650" cy="350" r="11" fill="#60a5fa" stroke="#0b1220" stroke-width="1"/>
+<text class="stn" x="650" y="354" text-anchor="middle">12</text>
+<text class="lab" x="190" y="410" fill="#93c5fd">13/14 (сегментарные/</text>
+<text class="lab" x="190" y="424" fill="#93c5fd">субсегментарные) не показаны</text>
+<circle cx="565" cy="480" r="10" fill="#60a5fa"/>
+<text class="lab" x="583" y="484" font-size="11">N1 — ипсилатеральные корневые/внутрилегочные</text>
+<circle cx="565" cy="506" r="10" fill="#f59e0b"/>
+<text class="lab" x="583" y="510" font-size="11">N2 — ипсилатеральные медиастинальные/бифуркационные</text>
+<circle cx="565" cy="532" r="10" fill="#ef4444"/>
+<text class="lab" x="583" y="536" font-size="11">N3 — контралатеральные, лестничные/надключичные</text>
+<text class="lab" x="200" y="130" fill="#7b90b8" font-size="13" font-weight="700">ПРАВОЕ</text>
+<text class="lab" x="700" y="130" fill="#7b90b8" font-size="13" font-weight="700">ЛЕВОЕ</text>
+<text class="lab" x="450" y="600" text-anchor="middle" fill="#7b90b8" font-size="11">Номера станций по карте лимфоузлов IASLC — схематическое расположение, без соблюдения анатомического масштаба</text>
+</svg>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g4">
+    <div class="card">
+      <div class="card-title">N1</div>
+      <p>Ипсилатеральные <strong style="color:var(--text)">внутрилегочные, перибронхиальные или корневые</strong> лимфоузлы (станции 10–14), включая прямое прорастание.</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:12.5px">Ухудшает прогноз, но, как правило, не меняет принципиальную тактику ведения (обычно опухоль остается резектабельной).</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">N2a <span class="badge badge-gold" style="margin-left:6px">НОВОЕ разделение</span></div>
+      <p>Метастазы в <strong style="color:var(--text)">одной</strong> ипсилатеральной медиастинальной или субкаринальной станции лимфоузлов (2–9).</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">N2b <span class="badge badge-gold" style="margin-left:6px">НОВОЕ разделение</span></div>
+      <p>Метастазы в <strong style="color:var(--text)">нескольких</strong> ипсилатеральных медиастинальных и/или субкаринальных станциях.</p>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">N3</div>
+      <p><strong style="color:var(--text)">Контралатеральные</strong> корневые или медиастинальные лимфоузлы либо <strong style="color:var(--text)">любые</strong> лестничные/надключичные лимфоузлы. Как правило, считается нерезектабельным процессом.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Правило подсчета:</strong> поражение лимфоузлов в 9-м издании оценивается по <strong>количеству вовлеченных станций</strong>, а не по общему числу пораженных узлов — пять метастатических лимфоузлов в пределах одной станции по-прежнему соответствуют N2a; два пораженных узла в двух разных станциях — это N2b.</div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Опухоли правого легкого</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><td><strong>N1</strong></td><td>Ипсилатеральные перибронхиальные/корневые (10R–14R)</td></tr>
+          <tr><td><strong>N2</strong></td><td>Ипсилатеральные медиастинальные/срединные (2R, 3A/P, 4R, 7, 8R, 9R)</td></tr>
+          <tr><td><strong>N3</strong></td><td>Контралатеральные медиастинальные/корневые + любые надключичные (1, 2L, 3AL, 4L, 5, 6, 8L, 9L, 10L–14L)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Опухоли левого легкого</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><td><strong>N1</strong></td><td>Ипсилатеральные перибронхиальные/корневые (10L–14L)</td></tr>
+          <tr><td><strong>N2</strong></td><td>Ипсилатеральные медиастинальные/срединные (2L, 3A/P, 4L, 7, 8L, 9L)</td></tr>
+          <tr><td><strong>N3</strong></td><td>Контралатеральные медиастинальные/корневые + любые надключичные (1, 2R, 3AR, 3PR, 4R, 8R, 9R, 10R–14R)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-blue">
+      <div class="card-title">Информативность методов визуализации</div>
+      <ul>
+        <li><strong style="color:var(--text)">Изолированная КТ ненадежна</strong> для стадирования лимфоузлов независимо от выбранного порогового размера</li>
+        <li><strong style="color:var(--text)">ПЭТ-КТ</strong> значительно точнее для оценки N-статуса и обладает высокой отрицательной прогностической ценностью</li>
+        <li>Ложноположительные результаты ПЭТ-КТ встречаются при саркоидозе, туберкулезе и других гранулематозных/инфекционных процессах</li>
+        <li>Морфологическая верификация (EBUS-TBNA, медиастиноскопия) рекомендована при технической возможности и в случаях, когда результат повлияет на выбор тактики лечения</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Клиническое значение разделения N2a и N2b</div>
+      <p>Одностанционное поражение N2 (N2a) — особенно при отсутствии массивных («bulky») конгломератов и экстракапсулярного распространения — характеризуется более благоприятным прогнозом и чаще <em>рассматривается</em> в рамках хирургического (мультимодального) лечения. Многостанционное поражение N2 (N2b) по совокупным данным приближается к N3 и чаще направляется на радикальную химиолучевую терапию вместо операции. <strong style="color:var(--text)">Ни один из вариантов не является жестким правилом</strong> — истинная резектабельность определяется мультидисциплинарным консилиумом (MDT) с учетом объема узлов, фиксации, экстранодального роста и других факторов (см. <em>Лечение по стадиям</em>).</p>
+      <p style="margin-top:8px;color:var(--dim);font-size:12.5px">Именно это прогностическое различие послужило причиной разделения N2 в 9-м издании.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Краткий справочник станций лимфоузлов</div>
+    <div class="g2" style="gap:20px">
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Станция</th><th>Название</th><th>Категория N</th></tr>
+          <tr><td>1</td><td>Нижние шейные / надключичные / яремная вырезка</td><td>N3</td></tr>
+          <tr><td>2R / 2L</td><td>Верхние паратрахеальные</td><td>N2</td></tr>
+          <tr><td>3A</td><td>Преваскулярные</td><td>N2</td></tr>
+          <tr><td>3P</td><td>Превертебральные (ретротрахеальные)</td><td>N2</td></tr>
+          <tr><td>4R / 4L</td><td>Нижние паратрахеальные</td><td>N2</td></tr>
+          <tr><td>5</td><td>Субаортальные (аорто-легочного окна)</td><td>N2</td></tr>
+          <tr><td>6</td><td>Парааортальные (восходящей аорты / диафрагмальные)</td><td>N2</td></tr>
+          <tr><td>7</td><td>Бифуркационные (субкаринальные)</td><td>N2</td></tr>
+        </table>
+      </div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Станция</th><th>Название</th><th>Категория N</th></tr>
+          <tr><td>8</td><td>Параэзофагеальные (ниже карины)</td><td>N2</td></tr>
+          <tr><td>9</td><td>Легочной связки</td><td>N2</td></tr>
+          <tr><td>10R / 10L</td><td>Корневые</td><td>N1</td></tr>
+          <tr><td>11</td><td>Междолевые</td><td>N1</td></tr>
+          <tr><td>12</td><td>Долевые</td><td>N1</td></tr>
+          <tr><td>13</td><td>Сегментарные</td><td>N1</td></tr>
+          <tr><td>14</td><td>Субсегментарные</td><td>N1</td></tr>
+        </table>
+      </div>
+    </div>
+    <p style="margin-top:10px;color:var(--dim);font-size:12px">Категория N для станций 2–9 всегда определяется относительно стороны поражения (ипсилатерально = N2, контралатерально = N3) — см. таблицы для правого и левого легкого выше.</p>
+  </div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>🔵 M — Отдаленные метастазы: M1a, M1b, M1c1, M1c2</h2>
+    <p>Категория M определяется наличием, локализацией и множественностью метастазов. Ключевое нововведение 9-го издания — разделение M1c в зависимости от того, локализованы ли множественные метастазы в одной системе органов или в нескольких, что учитывается (хотя само по себе не определяет) при обсуждении локальной консолидирующей терапии.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Категории M — схема</div>
+    <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:820px;display:block;margin:0 auto">
+<defs><style>.lab{font-family:Segoe UI, sans-serif;fill:#cdd6e6;font-size:12.5px}.labh{font-family:Segoe UI, sans-serif;font-size:13px;font-weight:800}</style></defs>
+<rect x="20" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#4c9fff" stroke-width="1.5" opacity="0.9"/>
+<circle cx="120" cy="55" r="18" fill="#4c9fff"/>
+<text class="labh" x="120" y="60" text-anchor="middle" fill="#0b1220">1a</text>
+<text class="labh" x="120" y="90" text-anchor="middle" fill="#4c9fff">M1a</text>
+<circle cx="120" cy="130" r="16" fill="#334155"/>
+<rect x="98" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="90" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="140" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="104" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="123" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="106" cy="170" r="6" fill="#4c9fff"/>
+<circle cx="136" cy="175" r="6" fill="#4c9fff"/>
+<text class="lab" x="120" y="300" text-anchor="middle">Очаг(и) в</text>
+<text class="lab" x="120" y="316" text-anchor="middle">контралатер. легком</text>
+<text class="lab" x="120" y="340" text-anchor="middle">Злокачественный</text>
+<text class="lab" x="120" y="356" text-anchor="middle">плевральный / перикард.</text>
+<text class="lab" x="120" y="372" text-anchor="middle">выпот или узлы</text>
+<text class="lab" x="120" y="404" text-anchor="middle" fill="#7b90b8">(внутригрудное /</text>
+<text class="lab" x="120" y="420" text-anchor="middle" fill="#7b90b8">регионарное распр.)</text>
+<rect x="240" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#a78bfa" stroke-width="1.5" opacity="0.9"/>
+<circle cx="340" cy="55" r="18" fill="#a78bfa"/>
+<text class="labh" x="340" y="60" text-anchor="middle" fill="#0b1220">1b</text>
+<text class="labh" x="340" y="90" text-anchor="middle" fill="#a78bfa">M1b</text>
+<circle cx="340" cy="130" r="16" fill="#334155"/>
+<rect x="318" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="310" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="360" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="324" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="343" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="340" cy="245" r="7" fill="#a78bfa"/>
+<text class="lab" x="340" y="300" text-anchor="middle">Одиночный метастаз</text>
+<text class="lab" x="340" y="316" text-anchor="middle">в одной системе</text>
+<text class="lab" x="340" y="332" text-anchor="middle">органов</text>
+<text class="lab" x="340" y="360" text-anchor="middle" fill="#7b90b8">напр., 1 мтс в</text>
+<text class="lab" x="340" y="376" text-anchor="middle" fill="#7b90b8">надпочечник ИЛИ 1 отд.</text>
+<text class="lab" x="340" y="392" text-anchor="middle" fill="#7b90b8">л/у ИЛИ 1 очаг в кости</text>
+<text class="lab" x="340" y="408" text-anchor="middle" fill="#7b90b8">— не одновременно</text>
+<rect x="460" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#f59e0b" stroke-width="1.5" opacity="0.9"/>
+<circle cx="560" cy="55" r="18" fill="#f59e0b"/>
+<text class="labh" x="560" y="60" text-anchor="middle" fill="#0b1220">1c1</text>
+<text class="labh" x="560" y="90" text-anchor="middle" fill="#f59e0b">M1c1</text>
+<circle cx="560" cy="130" r="16" fill="#334155"/>
+<rect x="538" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="530" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="580" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="544" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="563" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="550" cy="175" r="5" fill="#f59e0b"/>
+<circle cx="572" cy="245" r="5" fill="#f59e0b"/>
+<circle cx="552" cy="260" r="5" fill="#f59e0b"/>
+<circle cx="565" cy="270" r="5" fill="#f59e0b"/>
+<text class="lab" x="560" y="300" text-anchor="middle">Множественные мтс,</text>
+<text class="lab" x="560" y="316" text-anchor="middle">ОДНА система органов</text>
+<text class="lab" x="560" y="344" text-anchor="middle" fill="#7b90b8">напр., множественные</text>
+<text class="lab" x="560" y="360" text-anchor="middle" fill="#7b90b8">очаги в костях или</text>
+<text class="lab" x="560" y="376" text-anchor="middle" fill="#7b90b8">множественные узлы в коже</text>
+<text class="lab" x="560" y="400" text-anchor="middle" fill="#7b90b8">(парные органы =</text>
+<text class="lab" x="560" y="416" text-anchor="middle" fill="#7b90b8">одна система)</text>
+<rect x="680" y="20" width="200" height="450" rx="14" fill="#111e35" stroke="#ef4444" stroke-width="1.5" opacity="0.9"/>
+<circle cx="780" cy="55" r="18" fill="#ef4444"/>
+<text class="labh" x="780" y="60" text-anchor="middle" fill="#0b1220">1c2</text>
+<text class="labh" x="780" y="90" text-anchor="middle" fill="#ef4444">M1c2</text>
+<circle cx="780" cy="130" r="16" fill="#334155"/>
+<rect x="758" y="148" width="44" height="70" rx="12" fill="#334155"/>
+<rect x="750" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="800" y="150" width="10" height="55" rx="5" fill="#334155"/>
+<rect x="764" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<rect x="783" y="216" width="13" height="60" rx="6" fill="#334155"/>
+<circle cx="770" cy="175" r="5" fill="#ef4444"/>
+<circle cx="780" cy="245" r="5" fill="#ef4444"/>
+<circle cx="790" cy="270" r="5" fill="#ef4444"/>
+<circle cx="766" cy="255" r="5" fill="#ef4444"/>
+<text class="lab" x="780" y="300" text-anchor="middle">Множественные мтс,</text>
+<text class="lab" x="780" y="316" text-anchor="middle">НЕСКОЛЬКО систем</text>
+<text class="lab" x="780" y="344" text-anchor="middle" fill="#7b90b8">напр., кости +</text>
+<text class="lab" x="780" y="360" text-anchor="middle" fill="#7b90b8">надпочечник или</text>
+<text class="lab" x="780" y="376" text-anchor="middle" fill="#7b90b8">печень + головной мозг</text>
+<text class="lab" x="450" y="480" text-anchor="middle" fill="#7b90b8" font-size="11">M0 = отсутствие отдаленных метастазов. Оригинальная схема исключительно для учебных целей.</text>
+</svg>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Категория</th><th>Определение</th><th>Стадия</th></tr>
+      <tr><td><strong>M0</strong></td><td>Отдаленных метастазов нет</td><td>Стадия 0 – IIIC (по T/N)</td></tr>
+      <tr><td><strong>M1a</strong></td><td>Отдельный опухолевый узел (узлы) в контралатеральной доле легкого; злокачественные плевральные или перикардиальные узлы/выпот</td><td>IVA</td></tr>
+      <tr><td><strong>M1b</strong></td><td>Одиночный внегрудной метастаз (включая одиночный нерегионарный лимфоузел)</td><td>IVA</td></tr>
+      <tr><td><strong>M1c1</strong> <span class="badge badge-gold">НОВОЕ разделение</span></td><td>Множественные внегрудные метастазы в пределах одной системы органов</td><td>IVB</td></tr>
+      <tr><td><strong>M1c2</strong> <span class="badge badge-gold">НОВОЕ разделение</span></td><td>Множественные внегрудные метастазы в нескольких системах органов</td><td>IVB</td></tr>
+    </table>
+  </div>
+
+  <div class="pearl" style="margin-top:16px"><strong>Понятие «система органов» трактуется широко:</strong> оно охватывает все отделы данной системы во всем организме или обе стороны парного органа. Множественные очаги только в костной системе (любой локализации) = M1c1. Множественные очаги одновременно в костной системе <em>и</em> в надпочечниках = M1c2 (две разные системы).</div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Наиболее частые локализации метастазов</div>
+      <p>Метастазы могут возникать практически в любом органе, но чаще всего поражаются:</p>
+      <div class="glance-strip">
+        <div class="glance-pill">🧠 Головной мозг</div>
+        <div class="glance-pill">🦴 Кости</div>
+        <div class="glance-pill">🫘 Надпочечники</div>
+        <div class="glance-pill">🫀 Печень</div>
+        <div class="glance-pill">📍 Лимфоузлы (нерегионарные)</div>
+      </div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Клиническое значение разделения M1c</div>
+      <p>У отобранных пациентов с M1b или в ряде случаев с ограниченным поражением M1c1 может рассматриваться <strong style="color:var(--text)">локальная консолидирующая терапия</strong> — хирургическое удаление или стереотаксическая лучевая терапия (SBRT) как первичной опухоли, так и метастазов — в дополнение к системной терапии с целью продления контроля над заболеванием. <strong style="color:var(--text)">M1c1 не является синонимом «олигометастатической болезни»</strong> — M1c1 указывает лишь на локализацию метастазов в одной системе органов, при которой опухолевая нагрузка все равно может быть высокой. Олигометастатический статус — это отдельное клиническое решение, основанное на числе и распределении очагов, технической возможности радикального локального контроля и оценке мультидисциплинарного консилиума (одной лишь категории TNM недостаточно). При полиорганном поражении M1c2 основным методом лечения является системная терапия.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>📊 Группировка по стадиям</h2>
+    <p>Категории T, N и M объединяются в стадии, сходные по прогнозу. В 9-м издании перераспределены только группы стадий IIA, IIB, IIIA и IIIB — все остальные остались такими же, как в 8-м издании.</p>
+  </div>
+
+  <div class="alert-red"><strong>Любое</strong> значение M1 (M1a, M1b, M1c1 или M1c2) сразу определяет как минимум стадию IVA — для всех комбинаций стадий 0 – IIIC в таблице ниже по умолчанию подразумевается M0.</div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">Полная матрица группировки стадий при M0</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>T \ N</th><th>N0</th><th>N1</th><th>N2a<br><span style="font-weight:400;color:var(--dim)">(одна станция)</span></th><th>N2b<br><span style="font-weight:400;color:var(--dim)">(несколько станций)</span></th><th>N3</th></tr>
+        <tr><td><strong>T1a</strong> (≤1 см) / T1mi</td><td class="dn">IA1</td><td>IIA</td><td>IIB</td><td>IIIA</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T1b</strong> (1–2 см)</td><td class="dn">IA2</td><td>IIA</td><td>IIB</td><td>IIIA</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T1c</strong> (2–3 см)</td><td class="dn">IA3</td><td>IIA</td><td>IIB</td><td>IIIA</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T2a</strong> (3–4 см / висцеральная плевра / главный бронх / частичный ателектаз)</td><td class="dn">IB</td><td>IIB</td><td>IIIA</td><td>IIIB</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T2b</strong> (4–5 см)</td><td>IIA</td><td>IIB</td><td>IIIA</td><td>IIIB</td><td class="up">IIIB</td></tr>
+        <tr><td><strong>T3</strong> (5–7 см / грудная стенка / перикард / узел в той же доле)</td><td>IIB</td><td>IIIA</td><td>IIIA</td><td>IIIB</td><td class="up">IIIC</td></tr>
+        <tr><td><strong>T4</strong> (&gt;7 см / средостение / карина / узел в другой доле того же легкого)</td><td>IIIA</td><td>IIIA</td><td>IIIB</td><td>IIIB</td><td class="up">IIIC</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:12px;color:var(--dim);font-size:12px">Над строкой T1 следует добавить Tis N0 M0 = Стадия 0 (carcinoma in situ).</p>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-red">
+      <div class="card-title">Стадия IV (любое T, любое N)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Категория M</th><th>Стадия</th></tr>
+          <tr><td>M1a или M1b</td><td><strong>IVA</strong></td></tr>
+          <tr><td>M1c1 или M1c2</td><td><strong>IVB</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card card-accent-gold">
+      <div class="card-title">Что именно изменилось в 9-м издании</div>
+      <ul>
+        <li><strong style="color:var(--text)">T1N1</strong>: IIB → <strong>IIA</strong></li>
+        <li><strong style="color:var(--text)">T1N2a</strong>: IIIA → <strong>IIB</strong></li>
+        <li><strong style="color:var(--text)">T2N2a</strong>: IIIA (позиция прежняя, теперь явно N2a)</li>
+        <li><strong style="color:var(--text)">T3N2a</strong>: IIIB → <strong>IIIA</strong></li>
+        <li><strong style="color:var(--text)">T2N2b</strong>: IIIA → <strong>IIIB</strong></li>
+        <li><strong style="color:var(--text)">T4N2a</strong>: IIIA → <strong>IIIB</strong></li>
+      </ul>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">В крупной валидационной когорте около 26% пациентов прежней стадии IIIA-эквивалента (T1N2a) перешли в IIB; около 12% перешли из IIIA в IIIB (T2N2b); около 61% пациентов прежней стадии IIIB (T3N2a) были переведены вниз в IIIA.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px">Используйте вкладку <strong>Калькулятор и инструменты</strong>, чтобы выбрать конкретные значения T, N и M и сразу получить итоговую стадию и соответствующие подходы к лечению.</div>
+</section>
+
+<section class="tab" id="t5">
+  <div class="sh">
+    <h2>🩺 Лечение по стадиям: хирургическое, адъювантное, ХЛТ, иммунотерапия</h2>
+    <p>На этом этапе стадия TNM преобразуется в конкретную лечебную тактику. Молекулярно-генетическое и биомаркерное тестирование играет ключевую роль почти во всех сценариях: при резектабельном раке оно определяет выбор периоперационной и адъювантной терапии, а при распространенном процессе полностью задает выбор терапии первой линии. Подробнее о спектре исследований и сроках их назначения см. в разделе <em>Обследование и стадирование</em> — панель зависит от клинической ситуации и не сводится к короткому фиксированному перечню.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-teal">
+      <div class="card-title">Стадия 0 (Tis)</div>
+      <p><strong style="color:var(--text)">Подход:</strong> только локальное лечение.</p>
+      <ul>
+        <li>Сублобарная резекция (клиновидная резекция или сегментэктомия), как правило, достаточна — лобэктомия и лимфодиссекция при чистой carcinoma in situ обычно не требуются</li>
+        <li>Бронхоскопические методы абляции или тщательное динамическое наблюдение у отобранных неоперабельных пациентов</li>
+        <li>Системная терапия не проводится</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-green">
+      <div class="card-title">Стадия I (IA1–IB)</div>
+      <p><strong style="color:var(--text)">Подход:</strong> основным методом является хирургическое лечение; системная терапия назначается избирательно и существенно зависит от размера опухоли в пределах стадии I.</p>
+      <ul>
+        <li>Лобэктомия + систематическая или долеспецифическая медиастинальная лимфодиссекция остается хирургическим стандартом</li>
+        <li>Сублобарная резекция (сегментэктомия) является признанной альтернативой при периферических опухолях ≤2 см с адекватным краем резекции (данные JCOG0802 / CALGB140503), позволяющей сохранить функцию легкого</li>
+        <li>Стереотаксическая лучевая терапия тела (SBRT) при наличии медицинских противопоказаний к операции — обеспечивает высокий локальный контроль</li>
+      </ul>
+      <div class="tbl-wrap" style="margin:12px 0 0">
+        <table>
+          <tr><th>Подстадия</th><th>Показания к системной терапии</th></tr>
+          <tr><td><strong>IA (любая)</strong></td><td>В большинстве случаев только хирургическое лечение</td></tr>
+          <tr><td><strong>IB, T2a &lt;4 см</strong></td><td>Индивидуально — факторы высокого риска (низкая дифференцировка, сосудистая инвазия, клиновидная резекция, инвазия висцеральной плевры, неполное стадирование лимфоузлов) могут стать поводом для обсуждения адъювантной терапии</td></tr>
+          <tr><td><strong>IB, T2a ≥4 см</strong></td><td>Адъювантная системная терапия показана чаще — именно порог ≥4 см лежит в основе ряда показаний к адъювантной иммунотерапии (например, пембролизумаб при IB ≥4 см / II / IIIA)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Адъювантный осимертиниб (при мутации EGFR, по данным ADAURA) или адъювантная иммунотерапия (с учетом экспрессии PD-L1, при отсутствии драйверных мутаций) все чаще рассматриваются даже при стадии I у отобранных прооперированных пациентов высокого риска — сверяйтесь с действующими клиническими рекомендациями и утвержденными показаниями конкретного препарата.</p>
+    </div>
+
+    <div class="card card-accent-amber">
+      <div class="card-title">Стадия II (IIA–IIB)</div>
+      <p><strong style="color:var(--text)">Подход:</strong> операция + адъювантная (или все чаще периоперационная) системная терапия.</p>
+      <ul>
+        <li>Лобэктомия (или иная анатомическая резекция) с систематической медиастинальной лимфаденэктомией</li>
+        <li>Адъювантная платиносодержащая двухкомпонентная химиотерапия — стандарт при резектабельной/прооперированной стадии II</li>
+        <li>Адъювантный осимертиниб при резецированном EGFR-позитивном раке (ADAURA)</li>
+        <li>Адъювантная иммунотерапия (атезолизумаб, пембролизумаб) при PD-L1-позитивной резецированной опухоли без таргетируемых драйверных мутаций</li>
+        <li><strong style="color:var(--text)">Периоперационная</strong> химиоиммунотерапия (неоадъювантный + адъювантный этапы, см. стадию III) все шире применяется начиная со стадии II у соответствующих пациентов согласно актуальным рекомендациям NCCN</li>
+        <li>SBRT остается вариантом выбора для функционально неоперабельных пациентов</li>
+      </ul>
+    </div>
+
+    <div class="card card-accent-red">
+      <div class="card-title">Стадия III (IIIA–IIIC) — ключевая точка развилки</div>
+      <p><strong style="color:var(--text)">Подход:</strong> главный вопрос — <strong>резектабельна опухоль или нерезектабельна</strong>; решение принимается мультидисциплинарным онкологическим консилиумом (торакальный хирург + химиотерапевт + радиотерапевт), а не только по обозначению стадии или категории N.</p>
+      <div class="alert-blue" style="margin:10px 0"><strong>N2a/N2b служит ориентиром, но само по себе не определяет резектабельность.</strong> Консилиум оценивает размер узлов (bulky vs. non-bulky), фиксацию или подвижность, экстранодальный рост, отношение к сосудам и дыхательным путям, категорию T, дыхательные резервы, вероятность радикальной резекции (R0), ответ на индукционную терапию и опыт хирургической команды.</div>
+      <div class="g2" style="margin-top:10px;gap:14px">
+        <div>
+          <p style="color:var(--green);font-weight:700;margin-bottom:6px">Если опухоль признана резектабельной</p>
+          <div class="tree" style="margin:0">Неоадъювантная ХТ + иммунотерапия
+    ↓
+Хирургическая резекция
+    ↓
+Адъювантная иммунотерапия</div>
+          <p style="margin-top:8px;font-size:12.5px">Периоперационные режимы (CheckMate 816, KEYNOTE-671, AEGEAN, CheckMate 77T) продемонстрировали преимущество по бессобытийной и общей выживаемости по сравнению с одной химиотерапией. Одностанционное поражение N2a без массивных/фиксированных узлов чаще рассматривается для этого пути, однако решение всегда принимает MDT.</p>
+        </div>
+        <div>
+          <p style="color:var(--red);font-weight:700;margin-bottom:6px">Если опухоль признана нерезектабельной</p>
+          <div class="tree" style="margin:0">Радикальная одновременная ХЛТ (cCRT)
+    ↓
+Консолидация по биомаркерному профилю
+ ├── EGFR exon19del / L858R → осимертиниб (LAURA)
+ └── иной статус / без драйвера → дурвалумаб (PACIFIC)</div>
+          <p style="margin-top:8px;font-size:12.5px">Радикальная химиолучевая терапия с последующей консолидацией является стандартом при нерезектабельной стадии III. После исследования LAURA (осимертиниб одобрен в этом показании в сентябре 2024 г.) при EGFR-мутированной нерезектабельной стадии III больше не назначается дурвалумаб по умолчанию — статус EGFR необходимо проверить <em>до</em> выбора консолидирующего препарата. Многостанционное поражение N2b и большинство случаев N3/IIIB/IIIC чаще идут по этому пути (также по решению MDT).</p>
+        </div>
+      </div>
+      <div class="pearl" style="margin-top:14px"><strong>Почему разделение N2a/N2b все равно важно:</strong> оно несет существенную прогностическую нагрузку и помогает структурировать обсуждение — в крупных массивах данных одностанционное N2 чаще склоняется к хирургическому пути, а многостанционное N2 — к ХЛТ, но в конкретном клиническом случае это лишь один из аргументов для консилиума, а не автоматический алгоритм.</div>
+    </div>
+
+    <div class="card card-accent-purple">
+      <div class="card-title">Стадия IV (IVA–IVB)</div>
+      <p><strong style="color:var(--text)">Подход:</strong> основным методом является системная терапия; выбор первой линии целиком определяется результатами биомаркерного тестирования.</p>
+      <div class="tree">Комплексное молекулярное тестирование
+(EGFR, ALK, ROS1, BRAF, MET, RET, KRAS G12C, NTRK, PD-L1)
+        ↓
+┌──────────────────┐
+Драйверная мутация +     Драйверных мутаций нет
+        ↓                     ↓
+Таргетный ИТК       PD-L1 высокий → ИТ в монорежиме
+в первой линии        или комбинация ХТ + ИТ
+                    PD-L1 низкий/отриц. → комбинация
+                         ХТ + ИТ</div>
+      <ul style="margin-top:12px">
+        <li>Олигометастатическая болезнь (M1b, отдельные случаи M1c1) — рассмотреть локальную консолидирующую терапию (хирургия или SBRT на первичную опухоль и метастазы) в сочетании с системной терапией</li>
+        <li>Полиорганное поражение M1c2 — системная терапия является основным и обычно единственным системным методом</li>
+        <li>Метастазы в ЦНС и кости требуют прицельного локального воздействия (радиохирургия SRS, лучевая терапия, остеомодифицирующие препараты) независимо от схемы системной терапии</li>
+        <li>Ранняя интеграция паллиативной и поддерживающей помощи с момента постановки диагноза, а не только на терминальном этапе</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Мелкоклеточный рак легкого (МРЛ / SCLC) — параллельная практическая схема</div>
+    <p>Формально 9-е издание TNM применимо и к МРЛ, однако на практике поверх TNM по-прежнему широко используется более простая бинарная классификация для выбора лечения:</p>
+    <div class="g2" style="margin-top:10px">
+      <div>
+        <p style="color:var(--teal);font-weight:700;margin-bottom:6px">Ограниченная стадия (≈ Стадия I–III, укладывается в одно поле облучения)</p>
+        <p style="font-size:13px;color:var(--muted)">Одновременная химиолучевая терапия (препарат платины + этопозид) с последующей консолидацией дурвалумабом при отсутствии прогрессирования (протокол ADRIATIC). Профилактическое облучение головного мозга обсуждается отдельно после оценки ответа. Отобранные очень ранние случаи (T1–T2N0) могут рассматриваться для хирургического лечения с последующей адъювантной химиотерапией.</p>
+      </div>
+      <div>
+        <p style="color:var(--red);font-weight:700;margin-bottom:6px">Распространенная стадия (≈ Стадия IV или контралатеральное поражение за пределами одного поля)</p>
+        <p style="font-size:13px;color:var(--muted)">Стандартной системной терапией первой линии является комбинация химиотерапии (платина + этопозид) с иммунотерапией (атезолизумаб или дурвалумаб).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-blue" style="margin-top:20px"><strong>Онкология легкого стремительно развивается.</strong> Схемы периоперационной иммунотерапии, показания к адъювантной таргетной терапии и панели биомаркеров регулярно обновляются (рекомендации NCCN, RUSSCO/Минздрава РФ пересматриваются несколько раз в год). Используйте приведенные схемы как логическую основу для понимания того, <em>почему</em> стадия определяет выбор тактики, но перед назначением лечения конкретному пациенту обязательно сверяйтесь с актуальной версией клинических рекомендаций.</div>
+</section>
+
+<section class="tab" id="t6">
+  <div class="sh">
+    <h2>🧩 Особые клинические ситуации: опухоли Панкоста, множественные очаги</h2>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">Область применения данной системы TNM</div>
+      <ul>
+        <li><strong style="color:var(--text)">Применяется (для анатомического стадирования):</strong> при немелкоклеточном раке легкого (НМРЛ), мелкоклеточном раке легкого (МРЛ) и нейроэндокринных новообразованиях легкого, включая типичные карциноиды</li>
+        <li><strong style="color:var(--text)">Но тактика лечения зависит от гистологии:</strong> МРЛ и нейроэндокринные опухоли используют ту же анатомическую рамку TNM, что и НМРЛ, но лечатся по собственным гистоспецифическим протоколам (см. <em>Лечение по стадиям</em>) — одна и та же стадия TNM не означает одинакового подхода к терапии</li>
+        <li><strong style="color:var(--text)">НЕ применяется:</strong> при саркомах легкого, лимфомах и других редких первичных опухолях легкого — для них используются отдельные системы стадирования</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Регионарные и нерегионарные лимфоузлы</div>
+      <p>К регионарным лимфоузлам относятся внутригрудные, лестничные и надключичные лимфоузлы (станции 1–14). Поражение менее типичных групп — парастернальных, подмышечных или других узлов вне карты IASLC — классифицируется как <strong style="color:var(--text)">отдаленные метастазы (M1b/M1c)</strong>, а не как категория N.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Категории достоверности / оценки («E») — как была определена стадия</div>
+    <p>Рекомендуется указывать наряду с префиксом TNM для уточнения диагностического метода, которым подтвержден каждый компонент:</p>
+    <div class="g4" style="margin-top:12px">
+      <div class="calc-card"><h4>E1</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Физикальное обследование</p></div>
+      <div class="calc-card"><h4>E2</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Методы лучевой диагностики</p></div>
+      <div class="calc-card"><h4>E3</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Морфологическая биопсия — E3a: цитология, E3b: гистология</p></div>
+      <div class="calc-card"><h4>E4</h4><p style="color:var(--muted);font-size:12.5px;margin:0">Хирургическая резекция</p></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <tr><th>Пример</th><th>Значение</th></tr>
+        <tr><td><code style="color:var(--teal)">cT2aN2aM0 E3a</code></td><td>Клиническое стадирование; статус N подтвержден цитологически (напр., при EBUS-TBNA)</td></tr>
+        <tr><td><code style="color:var(--teal)">pT1cN0M0 E4</code></td><td>Патоморфологическое стадирование по результатам радикальной хирургической резекции</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card card-accent-teal">
+      <div class="card-title">Множественные очаги и опухоль Панкоста — краткая памятка</div>
+      <p>Подробная схема приведена на вкладке <em>Т — Первичная опухоль</em>. Кратко: синхронные первичные опухоли стадируются раздельно; отдельные узлы одной опухоли оцениваются по правилу «та же доля (T3) / другая доля ипсилатерально (T4) / контралатеральное легкое (M1a)»; мультифокальные GGO/лепидные очаги стадируются по доминантному очагу с отметкой (#/m); диффузная пневмониеподобная форма следует той же долевой логике. Для верхушечных опухолей (Панкоста) особенно важна МРТ для разграничения T3 (корешки T1/T2, звездчатый ганглий) и T4 (шейные корешки, плечевое сплетение, подключичные сосуды, тела позвонков).</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Вторая первичная опухоль vs. метастаз — почему это критично</div>
+      <p>Разграничение второй первичной опухоли легкого и внутрилегочного метастаза первой опухоли кардинально меняет все — стадию, прогноз и целесообразность радикального локального лечения (повторной резекции). Для этого используют сравнение гистологии, молекулярно-генетическое профилирование и динамику роста; при сохраняющейся неопределенности необходимо мультидисциплинарное обсуждение до принятия окончательного решения.</p>
+    </div>
+  </div>
+
+  <div class="pearl" style="margin-top:20px"><strong>Практический вывод для врача при оформлении документации:</strong> всегда указывайте префикс (c/p/y), при необходимости — категорию оценки (E1–E4), а при множественных очагах — какой из четырех вариантов мультифокальности имеет место. Сухая запись «T2N1M0» без этого контекста часто оставляет неоднозначность для следующих специалистов.</div>
+</section>
+
+<section class="tab" id="t7">
+  <div class="sh">
+    <h2>🔬 Диагностика и протоколы морфологии</h2>
+    <p>Как категории T, N и M определяются в реальной клинической практике — диагностические и морфологические алгоритмы, стоящие за буквенными индексами.</p>
+  </div>
+
+  <div class="g3">
+    <div class="card card-accent-gold">
+      <div class="card-title">Оценка T (первичной опухоли)</div>
+      <ul>
+        <li>Смежная тонкосрезовая КТ (&lt;1,5 мм) в легочном окне с мультипланарной реконструкцией — максимальный размер может располагаться не в аксиальной плоскости</li>
+        <li>Для субсолидных очагов: раздельное измерение общего размера образования и размера солидного компонента</li>
+        <li>МРТ при подозрении на инвазию грудной стенки, позвоночника или плечевого сплетения (опухоли Панкоста)</li>
+        <li>Бронхоскопия для оценки центрального и эндобронхиального распространения</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Оценка N (лимфоузлов)</div>
+      <ul>
+        <li>Изолированная КТ <strong style="color:var(--text)">ненадежна</strong> для стадирования лимфоузлов при любом пороговом диаметре</li>
+        <li>ПЭТ-КТ — основной неинвазивный метод: высокая отрицательная прогностическая ценность, но возможны ложноположительные результаты при гранулематозах</li>
+        <li>EBUS-TBNA (эндобронхиальная ультрасонография с трансбронхиальной тонкоигольной аспирацией) — метод первой линии для верификации медиастинальных и корневых станций</li>
+        <li>Медиастиноскопия — при неинформативности EBUS или недоступности конкретных станций</li>
+        <li>Морфологическая верификация N2/N3 рекомендована при возможности и когда результат меняет тактику (например, перед отказом от хирургического пути); в ряде ситуаций — например, при несомненном массивном ПЭТ-позитивном поражении N3 или недоступной станции при уже подтвержденных отдаленных метастазах — можно обойтись без нее</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Оценка M (отдаленных метастазов)</div>
+      <ul>
+        <li>ПЭТ-КТ (от основания черепа до средней трети бедра) — стандарт выявления скрытых метастазов у кандидатов на радикальное лечение</li>
+        <li>МРТ головного мозга — показана при любой стадии при наличии неврологической симптоматики; также рутинно выполняется при местно-распространенном процессе и перед потенциально радикальным лечением. Точные пороговые стадии зависят от конкретных рекомендаций и клиники — рассматривайте «Стадия ≥II» как частый ориентир, а не абсолютное правило</li>
+        <li>МРЛ (SCLC) — визуализация головного мозга выполняется рутинно при постановке диагноза ввиду высокой частоты бессимптомных метастазов в ЦНС</li>
+        <li>Прицельная визуализация или биопсия любого ПЭТ-позитивного или симптомного очага, если это способно изменить тактику лечения</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Молекулярное / биомаркерное тестирование — когда назначать</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Группа пациентов</th><th>Подход к тестированию</th></tr>
+          <tr><td><strong>Резектабельный НМРЛ</strong> (Стадия IB–IIIB при планировании операции)</td><td>Гистологический тип, экспрессия PD-L1 и значимые драйверные альтерации для выбора периоперационной/адъювантной терапии — как минимум EGFR, а также ALK и др. согласно актуальным рекомендациям. Перечень расширяется по мере регистрации новых препаратов.</td></tr>
+          <tr><td><strong>Распространенный / метастатический НМРЛ</strong></td><td>Расширенное молекулярное профилирование (а не узкая панель): как минимум EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, MET exon 14, RET, NTRK, HER2/ERBB2 и PD-L1.</td></tr>
+        </table>
+      </div>
+      <div class="pearl" style="margin:12px 0 0"><strong>Широкопанельное NGS (секвенирование нового поколения) предпочтительнее последовательного тестирования отдельных генов</strong> там, где это доступно — оно быстрее в совокупности, экономит биопсийный материал и выявляет редкие таргетируемые альтерации, которые может пропустить поэтапный поиск.</div>
+      <p style="margin-top:10px">Предпочтительны тесты с коротким сроком выполнения, чтобы результаты были готовы до начала лечения — не допускайте задержки потенциально радикальной терапии из-за длительного ожидания анализа.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Чек-лист оформления диагноза / протокола</div>
+      <ul class="kp-list">
+        <li><span class="dot" style="background:var(--gold)"></span>Корректный префикс: c / p / y</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Полное обозначение T, N, M с подкатегориями (не просто «T2N1M0»)</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Категория оценки (E1–E4), отражающая способ верификации каждого компонента</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Тип множественности очагов и отметка (#/m), если применимо</li>
+        <li><span class="dot" style="background:var(--gold)"></span>Итоговая стадия прописью/полностью (например, «Стадия IIIA»)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-purple">
+    <div class="card-title">Патоморфологическое заключение — что должно быть в отчете после резекции</div>
+    <p>Стадия TNM — лишь часть информации, необходимой хирургу и онкологу. Полноценное патоморфологическое заключение должно включать:</p>
+    <div class="g3" style="margin-top:12px">
+      <ul style="margin:0">
+        <li>Гистологический тип и степень дифференцировки (G)</li>
+        <li>Размер инвазивного компонента опухоли (не общий размер очага)</li>
+        <li>Инвазию висцеральной плевры (VPI)</li>
+        <li>Лимфоваскулярную инвазию (LVI)</li>
+      </ul>
+      <ul style="margin:0">
+        <li>Статус краев резекции (проксимальный бронхиальный, паренхиматозный и др.)</li>
+        <li>Исследованные станции лимфоузлов и число пораженных узлов в каждой станции</li>
+        <li>Наличие экстранодального распространения</li>
+      </ul>
+      <ul style="margin:0">
+        <li>STAS (см. ниже)</li>
+        <li>Молекулярный профиль и PD-L1 TPS</li>
+        <li>Оценку лечебного патоморфоза после неоадъювантной терапии (см. ниже)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">STAS — распространение по воздушным пространствам (Spread Through Air Spaces)</div>
+      <p>Обнаружение опухолевых клеток в воздушных пространствах легочной паренхимы за пределами края основной опухоли при гистологическом исследовании.</p>
+      <div class="alert-blue" style="margin-top:10px"><strong>STAS является гистопатологическим дескриптором и <em>не</em> модифицирует категорию T</strong> в системе TNM 9 — он не меняет значения T, N или M. Однако это признанный неблагоприятный прогностический фактор, который может влиять на оценку достаточности объема резекции (например, как аргумент против сублобарной резекции в пользу лобэктомии) — то есть относится к планированию лечения, а не к стадированию.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Статус R — радикальность резекции</div>
+      <p>Фиксирует полноту удаления опухоли — <strong style="color:var(--text)">стадия TNM этот параметр не учитывает</strong>, поэтому его необходимо указывать отдельно.</p>
+      <div class="tbl-wrap" style="margin:10px 0 0">
+        <table>
+          <tr><td><strong>R0</strong></td><td>Полная (радикальная) резекция, края чистые</td></tr>
+          <tr><td><strong>R1</strong></td><td>Микроскопическая остаточная опухоль в крае резекции</td></tr>
+          <tr><td><strong>R2</strong></td><td>Макроскопическая остаточная опухоль</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Патоморфологическая оценка после неоадъювантной терапии</div>
+    <p>Стандартный этап ведения резектабельной стадии III (и все чаще стадии II) при широком применении периоперационной терапии:</p>
+    <div class="tree">cTNM (клиническая стадия до начала лечения)
+        ↓
+Неоадъювантная ХТ ± иммунотерапия
+        ↓
+Хирургическая резекция
+        ↓
+ypTNM (постнеоадъювантная патоморфологическая стадия)
+        ↓
+Оценка патоморфологического ответа
+ ├── pCR — полный патоморфологический ответ (жизнеспособной опухоли нет)
+ ├── MPR — большой патоморфологический ответ (≤10% жизнеспособной опухоли)
+ └── Количественная оценка остаточной жизнеспособной опухоли (%)
+        ↓
+Влияет на выбор адъювантной стратегии</div>
+    <p style="margin-top:10px">pCR и MPR являются мощными благоприятными прогностическими маркерами, широко используются в клинических исследованиях и учитываются при обсуждении адъювантной терапии — в заключении необходимо указывать точный процент жизнеспособной остаточной опухоли, а не ограничиваться формулировкой «ответ есть / ответа нет».</p>
+  </div>
+</section>
+
+<section class="tab" id="t8">
+  <div class="sh">
+    <h2>📈 Прогноз и показатели выживаемости</h2>
+    <p>Ориентировочные диапазоны 5-летней выживаемости по клиническим стадиям, основанные на крупных многоцентровых когортах проекта по стадированию. Это популяционные исторические ориентиры, а не индивидуальный прогноз для конкретного пациента.</p>
+  </div>
+
+  <div class="alert-red"><strong>Интерпретировать с осторожностью.</strong> В 9-м издании ряд стадий был перегруппирован (см. <em>Группировка стадий</em>); зрелые данные выживаемости именно по новым границам 9-го издания еще накапливаются, поэтому приведенные цифры экстраполированы из исторических когорт. Кроме того, эти данные в основном относятся к периоду до широкого внедрения периоперационной иммунотерапии и современной адъювантной таргетной терапии, которые существенно улучшают исходы на большинстве стадий. Используйте таблицу ниже как ориентир различий между стадиями, а не как цифру для озвучивания пациенту в качестве точного прогноза.</div>
+
+  <div class="card card-accent-gold" style="margin-top:16px">
+    <div class="card-title">5-летняя выживаемость по стадиям — ориентировочные диапазоны</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Стадия</th><th>Ориентировочная 5-летняя выживаемость</th><th>Общая прогностическая группа</th></tr>
+        <tr><td><strong>IA1</strong></td><td class="dn">~85–95%</td><td rowspan="4" style="vertical-align:middle">Благоприятная</td></tr>
+        <tr><td><strong>IA2</strong></td><td class="dn">~80–90%</td></tr>
+        <tr><td><strong>IA3</strong></td><td class="dn">~75–85%</td></tr>
+        <tr><td><strong>IB</strong></td><td>~65–78%</td></tr>
+        <tr><td><strong>IIA</strong></td><td>~58–70%</td><td rowspan="3" style="vertical-align:middle">Промежуточная</td></tr>
+        <tr><td><strong>IIB</strong></td><td>~48–60%</td></tr>
+        <tr><td><strong>IIIA</strong></td><td>~34–46%</td></tr>
+        <tr><td><strong>IIIB</strong></td><td>~18–29%</td><td rowspan="4" style="vertical-align:middle">Неблагоприятная</td></tr>
+        <tr><td><strong>IIIC</strong></td><td class="up">~8–16%</td></tr>
+        <tr><td><strong>IVA</strong></td><td class="up">~6–14%</td></tr>
+        <tr><td><strong>IVB</strong></td><td class="up">~0–5%</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px;color:var(--dim);font-size:12px">Диапазоны приведены приближенно и округлены в учебных целях, чтобы показать градацию и относительное разделение между стадиями, а не точные статистические значения.</p>
+  </div>
+
+  <div class="pearl" style="margin-top:16px"><strong>Почему реальная выживаемость сегодня выше этих диапазонов:</strong> у современных прооперированных пациентов, получающих периоперационную химиоиммунотерапию или адъювантный осимертиниб, ожидаются заметно лучшие показатели по сравнению с историческими контролями — воспринимайте таблицу как демонстрацию дискриминирующей силы стадий, а не как потолок современных возможностей лечения.</div>
+
+  <div class="divider"></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Факторы, влияющие на прогноз помимо стадии</div>
+      <ul>
+        <li>Общий статус пациента по шкале ECOG</li>
+        <li>Гистологический подтип и степень дифференцировки</li>
+        <li>Наличие таргетируемой драйверной мутации</li>
+        <li>Уровень экспрессии PD-L1</li>
+        <li>Радикальность резекции (R0 vs. R1/R2)</li>
+        <li>Ответ на неоадъювантную терапию (полный патоморфологический ответ — мощный благоприятный фактор)</li>
+        <li>Коморбидность и функциональные резервы дыхания</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Практический смысл точности стадирования</div>
+      <p>Главная цель уточнения дескрипторов N и M в 9-м издании — более четкое прогностическое разделение соседних групп стадий, подтвержденное на когортах IASLC (например, между одно- и многостанционным поражением N2). Более точная стратификация позволяет лучше соразмерять интенсивность терапии: меньше пациентов получают избыточное или недостаточное лечение относительно их истинного риска.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t9">
+  <div class="sh">
+    <h2>🧮 Инструменты и калькулятор стадий TNM</h2>
+    <p>Выберите значения T, N и M — итоговая группа стадий и ориентиры тактики ведения обновятся автоматически. Инструмент определяет только анатомическую стадию TNM; он не оценивает резектабельность и не подбирает конкретную схему лечения — это задача мультидисциплинарного консилиума.</p>
+  </div>
+
+  <div class="sim-panel">
+    <div class="card-title" style="margin-bottom:14px">🧮 Калькулятор TNM → Стадия</div>
+    <div id="tnmCalc"></div>
+    <div class="diag-box" id="tnmResult" style="margin-top:16px">
+      <div class="dline"><b>Группа стадий:</b> <span id="tnmStage">–</span></div>
+      <div class="dline"><b>Ориентир 5-летней выживаемости:</b> <span id="tnmSurvival">–</span></div>
+      <div class="dline"><b>Принципы тактики ведения:</b> <span id="tnmPathway">–</span></div>
+    </div>
+  </div>
+
+  <div class="pearl">Калькулятор точно воспроизводит матрицу M0 и правила для стадии IV из вкладки <em>Группировка стадий</em> — используйте его для быстрой проверки конкретной комбинации без сверки по строкам и столбцам вручную. <strong>Примечание:</strong> T1mi является самостоятельной гистологической единицей по сравнению с T1a, однако при любых N/M дает идентичную группировку стадий, поэтому T1mi рассчитывается по строке T1a. Выбор Tis при любом N кроме N0 (или при любом M кроме M0) выдает «Некорректная комбинация» — carcinoma in situ по определению соответствует N0M0.</div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-red">
+    <div class="card-title">⚠️ Ловушки TNM — частые ошибки стадирования</div>
+    <p style="margin-bottom:12px">Пограничные ситуации, в которых легко ошибиться в клинике или на экзамене:</p>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Клиническая ситуация</th><th>Правильная категория</th><th>В чем подвох</th></tr>
+        <tr><td>Солидная опухоль 3,1 см</td><td><strong>T2a</strong>, не T1c</td><td>Превышает порог 3 см на 1 мм — легко ошибочно округлить вниз</td></tr>
+        <tr><td>Опухоль 4,1 см</td><td><strong>T2b</strong>, не T2a</td><td>Та же ошибка округления на границе 4 см</td></tr>
+        <tr><td>Опухоль 7,1 см</td><td><strong>T4</strong> (только по размеру)</td><td>На границе легко занизить до T3</td></tr>
+        <tr><td>Отдельный узел в той же доле, что и первичная опухоль</td><td><strong>T3</strong></td><td>Часто ошибочно принимают за M1a или не учитывают вовсе</td></tr>
+        <tr><td>Отдельный узел в другой доле того же легкого</td><td><strong>T4</strong>, не M1a</td><td>Путают с правилом контралатерального легкого</td></tr>
+        <tr><td>Отдельный узел в контралатеральном легком</td><td><strong>M1a</strong>, не T4</td><td>Переход через срединную линию переводит T в M</td></tr>
+        <tr><td>Одиночный метастаз в надпочечник</td><td><strong>M1b</strong></td><td>Ошибочно кодируют как M1c1 — для M1c нужны <em>множественные</em> метастазы</td></tr>
+        <tr><td>Три метастаза в кости без поражения других органов</td><td><strong>M1c1</strong>, не M1b</td><td>Множественные очаги в одной системе органов — это c1, а не b</td></tr>
+        <tr><td>Метастаз в кость + метастаз в надпочечник</td><td><strong>M1c2</strong></td><td>Две разные системы органов, даже если в каждой по одному очагу</td></tr>
+        <tr><td>Два пораженных лимфоузла, оба в станции 7</td><td><strong>N2a</strong></td><td>Подсчет ведется по <em>станциям</em>, а не по числу узлов</td></tr>
+        <tr><td>Один пораженный узел в станции 4R + один в станции 7</td><td><strong>N2b</strong></td><td>Две станции = N2b, хотя всего тоже два узла — часто путают с предыдущим примером</td></tr>
+        <tr><td>Поражение главного бронха; опухоль прилежит к карине, но не инвазирует ее</td><td><strong>T2</strong> (главный бронх), не T4</td><td>Для T4 требуется истинная инвазия карины, а не просто близость к ней</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Краткое резюме: что изменилось в 9-м издании</div>
+    <div class="g3">
+      <div class="calc-card"><h4>T</h4><p style="color:var(--muted);font-size:13px;margin:0">Без изменений по сравнению с 8-м изданием</p></div>
+      <div class="calc-card"><h4>N</h4><p style="color:var(--muted);font-size:13px;margin:0">Разделение N2 на N2a (одна станция) / N2b (несколько станций)</p></div>
+      <div class="calc-card"><h4>M</h4><p style="color:var(--muted);font-size:13px;margin:0">Разделение M1c на M1c1 (одна система органов) / M1c2 (несколько систем)</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="footnote">
+  📚 <strong>Источники по стадированию:</strong> IASLC Staging Manual in Thoracic Oncology, 3rd Edition; Detterbeck et al., «The Proposed Ninth Edition TNM Classification of Lung Cancer», Chest 2024;166(4):882-895; публикации IASLC Lung Cancer Staging Project по пересмотру дескрипторов N и M, J Thorac Oncol 2024;19. 9-е издание действует в качестве стандарта стадирования с 1 января 2025 г., сменив 8-е издание.
+  <br><br><strong>Источники по тактике лечения (перед применением сверяйтесь с актуальной версией):</strong> клинические рекомендации NCCN — Non-Small Cell Lung Cancer и Small Cell Lung Cancer (актуальная редакция); рекомендации ESMO, ASCO, а также клинические рекомендации Минздрава РФ и RUSSCO. Ключевые клинические исследования: CheckMate 816, KEYNOTE-671, AEGEAN, CheckMate 77T (периоперационная терапия НМРЛ), ADAURA (адъювантный осимертиниб), PACIFIC (консолидация дурвалумабом при нерезектабельной стадии III), LAURA (консолидация осимертинибом при нерезектабельной EGFR-позитивной стадии III), ADRIATIC (консолидация дурвалумабом при ограниченном МРЛ). Сведения о лечении отражают состояние на начало 2026 года и быстро обновляются, тогда как сама классификация TNM остается стабильной.
+  <br><br>Все схемы на странице являются оригинальными учебными иллюстрациями. Решения по стадированию и лечению должны приниматься индивидуально на мультидисциплинарном консилиуме; данный материал носит справочно-образовательный характер и не заменяет локальные протоколы и клиническое суждение специалиста.
+  <br><br>Создано для клинического обучения · StarleyBy · 2026
+</div>
+
+</main>
+
+<script>
+// ─── TAB NAVIGATION ──────────────────────────────────────────────
+const tabs = document.querySelectorAll('.tab');
+const tgBtns = document.querySelectorAll('.tg-btn');
+function gt(idx, btn){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgBtns.forEach(b=>b.classList.remove('active'));
+  tabs[idx].classList.add('active');
+  btn.classList.add('active');
+  const page = document.querySelector('.page');
+  if(page){
+    const y = page.getBoundingClientRect().top + window.scrollY - 10;
+    window.scrollTo({top:y, behavior:'smooth'});
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ─── TNM → STAGE CALCULATOR ───────────────────────────────────────
+(function(){
+  const root = document.getElementById('tnmCalc');
+  if(!root) return;
+
+  const tOpts = [
+    {key:'Tis', label:'Tis'}, {key:'T1mi', label:'T1mi'}, {key:'T1a', label:'T1a (\u22641 \u0441\u043c)'},
+    {key:'T1b', label:'T1b (1\u20132 \u0441\u043c)'}, {key:'T1c', label:'T1c (2\u20133 \u0441\u043c)'}, {key:'T2a', label:'T2a (3\u20134 \u0441\u043c)'},
+    {key:'T2b', label:'T2b (4\u20135 \u0441\u043c)'}, {key:'T3', label:'T3 (5\u20137 \u0441\u043c)'}, {key:'T4', label:'T4 (>7 \u0441\u043c)'}
+  ];
+  const nOpts = [
+    {key:'N0', label:'N0'}, {key:'N1', label:'N1'}, {key:'N2a', label:'N2a (\u043e\u0434\u043d\u0430 \u0441\u0442\u0430\u043d\u0446\u0438\u044f)'},
+    {key:'N2b', label:'N2b (\u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0441\u0442\u0430\u043d\u0446\u0438\u0439)'}, {key:'N3', label:'N3'}
+  ];
+  const mOpts = [
+    {key:'M0', label:'M0'}, {key:'M1a', label:'M1a'}, {key:'M1b', label:'M1b'},
+    {key:'M1c1', label:'M1c1'}, {key:'M1c2', label:'M1c2'}
+  ];
+
+  const state = {T:'T2a', N:'N0', M:'M0'};
+
+  function buildGroup(title, opts, key){
+    let html = '<div class="sl-row" style="margin-bottom:14px"><div class="sl-label"><span>'+title+'</span></div>';
+    html += '<div class="mode-grid" style="grid-template-columns:repeat('+Math.min(opts.length,5)+',1fr)" data-key="'+key+'">';
+    opts.forEach(o=>{
+      html += '<button class="mode-btn'+(o.key===state[key]?' active':'')+'" data-val="'+o.key+'">'+o.label+'</button>';
+    });
+    html += '</div></div>';
+    return html;
+  }
+
+  root.innerHTML = buildGroup('T-категория', tOpts, 'T') + buildGroup('N-категория', nOpts, 'N') + buildGroup('M-категория', mOpts, 'M');
+
+  // T-row bucket for grid lookup: Tis and T1mi/T1a share the T1a row
+  const bucketOf = { Tis:'Tis', T1mi:'T1a', T1a:'T1a', T1b:'T1b', T1c:'T1c', T2a:'T2a', T2b:'T2b', T3:'T3', T4:'T4' };
+
+  const grid = {
+    T1a: {N0:'IA1 (или эквивалент IA1)', N1:'IIA', N2a:'IIB', N2b:'IIIA', N3:'IIIB'},
+    T1b: {N0:'IA2', N1:'IIA', N2a:'IIB', N2b:'IIIA', N3:'IIIB'},
+    T1c: {N0:'IA3', N1:'IIA', N2a:'IIB', N2b:'IIIA', N3:'IIIB'},
+    T2a: {N0:'IB',  N1:'IIB', N2a:'IIIA', N2b:'IIIB', N3:'IIIB'},
+    T2b: {N0:'IIA', N1:'IIB', N2a:'IIIA', N2b:'IIIB', N3:'IIIB'},
+    T3:  {N0:'IIB', N1:'IIIA', N2a:'IIIA', N2b:'IIIB', N3:'IIIC'},
+    T4:  {N0:'IIIA', N1:'IIIA', N2a:'IIIB', N2b:'IIIB', N3:'IIIC'}
+  };
+  // T1a row label needs adjustment per actual T selected (T1mi->IA1, T1a->IA1)
+  function iaLabelFor(tKey){
+    if(tKey==='T1mi' || tKey==='T1a') return 'IA1';
+    return null;
+  }
+
+  const survival = {
+    '0':'~100% (преинвазивная форма)', IA1:'~85\u201395%', IA2:'~80\u201390%', IA3:'~75\u201385%', IB:'~65\u201378%',
+    IIA:'~58\u201370%', IIB:'~48\u201360%', IIIA:'~34\u201346%', IIIB:'~18\u201329%', IIIC:'~8\u201316%', IVA:'~6\u201314%', IVB:'~0\u20135%'
+  };
+
+  const pathway = {
+    '0':'Только локальное лечение (сублобарная резекция или абляция) \u2014 системная терапия не показана',
+    IA1:'Хирургическое лечение (лобэктомия или сублобарная резекция); адъювантная системная терапия обычно не требуется',
+    IA2:'Хирургическое лечение (лобэктомия или сублобарная резекция); адъювантная системная терапия обычно не требуется',
+    IA3:'Хирургическое лечение (лобэктомия или сублобарная резекция); адъювантная системная терапия обычно не требуется',
+    IB:'Хирургическое лечение; обсуждается адъювантная/периоперационная системная терапия \u2014 более вероятна при размере \u22654 см или других факторах высокого риска (см. «Лечение по стадиям»)',
+    IIA:'Хирургическое лечение + адъювантная или периоперационная системная терапия',
+    IIB:'Хирургическое лечение + адъювантная или периоперационная системная терапия',
+    IIIA:'Мультимодальное лечение \u2014 резектабельность оценивается консилиумом (MDT), а не только по категории N; тактика \u2014 хирургическая (\u00b1 периоперационная терапия) либо радикальная химиолучевая терапия (см. «Лечение по стадиям»)',
+    IIIB:'Мультимодальное лечение \u2014 резектабельность оценивается консилиумом (MDT); чаще радикальная химиолучевая терапия с консолидацией, однако отдельные случаи остаются резектабельными (см. «Лечение по стадиям»)',
+    IIIC:'Как правило, радикальная химиолучевая терапия с консолидацией \u2014 подтвердите оценку резектабельности на консилиуме (MDT)',
+    IVA:'Системная терапия согласно биомаркерному профилю; обсудите с MDT возможность локальной консолидирующей терапии (категория TNM сама по себе не определяет олигометастатический статус)',
+    IVB:'Системная терапия согласно биомаркерному профилю \u2014 полиорганное поражение, основным методом является системное лечение'
+  };
+
+  function computeStage(){
+    if(state.T === 'Tis'){
+      if(state.N === 'N0' && state.M === 'M0') return '0';
+      return 'invalid';
+    }
+    if(state.M !== 'M0'){
+      return (state.M === 'M1a' || state.M === 'M1b') ? 'IVA' : 'IVB';
+    }
+    const bucket = bucketOf[state.T];
+    let stage = grid[bucket][state.N];
+    const iaOverride = iaLabelFor(state.T);
+    if(iaOverride && state.N === 'N0') stage = iaOverride;
+    return stage;
+  }
+
+  function recompute(){
+    const stage = computeStage();
+    if(stage === 'invalid'){
+      document.getElementById('tnmStage').textContent = 'Некорректная комбинация';
+      document.getElementById('tnmSurvival').textContent = '\u2013';
+      document.getElementById('tnmPathway').textContent = 'Tis (carcinoma in situ) по определению соответствует N0 M0 \u2014 выберите N0 и M0 либо укажите инвазивную категорию T при наличии поражения лимфоузлов или метастазов.';
+      return;
+    }
+    const stageDisplay = stage === '0' ? 'Стадия 0' : 'Стадия ' + stage;
+    document.getElementById('tnmStage').textContent = stageDisplay;
+    document.getElementById('tnmSurvival').textContent = (survival[stage] || '\u2013') + ' (исторический ориентир \u2014 см. вкладку «Прогноз»)';
+    document.getElementById('tnmPathway').textContent = pathway[stage] || '\u2013';
+  }
+
+  root.querySelectorAll('.mode-grid').forEach(grid_=>{
+    const key = grid_.dataset.key;
+    grid_.querySelectorAll('.mode-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        grid_.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        state[key] = btn.dataset.val;
+        recompute();
+      });
+    });
+  });
+  recompute();
+})();
+</script>
+
+</body>
+</html>

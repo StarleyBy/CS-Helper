@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!--
+    metadata:
+      title: "Альтернативная антикоагуляция (без гепарина)"
+      tags: [anticoagulation, hit, bivalirudin, argatroban, fondaparinux, doac]
+      visible: true
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Альтернативная антикоагуляция (без гепарина) | Бивалирудин, Аргатробан, Фондапаринукс, ПОАК</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #edf2f9;
+            font-family: 'Inter', system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.45;
+            padding: 0;
+            color: #162b3a;
+            scroll-behavior: smooth;
+        }
+        .guide-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e4a6e 0%, #0e2e45 100%);
+            padding: 28px 34px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #ffb74d;
+            color: #0e2e45;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .subhead {
+            font-size: 15px;
+            margin-top: 10px;
+            border-left: 3px solid #ffb74d;
+            padding-left: 16px;
+            opacity: 0.9;
+        }
+        /* QUICK NAVIGATION */
+        .quick-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #e2edf5;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: flex-start;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background-color: rgba(255,255,255,0.92);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .quick-nav a {
+            background: #ecf5fc;
+            padding: 6px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e4a6e;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .quick-nav a:hover {
+            background: #cbe4f0;
+            transform: scale(1.02);
+        }
+        .content {
+            padding: 30px 34px;
+        }
+        .section {
+            margin-bottom: 44px;
+            scroll-margin-top: 80px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e4a6e;
+            border-bottom: 3px solid #cbe4f0;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+        }
+        .subsection-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 28px 0 16px 0;
+            color: #1e6f8f;
+            padding-left: 8px;
+            border-left: 5px solid #ffb74d;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2edf5;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .card-header {
+            background: #ecf5fc;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 1px solid #d0e2ef;
+            color: #1a607b;
+        }
+        .card-body {
+            padding: 18px 22px;
+        }
+        .drug-table, .dosing-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 14px 0;
+        }
+        .drug-table th, .dosing-table th {
+            background: #f4f9fe;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 700;
+        }
+        .drug-table td, .dosing-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e6edf4;
+            vertical-align: top;
+        }
+        .warning-box {
+            background: #fff6e5;
+            border-left: 5px solid #f39c12;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+        .alert-box {
+            background: #ffeae9;
+            border-left: 5px solid #e74c3c;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+        .tip-box {
+            background: #e8f4fd;
+            border-left: 5px solid #2980b9;
+            padding: 14px 18px;
+            border-radius: 18px;
+            margin: 16px 0;
+        }
+        .footnote {
+            font-size: 12px;
+            color: #6c86a3;
+            margin-top: 20px;
+            border-top: 1px solid #dde5ef;
+            padding-top: 14px;
+        }
+        hr {
+            margin: 24px 0;
+            border: none;
+            border-top: 1px solid #dfeaf2;
+        }
+        .pill {
+            background: #eef2fc;
+            padding: 2px 10px;
+            border-radius: 24px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        @media (max-width: 760px) {
+            .content { padding: 20px; }
+            .card-header { font-size: 16px; }
+            .quick-nav { gap: 8px; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; padding: 10px 16px; }
+            .quick-nav a { font-size: 11px; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+<div class="guide-container">
+    <div class="header">
+        <h1>
+            💊 Альтернативная антикоагуляция (без гепарина) <span class="badge">Клиническое руководство</span>
+        </h1>
+        <div class="subhead">
+            Парентеральные и пероральные альтернативы гепарину: Бивалирудин (Ангиомакс®), Аргатробан, Фондапаринукс, Илопрост, ПОАК (апиксабан, ривароксабан, дабигатран, эдоксабан) и Дефибротид.
+            Протоколы дозирования, лабораторный мониторинг, тактика при ГИТ и методы экстренной реверсии.
+        </div>
+    </div>
+
+    <!-- QUICK NAVIGATION (fast drug access) -->
+    <div class="quick-nav">
+        <a href="#bivalirudin">💉 Бивалирудин (Angiomax)</a>
+        <a href="#argatroban">⚙️ Аргатробан</a>
+        <a href="#fondaparinux">💊 Фондапаринукс</a>
+        <a href="#doacs">💠 ПОАК (Апиксабан / Ривароксабан / Дабигатран)</a>
+        <a href="#iloprost">🌊 Илопрост</a>
+        <a href="#defibrotide">🫀 Дефибротид</a>
+        <a href="#comparison">📊 Сравнительная таблица</a>
+        <a href="#special">🧠 Особые ситуации (ГИТ / ЭКМО / ХПН)</a>
+    </div>
+
+    <div class="content">
+
+        <!-- 1. DIRECT THROMBIN INHIBITORS (IV) : ANGIOMAX + ARGATROBAN -->
+        <div class="section" id="bivalirudin">
+            <div class="section-title">🩸 Прямые ингибиторы тромбина (в/в) – Бивалирудин и Аргатробан</div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">💉 Бивалирудин (Ангиомакс® / Bivalirudin)</div>
+                    <div class="card-body">
+                        <p><strong>Показания:</strong> ЧКВ, гепарин-индуцированная тромбоцитопения (ГИТ / HITT), антикоагуляция контура ЭКМО / аппаратов поддержки ЛЖ (VAD).</p>
+                        <table class="dosing-table">
+                            <tr><th>Клинический сценарий</th><th>Схема дозирования</th></tr>
+                            <tr><td>ЧКВ (протокол REPLACE-2)</td><td>0,75 мг/кг в/в болюс → инфузия 1,75 мг/кг/ч на время процедуры (до 4 ч, далее 0,2 мг/кг/ч при необходимости)</td></tr>
+                            <tr><td>ГИТ без вмешательств</td><td>0,15–0,2 мг/кг/ч непрерывная инфузия под контролем АЧТВ</td></tr>
+                            <tr><td>ХПН (клиренс креатинина &lt;30 мл/мин)</td><td>Снизить инфузию на 20–25% (0,03–0,05 мг/кг/ч)</td></tr>
+                            <tr><td>ЭКМО / VAD</td><td>Целевое АЧТВ в 1,5–2,5 раза выше нормы. Старт с 0,05–0,1 мг/кг/ч с титрацией</td></tr>
+                        </table>
+                        <ul style="margin: 10px 0 0 18px;">
+                            <li><strong>Мониторинг:</strong> АЧТВ (цель 1,5–2,5 от исходного) или АВС / ACT (300–350 с при ЧКВ). Забор через 2–3 ч от старта и после каждой смены дозы.</li>
+                            <li><strong>Период полувыведения:</strong> ~25 мин; ферментативное расщепление протеазами + почечный клиренс.</li>
+                            <li><strong>Реверсия:</strong> Специфического антидота нет. Короткий t½ обеспечивает быстрое прекращение эффекта после остановки инфузии. При жизнеугрожающих кровотечениях рассматривают рекомбинантный фактор VIIa или 4-ФКПК.</li>
+                        </ul>
+                        <div class="tip-box">💡 <strong>Ключевое преимущество:</strong> Полное отсутствие риска ГИТ, строгая дозозависимость и отсутствие потребности в эндогенном антитромбине III. Препарат выбора при ЭКМО у больных с подозрением на ГИТ.</div>
+                    </div>
+                </div>
+                <div class="card" id="argatroban">
+                    <div class="card-header">⚙️ Аргатробан (Argatroban)</div>
+                    <div class="card-body">
+                        <p><strong>Показания:</strong> Терапия и профилактика тромбозов при ГИТ (II тип), проведение ЧКВ у пациентов с ГИТ.</p>
+                        <table class="dosing-table">
+                            <tr><th>Параметр</th><th>Дозировка</th></tr>
+                            <tr><td>Стартовая инфузия (нормальная функция печени)</td><td>2 мкг/кг/мин непрерывно в/в</td></tr>
+                            <tr><td>Максимальная доза</td><td>10 мкг/кг/мин</td></tr>
+                            <tr><td>Печеночная дисфункция (Чайлд-Пью B/C)</td><td>Старт с 0,5 мкг/кг/мин (печеночный клиренс!)</td></tr>
+                            <tr><td>Тяжелые больные ОРИТ / после кардиохирургии</td><td>0,5–1,0 мкг/кг/мин стартово</td></tr>
+                            <tr><td>ЧКВ при ГИТ</td><td>350 мкг/кг болюс за 3–5 мин → инфузия 25 мкг/кг/мин (цель АВС 300–450 с)</td></tr>
+                        </table>
+                        <ul style="margin: 10px 0 0 18px;">
+                            <li><strong>Мониторинг:</strong> АЧТВ (цель в 1,5–3 раза выше исходного, не более 100 с). Контроль через 2 ч от старта, далее каждые 4 ч.</li>
+                            <li><strong>Период полувыведения:</strong> 39–51 мин, метаболизируется исключительно в печени.</li>
+                            <li><strong>Переход на варфарин:</strong> Аргатробан ложно завышает показатель МНО! При переходе оценивают активность фактора Xa хромогенным методом или ждут снижения после кратковременной остановки аргатробана.</li>
+                        </ul>
+                        <div class="alert-box">⚠️ <strong>Внимание:</strong> Специфический антидот отсутствует. За счет печеночного клиренса аргатробан безопасен при почечной недостаточности (ХПН), но требует крайней осторожности при патологии печени.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. FONDAPARINUX (SC factor Xa inhibitor) -->
+        <div class="section" id="fondaparinux">
+            <div class="section-title">💉 Фондапаринукс (Арикстра® / Fondaparinux) – Селективный ингибитор Xa-фактора</div>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Механизм:</strong> Синтетический пентасахарид, избирательно нейтрализующий активированный фактор X (Xa) посредством связывания с антитромбином III. Не связывается с тромбоцитарным фактором 4 (PF4), что практически исключает риск перекрестной ГИТ.</p>
+                    <table class="dosing-table">
+                        <tr><th>Клиническое показание</th><th>Масса тела пациента</th><th>Дозировка (п/к 1 раз в сутки)</th></tr>
+                        <tr><td>Лечение ТГВ / ТЭЛА</td><td>&lt;50 кг<br>50–100 кг<br>&gt;100 кг</td><td>5 мг<br>7,5 мг<br>10 мг</td></tr>
+                        <tr><td>Профилактика ВТЭ в хирургии</td><td colspan="2">2,5 мг п/к 1 раз в сутки</td></tr>
+                        <tr><td>Острый коронарный синдром (ОКС)</td><td colspan="2">2,5 мг п/к 1 раз в сутки (протокол OASIS-5)</td></tr>
+                        <tr><td>Почечная недостаточность</td><td colspan="2">Осторожность при СКФ 30–50 мл/мин; <strong>противопоказан при СКФ &lt;30 мл/мин</strong></td></tr>
+                    </table>
+                    <ul style="margin-left: 18px;">
+                        <li><strong>Мониторинг:</strong> Рутинный контроль свертывания не требуется. При тяжелой почечной патологии или беременности определяют анти-Xa активность с калибровкой строго по фондапаринуксу (целевой пик 0,5–1,5 мг/л). Стандартные тесты для НМГ не подходят!</li>
+                        <li><strong>Реверсия:</strong> Специфического антидота нет. Андексанет альфа не одобрен для фондапаринукса. При жизнеугрожающем кровотечении применяют концентрат протромбинового комплекса (4-ФКПК 50 ЕД/кг) или rFVIIa.</li>
+                        <li><strong>Период полувыведения:</strong> 17–21 час; выводится почками в неизмененном виде.</li>
+                    </ul>
+                    <div class="warning-box">🧪 <strong>Важно:</strong> При проведении первичного ЧКВ фондапаринукс в моновиде не защищает от тромбоза катетера — требуется дополнительное введение стандартного гепарина или бивалирудина.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. DIRECT ORAL ANTICOAGULANTS (DOACs) -->
+        <div class="section" id="doacs">
+            <div class="section-title">💊 Прямые пероральные антикоагулянты (ПОАК / DOACs)</div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">✨ Ингибиторы фактора Xa (Оральные)</div>
+                    <div class="card-body">
+                        <table class="dosing-table">
+                            <tr><th>Препарат</th><th>Стандартная доза (ФП / ВТЭ)</th><th>Коррекция почечной дозы (СКФ)</th></tr>
+                            <tr><td><strong>Апиксабан (Эликвис®)</strong></td><td>5 мг 2 раза/сут (2,5 мг 2 раза/сут при наличии ≥2 факторов: возраст ≥80 лет, вес ≤60 кг, креатинин ≥133 мкмоль/л)</td><td>СКФ 15–29 мл/мин: 2,5 мг 2 раза/сут; не рекомендован при СКФ &lt;15</td></tr>
+                            <tr><td><strong>Ривароксабан (Ксарелто®)</strong></td><td>ВТЭ: 15 мг 2 раза/сут 21 день, далее 20 мг 1 раз/сут; ФП: 20 мг 1 раз/сут</td><td>СКФ 15–49 мл/мин: 15 мг 1 раз/сут; избегать при СКФ &lt;15</td></tr>
+                            <tr><td><strong>Эдоксабан (Ликсиана®)</strong></td><td>60 мг 1 раз/сут. Снижение до 30 мг при СКФ 15–50 мл/мин или весе ≤60 кг</td><td>СКФ 15–50 мл/мин: 30 мг 1 раз/сут; не рекомендован при СКФ &lt;15</td></tr>
+                        </table>
+                        <div class="tip-box">✅ <strong>Преимущества:</strong> Фиксированные дозы, отсутствие рутинного мониторинга МНО, минимальное число пищевых взаимодействий, снижение риска внутричерепных кровоизлияний на 50% по сравнению с варфарином.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🎯 Прямой ингибитор тромбина (Оральный)</div>
+                    <div class="card-body">
+                        <p><strong>Дабигатрана этексилат (Прадакса®)</strong> — прямой ингибитор свободного и связанного тромбина.</p>
+                        <ul>
+                            <li><strong>Несинусовая ФП:</strong> 150 мг 2 раза в сутки (пациентам старше 80 лет или с риском кровотечений — 110 мг 2 раза в сутки).</li>
+                            <li><strong>Лечение ВТЭ:</strong> 150 мг 2 раза в сутки после вводного курса парентеральных антикоагулянтов (не менее 5 суток).</li>
+                            <li><strong>Почечная функция:</strong> 80% выводится почками. При СКФ 30–50 мл/мин — 110 мг 2 раза в сутки; <strong>противопоказан при СКФ &lt;30 мл/мин</strong>.</li>
+                        </ul>
+                        <p><strong>Мониторинг:</strong> Стандартное ПВ и МНО нечувствительны. Для оценки эффекта используют разведенное тромбиновое время (dTT) или экариновое время свертывания (ECT).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOAC reversal agents -->
+            <div class="subsection-title">🔄 Экстренная реверсия ПОАК (Антидоты и нейтрализация)</div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="drug-table">
+                        <tr><th>Антикоагулянт</th><th>Специфический антидот</th><th>Доза и клиническое применение</th></tr>
+                        <tr><td>Дабигатран</td><td><strong>Идаруцизумаб (Праксбайнд® / Idarucizumab)</strong></td><td>5 г в/в (2 флакона по 2,5 г струйно или инфузией) — мгновенная нейтрализация в течение нескольких минут. Антидот выбора при жизнеугрожающем кровотечении или экстренной операции.</td></tr>
+                        <tr><td>Апиксабан / Ривароксабан / Эдоксабан</td><td><strong>Андексанет альфа (Ондексья® / Andexanet alfa)</strong></td><td>Рекомбинантный модифицированный человеческий фактор Xa. Болюс + инфузия (низкая доза: 400 мг болюс + 4 мг/мин до 120 мин; высокая: 800 мг + 8 мг/мин).</td></tr>
+                        <tr><td>Любой ПОАК (при недоступности антидота)</td><td><strong>4-факторный концентрат протромбинового комплекса (4-ФКПК)</strong></td><td>50 ЕД/кг (максимально 5000 ЕД) или aPCC (FEIBA 50 ЕД/кг). Обеспечивает субстрат факторов II, VII, IX, X в обход заблокированных звеньев.</td></tr>
+                    </table>
+                    <div class="alert-box">⚠️ <strong>Клиническое правило:</strong> Специфические антидоты (идаруцизумаб, андексанет альфа) — первая линия при жизнеугрожающих кровотечениях на фоне ПОАК. При плановых кардиохирургических операциях мост-терапия гепарином НЕ требуется: достаточно отмены препарата за 24–48 часов (при нормальной функции почек) или за 72 часа (при сниженной СКФ).</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ILOPROST (IV Prostaglandin) -->
+        <div class="section" id="iloprost">
+            <div class="section-title">🌊 Илопрост (Вентавис® / Иломедин®) – Синтетический аналог простациклина (PGI₂)</div>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Механизм и показания:</strong> Мощный ингибитор агрегации тромбоцитов, вазодилататор и цитопротектор эндотелия. Применяется ингаляционно при легочной гипертензии и в/в при критической ишемии конечностей, тяжелом синдроме Рейно, тромботических микроангиопатиях.</p>
+                    <table class="dosing-table">
+                        <tr><th>Показание / Лекарственная форма</th><th>Режим дозирования и титрация</th></tr>
+                        <tr><td>Критическая ишемия конечностей / отморожения</td><td>Непрерывная в/в инфузия по 6 часов в сутки в течение 5–14 дней. Старт с 0,5 нг/кг/мин, повышение на 0,5 нг/кг/мин каждые 30 мин до максимальной переносимой дозы (до 2,0 нг/кг/мин).</td></tr>
+                        <tr><td>Легочная гипертензия (ингаляционно)</td><td>2,5–5 мкг на ингаляцию через специализированный небулайзер 6–9 раз в сутки (не оказывает системного действия на свертывание).</td></tr>
+                    </table>
+                    <ul style="margin-left: 18px;">
+                        <li><strong>Мониторинг:</strong> Непрерывный контроль АД и ЧСС (дозолимитирующие эффекты: гиперемия лица, головная боль, тошнота, артериальная гипотензия).</li>
+                        <li><strong>Период полувыведения:</strong> Очень короткий (~20–30 мин). Специфического антидота нет — прекращение инфузии быстро восстанавливает исходный статус.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. DEFIBROTIDE -->
+        <div class="section" id="defibrotide">
+            <div class="section-title">🫀 Дефибротид (Дефителио® / Defibrotide) – Синусоидальный обструктивный синдром</div>
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>Показания:</strong> Лечение тяжелой веноокклюзионной болезни печени (синусоидальный обструктивный синдром / SOS) с почечной или легочной недостаточностью после трансплантации гемопоэтических стволовых клеток. Обладает профибринолитическим, антитромботическим и эндотелий-протективным действием.</p>
+                    <table class="dosing-table">
+                        <tr><th>Параметр</th><th>Спецификация</th></tr>
+                        <tr><td>Рекомендованная доза</td><td>6,25 мг/кг каждые 6 часов (25 мг/кг/сутки) в виде 2-часовой внутривенной инфузии. Расчет строго на <strong>исходную массу тела</strong> до начала химиотерапии.</td></tr>
+                        <tr><td>Длительность курса</td><td>Минимум 21 день; терапия продолжается до полного регресса симптомов SOS (максимально до 60 дней).</td></tr>
+                        <tr><td>Коррекция при кровотечениях</td><td>Временная остановка при кровотечении; отмена при массивном кровотечении или анафилаксии.</td></tr>
+                    </table>
+                    <div class="warning-box">⚠️ <strong>Противопоказания:</strong> Одновременное введение системных антикоагулянтов или тромболитиков (высокий риск кровотечений). Дефибротид отменяют минимум за 2 часа до любых инвазивных процедур.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. COMPARISON / CROSS TABLE -->
+        <div class="section" id="comparison">
+            <div class="section-title">📊 Сравнительный профиль альтернативных антикоагулянтов</div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="drug-table">
+                        <thead><tr><th>Препарат</th><th>Путь</th><th>Мишень</th><th>t½</th><th>Мониторинг</th><th>Специфический антидот</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Бивалирудин</strong></td><td>в/в</td><td>Тромбин (прямой)</td><td>25 мин</td><td>АЧТВ, АВС (ACT)</td><td>Нет (короткий t½)</td></tr>
+                            <tr><td><strong>Аргатробан</strong></td><td>в/в</td><td>Тромбин (прямой)</td><td>45 мин</td><td>АЧТВ (ложно ↑ МНО)</td><td>Нет (отмена инфузии)</td></tr>
+                            <tr><td><strong>Фондапаринукс</strong></td><td>п/к</td><td>Фактор Xa (через АТ-III)</td><td>17–21 ч</td><td>Анти-Xa (специфичный)</td><td>4-ФКПК / FEIBA</td></tr>
+                            <tr><td><strong>Дабигатран</strong></td><td>перорально</td><td>Тромбин (прямой)</td><td>12–17 ч</td><td>dTT, экариновое время</td><td><strong>Идаруцизумаб (Праксбайнд®)</strong></td></tr>
+                            <tr><td><strong>Апиксабан / Ривароксабан</strong></td><td>перорально</td><td>Фактор Xa (прямой)</td><td>8–15 ч</td><td>Анти-Xa активность</td><td><strong>Андексанет альфа / 4-ФКПК</strong></td></tr>
+                            <tr><td><strong>Илопрост</strong></td><td>в/в</td><td>Ингибирование тромбоцитов</td><td>20–30 мин</td><td>АД, клиника кровотечений</td><td>Отмена инфузии</td></tr>
+                            <tr><td><strong>Дефибротид</strong></td><td>в/в</td><td>Эндотелиопротекция, t-PA</td><td>~24 мин</td><td>Клиническая оценка</td><td>Симптоматическая терапия</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. PRACTICAL TIPS & ALGORITHMS (HIT, ECMO, renal impairment) -->
+        <div class="section" id="special">
+            <div class="section-title">🧠 Клинические алгоритмы и особые ситуации</div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">🩺 Тактика при гепарин-индуцированной тромбоцитопении (ГИТ)</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Немедленная отмена всех форм гепарина (включая промывки катетеров гепарином).</li>
+                            <li>Начало терапии прямыми ингибиторами тромбина (бивалирудин или аргатробан) или фондапаринуксом (off-label).</li>
+                            <li><strong>Категорически запрещено</strong> применять НМГ или начинать монотерапию варфарином в острой фазе ГИТ (варфарин вызывает микротромбозы и гангрену конечностей вследствие раннего падения протеина C!).</li>
+                            <li>Переход на варфарин возможен только после восстановления тромбоцитов (>150×10⁹/л) с перекрытием прямым ингибитором тромбина не менее 5 суток.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🫀 Антикоагуляция на ЭКМО / вспомогательном кровообращении</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Бивалирудин все чаще становится препаратом выбора на ЭКМО (предсказуемый ответ, отсутствие риска ГИТ, меньше тромбозов оксигенатора).</li>
+                            <li>Целевое АЧТВ: 1,5–2,5 от исходного (или АВС 180–220 с на ВВ-ЭКМО, 200–250 с на ВА-ЭКМО).</li>
+                            <li>Аргатробан — препарат выбора при сопутствующей тяжелой почечной недостаточности (не кумулирует).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🧪 Коррекция при почечной и печеночной недостаточности</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>Бивалирудин:</strong> Снижение дозы на 20–25% при СКФ &lt;30 мл/мин; печеночная коррекция не требуется.</li>
+                            <li><strong>Аргатробан:</strong> Противопоказан при тяжелой печеночной недостаточности (Чайлд C); безопасен при терминальной ХПН на гемодиализе.</li>
+                            <li><strong>Фондапаринукс:</strong> Противопоказан при СКФ &lt;30 мл/мин (высокий риск кумуляции и фатальных кровотечений).</li>
+                            <li><strong>Дабигатран:</strong> Противопоказан при СКФ &lt;30 мл/мин; для ингибиторов Xa (апиксабан/ривароксабан) требуется коррекция дозы.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTNOTE / REFERENCES -->
+        <div class="footnote">
+            📚 <strong>Источники:</strong> Инструкции по применению препаратов (FDA / Минздрав РФ), рекомендации CHEST по антитромботической терапии при ГИТ, консенсусные руководства ELSO по антикоагуляции на ЭКМО, практические руководства EHRA/ESC по ведению ПОАК. Справочный материал для врачей кардиохирургических отделений и реанимации.
+        </div>
+    </div>
+</div>
+</body>
+</html>

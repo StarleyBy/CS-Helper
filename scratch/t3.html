@@ -1,0 +1,108 @@
+
+  <div class="sh"><h2>&#128200; Steroid Tapering Assistant</h2><p>Generate a personalised tapering schedule based on drug, starting dose, duration, and clinical indication.</p></div>
+
+  <div class="calc-panel">
+    <h3>&#128203; Tapering Schedule Generator</h3>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label>Drug</label>
+        <select id="tapDrug">
+          <option value="Prednisone" selected>Prednisone / Prednisolone</option>
+          <option value="Methylprednisolone">Methylprednisolone</option>
+          <option value="Hydrocortisone">Hydrocortisone</option>
+          <option value="Dexamethasone">Dexamethasone</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Starting dose (mg/day)</label>
+        <input type="number" id="tapStart" value="60" step="1" min="1">
+      </div>
+      <div class="calc-field">
+        <label>Duration on this dose (weeks)</label>
+        <input type="number" id="tapDuration" value="4" step="1" min="1">
+      </div>
+      <div class="calc-field">
+        <label>Condition / taper speed</label>
+        <select id="tapCondition">
+          <option value="standard">Standard (most inflammatory conditions)</option>
+          <option value="gca">Giant Cell Arteritis (GCA)</option>
+          <option value="pmr">Polymyalgia Rheumatica (PMR)</option>
+          <option value="sle">SLE / Lupus</option>
+          <option value="anca">ANCA Vasculitis</option>
+          <option value="op">Organizing Pneumonia (OP/COP)</option>
+          <option value="fast">Short burst &#8212; COPD / Asthma (&lt;3 weeks)</option>
+          <option value="transplant">Organ Transplant maintenance</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="genTaper()">Generate schedule</button>
+    </div>
+    <div class="calc-result" id="tapResult" style="overflow-x:auto">
+      <div id="tapContent"></div>
+    </div>
+  </div>
+
+  <div class="stitle">General Tapering Principles</div>
+  <div class="g2">
+    <div class="card">
+      <h3 style="color:var(--cyan)">&#128204; When to taper &mdash; and when NOT to</h3>
+      <div class="tw" style="margin:0"><table>
+        <tr><th>Duration / dose</th><th>Taper needed?</th><th>Rationale</th></tr>
+        <tr><td>Any dose &lt;3 weeks</td><td class="tdv" style="color:var(--green);font-weight:700">No</td><td>Insufficient time for HPA suppression; can stop abruptly</td></tr>
+        <tr><td>Any dose, alternating-day &lt;6 weeks</td><td style="color:var(--green);font-weight:700">Usually no</td><td>Alternating-day preserves HPA axis better</td></tr>
+        <tr><td>&lt;10 mg prednisone-equiv/day, any duration</td><td style="color:var(--green);font-weight:700">Usually no</td><td>Below HPA suppression threshold</td></tr>
+        <tr><td>&gt;3 weeks at physiological range (5&ndash;10 mg)</td><td style="color:var(--amber);font-weight:700">Yes &mdash; slow</td><td>Risk of adrenal insufficiency; allow adrenal recovery</td></tr>
+        <tr><td>&gt;3 weeks at &gt;20 mg/day</td><td style="color:var(--red);font-weight:700">Yes &mdash; mandatory</td><td>Significant HPA suppression likely; abrupt withdrawal = adrenal crisis</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--amber)">&#9888;&#65039; Adrenal Insufficiency Symptoms on Tapering</h3>
+      <p style="margin-bottom:10px">Suspect HPA insufficiency during taper if:</p>
+      <ul>
+        <li>Fatigue, weakness, myalgia disproportionate to disease</li>
+        <li>Nausea, anorexia, weight loss</li>
+        <li>Orthostatic hypotension, tachycardia</li>
+        <li>Hyponatraemia, hyperkalaemia, hypoglycaemia</li>
+        <li>Eosinophilia</li>
+      </ul>
+      <div class="box box-amber"><strong>Diagnosis:</strong> 08:00 serum cortisol &lt;100 nmol/L (&lt;3.6 &mu;g/dL) = adrenal insufficiency likely. Cortisol &gt;500 nmol/L = normal. 100&ndash;500 nmol/L = borderline &rarr; perform ACTH stimulation test (Synacthen 250 mcg IV; peak cortisol &gt;500 nmol/L at 30&ndash;60 min = adequate response).</div>
+    </div>
+  </div>
+
+  <div class="stitle">Condition-Specific Tapering Guidance</div>
+  <div class="g2">
+    <div class="protocol-card" style="background:var(--bg2);border:1px solid var(--rim)">
+      <h4>GCA &mdash; Very slow taper (12&ndash;18 months)</h4>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9">
+        60 mg &times; 4 wk &rarr; 50 mg &times; 2 wk &rarr; 40 mg &times; 2 wk &rarr; 30 mg &times; 2 wk &rarr; 25 mg &times; 2 wk &rarr; 20 mg &times; 2 wk &rarr; 17.5 mg &times; 4 wk &rarr; 15 mg &times; 4 wk &rarr; 12.5 mg &times; 4 wk &rarr; 10 mg &times; 8 wk &rarr; taper by 1 mg every 4&ndash;8 weeks &rarr; stop
+      </div>
+      <div class="evidence">Monitor CRP monthly &middot; Any rise = disease activity, not AI &middot; Tocilizumab allows faster taper</div>
+    </div>
+    <div class="protocol-card" style="background:var(--bg2);border:1px solid var(--rim)">
+      <h4>PMR &mdash; Slow taper (18&ndash;24 months)</h4>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9">
+        20 mg &times; 4 wk &rarr; 17.5 mg &times; 4 wk &rarr; 15 mg &times; 4 wk &rarr; 12.5 mg &times; 4 wk &rarr; 10 mg &times; 6 wk &rarr; 9 mg &times; 4 wk &rarr; 8 mg &rarr; 7 mg &rarr; 6 mg &rarr; 5 mg (each 4 wk) &rarr; 4 mg &rarr; 3 mg &rarr; 2 mg &rarr; 1 mg (each 8 wk) &rarr; stop
+      </div>
+      <div class="evidence">Monitor ESR/CRP monthly &middot; Relapse in ~50% &mdash; increase to last effective dose</div>
+    </div>
+    <div class="protocol-card" style="background:var(--bg2);border:1px solid var(--rim)">
+      <h4>Standard (rheumatology / general)</h4>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9">
+        Above 40 mg: &darr; 10 mg every 1&ndash;2 weeks<br>
+        20&ndash;40 mg: &darr; 5 mg every 1&ndash;2 weeks<br>
+        10&ndash;20 mg: &darr; 2.5 mg every 2&ndash;4 weeks<br>
+        5&ndash;10 mg: &darr; 1 mg every 4 weeks<br>
+        &lt;5 mg: &darr; 0.5&ndash;1 mg every 4&ndash;8 weeks &rarr; stop
+      </div>
+    </div>
+    <div class="protocol-card" style="background:var(--bg2);border:1px solid var(--rim)">
+      <h4>COPD / Asthma burst &mdash; No taper</h4>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9">
+        Course &lt;2 weeks: stop abruptly<br>
+        No HPA suppression risk at standard burst doses<br>
+        Resume inhaled GC as prescribed
+      </div>
+      <div class="evidence">GOLD 2024 &middot; GINA 2024</div>
+    </div>
+  </div>
+
+  <div class="footnote">Dinsen S et al. Why glucocorticoid withdrawal may sometimes need to be gradual. BMJ 2013 &middot; Furst DE, Saag KG. Glucocorticoid withdrawal. UpToDate 2024 &middot; EULAR PMR 2015 &middot; ACR/EULAR GCA 2021</div>

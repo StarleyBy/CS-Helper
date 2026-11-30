@@ -1,0 +1,274 @@
+
+  <div class="sh"><h2>&#128290; Clinical Calculators</h2><p>Steroid conversion, HPA suppression risk, and perioperative stress dose calculators.</p></div>
+
+
+  <!-- THERAPY WIZARD -->
+  <div class="calc-panel" id="wizardPanel">
+    <h3>&#127358; Therapy Selection Wizard &mdash; Start Steroid Therapy</h3>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:16px">Select patient parameters, indication, and severity to receive evidence-based dosing recommendations with guideline references.</p>
+
+    <div class="wiz-steps">
+      <div class="wiz-step active" id="ws0">1 &mdash; PATIENT</div>
+      <div class="wiz-step" id="ws1">2 &mdash; INDICATION</div>
+      <div class="wiz-step" id="ws2">3 &mdash; SEVERITY</div>
+      <div class="wiz-step" id="ws3">4 &mdash; REGIMEN</div>
+    </div>
+
+    <!-- Step 0: Patient -->
+    <div class="wiz-panel active" id="wp0">
+      <div class="wiz-title">Step 1 &mdash; Patient Parameters</div>
+      <div class="calc-row">
+        <div class="calc-field"><label>Weight (kg)</label><input type="number" id="wWt" value="70" min="30" max="200"></div>
+        <div class="calc-field"><label>Age (years)</label><input type="number" id="wAge" value="55" min="1" max="100"></div>
+        <div class="calc-field">
+          <label>Biological sex</label>
+          <select id="wSex"><option value="M">Male</option><option value="F">Female</option></select>
+        </div>
+        <div class="calc-field">
+          <label>Pregnant?</label>
+          <select id="wPreg"><option value="no">No / N/A</option><option value="yes">Yes</option></select>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Hepatic function</label>
+          <select id="wLiver"><option value="normal">Normal</option><option value="impaired">Impaired / Cirrhosis</option><option value="severe">Severe (Child-Pugh C)</option></select>
+        </div>
+        <div class="calc-field">
+          <label>Renal function</label>
+          <select id="wRenal"><option value="normal">Normal</option><option value="ckd">CKD (eGFR &lt;60)</option><option value="esrd">ESRD / Dialysis</option></select>
+        </div>
+        <div class="calc-field">
+          <label>Diabetes mellitus?</label>
+          <select id="wDM"><option value="no">No</option><option value="yes">Yes</option></select>
+        </div>
+        <div class="calc-field">
+          <label>Active infection?</label>
+          <select id="wInfx"><option value="no">No / Treated</option><option value="yes">Yes (untreated)</option></select>
+        </div>
+      </div>
+      <div class="wiz-nav"><button class="btn-wiz-next" onclick="wizNext(0)">Next &rarr;</button></div>
+    </div>
+
+    <!-- Step 1: Indication -->
+    <div class="wiz-panel" id="wp1">
+      <div class="wiz-title">Step 2 &mdash; Select Indication</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px">PULMONARY</div>
+      <div class="wiz-grid">
+        <div class="wiz-opt" onclick="selInd('asthma',this)"><span class="opt-icon">&#128165;</span><span class="opt-label">Asthma exacerbation</span><span class="opt-sub">GINA 2024</span></div>
+        <div class="wiz-opt" onclick="selInd('copd',this)"><span class="opt-icon">&#129752;</span><span class="opt-label">COPD exacerbation</span><span class="opt-sub">GOLD 2024</span></div>
+        <div class="wiz-opt" onclick="selInd('covid',this)"><span class="opt-icon">&#128138;</span><span class="opt-label">COVID-19</span><span class="opt-sub">RECOVERY 2021</span></div>
+        <div class="wiz-opt" onclick="selInd('op',this)"><span class="opt-icon">&#129752;</span><span class="opt-label">Organizing Pneumonia</span><span class="opt-sub">ATS/ERS</span></div>
+        <div class="wiz-opt" onclick="selInd('ici_lung',this)"><span class="opt-icon">&#128138;</span><span class="opt-label">ICI Pneumonitis</span><span class="opt-sub">ESMO/SITC 2023</span></div>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px">RHEUMATOLOGY</div>
+      <div class="wiz-grid">
+        <div class="wiz-opt" onclick="selInd('gca',this)"><span class="opt-icon">&#129302;</span><span class="opt-label">Giant Cell Arteritis</span><span class="opt-sub">ACR/EULAR 2021</span></div>
+        <div class="wiz-opt" onclick="selInd('pmr',this)"><span class="opt-icon">&#129302;</span><span class="opt-label">Polymyalgia Rheumatica</span><span class="opt-sub">EULAR 2015</span></div>
+        <div class="wiz-opt" onclick="selInd('sle',this)"><span class="opt-icon">&#127462;&#127466;</span><span class="opt-label">SLE / Lupus</span><span class="opt-sub">EULAR 2023</span></div>
+        <div class="wiz-opt" onclick="selInd('anca',this)"><span class="opt-icon">&#129530;</span><span class="opt-label">ANCA Vasculitis</span><span class="opt-sub">ACR/EULAR 2022</span></div>
+        <div class="wiz-opt" onclick="selInd('myositis',this)"><span class="opt-icon">&#128137;</span><span class="opt-label">Inflammatory Myositis</span><span class="opt-sub">EULAR 2019</span></div>
+        <div class="wiz-opt" onclick="selInd('ra',this)"><span class="opt-icon">&#128137;</span><span class="opt-label">RA bridge</span><span class="opt-sub">EULAR RA 2022</span></div>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px">NEUROLOGY</div>
+      <div class="wiz-grid">
+        <div class="wiz-opt" onclick="selInd('ms',this)"><span class="opt-icon">&#129504;</span><span class="opt-label">MS Relapse</span><span class="opt-sub">AAN / ECTRIMS</span></div>
+        <div class="wiz-opt" onclick="selInd('adem',this)"><span class="opt-icon">&#129504;</span><span class="opt-label">Autoimmune Encephalitis / ADEM</span><span class="opt-sub">Expert consensus</span></div>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px">GASTROENTEROLOGY</div>
+      <div class="wiz-grid">
+        <div class="wiz-opt" onclick="selInd('uc',this)"><span class="opt-icon">&#129760;</span><span class="opt-label">Ulcerative Colitis (ASUC)</span><span class="opt-sub">ECCO 2023</span></div>
+        <div class="wiz-opt" onclick="selInd('crohn',this)"><span class="opt-icon">&#129760;</span><span class="opt-label">Crohn&rsquo;s Disease flare</span><span class="opt-sub">ECCO 2023</span></div>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px">ICU / CARDIAC SURGERY</div>
+      <div class="wiz-grid">
+        <div class="wiz-opt" onclick="selInd('shock',this)"><span class="opt-icon">&#128680;</span><span class="opt-label">Septic Shock</span><span class="opt-sub">Surviving Sepsis 2021</span></div>
+        <div class="wiz-opt" onclick="selInd('vasoplegia',this)"><span class="opt-icon">&#10084;&#65039;</span><span class="opt-label">Vasoplegic Syndrome</span><span class="opt-sub">Post-CPB</span></div>
+        <div class="wiz-opt" onclick="selInd('adrenal_crisis',this)"><span class="opt-icon">&#9889;</span><span class="opt-label">Adrenal Crisis</span><span class="opt-sub">Endocrine Society</span></div>
+        <div class="wiz-opt" onclick="selInd('transplant_reject',this)"><span class="opt-icon">&#10084;&#65039;</span><span class="opt-label">Cardiac Transplant Rejection</span><span class="opt-sub">ISHLT 2010</span></div>
+        <div class="wiz-opt" onclick="selInd('anaphylaxis',this)"><span class="opt-icon">&#9888;&#65039;</span><span class="opt-label">Anaphylaxis (adjunct)</span><span class="opt-sub">WAO 2020</span></div>
+      </div>
+      <div class="wiz-nav">
+        <button class="btn-wiz-back" onclick="wizBack(1)">&#8592; Back</button>
+        <button class="btn-wiz-next" id="wizNextInd" onclick="wizNext(1)" style="opacity:.4;pointer-events:none">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Severity -->
+    <div class="wiz-panel" id="wp2">
+      <div class="wiz-title">Step 3 &mdash; Clinical Severity</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="sev-btn sev-mild" onclick="selSev('mild',this)"><div class="sev-label">MILD</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Minimal functional<br>impairment</div></div>
+        <div class="sev-btn sev-mod" onclick="selSev('moderate',this)"><div class="sev-label">MODERATE</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Significant symptoms;<br>outpatient possible</div></div>
+        <div class="sev-btn sev-sev" onclick="selSev('severe',this)"><div class="sev-label">SEVERE</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Hospitalisation<br>required</div></div>
+        <div class="sev-btn sev-life" onclick="selSev('lifethreatening',this)"><div class="sev-label">LIFE-THREATENING</div><div style="font-size:11px;color:var(--muted);margin-top:4px">ICU / organ<br>failure</div></div>
+      </div>
+      <div class="wiz-nav">
+        <button class="btn-wiz-back" onclick="wizBack(2)">&#8592; Back</button>
+        <button class="btn-wiz-next" id="wizNextSev" onclick="wizNext(2)" style="opacity:.4;pointer-events:none">Get recommendation &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Result -->
+    <div class="wiz-panel" id="wp3">
+      <div class="wiz-title">Step 4 &mdash; Recommended Regimen</div>
+      <div class="proto-result" id="wizResult" style="display:block">
+        <div id="wizResultContent"></div>
+      </div>
+      <div class="wiz-nav" style="margin-top:14px">
+        <button class="btn-wiz-back" onclick="wizBack(3)">&#8592; Change severity</button>
+        <button class="btn-wiz-next" onclick="wizReset()">&#8635; New assessment</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CONVERTER -->
+  <div class="calc-panel">
+    <h3>&#128260; Steroid Conversion Calculator</h3>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label>From drug</label>
+        <select id="convFrom">
+          <option value="Hydrocortisone">Hydrocortisone (20 mg equiv)</option>
+          <option value="Prednisone">Prednisone / Prednisolone (5 mg equiv)</option>
+          <option value="Methylprednisolone" selected>Methylprednisolone (4 mg equiv)</option>
+          <option value="Triamcinolone">Triamcinolone (4 mg equiv)</option>
+          <option value="Dexamethasone">Dexamethasone (0.75 mg equiv)</option>
+          <option value="Betamethasone">Betamethasone (0.6 mg equiv)</option>
+          <option value="Cortisone">Cortisone (25 mg equiv)</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Dose (mg)</label>
+        <input type="number" id="convDose" value="32" step="0.1" min="0">
+      </div>
+      <div class="calc-field">
+        <label>To drug</label>
+        <select id="convTo">
+          <option value="Hydrocortisone">Hydrocortisone</option>
+          <option value="Prednisone">Prednisone / Prednisolone</option>
+          <option value="Methylprednisolone">Methylprednisolone</option>
+          <option value="Triamcinolone">Triamcinolone</option>
+          <option value="Dexamethasone" selected>Dexamethasone</option>
+          <option value="Betamethasone">Betamethasone</option>
+          <option value="Cortisone">Cortisone</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="convertSteroid()">Convert</button>
+    </div>
+    <div class="calc-result" id="convResult">
+      <div class="result-main" id="convMainResult"></div>
+      <div class="result-sub" id="convDetails"></div>
+    </div>
+    <div class="box box-amber" style="margin-top:8px"><strong>Note:</strong> These are pharmacological equivalences based on anti-inflammatory potency. Clinical doses may differ from equivalence conversions based on route, formulation, and clinical context. IV-to-PO bioavailability is approximately 70&ndash;90% for most agents (PO dose &asymp; 1.1&ndash;1.2&times; IV dose).</div>
+  </div>
+
+  <!-- HPA RISK -->
+  <div class="calc-panel">
+    <h3>&#129504; HPA Axis Suppression Risk Calculator</h3>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label>Drug</label>
+        <select id="hpaDrug">
+          <option value="Hydrocortisone">Hydrocortisone</option>
+          <option value="Prednisone" selected>Prednisone / Prednisolone</option>
+          <option value="Methylprednisolone">Methylprednisolone</option>
+          <option value="Dexamethasone">Dexamethasone</option>
+          <option value="Betamethasone">Betamethasone</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Daily dose (mg)</label>
+        <input type="number" id="hpaDose" value="20" step="1" min="0">
+      </div>
+      <div class="calc-field">
+        <label>Duration (weeks)</label>
+        <input type="number" id="hpaDuration" value="8" step="1" min="0">
+      </div>
+      <div class="calc-field">
+        <label>Dosing schedule</label>
+        <select id="hpaTiming">
+          <option value="morning">Morning single dose</option>
+          <option value="divided" selected>Divided doses</option>
+          <option value="evening">Evening / bedtime dose</option>
+          <option value="altday">Alternate-day</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="calcHPA()">Assess risk</button>
+    </div>
+    <div class="calc-result" id="hpaResult">
+      <div class="result-main" id="hpaMainResult"></div>
+      <div class="result-sub" id="hpaDetails"></div>
+    </div>
+  </div>
+
+  <!-- STRESS DOSE -->
+  <div class="calc-panel">
+    <h3>&#9889; Perioperative Stress Dose Calculator</h3>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">For patients on chronic corticosteroid therapy who require surgery. Based on Endocrine Society Clinical Practice Guideline 2024.</p>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label>Chronic daily dose (mg prednisone-equiv)</label>
+        <input type="number" id="sdDose" value="10" step="1" min="0">
+      </div>
+      <div class="calc-field">
+        <label>HPA suppression risk</label>
+        <select id="sdRisk">
+          <option value="low">Low risk</option>
+          <option value="intermediate" selected>Intermediate risk</option>
+          <option value="high">High risk</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Surgery type</label>
+        <select id="sdSurgery">
+          <option value="minor">Minor (dental, skin, endoscopy)</option>
+          <option value="moderate">Moderate (hernia, knee, laparoscopic cholecystectomy)</option>
+          <option value="major" selected>Major (cardiac, thoracic, major abdominal)</option>
+          <option value="cardiac">Cardiac surgery (CPB)</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="calcStressDose()">Calculate</button>
+    </div>
+    <div class="calc-result" id="sdResult">
+      <div class="result-main" id="sdMainResult"></div>
+      <div class="result-sub" id="sdDetails"></div>
+    </div>
+  </div>
+
+  <!-- INITIAL DOSE ESTIMATOR -->
+  <div class="calc-panel">
+    <h3>&#128209; Weight-Based Initial Dose Estimator</h3>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label>Patient weight (kg)</label>
+        <input type="number" id="wbWeight" value="70" step="1" min="20">
+      </div>
+      <div class="calc-field">
+        <label>Drug</label>
+        <select id="wbDrug">
+          <option value="Prednisone">Prednisone / Prednisolone</option>
+          <option value="Methylprednisolone" selected>Methylprednisolone</option>
+          <option value="Hydrocortisone">Hydrocortisone</option>
+          <option value="Dexamethasone">Dexamethasone</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Dosing protocol</label>
+        <select id="wbProtocol">
+          <option value="0.5">0.5 mg/kg/day (low-moderate)</option>
+          <option value="1" selected>1 mg/kg/day (standard high)</option>
+          <option value="1.5">1.5 mg/kg/day (high)</option>
+          <option value="2">2 mg/kg/day (very high)</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="calcWtBased()">Calculate</button>
+    </div>
+    <div class="calc-result" id="wbResult">
+      <div class="result-main" id="wbMainResult"></div>
+      <div class="result-sub" id="wbDetails"></div>
+    </div>
+  </div>
+
+  <div class="footnote">Bornstein SR et al. Diagnosis and Treatment of Primary Adrenal Insufficiency. Endocrine Society 2016 &middot; Liu D et al. A practical guide to the monitoring and management of the complications of systemic corticosteroid therapy. Allergy Asthma Clin Immunol 2013 &middot; Perioperative management of adrenal insufficiency. Endocrine Society CPG 2024.</div>

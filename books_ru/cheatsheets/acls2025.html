@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!--
+    metadata:
+      title: "ACLS 2025 – Расширенная реанимация"
+      tags: [resuscitation, acls, emergency, critical-care]
+      visible: true
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ACLS 2025 – Краткий справочник расширенной реанимации (AHA / ERC)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f0f4f9;
+            font-family: 'Inter', system-ui, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.45;
+            padding: 30px 20px;
+            color: #1a2c3e;
+        }
+        .acls-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0d2f44 0%, #1a4d6b 100%);
+            padding: 28px 32px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .badge-2025 {
+            background: #ffb347;
+            color: #1a2c3e;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .subhead {
+            font-size: 15px;
+            opacity: 0.85;
+            margin-top: 8px;
+            border-left: 3px solid #ffb347;
+            padding-left: 14px;
+        }
+        /* content wrapper */
+        .content {
+            padding: 28px 32px;
+        }
+        /* section styles */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e6edf4;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            transition: all 0.1s;
+            overflow: hidden;
+        }
+        .card-header {
+            background: #eef4fc;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 18px;
+            border-bottom: 2px solid #cbdde9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0d3f55;
+        }
+        .card-body {
+            padding: 18px 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .algorithm-step {
+            margin-bottom: 16px;
+        }
+        .step-title {
+            font-weight: 700;
+            font-size: 14px;
+            background: #f4f9fe;
+            padding: 6px 10px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 6px;
+            color: #1a6b8f;
+        }
+        .rhythm-badge {
+            display: inline-block;
+            background: #c9212e;
+            color: white;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+            margin-right: 8px;
+        }
+        .rhythm-badge.nonshock {
+            background: #2c7a5e;
+        }
+        .drug-table, .dosing-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .drug-table td, .drug-table th {
+            padding: 8px 6px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        .drug-table th {
+            text-align: left;
+            font-weight: 700;
+            background: #f8fafd;
+        }
+        .pill {
+            background: #eef2ff;
+            color: #1e4b6e;
+            border-radius: 40px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .important-box {
+            background: #fff6e5;
+            border-left: 5px solid #e67e22;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+        .footnote {
+            font-size: 11px;
+            color: #5c6f87;
+            margin-top: 12px;
+            border-top: 1px dashed #dce5ec;
+            padding-top: 12px;
+        }
+        .two-col {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .col {
+            flex: 1;
+            min-width: 240px;
+        }
+        hr {
+            margin: 24px 0;
+            border: 0;
+            height: 1px;
+            background: #e2edf5;
+        }
+        @media (max-width: 680px) {
+            .content { padding: 18px; }
+            .header { padding: 20px; }
+            .card-header { font-size: 16px; }
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+        .checklist li:before {
+            content: "⚡";
+            font-size: 12px;
+            color: #e67e22;
+        }
+        h3 {
+            font-size: 16px;
+            margin: 10px 0 8px 0;
+            font-weight: 600;
+            color: #1a4d6b;
+        }
+    </style>
+</head>
+<body>
+<div class="acls-container">
+    <div class="header">
+        <h1>
+            🫀 ACLS 2025 – Краткий клинический справочник 
+            <span class="badge-2025">Обновление рекомендаций AHA / ERC</span>
+        </h1>
+        <div class="subhead">
+            Доказательные алгоритмы при остановке кровообращения, брадиаритмиях, тахиаритмиях и постреанимационном ведении.
+        </div>
+    </div>
+    <div class="content">
+        <!-- CORE ALGORITHMS SECTION -->
+        <div class="card-grid">
+            <!-- ADULT CARDIAC ARREST ALGORITHM 2025 -->
+            <div class="card">
+                <div class="card-header">🆘 АЛГОРИТМ ОСТАНОВКИ КРОВООБРАЩЕНИЯ У ВЗРОСЛЫХ (2025)</div>
+                <div class="card-body">
+                    <div class="algorithm-step">
+                        <span class="step-title">🔴 НАЧАЛО СЛР • 30:2 (или непрерывно 100–120/мин)</span>
+                        <ul style="margin-top: 6px; margin-left: 20px;">
+                            <li>Высококачественная компрессия: глубина 5–6 см, полное расправление грудной клетки, минимизация пауз</li>
+                            <li>Подключение дефибриллятора / монитора ЭКГ</li>
+                        </ul>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">⚡ ОЦЕНКА РИТМА</span>
+                        <div style="margin-top: 8px;">
+                            <span class="rhythm-badge">ДЕФИБРИЛЛИРУЕМЫЙ</span> <strong>ФЖ / ЖТ без пульса</strong><br>
+                            → Дефибрилляция (бифазный: 120–200 Дж, эскалация по инструкции к прибору)<br>
+                            → Немедленное возобновление СЛР на 2 мин без проверки пульса<br>
+                            → <strong>Сосудистый доступ: приоритет в/в (в/к резерв при неудаче)</strong><br>
+                            → Эпинефрин (адреналин) 1 мг в/в или в/к каждые 3–5 мин<br>
+                            → После 2-го разряда: <strong>Амиодарон 300 мг в/в/вк</strong> (или Лидокаин 1–1,5 мг/кг)<br>
+                            → Установка надгортанного воздуховода или интубация без длительных пауз в компрессиях.
+                        </div>
+                        <div style="margin-top: 14px;">
+                            <span class="rhythm-badge nonshock">НЕДЕФИБРИЛЛИРУЕМЫЙ</span> <strong>БЭЭ (PEA) / Асистолия</strong><br>
+                            → Немедленное возобновление СЛР (2 мин)<br>
+                            → Эпинефрин (адреналин) 1 мг в/в или в/к как можно раньше, затем каждые 3–5 мин<br>
+                            → Поиск и устранение обратимых причин (правило 4Г и 4Т)<br>
+                            → Рассмотреть УЗИ у постели больного (POCUS) опытным оператором без прерывания закрытого массажа.
+                        </div>
+                    </div>
+                    <div class="important-box">
+                        <strong>📌 Ключевые изменения 2025 года:</strong> Первоочередная попытка катетеризации периферической вены (внутрикостный доступ — спасательный). Антиаритмики вводятся после 2-го неэффективного разряда. Рутинное введение гидрокарбоната натрия, кальция хлорида или магния сульфата НЕ показано (строго по спецпоказаниям: гиперкалиемия, интоксикация ТЦА). Аппараты механической СЛР не рекомендуются рутинно.
+                    </div>
+                    <div class="footnote">
+                        *Стратегия одного разряда: немедленный массаж сразу после разряда без проверки пульса. Оценка ритма каждые 2 мин.
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRADYCARDIA ALGORITHM 2025 -->
+            <div class="card">
+                <div class="card-header">🐢 БРАДИКАРДИЯ с сохранным пульсом (2025)</div>
+                <div class="card-body">
+                    <div class="algorithm-step">
+                        <span class="step-title">1️⃣ Оценка клинической стабильности</span>
+                        <p>ЧСС обычно &lt;50/мин + симптомы нестабильности: артериальная гипотензия, нарушение сознания, ишемическая боль в груди, острая сердечная недостаточность, признаки шока.</p>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">2️⃣ При НЕСТАБИЛЬНОСТИ →</span>
+                        <ul>
+                            <li><strong>Атропин 1 мг в/в болюс</strong> (повторять каждые 3–5 мин, суммарно до 3 мг)</li>
+                            <li>При неэффективности атропина → <strong>Чрескожная электрокардиостимуляция (ЧЭКС)</strong> ИЛИ <strong>Инфузия допамина (5–20 мкг/кг/мин)</strong> / инфузия адреналина (2–10 мкг/мин)</li>
+                            <li>Подготовка к экстренной трансвенозной эндокардиальной ЭКС</li>
+                        </ul>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">3️⃣ При СТАБИЛЬНОСТИ → наблюдение, поиск причины</span>
+                        <p>Контроль электролитов, функции щитовидной железы, токсикологический скрининг; регистрация ЭКГ в 12 отведениях.</p>
+                    </div>
+                    <div class="important-box">
+                        <strong>⚕️ Уточнение 2025:</strong> Стартовая доза атропина подтверждена на уровне <strong>1 мг</strong> (не 0,5 мг). Инотропные инфузии и чрескожная стимуляция — равнозначные шаги эскалации.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TACHYCARDIA ALGORITHM 2025 -->
+            <div class="card">
+                <div class="card-header">⚡ ТАХИКАРДИЯ с сохранным пульсом (2025)</div>
+                <div class="card-body">
+                    <div class="algorithm-step">
+                        <span class="step-title">🧠 Оценка стабильности и ширины комплекса QRS</span>
+                        <p><strong>Нестабильная гемодинамика:</strong> угнетение сознания, гипотензия, ангинозная боль, отек легких → <span class="pill">ЭКСТРЕННАЯ СИНХРОНИЗИРОВАННАЯ КАРДИОВЕРСИЯ</span> (начинать с 50–100 Дж при узких, 100–120 Дж при широких мономорфных).</p>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">📊 Стабильная узкая тахикардия (QRS &lt;120 мс)</span>
+                        <ul>
+                            <li><strong>Правильный ритм (СВТ):</strong> Вагусные пробы (модифицированная проба Вальсальвы) → Аденозин 6 мг быстрый в/в болюс; при неэффективности — повторный болюс 12 мг. Далее бета-блокаторы или недигидропиридиновые БКК.</li>
+                            <li><strong>Неправильный ритм (ФП / ТП):</strong> Контроль ЧСС (бета-блокаторы, дилтиазем, дигоксин). При синдроме предвозбуждения (WPW) блокаторы АВ-узла противопоказаны.</li>
+                        </ul>
+                    </div>
+                    <div class="algorithm-step">
+                        <span class="step-title">🔲 Стабильная широкая тахикардия (QRS ≥120 мс)</span>
+                        <ul><li>Считать желудочковой тахикардией (ЖТ), пока не доказано обратное. Прокаинамид (20–50 мг/мин) или амиодарон 150 мг в/в капельно за 10 мин. При малейших признаках нестабильности — синхронизированная кардиоверсия.</li></ul>
+                    </div>
+                    <div class="important-box">
+                        <strong>🚨 Фибрилляция предсердий при синдроме WPW:</strong> Категорически противопоказаны аденозин, верапамил, дилтиазем, дигоксин (опасность индукции ФЖ). Препараты выбора: прокаинамид, ибутилид или электроимпульсная терапия.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST CARDIAC ARREST CARE (2025 MAJOR UPDATES) -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">🩺 ПОСТРЕАНИМАЦИОННОЕ ВЕДЕНИЕ • Рекомендации AHA / ERC 2025</div>
+            <div class="card-body">
+                <div class="two-col">
+                    <div class="col">
+                        <h3>📋 Неотложные целевые показатели после ROSC</h3>
+                        <ul class="checklist">
+                            <li>Поддержание срАД ≥65 мм рт. ст. (избегать даже кратковременной гипотензии)</li>
+                            <li>Целевая оксигенация: SpO₂ 92–98% (строго избегать гипероксии PaO₂ &gt;200 мм рт. ст.)</li>
+                            <li>Нормокапния по капнографии: ETCO₂ 35–45 мм рт. ст.</li>
+                            <li>Срочная ЭКГ в 12 отведениях и эхокардиография POCUS (исключение тампонады, ишемии)</li>
+                            <li>Экстренная коронароангиография при подъеме ST или подозрении на острый коронарный синдром / кардиогенный шок.</li>
+                        </ul>
+                    </div>
+                    <div class="col">
+                        <h3>🌡️ Температурный менеджмент и нейропрогностика</h3>
+                        <ul class="checklist">
+                            <li><strong>Целевой температурный менеджмент:</strong> непрерывный контроль температуры не менее 36 часов у пациентов без сознания (целевой диапазон 32–36°C) → подтверждена длительность ≥36 ч.</li>
+                            <li>Новые биомаркеры повреждения мозга: легкие цепи нейрофиламентов (NfL) и нейроспецифическая енолаза (NSE) через 72 часа для оценки исхода.</li>
+                            <li>Купирование судорог только при подтверждении на непрерывной ЭЭГ (не подавлять изолированный миоклонус седацией вслепую).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="important-box">
+                    <strong>🧩 Реабилитация и качество жизни:</strong> Обязательный структурированный скрининг когнитивных и эмоциональных нарушений перед выпиской. Рутинное применение механической поддержки (Impella, ЭКМО) показано только при рефрактерном кардиогенном шоке.
+                </div>
+                <div class="footnote">Адаптировано из Circulation 2025: Рекомендации AHA по постреанимационной помощи.</div>
+            </div>
+        </div>
+
+        <!-- DRUG REFERENCE + DOSING (UPDATED 2025) -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">💊 ДОЗИРОВКИ ПРЕПАРАТОВ В АЛГОРИТМАХ РАСШИРЕННОЙ РЕАНИМАЦИИ (2025)</div>
+            <div class="card-body">
+                <div class="two-col">
+                    <div class="col">
+                        <h3>🔥 Базовая фармакотерапия остановки кровообращения</h3>
+                        <table class="drug-table">
+                            <tr><th>Препарат</th><th>Доза (в/в или в/к)</th><th>Показание / Тайминг</th></tr>
+                            <tr><td><strong>Эпинефрин (адреналин)</strong></td><td>1 мг каждые 3–5 мин</td><td>Все ритмы остановки кровообращения (1-я линия)</td></tr>
+                            <tr><td><strong>Амиодарон</strong></td><td>300 мг → 150 мг (повтор через 3–5 мин)</td><td>Рефрактерная ФЖ / ЖТ без пульса (после 2-го разряда)</td></tr>
+                            <tr><td><strong>Лидокаин</strong></td><td>1–1,5 мг/кг стартово, затем 0,5–0,75 мг/кг</td><td>Равнозначная альтернатива амиодарону</td></tr>
+                        </table>
+                    </div>
+                    <div class="col">
+                        <h3>🫀 Периостановка и симптоматические аритмии</h3>
+                        <table class="drug-table">
+                            <tr><th>Препарат</th><th>Доза / Скорость инфузии</th><th>Показание</th></tr>
+                            <tr><td>Атропин</td><td>1 мг в/в каждые 3–5 мин (макс. 3 мг)</td><td>Симптомная брадикардия</td></tr>
+                            <tr><td>Аденозин</td><td>6 мг быстрый болюс → 12 мг при необходимости</td><td>Стабильная регулярная СВТ (узкий QRS)</td></tr>
+                            <tr><td>Допамин</td><td>5–20 мкг/кг/мин инфузия</td><td>Брадикардия (после атропина) / гипотензия</td></tr>
+                            <tr><td>Прокаинамид</td><td>20–50 мг/мин (суммарно до 17 мг/кг)</td><td>Стабильная тахикардия с широким QRS</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="important-box" style="background:#f0f8ff; border-left-color:#3b6ff5;">
+                    <strong>🧪 Фармакологические правила 2025:</strong> Рутинное применение кальция хлорида, гидрокарбоната натрия и магния сульфата <strong>не показано</strong> при недифференцированной остановке сердца; строго резервируется для гиперкалиемии, токсических передозировок и Torsade de Pointes.
+                </div>
+                <div class="footnote">Все дозировки соответствуют обновлению AHA CPR/ECC 2025 года.</div>
+            </div>
+        </div>
+
+        <!-- REVERSIBLE CAUSES (H's & T's) + TEAM DYNAMICS & PITFALLS -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">🔄 ОБРАТИМЫЕ ПРИЧИНЫ ОСТАНОВКИ (4Г и 4Т)</div>
+                <div class="card-body">
+                    <div class="two-col">
+                        <div class="col">
+                            <strong>⚙️ Группы «Г» (H’s)</strong>
+                            <ul style="margin-left: 18px; margin-top: 6px;">
+                                <li>Гиповолемия (Hypovolemia)</li>
+                                <li>Гипоксия (Hypoxia)</li>
+                                <li>Гидрогенные ионы / ацидоз (Acidosis)</li>
+                                <li>Гипо-/гиперкалиемия (Hypo/hyperkalemia)</li>
+                                <li>Гипотермия (Hypothermia)</li>
+                                <li>Гипогликемия (Hypoglycemia)</li>
+                            </ul>
+                        </div>
+                        <div class="col">
+                            <strong>⚡ Группы «Т» (T’s)</strong>
+                            <ul style="margin-left: 18px; margin-top: 6px;">
+                                <li>Тензионный (напряжённый) пневмоторакс</li>
+                                <li>Тампонада сердца</li>
+                                <li>Токсины / отравления / медикаменты</li>
+                                <li>Тромбоз (ТЭЛА, коронарный тромбоз)</li>
+                                <li>Травма</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footnote" style="margin-top: 12px;">🔍 Используйте POCUS (прикроватное УЗИ) для быстрой диагностики тампонады, пневмоторакса и дилатации ПЖ без затягивания пауз в компрессиях.</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">🤝 ЭФФЕКТИВНАЯ РАБОТА РЕАНИМАЦИОННОЙ КОМАНДЫ</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Четкое лидерство:</strong> связь по закрытому контуру (closed-loop communication).</li>
+                        <li><strong>Распределение ролей:</strong> компрессии, дыхательные пути, дефибрилляция/препараты, хронометрист/протоколист.</li>
+                        <li><strong>Метрики СЛР:</strong> минимизация пауз перед разрядом дефибриллятора (&lt;5 секунд).</li>
+                        <li><strong>Короткие оценки ритма</strong> каждые 2 минуты; не пальпировать пульс сразу после разряда.</li>
+                        <li>Обязательный клинический дебрифинг после реанимации (акцент рекомендаций 2025).</li>
+                    </ul>
+                    <div class="important-box" style="margin-top: 12px;">
+                        💡 Принцип 2025 года: «Сначала вена, кость — при задержке». Эпинефрин вводится немедленно при недефибриллируемых ритмах; при фибрилляции желудочков — после второго неэффективного разряда.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPECIAL SITUATIONS: PREGNANCY, OPIOID & ELECTROLYTE PEARLS -->
+        <div class="card" style="margin-bottom: 0px;">
+            <div class="card-header">🚨 ОСОБЫЕ РЕАНИМАЦИОННЫЕ КЛИНИЧЕСКИЕ СИТУАЦИИ</div>
+            <div class="card-body">
+                <div class="two-col">
+                    <div class="col">
+                        <h3>🤰 Остановка сердца у беременных</h3>
+                        <ul>
+                            <li>Посмертное кесарево сечение (PMCD) принимается к исполнению на 4-й минуте СЛР при отсутствии эффекта.</li>
+                            <li>Смещение матки влево ручным способом, непрерывная СЛР, дефибрилляция безопасна.</li>
+                            <li>Отключение фетальных мониторов перед нанесением разряда.</li>
+                        </ul>
+                        <h3>🧪 Интоксикация опиоидами</h3>
+                        <ul>
+                            <li>Налоксон 0,4–2 мг в/в, в/м или интраназально, но <strong>основой помощи при остановке сердца остается непрерывная СЛР</strong>.</li>
+                            <li>Налоксон не заменяет компрессии и ИВЛ.</li>
+                        </ul>
+                    </div>
+                    <div class="col">
+                        <h3>⚠️ Электролитная и токсикологическая терапия</h3>
+                        <ul>
+                            <li><strong>Гиперкалиемия:</strong> 10% хлорид или глюконат кальция в/в, инфузия инсулина с глюкозой, ингаляция сальбутамола.</li>
+                            <li><strong>Отравление трициклическими антидепрессантами (ТЦА):</strong> расширение QRS → 4% гидрокарбонат натрия (болюс 1–2 мэкв/кг).</li>
+                            <li><strong>Магния сульфат:</strong> 2 г в/в болюс при веретенообразной ЖТ (Torsade de Pointes / длинный QT).</li>
+                        </ul>
+                        <div class="footnote">*При специализированных токсических воздействиях показана консультация токсиколога.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK REFERENCE MNEMONICS & UPDATES SUMMARY -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; margin-top: 30px;">
+            <div style="background: #fafcff; border-radius: 20px; border: 1px solid #e0eaf2; padding: 18px; flex: 1;">
+                <span style="font-weight: 800;">📌 Новые положения ACLS 2025 — Краткий обзор</span>
+                <ul style="margin-top: 12px; margin-left: 20px;">
+                    <li><strong>Приоритет внутривенного доступа над внутрикостным</strong>; в/к — метод резерва при задержке в/в доступа.</li>
+                    <li><strong>Атропин при брадикардии: разовая доза 1 мг (не 0,5 мг)</strong>.</li>
+                    <li><strong>Амиодарон или Лидокаин</strong> после 2-го разряда, оба одинаково валидны.</li>
+                    <li><strong>Контроль температуры после реанимации ≥ 36 часов</strong>.</li>
+                    <li><strong>Легкие цепи нейрофиламентов (NfL)</strong> введены в качестве биомаркера нейропрогноза.</li>
+                    <li><strong>Рутинное введение кальция и соды исключено</strong> при недифференцированной остановке.</li>
+                </ul>
+            </div>
+            <div style="background: #fafcff; border-radius: 20px; border: 1px solid #e0eaf2; padding: 18px; flex: 1;">
+                <span style="font-weight: 800;">🔄 Ключевые таймеры реанимации (Памятка)</span>
+                <ul style="margin-top: 12px; margin-left: 20px;">
+                    <li>⏱️ Циклы СЛР: <strong>2 минуты</strong> между оценками ритма</li>
+                    <li>💉 Эпинефрин (адреналин): <strong>каждые 3–5 минут</strong></li>
+                    <li>⚡ Дефибрилляция: <strong>каждые 2 мин</strong> при сохранении ФЖ/ЖТ</li>
+                    <li>📉 Пауза перед разрядом: стремиться к &lt;5 секунд</li>
+                    <li>💊 Антиаритмик (амиодарон/лидокаин): после <strong>2-го разряда</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FOOTER/DISCLAIMER -->
+        <hr>
+        <div style="font-size: 11px; color: #6c7f94; text-align: center; margin-top: 20px;">
+            Основано на рекомендациях American Heart Association 2025 по сердечно-легочной реанимации и неотложной помощи при сердечно-сосудистых заболеваниях (Circulation 2025) и согласованных рекомендациях ERC. Данный справочник предназначен для клинического и образовательного использования. Всегда руководствуйтесь локальными протоколами и клинической оценкой состояния пациента.
+        </div>
+    </div>
+</div>
+</body>
+</html>
