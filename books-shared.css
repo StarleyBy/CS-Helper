@@ -98,6 +98,8 @@ html.cs-embedded .container {
 html[data-theme="dark"],
 html[data-theme="oled"] {
   --dim: #7f97b4 !important;
+  --muted: #a1b0c4 !important;
+  --text-muted: #a1b0c4 !important;
 }
 
 html[data-theme="oled"] {
@@ -164,13 +166,13 @@ html[data-theme="light"] {
   --cyan-d: rgba(3, 105, 161, 0.10) !important;
   --cyan-b: rgba(3, 105, 161, 0.28) !important;
 
-  --red: #dc2626 !important;
-  --red-l: #dc2626 !important;
+  --red: #b91c1c !important;
+  --red-l: #b91c1c !important;
   --red-d: rgba(220, 38, 38, 0.09) !important;
   --red-dim: rgba(220, 38, 38, 0.09) !important;
   --red-b: rgba(220, 38, 38, 0.28) !important;
-  --dang: #dc2626 !important;
-  --dang-l: #dc2626 !important;
+  --dang: #b91c1c !important;
+  --dang-l: #b91c1c !important;
   --dang-d: rgba(220, 38, 38, 0.09) !important;
   --dang-b: rgba(220, 38, 38, 0.28) !important;
 
@@ -322,18 +324,50 @@ html[data-theme="oled"] .diagnosis.rejected {
 html[data-theme="dark"] .art-block {
   background: #0f172a !important;
 }
-html[data-theme="dark"] .art-block .blue { color: #60a5fa !important; }
-html[data-theme="dark"] .art-block .red { color: #f87171 !important; }
+html[data-theme="dark"] .art-block .blue,
+html[data-theme="dark"] span.blue,
+html[data-theme="dark"] p.blue { color: #60a5fa !important; }
+html[data-theme="dark"] .art-block .red,
+html[data-theme="dark"] .art-block h3,
+html[data-theme="dark"] span.red,
+html[data-theme="dark"] td.red,
+html[data-theme="dark"] p.red { color: #fca5a5 !important; }
+html[data-theme="dark"] .badge-success { color: #86efac !important; }
+html[data-theme="dark"] .bdg-r,
+html[data-theme="oled"] .bdg-r,
+html[data-theme="dark"] .box-red strong,
+html[data-theme="dark"] .box-r strong,
+html[data-theme="dark"] .bdg[style*="var(--red)"],
+html[data-theme="dark"] strong[style*="var(--red)"] { color: #fca5a5 !important; }
+html[data-theme="dark"] [style*="--danger"] { color: #f87171 !important; }
+html[data-theme="dark"] .btn-calc,
+html[data-theme="dark"] .calc-btn,
+html[data-theme="dark"] .carousel-btn,
 html[data-theme="oled"] .btn-calc,
 html[data-theme="oled"] .calc-btn,
-html[data-theme="oled"] .carousel-btn {
-  background: #1d4ed8 !important;
+html[data-theme="oled"] .carousel-btn,
+html[data-theme="dark"] #recalcAdjustBtn,
+html[data-theme="oled"] #recalcAdjustBtn,
+html[data-theme="dark"] .drug-btn.active,
+html[data-theme="oled"] .drug-btn.active,
+html[data-theme="dark"] .tabs .tab.active,
+html[data-theme="oled"] .tabs .tab.active,
+html[data-theme="dark"] .version-option.active,
+html[data-theme="oled"] .version-option.active {
+  background: #2563eb !important;
   color: #ffffff !important;
   border-color: #3b82f6 !important;
 }
-html[data-theme="dark"] #recalcAdjustBtn {
-  background: #2563eb !important;
-  color: #ffffff !important;
+html[data-theme="oled"] .group-header {
+  color: #60a5fa !important;
+}
+html[data-theme="dark"] .ritem.ac .rv,
+html[data-theme="dark"] .r-value,
+html[data-theme="dark"] .score-label,
+html[data-theme="dark"] .score-value,
+html[data-theme="dark"] .risk-value,
+html[data-theme="dark"] .risk-value span {
+  color: #93c5fd !important;
 }
 html[data-theme="dark"] .class-badge.cb-3,
 html[data-theme="oled"] .class-badge.cb-3 {
@@ -403,7 +437,35 @@ html[data-theme="light"] .class-badge.cb-3 {
   background: #fee2e2 !important;
 }
 html[data-theme="light"] .tag.tag-blue { color: #0369a1 !important; }
+html[data-theme="light"] .urgency.urg-u { color: #9a3412 !important; }
+html[data-theme="light"] .btn-wiz-next { color: #ffffff !important; }
+html[data-theme="light"] .sev-label { color: #b91c1c !important; }
+html[data-theme="light"] .crit-note,
+html[data-theme="light"] .crit-note strong,
+html[data-theme="light"] .crit-note em { color: #991b1b !important; }
+html[data-theme="light"] .class-badge.cb-1 { color: #166534 !important; }
+html[data-theme="light"] .class-badge.cb-2b { color: #92400e !important; }
+html[data-theme="light"] .algo-num { color: #991b1b !important; }
+html[data-theme="light"] .rb-seg[style*="amber"],
+html[data-theme="light"] .rb-seg.rb-low,
+html[data-theme="light"] .rb-seg.rb-high {
+  background: #fcd34d !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .rl,
+html[data-theme="light"] .ru,
+html[data-theme="light"] .r-label,
+html[data-theme="light"] .r-unit,
+html[data-theme="light"] .ritem > div:not(.rv) { color: #334155 !important; }
+html[data-theme="light"] .ritem.ac .rv,
+html[data-theme="light"] .r-value,
+html[data-theme="light"] .score-label,
+html[data-theme="light"] .score-value,
+html[data-theme="light"] .risk-value,
+html[data-theme="light"] .risk-value + span,
+html[data-theme="light"] body:not(.cs-light-origin) .badge { color: #1d4ed8 !important; }
 html[data-theme="light"] body.cs-light-origin .meta-calculated { color: #15803d !important; }
+html[data-theme="light"] body.cs-light-origin .theme-sedation .dose-value { color: #0f766e !important; }
 html[data-theme="light"] body.cs-light-origin .theme-various .dose-value { color: #c2410c !important; }
 html[data-theme="light"] body.cs-light-origin .theme-abx .dose-value { color: #15803d !important; }
 html[data-theme="light"] body.cs-light-origin .cs-muted-inline,

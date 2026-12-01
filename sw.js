@@ -1,11 +1,11 @@
-const CACHE_NAME = 'cs-helper-v19';
+const CACHE_NAME = 'cs-helper-v20';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './app.css',
-  './app.js',
-  './books-shared.css',
+  './app.css?v=20',
+  './app.js?v=20',
+  './books-shared.css?v=20',
   './app-manifest.yml',
   './app-manifest-ru.yml',
   './libs/js-yaml.min.js',
@@ -23,7 +23,8 @@ self.addEventListener('install', event => {
       console.log(`[SW] Installing ${CACHE_NAME} and pre-caching core assets...`);
       for (const url of STATIC_ASSETS) {
         try {
-          await cache.add(url);
+          const resp = await fetch(new Request(url, { cache: 'no-cache' }));
+          if (resp && resp.ok) await cache.put(url, resp);
         } catch (err) {
           console.warn(`[SW] Could not pre-cache: ${url}. Check if file exists on server.`);
         }
@@ -44,10 +45,16 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (!event.request.url.startsWith('http')) return;
+  if (event.request.method !== 'GET') return;
 
-  // Network First Strategy
+  const isSameOrigin = event.request.url.startsWith(self.location.origin);
+  const netReq = (isSameOrigin && event.request.mode !== 'navigate')
+    ? new Request(event.request.url, { cache: 'no-cache' })
+    : event.request;
+
+  // Network First Strategy (bypassing stale HTTP disk cache for same-origin updates)
   event.respondWith(
-    fetch(event.request)
+    fetch(netReq)
       .then(response => {
         if (response && response.status === 200) {
           const clone = response.clone();

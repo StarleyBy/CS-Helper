@@ -1578,8 +1578,8 @@ async function renderHTML(item, area) {
         if (height > 0) frame.style.height = height + 'px';
       };
 
-      // Inject shared stylesheet at end of <head>
-      const sharedCssUrl = new URL('./books-shared.css', window.location.href).href;
+      // Inject shared stylesheet at end of <head> with version query to bust HTTP/PWA caches
+      const sharedCssUrl = resolvePath('books-shared.css?v=20');
       let link = doc.getElementById('cs-shared-css');
       const reveal = () => {
         updateHeight();
@@ -1717,6 +1717,7 @@ initAuth();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then(reg => {
+      reg.update().catch(() => {});
       reg.onupdatefound = () => {
         const installingWorker = reg.installing;
         installingWorker.onstatechange = () => {
