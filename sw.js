@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cs-helper-v17';
+const CACHE_NAME = 'cs-helper-v18';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
   './app.css',
   './app.js',
+  './books-shared.css',
   './app-manifest.yml',
   './app-manifest-ru.yml',
   './libs/js-yaml.min.js',

@@ -491,6 +491,7 @@ async function showApp() {
     initPinnedItems();
     initCommandPalette();
     initBottomDock();
+    initScrollTopButton();
     
     // Deep linking support
     const urlParams = new URLSearchParams(window.location.search);
@@ -922,6 +923,10 @@ function initBottomDock() {
 
   contentArea.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) return;
+    if (State.currentItem) { touchStartX = 0; touchStartY = 0; return; }
+    if (e.target.closest('.table-wrapper, .cs-table-wrap, table, pre, #iframe-subnav')) {
+      touchStartX = 0; touchStartY = 0; return;
+    }
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
   }, { passive: true });
@@ -975,6 +980,7 @@ function updateDockUI(tabId) {
 // ── QUICK DESK / PINNED CARDS RENDER ──────────────────────
 function renderQuickDesk() {
   if (!State.manifest) return;
+  clearIframeMode();
   State.activeTab = 'quick';
   State.currentItem = null;
   updateDockUI('quick');
@@ -1055,6 +1061,7 @@ function renderQuickDesk() {
 
 function renderCombinedHub(sectionIds, hubTitle) {
   if (!State.manifest) return;
+  clearIframeMode();
   State.currentItem = null;
   const area = $('content-area');
   
@@ -1195,6 +1202,7 @@ function showHome(push = true) {
 // ── RENDER: HOME ─────────────────────────────────────────
 function renderHome() {
   if (!State.manifest) return;
+  clearIframeMode();
   const area = $('content-area');
   const now = new Date();
   const hour = now.getHours();
@@ -1242,6 +1250,7 @@ function openSection(sectionId, push = true) {
 }
 
 function renderSectionIndex(section) {
+  clearIframeMode();
   State.currentItem = null;
   const area = $('content-area');
   const visibleItems = section.items.filter(i => State.role === 'admin' || i.visible);
@@ -1283,6 +1292,7 @@ function openItemById(sectionId, itemId, push = true) {
 
 // ── RENDER: MARKDOWN ─────────────────────────────────────
 async function renderMarkdown(item, area, section) {
+  clearIframeMode();
   area.innerHTML = `<p class="loading-msg">${t('contentLoading')}</p>`;
   try {
     const fileUrl = await resolveContentUrl(item.file);
@@ -1310,8 +1320,197 @@ async function renderMarkdown(item, area, section) {
   }
 }
 
+// ── SHELL SUBNAV & SCROLL HELPERS ────────────────────────
+const LIGHT_ORIGIN_FILES = [
+  'ppm.html', 'acls2025.html', 'alter_coagulation.html',
+  'cardiac-acls.html', 'cardiac-echo.html', 'picco.html', 'pediatric-doses.html'
+];
+
+let activeSubnavCleanup = null;
+
+function clearIframeMode() {
+  if (typeof activeSubnavCleanup === 'function') {
+    try { activeSubnavCleanup(); } catch (e) {}
+    activeSubnavCleanup = null;
+  }
+  const subnav = $('iframe-subnav');
+  if (subnav) {
+    subnav.innerHTML = '';
+    subnav.classList.add('hidden');
+  }
+  const area = $('content-area');
+  if (area) area.classList.remove('iframe-mode');
+}
+
+function initScrollTopButton() {
+  const area = $('content-area');
+  const btn = $('scroll-top-btn');
+  if (!area || !btn) return;
+
+  const toggleBtn = () => {
+    btn.classList.toggle('hidden', area.scrollTop < 260);
+  };
+  area.addEventListener('scroll', toggleBtn, { passive: true });
+  btn.addEventListener('click', () => {
+    triggerHaptic(8);
+    area.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  toggleBtn();
+}
+
+function scrollAreaToIframeTarget(area, frame, el) {
+  if (!area || !frame || !el) return;
+  const frameTop = frame.offsetTop;
+  const rect = el.getBoundingClientRect();
+  const targetY = Math.max(0, frameTop + rect.top - 10);
+  area.scrollTo({ top: targetY, behavior: 'smooth' });
+}
+
+function extractTabLabel(el) {
+  const iconEl = el.querySelector('.tg-icon, .nb-icon, .nav-num');
+  const lblEl = el.querySelector('.tg-lbl, .tg-label, .nb-lbl');
+  const icon = iconEl ? iconEl.textContent.trim() : '';
+  let text = lblEl ? lblEl.textContent.trim() : el.textContent.trim();
+  if (icon && text.startsWith(icon)) {
+    text = text.slice(icon.length).trim();
+  }
+  return { icon, text: text.replace(/\s+/g, ' ') };
+}
+
+function setupIframeSubnav(doc, frame, area, updateHeight) {
+  const subnav = $('iframe-subnav');
+  if (!subnav) return;
+  subnav.innerHTML = '';
+  subnav.classList.add('hidden');
+
+  const tabSelectors = [
+    '.tab-grid .tg',
+    '.tab-grid .tg-btn',
+    '.nav-grid .nb',
+    '.nav-menu .tab-btn',
+    '.tabs .tab',
+    '.mode-toggle .mode-btn',
+    '.top-nav a'
+  ];
+
+  let tabEls = [];
+  for (const sel of tabSelectors) {
+    const found = Array.from(doc.querySelectorAll(sel));
+    if (found.length >= 2) {
+      tabEls = found;
+      break;
+    }
+  }
+
+  // Case 1: Multi-tab page -> mirror tabs in sticky #iframe-subnav
+  if (tabEls.length >= 2) {
+    const pills = tabEls.map((el, idx) => {
+      const { icon, text } = extractTabLabel(el);
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'subnav-pill' + (el.classList.contains('active') ? ' active' : '');
+      pill.setAttribute('role', 'tab');
+      pill.innerHTML = (icon ? `<span class="subnav-pill-icon">${icon}</span>` : '') +
+        `<span>${text || `#${idx + 1}`}</span>`;
+
+      pill.addEventListener('click', () => {
+        triggerHaptic(8);
+        el.click();
+        syncActive();
+        requestAnimationFrame(() => {
+          updateHeight();
+          const hdr = doc.querySelector('.hdr, .header');
+          let scrollY = 0;
+          if (hdr && !hdr.classList.contains('top-header') && hdr.offsetHeight > 0) {
+            scrollY = Math.max(0, frame.offsetTop + hdr.offsetHeight);
+          }
+          area.scrollTo({ top: scrollY, behavior: 'smooth' });
+        });
+      });
+
+      subnav.appendChild(pill);
+      return pill;
+    });
+
+    const syncActive = () => {
+      tabEls.forEach((el, i) => {
+        const isActive = el.classList.contains('active');
+        pills[i].classList.toggle('active', isActive);
+        if (isActive) {
+          pills[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    };
+
+    const parentContainer = tabEls[0].parentElement;
+    let observer = null;
+    if (parentContainer) {
+      observer = new MutationObserver(syncActive);
+      observer.observe(parentContainer, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    }
+
+    subnav.classList.remove('hidden');
+    activeSubnavCleanup = () => { if (observer) observer.disconnect(); };
+    return;
+  }
+
+  // Case 2: Long single-page document -> quick section jump pills
+  const anchorLinks = Array.from(doc.querySelectorAll('.quick-nav a[href^="#"], .nav-bar a[href^="#"]'));
+  let sections = [];
+  if (anchorLinks.length >= 2) {
+    sections = anchorLinks.map(a => {
+      const id = a.getAttribute('href').slice(1);
+      const target = doc.getElementById(id);
+      return target ? { label: a.textContent.trim().replace(/\s+/g, ' '), target } : null;
+    }).filter(Boolean);
+  } else if (doc.documentElement.scrollHeight > 900) {
+    const headings = Array.from(doc.querySelectorAll('h2, .section-title, .card-header, .card-title'));
+    sections = headings
+      .filter(h => h.offsetParent !== null && h.textContent.trim().length > 1)
+      .slice(0, 12)
+      .map(h => ({
+        label: h.textContent.trim().replace(/\s+/g, ' ').slice(0, 32),
+        target: h
+      }));
+  }
+
+  if (sections.length >= 3) {
+    const pills = sections.map((sec, idx) => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'subnav-pill' + (idx === 0 ? ' active' : '');
+      pill.textContent = sec.label;
+      pill.addEventListener('click', () => {
+        triggerHaptic(8);
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        scrollAreaToIframeTarget(area, frame, sec.target);
+      });
+      subnav.appendChild(pill);
+      return pill;
+    });
+
+    const onScroll = () => {
+      const topThreshold = 90;
+      let activeIdx = 0;
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].target.getBoundingClientRect();
+        const absTop = frame.getBoundingClientRect().top + rect.top;
+        if (absTop <= topThreshold + 80) activeIdx = i;
+      }
+      pills.forEach((p, i) => p.classList.toggle('active', i === activeIdx));
+    };
+
+    area.addEventListener('scroll', onScroll, { passive: true });
+    subnav.classList.remove('hidden');
+    activeSubnavCleanup = () => area.removeEventListener('scroll', onScroll);
+  }
+}
+
 // ── RENDER: HTML (Iframe) ─────────────────────────────
 async function renderHTML(item, area) {
+  clearIframeMode();
+  area.classList.add('iframe-mode');
   const fileUrl = await resolveContentUrl(item.file);
   area.innerHTML = `
     <div id="page-view" class="wide">
@@ -1319,133 +1518,98 @@ async function renderHTML(item, area) {
         <span class="page-type-badge type-${item.type}">${item.type}</span>
         ${State.role === 'admin' ? `<a href="redact.html?file=${encodeURIComponent(item.file)}" target="_blank" id="redact-link" style="margin-left:auto">${t('editBtn')}</a>` : ''}
       </div>
-      <iframe id="calc-frame" src="${fileUrl}" title="${item.title}" style="opacity:0; transition:opacity 0.2s;"></iframe>
+      <iframe id="calc-frame" src="${fileUrl}" title="${item.title}" style="opacity:0; transition:opacity 0.18s;"></iframe>
     </div>
   `;
 
   const frame = $('calc-frame');
   frame.onload = () => {
     try {
-      const doc = frame.contentWindow.document;
+      const win = frame.contentWindow;
+      const doc = win.document;
       const activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
       doc.documentElement.setAttribute('data-theme', activeTheme);
+      doc.documentElement.classList.add('cs-embedded');
 
-      let style = doc.getElementById('cs-tokens-injected');
-      if (!style) {
-        style = doc.createElement('style');
-        style.id = 'cs-tokens-injected';
-        doc.head.appendChild(style);
+      const fileName = (item.file || '').split('/').pop().toLowerCase();
+      if (LIGHT_ORIGIN_FILES.includes(fileName)) {
+        doc.body.classList.add('cs-light-origin');
       }
 
-      style.textContent = `
-        :root, [data-theme="light"] {
-          --bg-primary: #f8fafc; --bg-surface: #ffffff; --bg-card: #f1f5f9; --bg-hover: #eef0f5;
-          --text-primary: #0f172a; --text-secondary: #475569; --text-muted: #6b7a99;
-          --accent-color: #2563eb; --accent-light: #e8effe; --accent-dim: #1d4ed8;
-          --border-color: #e2e8f0; --table-header-bg: #f8fafc; --table-stripe-bg: #f8fafc;
-          --bg: #f8fafc; --bg-panel: #ffffff; --text: #0f172a; --text-muted: #6b7a99; --accent: #2563eb; --border: #e2e8f0;
+      // Wrap any bare <table> in .cs-table-wrap so tables scroll internally on mobile
+      doc.querySelectorAll('table').forEach(tbl => {
+        if (!tbl.closest('.tw, .tbl-wrap, .drug-table-wrap, .table-wrapper, .table-wrap, .cs-table-wrap')) {
+          const wrap = doc.createElement('div');
+          wrap.className = 'cs-table-wrap';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
         }
-        [data-theme="dark"] {
-          --bg-primary: #0f1117; --bg-surface: #181c27; --bg-card: #252b3d; --bg-hover: #1e2233;
-          --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #6b7a99;
-          --accent-color: #3b82f6; --accent-light: #1a2a4a; --accent-dim: #2563eb;
-          --border-color: #252b3d; --table-header-bg: #0f172a; --table-stripe-bg: #1e293b;
-          --bg: #0f1117; --bg-panel: #181c27; --text: #f8fafc; --text-muted: #6b7a99; --accent: #3b82f6; --border: #252b3d;
-        }
-        [data-theme="oled"] {
-          --bg-primary: #000000; --bg-surface: #0a0a0a; --bg-card: #121212; --bg-hover: #181818;
-          --text-primary: #ffffff; --text-secondary: #a1a1aa; --text-muted: #71717a;
-          --accent-color: #60a5fa; --accent-light: #0d1e3a; --accent-dim: #3b82f6;
-          --border-color: #27272a; --table-header-bg: #050505; --table-stripe-bg: #0d0d0d;
-          --bg: #000000; --bg-panel: #0a0a0a; --text: #ffffff; --text-muted: #71717a; --accent: #60a5fa; --border: #27272a;
-        }
+      });
 
-        body { 
-          background: var(--bg-primary) !important; 
-          color: var(--text-primary) !important; 
-          font-family: 'IBM Plex Sans', system-ui, sans-serif !important; 
-          line-height: 1.6 !important;
-          padding: 0 !important; 
-          margin: 0 !important; 
+      // Intercept window.scrollTo inside iframe to scroll parent #content-area
+      const origScrollTo = win.scrollTo.bind(win);
+      win.scrollTo = function(xOrOpts, y) {
+        let top = 0;
+        if (typeof xOrOpts === 'object' && xOrOpts !== null) {
+          top = xOrOpts.top || 0;
+        } else if (typeof y === 'number') {
+          top = y;
         }
-
-        /* Auto-fit containers */
-        [class*="-container"], .acls-container, .container { 
-          max-width: 100% !important; 
-          margin: 0 auto !important; 
-          border-radius: 0 !important; 
-          box-shadow: none !important; 
-          width: 100% !important; 
-          background: transparent !important;
-        }
-        .content { padding: 20px !important; }
-
-        /* Universal Cards & Input styling */
-        .card, .panel, .box, [class*="card"] {
-          background: var(--bg-surface) !important;
-          border-color: var(--border-color) !important;
-          color: var(--text-primary) !important;
-          border-radius: 12px !important;
-        }
-        input, select, textarea {
-          background: var(--bg-surface) !important;
-          color: var(--text-primary) !important;
-          border-color: var(--border-color) !important;
-          border-radius: 8px !important;
-        }
-
-        /* Universal Table Standardization */
-        table { 
-          width: 100% !important; 
-          border-collapse: separate !important;
-          border-spacing: 0 !important;
-          background: var(--bg-surface) !important;
-          border: 1px solid var(--border-color) !important;
-          border-radius: 12px !important;
-          overflow: hidden !important;
-          margin-bottom: 1rem !important;
-          display: table !important;
-        }
-        th {
-          background: var(--table-header-bg) !important;
-          color: var(--text-primary) !important;
-          font-weight: 600 !important;
-          padding: 12px 16px !important;
-          border-bottom: 1px solid var(--border-color) !important;
-          text-align: left !important;
-        }
-        td {
-          color: var(--text-secondary) !important;
-          padding: 12px 16px !important;
-          border-bottom: 1px solid var(--border-color) !important;
-        }
-        tr:nth-child(even) { background: var(--table-stripe-bg) !important; }
-        tr:last-child td { border-bottom: none !important; }
-
-        /* Mobile Responsive Touch & Screen bounds */
-        @media (max-width: 720px) {
-          .content { padding: 12px !important; }
-          .header { padding: 16px !important; }
-          .header h1 { font-size: 20px !important; }
-          .grid-main, .grid-2col, .card-grid { flex-direction: column !important; display: flex !important; }
-          .input-panel, .result-panel { min-width: 0 !important; width: 100% !important; }
-          th, td { padding: 8px 10px !important; font-size: 13px !important; }
-        }
-      `;
-
-      // Auto-resize handler
-      const updateHeight = () => {
-        const height = doc.documentElement.scrollHeight;
-        frame.style.height = height + 'px';
+        const behavior = (typeof xOrOpts === 'object' && xOrOpts?.behavior) || 'smooth';
+        area.scrollTo({ top: Math.max(0, frame.offsetTop + top), behavior });
+        try { origScrollTo(0, 0); } catch (e) {}
       };
-      
-      updateHeight();
-      frame.style.opacity = '1';
 
-      // Watch for content changes
+      // Intercept internal #anchor clicks so they scroll #content-area
+      doc.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const hash = a.getAttribute('href').slice(1);
+        if (!hash) return;
+        const target = doc.getElementById(hash) || doc.querySelector(`[name="${CSS.escape(hash)}"]`);
+        if (target) {
+          e.preventDefault();
+          scrollAreaToIframeTarget(area, frame, target);
+        }
+      });
+
+      const updateHeight = () => {
+        const height = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+        if (height > 0) frame.style.height = height + 'px';
+      };
+
+      // Inject shared stylesheet at end of <head>
+      const sharedCssUrl = new URL('./books-shared.css', window.location.href).href;
+      let link = doc.getElementById('cs-shared-css');
+      const reveal = () => {
+        updateHeight();
+        setupIframeSubnav(doc, frame, area, updateHeight);
+        updateHeight();
+        frame.style.opacity = '1';
+      };
+
+      if (!link) {
+        link = doc.createElement('link');
+        link.id = 'cs-shared-css';
+        link.rel = 'stylesheet';
+        link.href = sharedCssUrl;
+        let revealed = false;
+        const safeReveal = () => {
+          if (revealed) return;
+          revealed = true;
+          reveal();
+        };
+        link.onload = safeReveal;
+        link.onerror = safeReveal;
+        doc.head.appendChild(link);
+        setTimeout(safeReveal, 1200);
+      } else {
+        reveal();
+      }
+
       const observer = new ResizeObserver(updateHeight);
-      observer.observe(doc.body);
-    } catch(e) {
+      if (doc.body) observer.observe(doc.body);
+    } catch (e) {
       console.warn('Seamless mode failed:', e);
       frame.style.height = '80vh';
       frame.style.opacity = '1';
@@ -1455,6 +1619,7 @@ async function renderHTML(item, area) {
 
 // ── RENDER: ICD ──────────────────────────────────────────
 async function renderICD(item, area) {
+  clearIframeMode();
   area.innerHTML = `<p class="loading-msg">${t('contentLoading')}</p>`;
   let data;
   try {

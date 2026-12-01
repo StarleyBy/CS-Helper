@@ -11,14 +11,26 @@
             box-sizing: border-box;
         }
         body {
-            background: #0f111a;
+            background: var(--bg);
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            color: #eef2ff;
+            color: var(--text);
             padding: 24px 20px;
-            transition: background 0.2s;
+            transition: background 0.2s, color 0.2s;
         }
-        body.light {
-            background: #f1f5f9;
+        :root {
+            --bg: #0f111a;
+            --card-bg: #16202e;
+            --border: #2a3a4e;
+            --text: #eef2ff;
+            --text-muted: #9ab3cf;
+            --accent: #3b82f6;
+            --accent-light: #1e3a8a;
+            --hover-bg: #1e293b;
+        }
+        body.light,
+        html[data-theme="light"] body,
+        html[data-theme="light"] {
+            --bg: #f1f5f9;
             --card-bg: #ffffff;
             --border: #cbd5e1;
             --text: #0f172a;
@@ -27,14 +39,16 @@
             --accent-light: #dbeafe;
             --hover-bg: #f8fafc;
         }
-        :root {
-            --card-bg: #16202e;
-            --border: #2a3a4e;
-            --text: #eef2ff;
-            --text-muted: #9ab3cf;
-            --accent: #3b82f6;
-            --accent-light: #1e3a8a;
-            --hover-bg: #1e293b;
+        html[data-theme="oled"] body,
+        html[data-theme="oled"] {
+            --bg: #000000;
+            --card-bg: #0a0a0a;
+            --border: #27272a;
+            --text: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #2563eb;
+            --accent-light: #0d1e3a;
+            --hover-bg: #141416;
         }
         .container {
             max-width: 1300px;
@@ -76,6 +90,7 @@
             cursor: pointer;
             padding: 6px 14px;
             border-radius: 40px;
+            color: var(--text);
             transition: 0.1s;
         }
         .version-option.active {
@@ -549,7 +564,7 @@
         document.body.classList.toggle('light');
         localStorage.setItem('dukeTheme', document.body.classList.contains('light') ? 'light' : 'dark');
     });
-    if (localStorage.getItem('dukeTheme') === 'light') document.body.classList.add('light');
+    if (window.parent === window && localStorage.getItem('dukeTheme') === 'light') document.body.classList.add('light');
 </script>
 </body>
 </html>

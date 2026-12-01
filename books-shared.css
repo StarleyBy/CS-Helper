@@ -1,0 +1,779 @@
+/* ============================================================
+   CS HELPER — Unified Stylesheet for Embedded HTML Books
+   Handles: Light / Dark / OLED theme adaptation, contrast fixes,
+   mobile responsiveness, zero horizontal page overflow.
+   ============================================================ */
+
+/* ── 1. GLOBAL BOX MODEL & OVERFLOW PROTECTION ───────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Prevent grid/flex children from blowing past viewport width */
+.page, .main-content, .content, .container,
+[class*="-container"], .card, .panel,
+.g2, .g3, .g4, .g12, .g21,
+.grid-2, .grid-2col, .grid-2cols, .grid-main,
+.card-grid, .calc-grid, .chk-grid, .nv-grid,
+.duel, .duel > * {
+  min-width: 0;
+}
+
+/* Responsive media */
+img, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+pre, code, .fm {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Auto-wrapped tables scroll neatly inside their own container */
+.cs-table-wrap,
+.tw,
+.tbl-wrap,
+.drug-table-wrap,
+.table-wrapper,
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+}
+
+.cs-table-wrap > table,
+.tw > table,
+.tbl-wrap > table,
+.drug-table-wrap > table {
+  margin-bottom: 0;
+}
+
+/* ── 2. WHEN EMBEDDED INSIDE APP SHELL ───────────────────── */
+/* Hide duplicate navigation/theme controls because #iframe-subnav & #topbar handle them */
+html.cs-embedded .tab-grid-wrap,
+html.cs-embedded .nav-wrap,
+html.cs-embedded .top-header,
+html.cs-embedded .nav-menu,
+html.cs-embedded .quick-nav,
+html.cs-embedded .nav-bar,
+html.cs-embedded .tabs,
+html.cs-embedded .mode-toggle,
+html.cs-embedded .theme-toggle,
+html.cs-embedded .btn-toggle {
+  display: none !important;
+}
+
+html.cs-embedded body {
+  padding-bottom: 24px !important;
+}
+
+html.cs-embedded [class*="-container"],
+html.cs-embedded .acls-container,
+html.cs-embedded .cals-container,
+html.cs-embedded .guide-container,
+html.cs-embedded .ppm-container,
+html.cs-embedded .container {
+  max-width: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ── 3. DARK / OLED CONTRAST FIXES (EVEN IN DEFAULT DARK) ── */
+/* Fix unreadable --dim (#3a5068 / #4a5a78 / #304a3f) in dark mode */
+html[data-theme="dark"],
+html[data-theme="oled"] {
+  --dim: #7f97b4 !important;
+}
+
+html[data-theme="oled"] {
+  --bg: #000000 !important;
+  --bg2: #0a0a0a !important;
+  --bg3: #141414 !important;
+  --bg4: #1c1c20 !important;
+  --bg-main: #000000 !important;
+  --bg-page: #000000 !important;
+  --bg-panel: #0a0a0a !important;
+  --bg-card: #0a0a0a !important;
+  --card-bg: #0a0a0a !important;
+  --bg-hover: #16161a !important;
+  --bg-primary: #000000 !important;
+  --bg-surface: #0a0a0a !important;
+  --text: #ffffff !important;
+  --text-main: #ffffff !important;
+  --text-primary: #ffffff !important;
+  --muted: #a1a1aa !important;
+  --text-muted: #a1a1aa !important;
+  --text-secondary: #a1a1aa !important;
+  --dim: #8a8a96 !important;
+  --rim: rgba(255, 255, 255, 0.10) !important;
+  --border: #27272a !important;
+  --border-color: #27272a !important;
+  --mono-bg: #18181b !important;
+  --nav-bg: #000000 !important;
+  --accent: #3b82f6 !important;
+  --accent-light: #0d1e3a !important;
+  --green: #4ade80 !important;
+  --green-bg: #052e16 !important;
+  --orange: #fbbf24 !important;
+  --orange-bg: #271a03 !important;
+  --red: #f87171 !important;
+  --red-bg: #2a0a0a !important;
+  --success: #4ade80 !important;
+  --success-light: #052e16 !important;
+  --warning: #fbbf24 !important;
+  --warning-light: #271a03 !important;
+  --danger: #f87171 !important;
+  --danger-light: #2a0a0a !important;
+  --info: #38bdf8 !important;
+  --info-light: #082f49 !important;
+  --primary: #60a5fa !important;
+  --primary-light: #1e3a8a !important;
+}
+
+/* ── 4. LIGHT THEME FOR DARK-DESIGNED PAGES ──────────────── */
+/* Covers all custom variable families across dark-theme books */
+html[data-theme="light"] {
+  --bg: #f8fafc !important;
+  --bg2: #ffffff !important;
+  --bg3: #f1f5f9 !important;
+  --bg4: #e2e8f0 !important;
+  --rim: rgba(15, 23, 42, 0.11) !important;
+  --glass: rgba(15, 23, 42, 0.015) !important;
+  --text: #0f172a !important;
+  --muted: #475569 !important;
+  --dim: #64748b !important;
+
+  /* High-contrast semantic accents for white/light backgrounds */
+  --cyan: #0369a1 !important;
+  --cyan-d: rgba(3, 105, 161, 0.10) !important;
+  --cyan-b: rgba(3, 105, 161, 0.28) !important;
+
+  --red: #dc2626 !important;
+  --red-l: #dc2626 !important;
+  --red-d: rgba(220, 38, 38, 0.09) !important;
+  --red-dim: rgba(220, 38, 38, 0.09) !important;
+  --red-b: rgba(220, 38, 38, 0.28) !important;
+  --dang: #dc2626 !important;
+  --dang-l: #dc2626 !important;
+  --dang-d: rgba(220, 38, 38, 0.09) !important;
+  --dang-b: rgba(220, 38, 38, 0.28) !important;
+
+  --blue: #1d4ed8 !important;
+  --blue-l: #1d4ed8 !important;
+  --blue-d: rgba(29, 78, 216, 0.09) !important;
+  --blue-dim: rgba(29, 78, 216, 0.09) !important;
+  --blue-b: rgba(29, 78, 216, 0.28) !important;
+  --blu: #1d4ed8 !important;
+  --blu-l: #1d4ed8 !important;
+  --blu-d: rgba(29, 78, 216, 0.09) !important;
+  --blu-b: rgba(29, 78, 216, 0.28) !important;
+
+  --green: #15803d !important;
+  --green-l: #15803d !important;
+  --green-d: rgba(21, 128, 61, 0.09) !important;
+  --green-dim: rgba(21, 128, 61, 0.09) !important;
+  --prot: #15803d !important;
+  --prot-l: #15803d !important;
+  --prot-d: rgba(21, 128, 61, 0.09) !important;
+  --prot-b: rgba(21, 128, 61, 0.28) !important;
+
+  --amber: #b45309 !important;
+  --amber-l: #b45309 !important;
+  --amber-d: rgba(180, 83, 9, 0.10) !important;
+  --amber-dim: rgba(180, 83, 9, 0.10) !important;
+  --amber-b: rgba(180, 83, 9, 0.28) !important;
+  --warn: #b45309 !important;
+  --warn-l: #b45309 !important;
+  --warn-d: rgba(180, 83, 9, 0.10) !important;
+  --warn-b: rgba(180, 83, 9, 0.28) !important;
+  --ora: #c2410c !important;
+  --ora-l: #c2410c !important;
+  --ora-d: rgba(194, 65, 12, 0.10) !important;
+  --ora-b: rgba(194, 65, 12, 0.28) !important;
+
+  --purple: #6d28d9 !important;
+  --purple-l: #6d28d9 !important;
+  --purple-d: rgba(109, 40, 217, 0.09) !important;
+  --purple-dim: rgba(109, 40, 217, 0.09) !important;
+  --violet: #6d28d9 !important;
+  --violet-l: #6d28d9 !important;
+  --violet-d: rgba(109, 40, 217, 0.09) !important;
+  --adv: #6d28d9 !important;
+  --adv-l: #6d28d9 !important;
+  --adv-d: rgba(109, 40, 217, 0.09) !important;
+  --adv-b: rgba(109, 40, 217, 0.28) !important;
+  --rcm: #6d28d9 !important;
+  --rcm-l: #6d28d9 !important;
+  --rcm-d: rgba(109, 40, 217, 0.09) !important;
+  --rcm-b: rgba(109, 40, 217, 0.28) !important;
+
+  --gold: #a16207 !important;
+  --gold2: #854d0e !important;
+  --gold-d: rgba(161, 98, 7, 0.10) !important;
+  --cp: #b45309 !important;
+  --cp-l: #b45309 !important;
+  --cp-d: rgba(180, 83, 9, 0.10) !important;
+  --cp-b: rgba(180, 83, 9, 0.28) !important;
+
+  --teal: #0f766e !important;
+  --teal-d: rgba(15, 118, 110, 0.09) !important;
+  --teal-dim: rgba(15, 118, 110, 0.09) !important;
+  --teal-b: rgba(15, 118, 110, 0.28) !important;
+  --vent: #0f766e !important;
+  --vent-l: #0f766e !important;
+  --vent-d: rgba(15, 118, 110, 0.09) !important;
+  --vent-b: rgba(15, 118, 110, 0.28) !important;
+}
+
+/* Keep dark hero banners crisp in light mode with white text */
+html[data-theme="light"] .hdr {
+  background-color: #0f2847 !important;
+  background-image: linear-gradient(135deg, #0f2847 0%, #1e3a5f 100%) !important;
+  color: #f8fafc !important;
+}
+html[data-theme="light"] .hdr .hdr-title,
+html[data-theme="light"] .hdr .hdr-title span {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .hdr .hdr-eyebrow,
+html[data-theme="light"] .hdr .hdr-sub {
+  color: #cbd5e1 !important;
+}
+html[data-theme="light"] .hdr .hdr-pill,
+html[data-theme="light"] .hdr .hdr-bdg,
+html[data-theme="light"] .hdr .bdg {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Sticky header in pv-loop-guide / lungcancer */
+html[data-theme="light"] .hdr .logo,
+html[data-theme="light"] .header .logo {
+  color: #fcd34d !important;
+}
+html[data-theme="light"] .hdr .logo small,
+html[data-theme="light"] .header .logo small {
+  color: #cbd5e1 !important;
+}
+
+/* Keep dark canvas for clinical trace/SVG diagrams so light SVG labels stay legible in light mode */
+html[data-theme="light"] .trace-wrap {
+  background: #0b1220 !important;
+  color: #e2eaf8 !important;
+  border-color: #1e293b !important;
+}
+html[data-theme="light"] .trace-wrap .trace-label {
+  color: #94a3b8 !important;
+}
+
+/* Ensure SVGs with light text (#cdd6e6 / #e2eaf8 / #fff) stay readable in light mode */
+html[data-theme="light"] svg[viewBox] {
+  background: #0b1220;
+  border-radius: 12px;
+  padding: 8px;
+}
+html[data-theme="light"] .trace-wrap svg[viewBox] {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Ensure range-bar segments keep crisp text */
+.rb-seg {
+  color: #0f172a;
+}
+.rb-seg.rb-crit,
+.rb-seg.rb-crit2 {
+  color: #ffffff;
+}
+
+/* Light mode card polish */
+html[data-theme="light"] .card,
+html[data-theme="light"] .calc-panel,
+html[data-theme="light"] .calc-wrap {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="light"] tr:hover td {
+  background: rgba(15, 23, 42, 0.025) !important;
+}
+html[data-theme="light"] .calc-btn:hover,
+html[data-theme="light"] .btn-calc {
+  color: #ffffff !important;
+}
+
+/* ── 5. DARK & OLED THEME FOR LIGHT-DESIGNED PAGES ───────── */
+/* Applies cleanly to ppm, acls2025, alter_coagulation, cardiac-acls, cardiac-echo, picco, pediatric-doses */
+html[data-theme="dark"] body.cs-light-origin,
+html[data-theme="oled"] body.cs-light-origin {
+  background: var(--cs-bg, #0f1117) !important;
+  color: var(--cs-text, #f1f5f9) !important;
+}
+
+html[data-theme="dark"] {
+  --cs-bg: #0f1117;
+  --cs-surface: #181c27;
+  --cs-surface-2: #212738;
+  --cs-border: #2c354b;
+  --cs-text: #f1f5f9;
+  --cs-muted: #94a3b8;
+  --cs-accent: #60a5fa;
+}
+html[data-theme="oled"] {
+  --cs-bg: #000000;
+  --cs-surface: #0a0a0a;
+  --cs-surface-2: #141416;
+  --cs-border: #27272a;
+  --cs-text: #ffffff;
+  --cs-muted: #a1a1aa;
+  --cs-accent: #60a5fa;
+}
+
+html[data-theme="dark"] body.cs-light-origin [class*="-container"],
+html[data-theme="dark"] body.cs-light-origin .container,
+html[data-theme="dark"] body.cs-light-origin .grid-main,
+html[data-theme="dark"] body.cs-light-origin .content,
+html[data-theme="oled"] body.cs-light-origin [class*="-container"],
+html[data-theme="oled"] body.cs-light-origin .container,
+html[data-theme="oled"] body.cs-light-origin .grid-main,
+html[data-theme="oled"] body.cs-light-origin .content {
+  background: var(--cs-bg) !important;
+  color: var(--cs-text) !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .card,
+html[data-theme="dark"] body.cs-light-origin .input-panel,
+html[data-theme="dark"] body.cs-light-origin .result-panel,
+html[data-theme="dark"] body.cs-light-origin .patient-info,
+html[data-theme="dark"] body.cs-light-origin .tab-content,
+html[data-theme="dark"] body.cs-light-origin .score-card,
+html[data-theme="dark"] body.cs-light-origin .metric-badge,
+html[data-theme="dark"] body.cs-light-origin .info-box,
+html[data-theme="dark"] body.cs-light-origin .echo-card,
+html[data-theme="dark"] body.cs-light-origin .protocol-box,
+html[data-theme="dark"] body.cs-light-origin .summary-card,
+html[data-theme="oled"] body.cs-light-origin .card,
+html[data-theme="oled"] body.cs-light-origin .input-panel,
+html[data-theme="oled"] body.cs-light-origin .result-panel,
+html[data-theme="oled"] body.cs-light-origin .patient-info,
+html[data-theme="oled"] body.cs-light-origin .tab-content,
+html[data-theme="oled"] body.cs-light-origin .score-card,
+html[data-theme="oled"] body.cs-light-origin .metric-badge,
+html[data-theme="oled"] body.cs-light-origin .info-box,
+html[data-theme="oled"] body.cs-light-origin .echo-card,
+html[data-theme="oled"] body.cs-light-origin .protocol-box,
+html[data-theme="oled"] body.cs-light-origin .summary-card {
+  background: var(--cs-surface) !important;
+  border-color: var(--cs-border) !important;
+  color: var(--cs-text) !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .card-header,
+html[data-theme="dark"] body.cs-light-origin .step-title,
+html[data-theme="dark"] body.cs-light-origin .gauge-track,
+html[data-theme="dark"] body.cs-light-origin .pill,
+html[data-theme="dark"] body.cs-light-origin .nav-pill,
+html[data-theme="dark"] body.cs-light-origin .role-list,
+html[data-theme="oled"] body.cs-light-origin .card-header,
+html[data-theme="oled"] body.cs-light-origin .step-title,
+html[data-theme="oled"] body.cs-light-origin .gauge-track,
+html[data-theme="oled"] body.cs-light-origin .pill,
+html[data-theme="oled"] body.cs-light-origin .nav-pill,
+html[data-theme="oled"] body.cs-light-origin .role-list {
+  background: var(--cs-surface-2) !important;
+  border-color: var(--cs-border) !important;
+  color: var(--cs-accent) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .role-list,
+html[data-theme="oled"] body.cs-light-origin .role-list {
+  color: var(--cs-text) !important;
+}
+
+/* PPM strategy, info, warn, and BMI boxes */
+html[data-theme="dark"] body.cs-light-origin .warn-note,
+html[data-theme="oled"] body.cs-light-origin .warn-note {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #fde68a !important;
+}
+html[data-theme="dark"] body.cs-light-origin .info-note,
+html[data-theme="oled"] body.cs-light-origin .info-note {
+  background: rgba(59, 130, 246, 0.14) !important;
+  color: #bfdbfe !important;
+  border-left-color: #60a5fa !important;
+}
+html[data-theme="dark"] body.cs-light-origin .strategy-box,
+html[data-theme="oled"] body.cs-light-origin .strategy-box {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #fde68a !important;
+  border-left-color: #f59e0b !important;
+}
+html[data-theme="dark"] body.cs-light-origin .strategy-box li,
+html[data-theme="oled"] body.cs-light-origin .strategy-box li {
+  color: #fde68a !important;
+}
+html[data-theme="dark"] body.cs-light-origin .bmi-badge,
+html[data-theme="oled"] body.cs-light-origin .bmi-badge {
+  background: rgba(167, 139, 250, 0.18) !important;
+  color: #ddd6fe !important;
+}
+
+/* Semantic helpers for inline-cleaned light pages */
+.info-box-blue {
+  background: #f0f8ff;
+  border-left-color: #3b6ff5;
+}
+.info-box-teal {
+  background: #eff7f9;
+}
+.cs-muted-inline {
+  color: #4a6a80;
+}
+.ref-link {
+  color: #1a4d6b;
+}
+
+html[data-theme="dark"] body.cs-light-origin .info-box-blue,
+html[data-theme="oled"] body.cs-light-origin .info-box-blue {
+  background: rgba(59, 130, 246, 0.14) !important;
+  color: #dbeafe !important;
+  border-left-color: #60a5fa !important;
+}
+html[data-theme="dark"] body.cs-light-origin .info-box-teal,
+html[data-theme="oled"] body.cs-light-origin .info-box-teal {
+  background: rgba(20, 184, 166, 0.14) !important;
+  color: #ccfbf1 !important;
+  border-left-color: #2dd4bf !important;
+}
+html[data-theme="dark"] body.cs-light-origin .ref-link,
+html[data-theme="oled"] body.cs-light-origin .ref-link {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .important-box,
+html[data-theme="dark"] body.cs-light-origin .warning-box,
+html[data-theme="dark"] body.cs-light-origin .alert-box,
+html[data-theme="oled"] body.cs-light-origin .important-box,
+html[data-theme="oled"] body.cs-light-origin .warning-box,
+html[data-theme="oled"] body.cs-light-origin .alert-box {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #fde68a !important;
+  border-left-color: #f59e0b !important;
+}
+html[data-theme="dark"] body.cs-light-origin .important-box strong,
+html[data-theme="dark"] body.cs-light-origin .warning-box strong,
+html[data-theme="oled"] body.cs-light-origin .important-box strong,
+html[data-theme="oled"] body.cs-light-origin .warning-box strong {
+  color: #fbbf24 !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .danger-box,
+html[data-theme="dark"] body.cs-light-origin .critical-box,
+html[data-theme="oled"] body.cs-light-origin .danger-box,
+html[data-theme="oled"] body.cs-light-origin .critical-box {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #fecaca !important;
+  border-left-color: #ef4444 !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin h1:not(.header h1),
+html[data-theme="dark"] body.cs-light-origin h2,
+html[data-theme="dark"] body.cs-light-origin h3,
+html[data-theme="dark"] body.cs-light-origin h4,
+html[data-theme="dark"] body.cs-light-origin .section-title,
+html[data-theme="dark"] body.cs-light-origin .subsection-title,
+html[data-theme="oled"] body.cs-light-origin h1:not(.header h1),
+html[data-theme="oled"] body.cs-light-origin h2,
+html[data-theme="oled"] body.cs-light-origin h3,
+html[data-theme="oled"] body.cs-light-origin h4,
+html[data-theme="oled"] body.cs-light-origin .section-title,
+html[data-theme="oled"] body.cs-light-origin .subsection-title {
+  color: var(--cs-text) !important;
+  border-bottom-color: var(--cs-border) !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin p,
+html[data-theme="dark"] body.cs-light-origin li,
+html[data-theme="dark"] body.cs-light-origin label,
+html[data-theme="dark"] body.cs-light-origin .footnote,
+html[data-theme="dark"] body.cs-light-origin .cs-muted-inline,
+html[data-theme="oled"] body.cs-light-origin p,
+html[data-theme="oled"] body.cs-light-origin li,
+html[data-theme="oled"] body.cs-light-origin label,
+html[data-theme="oled"] body.cs-light-origin .footnote,
+html[data-theme="oled"] body.cs-light-origin .cs-muted-inline {
+  color: var(--cs-muted) !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin strong,
+html[data-theme="dark"] body.cs-light-origin b,
+html[data-theme="dark"] body.cs-light-origin .eoai-value,
+html[data-theme="oled"] body.cs-light-origin strong,
+html[data-theme="oled"] body.cs-light-origin b,
+html[data-theme="oled"] body.cs-light-origin .eoai-value {
+  color: var(--cs-text) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .eoai-value,
+html[data-theme="oled"] body.cs-light-origin .eoai-value {
+  color: var(--cs-accent) !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin input,
+html[data-theme="dark"] body.cs-light-origin select,
+html[data-theme="dark"] body.cs-light-origin textarea,
+html[data-theme="oled"] body.cs-light-origin input,
+html[data-theme="oled"] body.cs-light-origin select,
+html[data-theme="oled"] body.cs-light-origin textarea {
+  background: var(--cs-surface-2) !important;
+  color: var(--cs-text) !important;
+  border-color: var(--cs-border) !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin th,
+html[data-theme="oled"] body.cs-light-origin th {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: var(--cs-border) !important;
+}
+html[data-theme="dark"] body.cs-light-origin td,
+html[data-theme="oled"] body.cs-light-origin td {
+  color: var(--cs-muted) !important;
+  border-color: var(--cs-border) !important;
+}
+html[data-theme="dark"] body.cs-light-origin tr:hover td,
+html[data-theme="oled"] body.cs-light-origin tr:hover td {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Preserve readable semantic status pills in PPM & Pediatric Doses */
+html[data-theme="dark"] body.cs-light-origin .no-ppm,
+html[data-theme="oled"] body.cs-light-origin .no-ppm {
+  background: rgba(34, 197, 94, 0.16) !important;
+  color: #4ade80 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .acceptable-ppm,
+html[data-theme="oled"] body.cs-light-origin .acceptable-ppm {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] body.cs-light-origin .moderate-ppm,
+html[data-theme="oled"] body.cs-light-origin .moderate-ppm {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fbbf24 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .severe-ppm,
+html[data-theme="oled"] body.cs-light-origin .severe-ppm {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .meta-calculated,
+html[data-theme="oled"] body.cs-light-origin .meta-calculated {
+  background: rgba(34, 197, 94, 0.14) !important;
+  border-color: rgba(34, 197, 94, 0.35) !important;
+  color: #4ade80 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .meta-calculated.et-box,
+html[data-theme="oled"] body.cs-light-origin .meta-calculated.et-box {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  color: #60a5fa !important;
+}
+
+/* Pediatric doses dark/oled table badges & mobile row headers */
+html[data-theme="dark"] body.cs-light-origin .theme-resus .dose-value,
+html[data-theme="oled"] body.cs-light-origin .theme-resus .dose-value {
+  background: rgba(239, 68, 68, 0.16) !important; color: #fca5a5 !important; border-color: rgba(239, 68, 68, 0.35) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .theme-intub .dose-value,
+html[data-theme="oled"] body.cs-light-origin .theme-intub .dose-value {
+  background: rgba(167, 139, 250, 0.16) !important; color: #ddd6fe !important; border-color: rgba(167, 139, 250, 0.35) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .theme-sedation .dose-value,
+html[data-theme="oled"] body.cs-light-origin .theme-sedation .dose-value {
+  background: rgba(20, 184, 166, 0.16) !important; color: #5eead4 !important; border-color: rgba(20, 184, 166, 0.35) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .theme-drips .dose-value,
+html[data-theme="oled"] body.cs-light-origin .theme-drips .dose-value {
+  background: rgba(59, 130, 246, 0.16) !important; color: #93c5fd !important; border-color: rgba(59, 130, 246, 0.35) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .theme-various .dose-value,
+html[data-theme="oled"] body.cs-light-origin .theme-various .dose-value {
+  background: rgba(249, 115, 22, 0.16) !important; color: #fdba74 !important; border-color: rgba(249, 115, 22, 0.35) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .theme-abx .dose-value,
+html[data-theme="oled"] body.cs-light-origin .theme-abx .dose-value {
+  background: rgba(34, 197, 94, 0.16) !important; color: #86efac !important; border-color: rgba(34, 197, 94, 0.35) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .info,
+html[data-theme="oled"] body.cs-light-origin .info {
+  color: var(--cs-muted) !important;
+}
+@media (max-width: 640px) {
+  html[data-theme="dark"] body.cs-light-origin td:first-child,
+  html[data-theme="oled"] body.cs-light-origin td:first-child {
+    color: var(--cs-text) !important;
+    border-bottom-color: var(--cs-border) !important;
+  }
+  html[data-theme="dark"] body.cs-light-origin tr,
+  html[data-theme="oled"] body.cs-light-origin tr {
+    border-color: var(--cs-border) !important;
+  }
+}
+
+/* ── 6. MOBILE RESPONSIVENESS (<= 720px) ─────────────────── */
+@media (max-width: 720px) {
+  body {
+    padding: 8px 6px !important;
+    font-size: 14px;
+  }
+
+  .page, .main-content, .content {
+    padding: 12px 10px 36px !important;
+  }
+
+  .hdr, .header {
+    padding: 16px 14px !important;
+  }
+  .hdr-title, .header h1 {
+    font-size: clamp(17px, 4.8vw, 22px) !important;
+    line-height: 1.25 !important;
+  }
+  .sh h2, h2 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Collapse multi-column grids to single column */
+  .g2, .g3, .g4, .g12, .g21,
+  .grid-2, .grid-2col, .grid-2cols, .two-columns,
+  .card-grid, .calc-grid, .chk-grid,
+  .patient-info, .divider, .duel {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .nv-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .duel-mid {
+    flex-direction: row !important;
+    width: 100% !important;
+    height: 30px !important;
+    padding: 0 10px !important;
+  }
+  .duel-mid-lbl {
+    writing-mode: horizontal-tb !important;
+    transform: none !important;
+  }
+  .duel-a, .duel-cp {
+    border-right: none !important;
+    border-bottom: 1px solid var(--rim) !important;
+  }
+  .duel-b, .duel-rcm {
+    border-left: none !important;
+  }
+
+  /* Flex layouts stack cleanly */
+  .grid-main,
+  .row-2col,
+  .row-3col,
+  .calc-row,
+  .row,
+  .score-panel,
+  .score-display,
+  .version-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 14px !important;
+  }
+
+  .input-panel, .result-panel, .calc-field {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 14px !important;
+  }
+
+  .card, .calc-panel, .calc-wrap {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  label {
+    min-width: 0 !important;
+  }
+  .unit-hint {
+    width: auto !important;
+    margin-left: 0 !important;
+  }
+  .input-group {
+    gap: 6px !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 16px !important; /* prevents iOS Safari zoom on focus */
+  }
+
+  /* Tables: allow header wrapping or clean scroll inside .cs-table-wrap */
+  table {
+    min-width: 0 !important;
+    font-size: 12.5px !important;
+  }
+  th, td {
+    padding: 8px 9px !important;
+  }
+  th {
+    white-space: normal !important;
+  }
+
+  /* Dose bars & range bars stack/wrap cleanly on phones */
+  .dose-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .dose-seg {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 6px 10px !important;
+    justify-content: flex-start !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  .dose-seg:last-child {
+    border-bottom: none !important;
+  }
+  .range-bar {
+    height: auto !important;
+    flex-wrap: wrap !important;
+  }
+  .rb-seg {
+    min-height: 24px;
+    padding: 3px 6px !important;
+  }
+}
