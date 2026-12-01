@@ -143,6 +143,7 @@ html[data-theme="oled"] {
   --info-light: #082f49 !important;
   --primary: #60a5fa !important;
   --primary-light: #1e3a8a !important;
+  --bg-tip: #1e1808 !important;
 }
 
 /* ── 4. LIGHT THEME FOR DARK-DESIGNED PAGES ──────────────── */
@@ -241,10 +242,15 @@ html[data-theme="light"] {
 }
 
 /* Keep dark hero banners crisp in light mode with white text */
-html[data-theme="light"] .hdr {
-  background-color: #0f2847 !important;
+html[data-theme="light"] .hdr,
+html[data-theme="light"] header.header {
+  background: #0f2847 !important;
   background-image: linear-gradient(135deg, #0f2847 0%, #1e3a5f 100%) !important;
   color: #f8fafc !important;
+}
+html[data-theme="light"] .hdr strong,
+html[data-theme="light"] header.header strong {
+  color: #fcd34d !important;
 }
 html[data-theme="light"] .hdr .hdr-title,
 html[data-theme="light"] .hdr .hdr-title span {
@@ -295,16 +301,84 @@ html[data-theme="light"] .trace-wrap svg[viewBox] {
   border-radius: 0;
 }
 
+/* Keep dark phonocardiogram monitor labels crisp in light mode */
+html[data-theme="light"] .phono .p-label {
+  color: #94a3b8 !important;
+}
+html[data-theme="light"] .phono .p-dim {
+  color: #cbd5e1 !important;
+}
+
+/* Light-mode orange tag contrast boost (heparin.html) */
+html[data-theme="light"] .tag-orange {
+  color: #c2410c !important;
+}
+
+/* Dark/OLED button & result contrast fixes for dark-designed pages */
+html[data-theme="dark"] .diagnosis.rejected,
+html[data-theme="oled"] .diagnosis.rejected {
+  color: #fca5a5 !important;
+}
+html[data-theme="dark"] .art-block {
+  background: #0f172a !important;
+}
+html[data-theme="dark"] .art-block .blue { color: #60a5fa !important; }
+html[data-theme="dark"] .art-block .red { color: #f87171 !important; }
+html[data-theme="oled"] .btn-calc,
+html[data-theme="oled"] .calc-btn,
+html[data-theme="oled"] .carousel-btn {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+html[data-theme="dark"] #recalcAdjustBtn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .class-badge.cb-3,
+html[data-theme="oled"] .class-badge.cb-3 {
+  color: #fecaca !important;
+  background: rgba(220, 38, 38, 0.25) !important;
+}
+html[data-theme="dark"] .inj-col li,
+html[data-theme="dark"] .inj-col p,
+html[data-theme="dark"] .card .box li,
+html[data-theme="dark"] .card .box p {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .ritem .rl,
+html[data-theme="dark"] .ritem .ru,
+html[data-theme="dark"] .ritem > div:not(.rv),
+html[data-theme="dark"] .r-label,
+html[data-theme="dark"] .r-unit,
+html[data-theme="oled"] .ritem .rl,
+html[data-theme="oled"] .ritem .ru,
+html[data-theme="oled"] .ritem > div:not(.rv),
+html[data-theme="oled"] .r-label,
+html[data-theme="oled"] .r-unit {
+  color: #b4c4de !important;
+}
+html[data-theme="dark"] a:not([class]),
+html[data-theme="oled"] a:not([class]),
+html[data-theme="dark"] .footnote a,
+html[data-theme="oled"] .footnote a {
+  color: #60a5fa !important;
+}
+html[data-theme="dark"] .badge.badge-recommend {
+  color: #86efac !important;
+}
+
 /* Ensure range-bar segments keep crisp text */
 .rb-seg {
   color: #0f172a;
 }
 .rb-seg.rb-crit,
 .rb-seg.rb-crit2 {
-  color: #ffffff;
+  background: #c81e32 !important;
+  color: #ffffff !important;
 }
 
-/* Light mode card polish */
+/* Light mode card polish & contrast fixes */
 html[data-theme="light"] .card,
 html[data-theme="light"] .calc-panel,
 html[data-theme="light"] .calc-wrap {
@@ -317,6 +391,25 @@ html[data-theme="light"] .calc-btn:hover,
 html[data-theme="light"] .btn-calc {
   color: #ffffff !important;
 }
+html[data-theme="light"] .abcde-letter.b-c { color: #9a3412 !important; }
+html[data-theme="light"] .abcde-letter.d-c { color: #854d0e !important; }
+html[data-theme="light"] .urgency.urg-i { color: #991b1b !important; }
+html[data-theme="light"] .diagnosis.rejected {
+  color: #b91c1c !important;
+  background: #fee2e2 !important;
+}
+html[data-theme="light"] .class-badge.cb-3 {
+  color: #991b1b !important;
+  background: #fee2e2 !important;
+}
+html[data-theme="light"] .tag.tag-blue { color: #0369a1 !important; }
+html[data-theme="light"] body.cs-light-origin .meta-calculated { color: #15803d !important; }
+html[data-theme="light"] body.cs-light-origin .theme-various .dose-value { color: #c2410c !important; }
+html[data-theme="light"] body.cs-light-origin .theme-abx .dose-value { color: #15803d !important; }
+html[data-theme="light"] body.cs-light-origin .cs-muted-inline,
+html[data-theme="light"] body.cs-light-origin .gauge-label { color: #3b556e !important; }
+html[data-theme="light"] body.cs-light-origin .footnote { color: #475569 !important; }
+html[data-theme="light"] body.cs-light-origin .warn-note { color: #92400e !important; }
 
 /* ── 5. DARK & OLED THEME FOR LIGHT-DESIGNED PAGES ───────── */
 /* Applies cleanly to ppm, acls2025, alter_coagulation, cardiac-acls, cardiac-echo, picco, pediatric-doses */
@@ -358,24 +451,28 @@ html[data-theme="oled"] body.cs-light-origin .content {
 }
 
 html[data-theme="dark"] body.cs-light-origin .card,
+html[data-theme="dark"] body.cs-light-origin .card-content,
 html[data-theme="dark"] body.cs-light-origin .input-panel,
 html[data-theme="dark"] body.cs-light-origin .result-panel,
 html[data-theme="dark"] body.cs-light-origin .patient-info,
 html[data-theme="dark"] body.cs-light-origin .tab-content,
 html[data-theme="dark"] body.cs-light-origin .score-card,
 html[data-theme="dark"] body.cs-light-origin .metric-badge,
-html[data-theme="dark"] body.cs-light-origin .info-box,
+html[data-theme="dark"] body.cs-light-origin .toc,
+html[data-theme="dark"] body.cs-light-origin .valve-list,
 html[data-theme="dark"] body.cs-light-origin .echo-card,
 html[data-theme="dark"] body.cs-light-origin .protocol-box,
 html[data-theme="dark"] body.cs-light-origin .summary-card,
 html[data-theme="oled"] body.cs-light-origin .card,
+html[data-theme="oled"] body.cs-light-origin .card-content,
 html[data-theme="oled"] body.cs-light-origin .input-panel,
 html[data-theme="oled"] body.cs-light-origin .result-panel,
 html[data-theme="oled"] body.cs-light-origin .patient-info,
 html[data-theme="oled"] body.cs-light-origin .tab-content,
 html[data-theme="oled"] body.cs-light-origin .score-card,
 html[data-theme="oled"] body.cs-light-origin .metric-badge,
-html[data-theme="oled"] body.cs-light-origin .info-box,
+html[data-theme="oled"] body.cs-light-origin .toc,
+html[data-theme="oled"] body.cs-light-origin .valve-list,
 html[data-theme="oled"] body.cs-light-origin .echo-card,
 html[data-theme="oled"] body.cs-light-origin .protocol-box,
 html[data-theme="oled"] body.cs-light-origin .summary-card {
@@ -385,17 +482,25 @@ html[data-theme="oled"] body.cs-light-origin .summary-card {
 }
 
 html[data-theme="dark"] body.cs-light-origin .card-header,
+html[data-theme="dark"] body.cs-light-origin .card-summary,
 html[data-theme="dark"] body.cs-light-origin .step-title,
 html[data-theme="dark"] body.cs-light-origin .gauge-track,
 html[data-theme="dark"] body.cs-light-origin .pill,
 html[data-theme="dark"] body.cs-light-origin .nav-pill,
 html[data-theme="dark"] body.cs-light-origin .role-list,
+html[data-theme="dark"] body.cs-light-origin .grade-badge,
+html[data-theme="dark"] body.cs-light-origin .threshold-tag,
+html[data-theme="dark"] body.cs-light-origin code,
 html[data-theme="oled"] body.cs-light-origin .card-header,
+html[data-theme="oled"] body.cs-light-origin .card-summary,
 html[data-theme="oled"] body.cs-light-origin .step-title,
 html[data-theme="oled"] body.cs-light-origin .gauge-track,
 html[data-theme="oled"] body.cs-light-origin .pill,
 html[data-theme="oled"] body.cs-light-origin .nav-pill,
-html[data-theme="oled"] body.cs-light-origin .role-list {
+html[data-theme="oled"] body.cs-light-origin .role-list,
+html[data-theme="oled"] body.cs-light-origin .grade-badge,
+html[data-theme="oled"] body.cs-light-origin .threshold-tag,
+html[data-theme="oled"] body.cs-light-origin code {
   background: var(--cs-surface-2) !important;
   border-color: var(--cs-border) !important;
   color: var(--cs-accent) !important;
@@ -404,32 +509,67 @@ html[data-theme="dark"] body.cs-light-origin .role-list,
 html[data-theme="oled"] body.cs-light-origin .role-list {
   color: var(--cs-text) !important;
 }
+html[data-theme="dark"] body.cs-light-origin .toc a,
+html[data-theme="oled"] body.cs-light-origin .toc a {
+  color: var(--cs-accent) !important;
+}
+
+/* PPM valve list items in dark/oled */
+html[data-theme="dark"] body.cs-light-origin .valve-item,
+html[data-theme="oled"] body.cs-light-origin .valve-item {
+  background: var(--cs-surface-2) !important;
+  color: var(--cs-text) !important;
+}
+html[data-theme="dark"] body.cs-light-origin .valve-optimal,
+html[data-theme="oled"] body.cs-light-origin .valve-optimal {
+  background: #0d2818 !important;
+  border-left-color: #22c55e !important;
+  color: #dcfce7 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .valve-acceptable,
+html[data-theme="oled"] body.cs-light-origin .valve-acceptable {
+  background: #13233a !important;
+  border-left-color: #3b82f6 !important;
+  color: #dbeafe !important;
+}
+html[data-theme="dark"] body.cs-light-origin .valve-moderate,
+html[data-theme="oled"] body.cs-light-origin .valve-moderate {
+  background: #2b2110 !important;
+  border-left-color: #f59e0b !important;
+  color: #fef3c7 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .valve-mismatch,
+html[data-theme="oled"] body.cs-light-origin .valve-mismatch {
+  background: #2f1417 !important;
+  border-left-color: #ef4444 !important;
+  color: #fee2e2 !important;
+}
 
 /* PPM strategy, info, warn, and BMI boxes */
 html[data-theme="dark"] body.cs-light-origin .warn-note,
 html[data-theme="oled"] body.cs-light-origin .warn-note {
-  background: rgba(245, 158, 11, 0.14) !important;
-  color: #fde68a !important;
+  background: #2b2110 !important;
+  color: #fef3c7 !important;
 }
 html[data-theme="dark"] body.cs-light-origin .info-note,
 html[data-theme="oled"] body.cs-light-origin .info-note {
-  background: rgba(59, 130, 246, 0.14) !important;
-  color: #bfdbfe !important;
-  border-left-color: #60a5fa !important;
+  background: #13233a !important;
+  color: #e0f2fe !important;
+  border-left-color: #38bdf8 !important;
 }
 html[data-theme="dark"] body.cs-light-origin .strategy-box,
 html[data-theme="oled"] body.cs-light-origin .strategy-box {
-  background: rgba(245, 158, 11, 0.12) !important;
-  color: #fde68a !important;
+  background: #2b2110 !important;
+  color: #fef3c7 !important;
   border-left-color: #f59e0b !important;
 }
 html[data-theme="dark"] body.cs-light-origin .strategy-box li,
 html[data-theme="oled"] body.cs-light-origin .strategy-box li {
-  color: #fde68a !important;
+  color: #fef3c7 !important;
 }
 html[data-theme="dark"] body.cs-light-origin .bmi-badge,
 html[data-theme="oled"] body.cs-light-origin .bmi-badge {
-  background: rgba(167, 139, 250, 0.18) !important;
+  background: #251b3d !important;
   color: #ddd6fe !important;
 }
 
@@ -448,47 +588,100 @@ html[data-theme="oled"] body.cs-light-origin .bmi-badge {
   color: #1a4d6b;
 }
 
-html[data-theme="dark"] body.cs-light-origin .info-box-blue,
-html[data-theme="oled"] body.cs-light-origin .info-box-blue {
-  background: rgba(59, 130, 246, 0.14) !important;
-  color: #dbeafe !important;
-  border-left-color: #60a5fa !important;
-}
-html[data-theme="dark"] body.cs-light-origin .info-box-teal,
-html[data-theme="oled"] body.cs-light-origin .info-box-teal {
-  background: rgba(20, 184, 166, 0.14) !important;
-  color: #ccfbf1 !important;
-  border-left-color: #2dd4bf !important;
-}
 html[data-theme="dark"] body.cs-light-origin .ref-link,
 html[data-theme="oled"] body.cs-light-origin .ref-link {
   color: #93c5fd !important;
 }
 
+/* Solid dark-tinted callout boxes (never bleed through parent backgrounds) */
 html[data-theme="dark"] body.cs-light-origin .important-box,
 html[data-theme="dark"] body.cs-light-origin .warning-box,
-html[data-theme="dark"] body.cs-light-origin .alert-box,
+html[data-theme="dark"] body.cs-light-origin .info-box,
 html[data-theme="oled"] body.cs-light-origin .important-box,
 html[data-theme="oled"] body.cs-light-origin .warning-box,
-html[data-theme="oled"] body.cs-light-origin .alert-box {
-  background: rgba(245, 158, 11, 0.14) !important;
-  color: #fde68a !important;
+html[data-theme="oled"] body.cs-light-origin .info-box {
+  background: #2b2110 !important;
+  color: #fef3c7 !important;
   border-left-color: #f59e0b !important;
+}
+html[data-theme="dark"] body.cs-light-origin .important-box p,
+html[data-theme="dark"] body.cs-light-origin .important-box li,
+html[data-theme="dark"] body.cs-light-origin .warning-box p,
+html[data-theme="dark"] body.cs-light-origin .warning-box li,
+html[data-theme="dark"] body.cs-light-origin .info-box p,
+html[data-theme="dark"] body.cs-light-origin .info-box li,
+html[data-theme="oled"] body.cs-light-origin .important-box p,
+html[data-theme="oled"] body.cs-light-origin .important-box li,
+html[data-theme="oled"] body.cs-light-origin .warning-box p,
+html[data-theme="oled"] body.cs-light-origin .warning-box li,
+html[data-theme="oled"] body.cs-light-origin .info-box p,
+html[data-theme="oled"] body.cs-light-origin .info-box li {
+  color: #fef3c7 !important;
 }
 html[data-theme="dark"] body.cs-light-origin .important-box strong,
 html[data-theme="dark"] body.cs-light-origin .warning-box strong,
+html[data-theme="dark"] body.cs-light-origin .info-box strong,
 html[data-theme="oled"] body.cs-light-origin .important-box strong,
-html[data-theme="oled"] body.cs-light-origin .warning-box strong {
-  color: #fbbf24 !important;
+html[data-theme="oled"] body.cs-light-origin .warning-box strong,
+html[data-theme="oled"] body.cs-light-origin .info-box strong {
+  color: #fcd34d !important;
 }
 
+html[data-theme="dark"] body.cs-light-origin .tip-box,
+html[data-theme="dark"] body.cs-light-origin .info-box-blue,
+html[data-theme="oled"] body.cs-light-origin .tip-box,
+html[data-theme="oled"] body.cs-light-origin .info-box-blue {
+  background: #13233a !important;
+  color: #e0f2fe !important;
+  border-left-color: #38bdf8 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .tip-box p,
+html[data-theme="dark"] body.cs-light-origin .tip-box li,
+html[data-theme="oled"] body.cs-light-origin .tip-box p,
+html[data-theme="oled"] body.cs-light-origin .tip-box li {
+  color: #e0f2fe !important;
+}
+html[data-theme="dark"] body.cs-light-origin .tip-box strong,
+html[data-theme="dark"] body.cs-light-origin .info-box-blue strong,
+html[data-theme="oled"] body.cs-light-origin .tip-box strong,
+html[data-theme="oled"] body.cs-light-origin .info-box-blue strong {
+  color: #7dd3fc !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .info-box-teal,
+html[data-theme="oled"] body.cs-light-origin .info-box-teal {
+  background: #0f2926 !important;
+  color: #ccfbf1 !important;
+  border-left-color: #2dd4bf !important;
+}
+html[data-theme="dark"] body.cs-light-origin .info-box-teal strong,
+html[data-theme="oled"] body.cs-light-origin .info-box-teal strong {
+  color: #5eead4 !important;
+}
+
+html[data-theme="dark"] body.cs-light-origin .alert-box,
 html[data-theme="dark"] body.cs-light-origin .danger-box,
 html[data-theme="dark"] body.cs-light-origin .critical-box,
+html[data-theme="oled"] body.cs-light-origin .alert-box,
 html[data-theme="oled"] body.cs-light-origin .danger-box,
 html[data-theme="oled"] body.cs-light-origin .critical-box {
-  background: rgba(239, 68, 68, 0.15) !important;
-  color: #fecaca !important;
+  background: #2f1417 !important;
+  color: #fee2e2 !important;
   border-left-color: #ef4444 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .alert-box p,
+html[data-theme="dark"] body.cs-light-origin .alert-box li,
+html[data-theme="oled"] body.cs-light-origin .alert-box p,
+html[data-theme="oled"] body.cs-light-origin .alert-box li {
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] body.cs-light-origin .alert-box strong,
+html[data-theme="dark"] body.cs-light-origin .danger-box strong,
+html[data-theme="dark"] body.cs-light-origin .critical-box strong,
+html[data-theme="oled"] body.cs-light-origin .alert-box strong,
+html[data-theme="oled"] body.cs-light-origin .danger-box strong,
+html[data-theme="oled"] body.cs-light-origin .critical-box strong {
+  color: #fca5a5 !important;
 }
 
 html[data-theme="dark"] body.cs-light-origin h1:not(.header h1),
