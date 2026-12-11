@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!--
+metadata:
+  id: chd-atlas
+  title: "Врождённые пороки сердца — анатомия, эмбриология и номенклатура"
+  tags: [впс, врождённые пороки, анатомия, эмбриология, номенклатура, ipccc, фалло, тма, дмжп, дмпп, авк, гетеротаксия]
+  visible: true
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Врождённые пороки сердца — анатомия, эмбриология и номенклатура (IPCCC / МКБ-11)</title>
+<style>
+/* ─── TOKENS ───────────────────────────────────────────────────── */
+:root {
+  --bg:#070d1a;--bg2:#0d1627;--bg3:#111e35;--bg4:#162440;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.025);
+  --text:#e2eaf8;--muted:#7b90b8;--dim:#4a5a78;
+
+  --gold:#f0c040;--gold2:#c99a20;
+  --red:#e85555;--red-dim:rgba(232,85,85,0.15);
+  --green:#42c47a;--green-dim:rgba(66,196,122,0.12);
+  --blue:#4c9fff;--blue-dim:rgba(76,159,255,0.12);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);
+  --teal:#2dd4bf;--teal-dim:rgba(45,212,191,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+
+  --r:14px;--r2:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(240,192,64,.3);color:#fff}
+
+/* ─── HEADER ───────────────────────────────────────────────────── */
+.header{position:sticky;top:0;z-index:300;background:rgba(7,13,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rim)}
+.header-inner{display:flex;align-items:center;padding:12px 24px;gap:12px}
+.logo{font-size:17px;font-weight:800;color:var(--gold);line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+
+/* TAB GRID */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:2px solid var(--rim);
+  padding:14px 20px;
+  position:sticky;top:53px;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:6px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.tg-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  background:var(--bg3);
+  border:1px solid var(--rim);
+  border-radius:12px;
+  padding:10px 6px 8px;
+  cursor:pointer;
+  transition:all .18s;
+  min-height:64px;
+}
+.tg-btn:hover{border-color:rgba(240,192,64,.4);background:rgba(240,192,64,.06)}
+.tg-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tg-icon{font-size:18px;line-height:1}
+.tg-label{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;letter-spacing:.01em}
+.tg-btn.active .tg-label{color:var(--gold)}
+.tg-btn:hover .tg-label{color:var(--text)}
+
+@media(max-width:860px){
+  .tab-grid-wrap{padding:10px 12px;top:49px}
+  .tab-grid{grid-template-columns:repeat(5,1fr)}
+  .tg-btn{padding:8px 4px 6px;min-height:56px;border-radius:10px}
+  .tg-icon{font-size:16px}
+  .tg-label{font-size:9px}
+}
+@media(max-width:400px){
+  .tab-grid{gap:4px}
+  .tg-btn{min-height:52px;padding:6px 3px}
+  .tg-icon{font-size:15px}
+  .tg-label{font-size:8.5px}
+}
+
+.page{max-width:1440px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:28px}
+.sh h2{font-size:28px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:800px}
+
+/* ─── GRID HELPERS ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+
+/* ─── CARD ──────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:var(--glass);pointer-events:none}
+.card-title{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-accent-red .card-title{color:var(--red)}
+.card-accent-green .card-title{color:var(--green)}
+.card-accent-blue .card-title{color:var(--blue)}
+.card-accent-amber .card-title{color:var(--amber)}
+.card-accent-teal .card-title{color:var(--teal)}
+.card-accent-purple .card-title{color:var(--purple)}
+.card-accent-gold .card-title{color:var(--gold)}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.7}
+.card ul,.card ol{padding-left:18px}
+.card li{margin-bottom:5px}
+.card-accent-red{border-top:3px solid var(--red)}
+.card-accent-green{border-top:3px solid var(--green)}
+.card-accent-blue{border-top:3px solid var(--blue)}
+.card-accent-amber{border-top:3px solid var(--amber)}
+.card-accent-teal{border-top:3px solid var(--teal)}
+.card-accent-purple{border-top:3px solid var(--purple)}
+.card-accent-gold{border-top:3px solid var(--gold)}
+
+/* ─── PEARL / ALERT ─────────────────────────────────────────────── */
+.pearl{background:rgba(240,192,64,0.07);border:1px solid rgba(240,192,64,0.25);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.pearl strong{color:var(--gold)}
+.alert-red{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-red strong{color:var(--red)}
+.alert-blue{background:var(--blue-dim);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-blue strong{color:var(--blue)}
+.alert-green{background:var(--green-dim);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-green strong{color:var(--green)}
+
+/* ─── TABLE ──────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);color:var(--gold);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em}
+td{padding:9px 14px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.up{color:var(--red)}.dn{color:var(--green)}.nc{color:var(--muted)}
+td strong{color:var(--text)}
+
+/* ─── BADGE ──────────────────────────────────────────────────────── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:40px;letter-spacing:.06em;margin-right:4px;margin-bottom:4px}
+.badge-red{background:var(--red-dim);color:var(--red)}
+.badge-green{background:var(--green-dim);color:var(--green)}
+.badge-blue{background:var(--blue-dim);color:var(--blue)}
+.badge-amber{background:var(--amber-dim);color:var(--amber)}
+.badge-teal{background:var(--teal-dim);color:var(--teal)}
+.badge-gold{background:rgba(240,192,64,0.12);color:var(--gold)}
+.badge-purple{background:var(--purple-dim);color:var(--purple)}
+
+.divider{height:1px;background:var(--rim);margin:32px 0}
+
+/* ─── PARAMETER STRIP (glance card) ─────────────────────────────── */
+.glance-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.glance-pill{background:var(--bg3);border:1px solid var(--rim);border-radius:40px;padding:8px 16px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.glance-pill b{color:var(--text)}
+.glance-pill .arrow-up{color:var(--red)}
+.glance-pill .arrow-dn{color:var(--green)}
+
+/* ─── EFFECT TREE ────────────────────────────────────────────────── */
+.tree{font-family:'Courier New', Courier, monospace;font-size:13px;line-height:1.9;background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);padding:18px 22px;color:var(--muted);overflow-x:auto;white-space:pre}
+.tree .node{color:var(--text)}
+.tree .up{color:var(--red)}.tree .dn{color:var(--green)}
+
+/* ─── INTERACTIVE SIM ────────────────────────────────────────────── */
+.sim-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;margin-bottom:24px}
+.sim-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.canvas-wrap{background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+canvas{display:block;max-width:100%;height:auto}
+.sliders{display:flex;flex-direction:column;gap:16px;min-width:230px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mode-btn{background:var(--bg3);border:1px solid var(--rim);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s}
+.mode-btn:hover{border-color:var(--gold);color:var(--text)}
+.mode-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);color:var(--gold)}
+.sl-row{display:flex;flex-direction:column;gap:6px}
+.sl-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text)}
+.sl-label span:last-child{font-family:'Courier New', Courier, monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:4px;cursor:pointer}
+.diag-box{margin-top:16px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px 18px}
+.diag-box .dline{font-size:12.5px;margin-bottom:6px;color:var(--muted)}
+.diag-box .dline b{color:var(--gold)}
+.diag-box .dline:last-child{margin-bottom:0}
+
+/* ─── DECISION TREE TOOL ─────────────────────────────────────────── */
+.dt-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px}
+.dt-q{font-size:16px;color:var(--text);margin-bottom:16px;font-weight:600}
+.dt-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.dt-opt{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 16px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;text-align:left;width:100%}
+.dt-opt:hover{border-color:var(--gold);color:var(--text)}
+.dt-result{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:16px 20px;margin-top:8px}
+.dt-result.res-ok{border-color:var(--green);background:var(--green-dim)}
+.dt-result.res-caution{border-color:var(--amber);background:var(--amber-dim)}
+.dt-result.res-no{border-color:var(--red);background:var(--red-dim)}
+.dt-trail{font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+.dt-restart{margin-top:14px;background:var(--bg4);border:1px solid var(--rim);border-radius:var(--r);padding:8px 16px;cursor:pointer;color:var(--muted);font-size:12.5px}
+.dt-restart:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ─── CALCULATORS ────────────────────────────────────────────────── */
+.calc-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:18px 20px}
+.calc-card h4{font-size:13.5px;color:var(--gold);margin-bottom:12px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}
+.calc-row label{flex:1;color:var(--muted)}
+.calc-row input{width:90px;background:var(--bg);border:1px solid var(--rim);border-radius:6px;padding:5px 8px;color:var(--text);font-family:'Courier New', Courier, monospace;font-size:12.5px}
+.calc-out{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px;font-family:'Courier New', Courier, monospace;font-size:14px;color:var(--gold);text-align:center}
+.calc-out .unit{font-size:10px;color:var(--dim);display:block;margin-top:2px}
+
+.formula{font-family:'Courier New', Courier, monospace;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:12px 18px;margin:12px 0;font-size:13px;color:var(--teal);display:block}
+
+/* ─── KEY POINTS LIST ────────────────────────────────────────────── */
+.kp-list{list-style:none;padding:0;margin:0}
+.kp-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rim);font-size:14px;color:var(--muted)}
+.kp-list li:last-child{border-bottom:none}
+.kp-list .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px}
+
+/* ─── FLOW / ALGORITHM DIAGRAM ───────────────────────────────────── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0}
+.flow-step{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 18px;font-size:13px;color:var(--text);text-align:center;min-width:220px}
+.flow-step.warn{border-color:var(--red);background:var(--red-dim);color:var(--red)}
+.flow-arrow{color:var(--dim);font-size:16px;line-height:1}
+
+.footnote{text-align:center;font-size:12px;color:var(--dim);padding:40px 20px 0;border-top:1px solid var(--rim);margin-top:60px}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .g12,.g21{grid-template-columns:1fr}
+  .sim-top{grid-template-columns:1fr}
+  .sliders{flex-direction:column}
+  .header-inner{padding:10px 16px}
+  .page{padding:20px 16px 60px}
+  .sh h2{font-size:24px}
+}
+
+/* ─── CHD page extras ─── */
+.chapter-nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.chapter-nav button{background:var(--bg3);border:1px solid var(--rim);border-radius:12px;padding:10px 18px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
+.chapter-nav button:hover{border-color:var(--gold);color:var(--gold)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.wcard{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r);padding:14px}
+.wcard h4{font-size:14px;color:var(--gold);margin-bottom:2px}
+.wcard .sub{font-size:11.5px;color:var(--dim);margin-bottom:8px;font-family:'Courier New',monospace}
+.wcard p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:8px}
+.ru{color:var(--teal);font-size:12px}
+.mono{font-family:'Courier New',monospace;color:var(--teal)}
+.tl-box{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.tl-ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.tl-ctl input[type=range]{flex:1;min-width:220px}
+.tl-list{list-style:none;padding:0;margin:0}
+.tl-list li{padding:9px 0;border-bottom:1px solid var(--rim);font-size:13px}
+.tl-list li:last-child{border-bottom:none}
+.out-set{font-family:'Courier New',monospace;font-size:22px;color:var(--gold);font-weight:800}
+.out-name{font-size:17px;color:var(--text);font-weight:700;margin:4px 0 10px}
+.seg-out ul{padding-left:18px}.seg-out li{font-size:13px;color:var(--muted);margin-bottom:4px}
+.ref-list{font-size:12.5px;color:var(--muted);line-height:1.65;padding-left:18px}
+.ref-list li{margin-bottom:6px}
+.tbl-wrap table td:first-child{white-space:normal}
+@media(max-width:900px){.out-set{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">🫀 Атлас ВПС
+      <small>Врождённые пороки сердца — анатомия, эмбриология и номенклатура (IPCCC / МКБ-11)</small>
+    </div>
+  </div>
+</header>
+<div class="tab-grid-wrap">
+  <div class="tab-grid" id="tabGrid">
+    <button class="tg-btn active" onclick="gt(0,this)"><span class="tg-icon">🧭</span><span class="tg-label">Введение</span></button>
+    <button class="tg-btn" onclick="gt(1,this)"><span class="tg-icon">🫀</span><span class="tg-label">Нормальная анатомия</span></button>
+    <button class="tg-btn" onclick="gt(2,this)"><span class="tg-icon">⏱️</span><span class="tg-label">Эмбриология I</span></button>
+    <button class="tg-btn" onclick="gt(3,this)"><span class="tg-icon">🧱</span><span class="tg-label">Эмбриология II</span></button>
+    <button class="tg-btn" onclick="gt(4,this)"><span class="tg-icon">🩸</span><span class="tg-label">Эмбриология III</span></button>
+    <button class="tg-btn" onclick="gt(5,this)"><span class="tg-icon">🔗</span><span class="tg-label">Сегментарный анализ</span></button>
+    <button class="tg-btn" onclick="gt(6,this)"><span class="tg-icon">🔵</span><span class="tg-label">Предсердия и вены</span></button>
+    <button class="tg-btn" onclick="gt(7,this)"><span class="tg-icon">⚙️</span><span class="tg-label">АВ-стык и септы</span></button>
+    <button class="tg-btn" onclick="gt(8,this)"><span class="tg-icon">🎯</span><span class="tg-label">Магистральные артерии</span></button>
+    <button class="tg-btn" onclick="gt(9,this)"><span class="tg-icon">🌉</span><span class="tg-label">Дуга аорты и ОАП</span></button>
+    <button class="tg-btn" onclick="gt(10,this)"><span class="tg-icon">1️⃣</span><span class="tg-label">Единственный желудочек</span></button>
+    <button class="tg-btn" onclick="gt(11,this)"><span class="tg-icon">📚</span><span class="tg-label">Классификации и словарь</span></button>
+  </div>
+</div>
+<main class="page">
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>🧭 Введение — как читать сердце с врождённым пороком</h2>
+    <p>Единая система координат и три угла зрения. После изучения этого атласа вы сможете (1) описать любое сердце с помощью последовательного сегментарного анализа, (2) сопоставить каждый крупный порок с этапом эмбриогенеза, (3) свободно переходить между терминологией Van Praagh, Anderson, IPCCC/МКБ-11 и STS-EACTS, а также (4) применять физиологическую и клинико-анатомическую классификации современных рекомендаций.</p>
+  </div>
+
+  <div class="g21">
+    <div class="card card-accent-gold">
+      <div class="card-title">Главная идея</div>
+      <p>Сердце состоит из <strong style="color:var(--text)">трёх сегментов</strong> (предсердия, желудочки, магистральные артерии), соединённых <strong style="color:var(--text)">двумя стыками (соединениями)</strong> (атриовентрикулярным и вентрикуло-артериальным). Почти любой врождённый порок — это либо <em>неправильная сборка сегментов</em> (нарушение расположения или соединений), либо <em>дефект септации</em>, либо <em>аномалия клапана или сосуда</em>, либо <em>гипоплазия</em> одного из отделов — и каждому варианту соответствует конкретное событие эмбриогенеза.</p>
+      <div class="tree">ПРЕДСЕРДИЯ ──(АВ-соединение)── ЖЕЛУДОЧКИ ──(ВА-соединение)── МАГ. АРТЕРИИ
+ situs               тип / модус         тип / модус         взаимоотношение / ход
+ ушко                согласованное/несогл. согласованное/несогл. спиральный / параллельный
+ морфология          двойной приток/отсут. двойной выход/единств. сторона дуги</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Эпидемиология в двух словах</div>
+      <ul>
+        <li>Врождённые пороки сердца (ВПС) — самый частый врождённый дефект развития: распространённость при рождении ≈ <strong style="color:var(--text)">9 на 1000</strong> живорождённых (≈ 1%), и ещё выше, если учитывать малые аномалии и двустворчатый аортальный клапан</li>
+        <li>Около четверти пороков — <strong style="color:var(--text)">критические</strong> (требуют вмешательства в периоде новорождённости/грудном возрасте)</li>
+        <li>ДМЖП — самый частый изолированный порок; тетрада Фалло — самый частый «синий» порок после периода новорождённости; d-ТМА — самый частый цианотический порок, манифестирующий в первые дни жизни</li>
+        <li>В развитых странах число взрослых с ВПС уже превышает число детей — отсюда появление отдельных рекомендаций по взрослым ВПС (ESC 2020; ACC/AHA 2025)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Три угла зрения — они отвечают на разные вопросы</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Подход</th><th>На какой вопрос отвечает</th><th>Типичная лексика</th><th>Где применяется</th></tr>
+        <tr><td><strong>Анатомический (сегментарный)</strong></td><td>Что с чем соединено и как устроено?</td><td>situs, согласованное / несогласованное, двойной приток, двойной выход, {S,D,S}</td><td>Протоколы ЭхоКГ / КТ / МРТ, операционные журналы, кодирование IPCCC</td></tr>
+        <tr><td><strong>Эмбриологический</strong></td><td>Когда и почему отклонилось развитие?</td><td>петлеобразование, септация, конотрункус, нервный гребень, второе сердечное поле</td><td>Понимание сочетаний пороков, генетика, консультирование, хирургические ориентиры</td></tr>
+        <tr><td><strong>Физиологический</strong></td><td>Куда и как течёт кровь?</td><td>сброс (шунт), обструкция, смешивание, дуктус-зависимость, последовательный vs параллельный кровоток</td><td>Сортировка у постели больного, сроки вмешательства, клинические рекомендации</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:14px"><strong>Практическое правило:</strong> называйте порок анатомически, объясняйте его эмбриологически, а тактику выбирайте физиологически. Разногласия между учебниками почти всегда сводятся к тому, <em>какой именно угол зрения</em> используется.</div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Как складывалась современная номенклатура</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Период</th><th>Веха</th><th>Почему это важно</th></tr>
+        <tr><td>1936</td><td>Maude Abbott, <em>Atlas of Congenital Cardiac Disease</em></td><td>Первый систематический каталог врождённых пороков</td></tr>
+        <tr><td>1972</td><td>Van Praagh — <em>сегментарный подход</em>; нотация {A,B,C}</td><td>Позволяет описать любое сердце через сегменты и их взаимоотношения</td></tr>
+        <tr><td>1976</td><td>Shinebourne, Macartney, Anderson — <em>последовательная локализация камер</em></td><td>Морфологический метод: определять камеры по их собственным признакам, затем описывать соединения</td></tr>
+        <tr><td>1990-е–2000</td><td>Проект номенклатуры и базы данных STS/EACTS</td><td>Единые хирургические определения (например, типы ДМЖП 1–4); аудит исходов</td></tr>
+        <tr><td>2000-е–2017</td><td>Международное общество номенклатуры детских и ВПС → <strong>IPCCC</strong></td><td>Единый иерархический код с синонимами, сопоставленный с существующими системами</td></tr>
+        <tr><td>2018–2022</td><td><strong>МКБ-11 (ICD-11)</strong> принимает термины IPCCC (≈ 320 терминов, затем расширено); унифицированная номенклатура 2021</td><td>Клиническая и административная номенклатуры наконец объединены</td></tr>
+        <tr><td>2020 / 2025</td><td>Рекомендации ESC 2020 по ВПС у взрослых; <strong>ACC/AHA/HRS/ISACHD/SCAI 2025</strong> (заменяют 2018)</td><td>Современная классификация анатомической сложности и физиологической стадии (AP)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-teal">
+      <div class="card-title">Карта разделов</div>
+      <ul class="kp-list">
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Нормальная анатомия</strong> — морфологический метод; точка отсчёта</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Эмбриология I–III</strong> — трубка и петля; септация и клапаны; сосуды (интерактивная шкала времени)</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Сегментарный анализ</strong> — основа номенклатуры + интерактивный конструктор сердца</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Разделы по порокам</strong> — предсердия и вены, АВ-стык и септы, магистральные артерии, дуга аорты и ОАП, единственный желудочек и гетеротаксия</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Классификации и словарь</strong> — физиология, сложность, генетика, сводная таблица (RU / EN-IPCCC), самопроверка</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Условные обозначения</div>
+      <ul>
+        <li>Морфологические метки (ПП, ЛП, ПЖ, ЛЖ, Ао, ЛА) всегда означают <em>собственную морфологию камеры</em>, а не её пространственное положение</li>
+        <li>Схемы: <span style="color:var(--blue)">синий</span> = структуры системного венозного русла (ПП, ПЖ, ЛА); <span style="color:var(--red)">красный</span> = структуры легочного венозного русла (ЛП, ЛЖ, Ао); левая сторона рисунка = правая сторона пациента</li>
+        <li>Предпочтительные термины IPCCC/МКБ-11 даны первыми, далее общепринятые синонимы; английские эквиваленты отмечены <span class="ru">EN</span></li>
+        <li>Сроки эмбриогенеза указаны в <strong style="color:var(--text)">приблизительных днях после оплодотворения</strong>; в разных руководствах они могут отличаться на несколько суток</li>
+      </ul>
+    </div>
+  </div>
+<div class="chapter-nav"><span></span><button onclick="go(1)">Нормальная анатомия →</button></div>
+
+</section>
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🫀 Нормальная анатомия — морфологический метод</h2>
+    <p>Сердце с ВПС описывают, определяя каждую камеру по её <strong style="color:var(--text)">собственным постоянным морфологическим признакам</strong> — а не по тому, где она лежит, какой сосуд в неё впадает или с чем она соединена. Именно эти отношения и меняются при пороках.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-blue">
+      <div class="card-title">Предсердия — определяются по ушку</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th></th><th>Правое предсердие (ПП)</th><th>Левое предсердие (ЛП)</th></tr>
+          <tr><td><strong>Ушко</strong></td><td>Широкое, треугольное; широкое основание перехода в полость предсердия</td><td>Узкое, трубчатое, пальцевидное; суженный перешеек у основания</td></tr>
+          <tr><td><strong>Гребенчатые мышцы</strong></td><td>Охватывают преддверие трикуспидального клапана вплоть до пограничного гребня (crista terminalis)</td><td>Ограничены полостью ушка; преддверие гладкое</td></tr>
+          <tr><td><strong>Перегородочная поверхность</strong></td><td>Овальная ямка (край/лимб = складка вторичной перегородки)</td><td>Заслонка овального окна (первичная перегородка)</td></tr>
+          <tr><td><strong>Вены</strong></td><td>ВПВ, НПВ, коронарный синус (обычно)</td><td>Лёгочные вены (обычно четыре)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px;color:var(--dim);font-size:12.5px">Впадение вен <em>не является</em> надёжным признаком: лёгочные вены могут дренироваться в правое предсердие, а системные — в левое.</p>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Желудочки — три компонента</div>
+      <p>Каждый полноценный желудочек имеет <strong style="color:var(--text)">приточный</strong> (inlet), <strong style="color:var(--text)">верхушечно-трабекулярный</strong> и <strong style="color:var(--text)">выводной</strong> (outlet) отделы. Камера без приточного отдела является рудиментарной («выводной камерой»), а не самостоятельным желудочком.</p>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th></th><th>Правый желудочек (ПЖ)</th><th>Левый желудочек (ЛЖ)</th></tr>
+          <tr><td><strong>Трабекулы верхушки</strong></td><td>Грубые</td><td>Тонкие, нежные</td></tr>
+          <tr><td><strong>Перегородочная поверхность</strong></td><td>Септомаргинальная трабекула + модераторный пучок; септальные хорды трёхстворчатого клапана</td><td>Гладкая; нет септального прикрепления хорд</td></tr>
+          <tr><td><strong>АВ-клапан</strong></td><td>Трёхстворчатый (3 створки), фиброзное кольцо смещено апикальнее митрального</td><td>Митральный (2 створки), две группы папиллярных мышц</td></tr>
+          <tr><td><strong>Выводной отдел</strong></td><td>Мышечный инфундибулум (конус) отделяет АВ-клапан от полулунного</td><td>Фиброзное митрально-аортальное продолжение (контакт)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Клапаны и магистральные артерии</div>
+      <ul>
+        <li><strong style="color:var(--text)">АВ-клапан «принадлежит» своему желудочку</strong>: морфологически трёхстворчатый клапан всегда находится в правом желудочке, где бы этот желудочек ни располагался</li>
+        <li><strong style="color:var(--text)">Аорта</strong> — сосуд, отдающий коронарные артерии (из двух синусов, обращённых к лёгочному стволу) и ветви дуги к голове/верхним конечностям; <strong style="color:var(--text)">лёгочный ствол</strong> — сосуд, рано делящийся на правую и левую лёгочные артерии</li>
+        <li>Нормальное взаимоотношение: аортальный клапан расположен кзади и справа от клапана лёгочной артерии; сосуды <em>спирально</em> обвивают друг друга</li>
+        <li>Аортальный клапан «вклинен» между АВ-клапанами; клапан ЛА отделён от трёхстворчатого клапана мышечным инфундибулумом</li>
+      </ul>
+    </div>
+    <div class="card card-accent-gold">
+      <div class="card-title">Нормальная сегментарная формула</div>
+      <div class="out-set">{S,D,S}</div>
+      <ul style="margin-top:8px">
+        <li><strong style="color:var(--text)">S</strong> — situs solitus предсердий (ПП справа, ЛП слева)</li>
+        <li><strong style="color:var(--text)">D</strong> — D-петля (правая топология желудочков: ПЖ справа)</li>
+        <li><strong style="color:var(--text)">S</strong> — solitus-взаимоотношение магистральных артерий (спиральный ход)</li>
+        <li>АВ-соединение: согласованное (ПП→ПЖ, ЛП→ЛЖ) · ВА-соединение: согласованное (ПЖ→ЛА, ЛЖ→Ао)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Нормальные соединения — эталонные схемы</div>
+    <div class="wgrid">
+      <div class="wcard"><h4>Нормальное сердце</h4><div class="sub">{S,D,S} · согл. АВ · согл. ВА</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S"}'></div><p>Системная венозная кровь: ПП→ПЖ→ЛА. Лёгочная венозная кровь: ЛП→ЛЖ→Ао. Стрелки перекрещиваются: магистральные артерии идут спирально.</p></div>
+      <div class="wcard"><h4>Зеркальное сердце</h4><div class="sub">{I,L,I} · situs inversus totalis</div><div data-wire='{"situs":"I","loop":"L","av":"biv","va":"conc","rel":"I"}'></div><p>Вся пространственная ориентация зеркально обращена; соединения остаются согласованными. Истинный зеркальный situs inversus редко сочетается с тяжёлыми ВПС, в отличие от изолированной декстрокардии и гетеротаксии.</p></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Положение vs. расположение (situs) — не путайте</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Термин</th><th>Что описывает</th></tr>
+          <tr><td><strong>Левокардия / мезокардия / декстрокардия</strong></td><td>Где находится сердце в грудной клетке и куда направлена верхушка</td></tr>
+          <tr><td><strong>Situs solitus / inversus / ambiguus</strong></td><td>Собственное расположение (латеральность) предсердий и органов</td></tr>
+          <tr><td><strong>Декстропозиция</strong></td><td>Смещение нормально сформированного сердца вправо по внесердечной причине (например, гипоплазия правого лёгкого, синдром ятагана)</td></tr>
+          <tr><td><strong>Топология желудочков</strong></td><td>Правосторонняя (D) или левосторонняя (L) хиральность желудочковой петли</td></tr>
+        </table>
+      </div>
+      <div class="pearl" style="margin:12px 0 0"><strong>Пример:</strong> «декстрокардия при situs solitus» (изолированная декстрокардия) — принципиально иная и, как правило, гораздо более сложная ситуация, чем «декстрокардия при situs inversus».</div>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Фетальное кровообращение → что остаётся после рождения</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Фетальная структура</th><th>Постнатальный рудимент</th></tr>
+          <tr><td>Овальное окно</td><td>Овальная ямка (анатомическое закрытие не всегда полно: ООО сохраняется примерно у четверти взрослых)</td></tr>
+          <tr><td>Артериальный проток</td><td>Артериальная связка</td></tr>
+          <tr><td>Венозный проток (Аранциев)</td><td>Венозная связка</td></tr>
+          <tr><td>Пупочная вена</td><td>Круглая связка печени</td></tr>
+          <tr><td>Пупочные артерии</td><td>Медиальные пупочные связки</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Пороки, зависящие от фетальных шунтов (дуктус для системного кровотока при СГЛОС/ПДА/критической КоА; дуктус для лёгочного кровотока при критическом стенозе ЛА/АЛА), манифестируют при закрытии протока — в первые дни жизни.</p>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Введение</button><button onclick="go(1)">Эмбриология I →</button></div>
+
+</section>
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>⏱️ Эмбриология I — от сердечного полумесяца до петли</h2>
+    <p>Сердце — первый функционирующий орган эмбриона. Критический период его закладки очень короток — примерно с 3-й по 8-ю неделю после оплодотворения, поэтому почти все структурные пороки «закладываются» к концу 8-й недели.</p>
+  </div>
+
+  <div class="tl-box">
+    <div class="card-title" style="margin-bottom:4px">Интерактивная шкала времени — что строится и какие пороки возникают при сбое</div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:8px">Полосы показывают приблизительное окно каждого процесса (дни после оплодотворения; стадии Карнеги выделены золотым). Передвигайте ползунок, чтобы увидеть активные процессы и связанные группы ВПС.</p>
+    <svg viewBox="0 0 980 470" xmlns="http://www.w3.org/2000/svg" id="tlSvg" style="width:100%;height:auto;display:block">
+<style>.tt{font-family:Segoe UI,system-ui,sans-serif;fill:#cdd6e6;font-size:12px}.tm{font-family:Segoe UI,system-ui,sans-serif;fill:#7b90b8;font-size:11px}</style>
+<rect x="314.3" y="48" width="100.4" height="348" fill="rgba(255,255,255,.035)"/>
+<text class="tm" x="364.6" y="42" text-anchor="middle">нед 3</text>
+<rect x="414.8" y="48" width="100.4" height="348" fill="rgba(255,255,255,.0)"/>
+<text class="tm" x="465.0" y="42" text-anchor="middle">нед 4</text>
+<rect x="515.2" y="48" width="100.4" height="348" fill="rgba(255,255,255,.035)"/>
+<text class="tm" x="565.4" y="42" text-anchor="middle">нед 5</text>
+<rect x="615.7" y="48" width="100.4" height="348" fill="rgba(255,255,255,.0)"/>
+<text class="tm" x="665.9" y="42" text-anchor="middle">нед 6</text>
+<rect x="716.1" y="48" width="100.4" height="348" fill="rgba(255,255,255,.035)"/>
+<text class="tm" x="766.3" y="42" text-anchor="middle">нед 7</text>
+<rect x="816.5" y="48" width="100.4" height="348" fill="rgba(255,255,255,.0)"/>
+<text class="tm" x="866.7" y="42" text-anchor="middle">нед 8</text>
+<line x1="314.3" y1="48" x2="314.3" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="314.3" y="412" text-anchor="middle">15</text>
+<line x1="386.1" y1="48" x2="386.1" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="386.1" y="412" text-anchor="middle">20</text>
+<line x1="457.8" y1="48" x2="457.8" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="457.8" y="412" text-anchor="middle">25</text>
+<line x1="529.6" y1="48" x2="529.6" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="529.6" y="412" text-anchor="middle">30</text>
+<line x1="601.3" y1="48" x2="601.3" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="601.3" y="412" text-anchor="middle">35</text>
+<line x1="673.0" y1="48" x2="673.0" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="673.0" y="412" text-anchor="middle">40</text>
+<line x1="744.8" y1="48" x2="744.8" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="744.8" y="412" text-anchor="middle">45</text>
+<line x1="816.5" y1="48" x2="816.5" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="816.5" y="412" text-anchor="middle">50</text>
+<line x1="888.3" y1="48" x2="888.3" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="888.3" y="412" text-anchor="middle">55</text>
+<line x1="960.0" y1="48" x2="960.0" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="960.0" y="412" text-anchor="middle">60</text>
+<text class="tm" x="300" y="432">Дни после оплодотворения (акушерский срок по ПМ ≈ дни + 14)</text>
+<text class="tm" x="472.2" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS9</text>
+<line x1="472.2" y1="30" x2="472.2" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="500.9" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS10</text>
+<line x1="500.9" y1="30" x2="500.9" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="529.6" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS12</text>
+<line x1="529.6" y1="30" x2="529.6" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="587.0" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS14</text>
+<line x1="587.0" y1="30" x2="587.0" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="644.3" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS16</text>
+<line x1="644.3" y1="30" x2="644.3" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="673.0" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS17</text>
+<line x1="673.0" y1="30" x2="673.0" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="716.1" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS18</text>
+<line x1="716.1" y1="30" x2="716.1" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="902.6" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS23</text>
+<line x1="902.6" y1="30" x2="902.6" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tt" x="290" y="71.0" text-anchor="end" dominant-baseline="middle">Л–П паттернинг и закладка сердца</text>
+<rect x="328.7" y="60" width="100.4" height="19" rx="6" fill="#a78bfa" opacity=".78" id="tlBar0"/>
+<text class="tt" x="290" y="99.0" text-anchor="end" dominant-baseline="middle">Сердечная трубка; первые сокращения</text>
+<rect x="429.1" y="88" width="71.7" height="19" rx="6" fill="#4c9fff" opacity=".78" id="tlBar1"/>
+<text class="tt" x="290" y="127.0" text-anchor="end" dominant-baseline="middle">Петлеобразование (C- → S-петля)</text>
+<rect x="500.9" y="116" width="100.4" height="19" rx="6" fill="#2dd4bf" opacity=".78" id="tlBar2"/>
+<text class="tt" x="290" y="155.0" text-anchor="end" dominant-baseline="middle">Баллонирование камер и отделов</text>
+<rect x="529.6" y="144" width="172.2" height="19" rx="6" fill="#2dd4bf" opacity=".78" id="tlBar3"/>
+<text class="tt" x="290" y="183.0" text-anchor="end" dominant-baseline="middle">Септация предсердий (I → II)</text>
+<rect x="529.6" y="172" width="373.0" height="19" rx="6" fill="#f0c040" opacity=".78" id="tlBar4"/>
+<text class="tt" x="290" y="211.0" text-anchor="end" dominant-baseline="middle">Подушки АВ-канала и АВ-септация</text>
+<rect x="587.0" y="200" width="172.2" height="19" rx="6" fill="#f0c040" opacity=".78" id="tlBar5"/>
+<text class="tt" x="290" y="239.0" text-anchor="end" dominant-baseline="middle">Межжелудочковая перегородка (МЖП)</text>
+<rect x="558.3" y="228" width="344.3" height="19" rx="6" fill="#f0c040" opacity=".78" id="tlBar6"/>
+<text class="tt" x="290" y="267.0" text-anchor="end" dominant-baseline="middle">Септация выводного тракта</text>
+<rect x="615.7" y="256" width="143.5" height="19" rx="6" fill="#e85555" opacity=".78" id="tlBar7"/>
+<text class="tt" x="290" y="295.0" text-anchor="end" dominant-baseline="middle">Дуги аорты: закладка и ремоделинг</text>
+<rect x="500.9" y="284" width="401.7" height="19" rx="6" fill="#e85555" opacity=".78" id="tlBar8"/>
+<text class="tt" x="290" y="323.0" text-anchor="end" dominant-baseline="middle">Венозный полюс: синус и ЛВ</text>
+<rect x="529.6" y="312" width="287.0" height="19" rx="6" fill="#42c47a" opacity=".78" id="tlBar9"/>
+<text class="tt" x="290" y="351.0" text-anchor="end" dominant-baseline="middle">Клапаны (подушки, деламинация)</text>
+<rect x="673.0" y="340" width="287.0" height="19" rx="6" fill="#42c47a" opacity=".78" id="tlBar10"/>
+<text class="tt" x="290" y="379.0" text-anchor="end" dominant-baseline="middle">Врастание коронарных артерий</text>
+<rect x="701.7" y="368" width="200.9" height="19" rx="6" fill="#42c47a" opacity=".78" id="tlBar11"/>
+<line id="tlCursor" x1="529.6" y1="48" x2="529.6" y2="396" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>
+    <div class="tl-ctl"><label for="tlSlider" style="font-size:12.5px;color:var(--text);font-weight:600">День</label><input type="range" id="tlSlider" min="15" max="60" value="30">
+      <span style="font-size:13px;color:var(--muted)">день <b id="tlDay" style="color:var(--gold)">30</b> · нед. <b id="tlWeek" style="color:var(--gold)">4.3</b> после оплод. · гестационный срок ≈ <b id="tlGA" style="color:var(--gold)">44</b> д</span></div>
+    <ul class="tl-list" id="tlActive"></ul>
+    <p style="margin-top:10px;color:var(--dim);font-size:11.5px">Сроки приблизительны (± несколько суток) и основаны на 3D-реконструкциях стадий эмбриона человека и стандартных учебниках эмбриологии; первые сокращения в разных источниках датируют от ~21-го до ~28-го дня в зависимости от системы стадирования. Акушерский срок по последней менструации ≈ дни после оплодотворения + 14.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-purple">
+      <div class="card-title">1 · Спецификация и лево-правая асимметрия (≈ 16–23 дни)</div>
+      <ul>
+        <li>Кардиогенная мезодерма формирует <strong style="color:var(--text)">сердечный полумесяц</strong> с <strong style="color:var(--text)">первичным сердечным полем (ПСП / FHF)</strong> и <strong style="color:var(--text)">вторичным сердечным полем (ВСП / SHF)</strong></li>
+        <li>Эмбриональный <strong style="color:var(--text)">узелок</strong> (движение ресничек → сигнальный каскад Nodal/Lefty/Pitx2) задаёт лево-правую асимметрию</li>
+        <li>Сбой → <strong style="color:var(--text)">гетеротаксия</strong>, situs inversus, неопределённое расположение предсердий; классическая причина — цилиопатии (например, первичная цилиарная дискинезия)</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">2 · Первичная сердечная трубка (≈ 23–28 дни)</div>
+      <ul>
+        <li>Парные сердечные зачатки сливаются по средней линии в <strong style="color:var(--text)">линейную сердечную трубку</strong>; начинаются сокращения</li>
+        <li>Кровь поступает с венозного полюса и выходит через артериальный полюс; будущие камеры выстроены последовательно</li>
+        <li>Второе сердечное поле добавляет миокард к обоим полюсам — выводной тракт, ПЖ и часть предсердий, поэтому нарушения ВСП и нервного гребня дают <strong style="color:var(--text)">конотрункальные пороки</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Линейная сердечная трубка и её дериваты у взрослого</div>
+    <svg viewBox="0 0 980 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+<style>.a{font-family:Segoe UI,system-ui,sans-serif;fill:#e2eaf8;font-size:12.5px;font-weight:700}.b{font-family:Segoe UI,system-ui,sans-serif;fill:#cdd6e6;font-size:10.5px}.c{font-family:Segoe UI,system-ui,sans-serif;fill:#7b90b8;font-size:11px}</style>
+<defs><marker id="tubeArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b90b8"/></marker></defs>
+<text class="c" x="20" y="18">ВЕНОЗНЫЙ полюс (приток)</text><text class="c" x="960" y="18" text-anchor="end">АРТЕРИАЛЬНЫЙ полюс (отток)</text>
+<rect x="20.0" y="34" width="140" height="58" rx="14" fill="#42c47a" opacity="0.30" stroke="#42c47a" stroke-width="2"/>
+<text class="a" x="90.0" y="60" text-anchor="middle">Синус венозус</text>
+<text class="c" x="90.0" y="79" text-anchor="middle" style="fill:#42c47a">из ВСП (SHF)</text>
+<text class="b" x="90.0" y="112" text-anchor="middle">→ венозный синус ПП,</text>
+<text class="b" x="90.0" y="126" text-anchor="middle">коронарный синус, устья</text>
+<text class="b" x="90.0" y="140" text-anchor="middle">полых и лёгочных вен</text>
+<line x1="163.0" y1="63" x2="177.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="180.0" y="34" width="140" height="58" rx="14" fill="#4c9fff" opacity="0.30" stroke="#4c9fff" stroke-width="2"/>
+<text class="a" x="250.0" y="60" text-anchor="middle">Перв. предсердие</text>
+<text class="c" x="250.0" y="79" text-anchor="middle" style="fill:#4c9fff">из ПСП (FHF)</text>
+<text class="b" x="250.0" y="112" text-anchor="middle">→ ушки предсердий,</text>
+<text class="b" x="250.0" y="126" text-anchor="middle">трабекулярные стенки</text>
+<text class="b" x="250.0" y="140" text-anchor="middle">предсердий</text>
+<line x1="323.0" y1="63" x2="337.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="340.0" y="34" width="140" height="58" rx="14" fill="#f0c040" opacity="0.30" stroke="#f0c040" stroke-width="2"/>
+<text class="a" x="410.0" y="60" text-anchor="middle">АВ-канал</text>
+<text class="c" x="410.0" y="79" text-anchor="middle" style="fill:#f0c040">из ПСП (FHF)</text>
+<text class="b" x="410.0" y="112" text-anchor="middle">→ АВ-соединение, АВ-</text>
+<text class="b" x="410.0" y="126" text-anchor="middle">клапаны, АВ-перегородка</text>
+<line x1="483.0" y1="63" x2="497.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="500.0" y="34" width="140" height="58" rx="14" fill="#e85555" opacity="0.30" stroke="#e85555" stroke-width="2"/>
+<text class="a" x="570.0" y="60" text-anchor="middle">Первич. ЛЖ</text>
+<text class="c" x="570.0" y="79" text-anchor="middle" style="fill:#e85555">из ПСП (FHF)</text>
+<text class="b" x="570.0" y="112" text-anchor="middle">→ левый желудочек</text>
+<text class="b" x="570.0" y="126" text-anchor="middle">(приточный и верхуш.</text>
+<text class="b" x="570.0" y="140" text-anchor="middle">трабекулярный отделы)</text>
+<line x1="643.0" y1="63" x2="657.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="660.0" y="34" width="140" height="58" rx="14" fill="#a78bfa" opacity="0.30" stroke="#a78bfa" stroke-width="2"/>
+<text class="a" x="730.0" y="60" text-anchor="middle">Первич. ПЖ</text>
+<text class="c" x="730.0" y="79" text-anchor="middle" style="fill:#a78bfa">из ВСП (SHF)</text>
+<text class="b" x="730.0" y="112" text-anchor="middle">→ правый желудочек</text>
+<text class="b" x="730.0" y="126" text-anchor="middle">(приточный и верхуш.</text>
+<text class="b" x="730.0" y="140" text-anchor="middle">трабекулярный отделы)</text>
+<line x1="803.0" y1="63" x2="817.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="820.0" y="34" width="140" height="58" rx="14" fill="#fb923c" opacity="0.30" stroke="#fb923c" stroke-width="2"/>
+<text class="a" x="890.0" y="60" text-anchor="middle">Выводной тракт</text>
+<text class="c" x="890.0" y="79" text-anchor="middle" style="fill:#fb923c">из ВСП (SHF)</text>
+<text class="b" x="890.0" y="112" text-anchor="middle">→ инфундибулум (конус)</text>
+<text class="b" x="890.0" y="126" text-anchor="middle">и артериальные стволы</text>
+<text class="b" x="890.0" y="140" text-anchor="middle">(трункус)</text>
+<text class="c" x="490.0" y="182" text-anchor="middle">Схема линейной сердечной трубки (≈ 23–28 дни). Вклад первого (ПСП) и второго (ВСП) сердечных полей перекрывается; показано в упрощённом виде.</text>
+</svg>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-teal">
+      <div class="card-title">3 · Петлеобразование / лупинг (≈ 28–35 дни)</div>
+      <ul>
+        <li>Трубка изгибается сначала в <strong style="color:var(--text)">C-образную</strong>, а затем в <strong style="color:var(--text)">S-образную</strong> петлю. Нормальный изгиб — <strong style="color:var(--text)">вправо (D-петля)</strong>: будущий ПЖ оказывается справа от будущего ЛЖ</li>
+        <li>Петлеобразование сближает приточный и выводной отделы; <strong style="color:var(--text)">АВ-канал исходно открывается преимущественно в зачаток ЛЖ</strong>, а затем расширяется вправо, формируя собственный приточный отдел для ПЖ</li>
+        <li>Выводной тракт исходно отходит от зачатка ПЖ, после чего «вклинивается» над перегородкой, соединяя аорту с ЛЖ</li>
+      </ul>
+      <div class="pearl" style="margin-top:12px"><strong>Почему это важно для номенклатуры:</strong> АВ-соединение (<em>какое предсердие ведёт в какой желудочек</em>) и ВА-соединение (<em>какой желудочек даёт какую артерию</em>) — это именно те два этапа ремоделирования, остановка которых порождает двойной приток, отсутствие АВ-соединения, двойной выход или транспозиции.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">К чему приводит левосторонняя (L-) петля</div>
+      <div class="wgrid" style="grid-template-columns:1fr 1fr;margin:8px 0">
+        <div class="wcard"><h4>D-петля</h4><div class="sub">{S,D,S}</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S"}'></div></div>
+        <div class="wcard"><h4>L-петля (инверсия желудочков)</h4><div class="sub">{S,L,S}: несогл. АВ</div><div data-wire='{"situs":"S","loop":"L","av":"biv","va":"conc","rel":"S"}'></div></div>
+      </div>
+      <p>L-петля при обычном расположении предсердий даёт <strong style="color:var(--text)">АВ-дискордантность</strong>. Добавьте дискордантное ВА-соединение — и получится врождённо корригированная ТМА (см. Сегментарный анализ). Сами предсердия и желудочки по отдельности нормальны — изменены только соединения.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Ранние события → семейства пороков</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Процесс</th><th>Нарушение</th><th>Формирующиеся пороки</th></tr>
+        <tr><td><strong>Л–П паттернинг</strong></td><td>Узелок / путь Nodal–Pitx2, реснички, <em>ZIC3</em> и др.</td><td>Правая / левая изомерия (гетеротаксия), situs inversus, декстрокардия со сложными ВПС</td></tr>
+        <tr><td><strong>Направление петли</strong></td><td>Левостороннее или аномальное петлеобразование</td><td>L-петля (КТМА), перекрёстные (criss-cross) и верхне-нижние желудочки, зеркальные варианты</td></tr>
+        <tr><td><strong>Выравнивание АВ-канала</strong></td><td>Неполное расширение АВ-канала вправо</td><td>Двойной вход в ЛЖ, отсутствие правого АВ-соединения (атрезия ТК), straddling</td></tr>
+        <tr><td><strong>Выравнивание оттока</strong></td><td>Неполное вклинивание / ротация выводного тракта</td><td>Двойное отхождение сосудов от ПЖ (ДОС ПЖ), варианты ТМА, ДМЖП с мальалайнментом</td></tr>
+        <tr><td><strong>Вклад ВСП (SHF)</strong></td><td>Пути <em>TBX1</em> (22q11.2), <em>FGF8</em>, <em>ISL1</em>; взаимодействие с нервным гребнем</td><td>Конотрункальные аномалии: тетрада Фалло, общий артериальный ствол, ПДА типа B, ДОС ПЖ</td></tr>
+        <tr><td><strong>Рост желудочков</strong></td><td>Снижение кровотока и/или первичные дефекты миокарда (дискутабельно)</td><td>СГЛОС, атрезия ЛА с интактной МЖП, некомпактный миокард</td></tr>
+      </table>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Нормальная анатомия</button><button onclick="go(1)">Эмбриология II →</button></div>
+
+</section>
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>🧱 Эмбриология II — септация, выводной тракт и клапаны</h2>
+    <p>Четыре системы перегородок разделяют изогнутую трубку: <strong style="color:var(--text)">предсердная</strong>, <strong style="color:var(--text)">атриовентрикулярного канала</strong>, <strong style="color:var(--text)">межжелудочковая</strong> и <strong style="color:var(--text)">выводного тракта (конотрункальная)</strong>. У каждой — свои клетки, свои сроки и своё семейство дефектов.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">A · Септация предсердий (≈ 30–56 дни)</div>
+      <ul>
+        <li><strong style="color:var(--text)">Первичная перегородка (septum primum)</strong> растёт от крыши предсердий к АВ-подушкам, оставляя <em>ostium primum</em>; оно закрывается при слиянии с мезенхимой подушек</li>
+        <li>До его закрытия в верхней части появляются перфорации, сливающиеся в <em>ostium secundum</em>; мышечная складка справа — <strong style="color:var(--text)">вторичная перегородка (septum secundum)</strong> — оставляет овальное окно</li>
+        <li>Первичная перегородка становится заслонкой овального окна (со стороны ЛП); после рождения более высокое давление в ЛП прижимает её</li>
+      </ul>
+      <div class="pearl" style="margin:12px 0 0"><strong>Последствие для номенклатуры:</strong> истинными вторичными ДМПП являются только дефекты <em>в пределах овальной ямки</em>. Дефекты <em>вне</em> ямки — первичный ДМПП (семейство АВК), дефект венозного синуса, дефект коронарного синуса — это межпредсердные сообщения иной эмбриологической природы.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">B · Септация АВ-канала (≈ 34–46 дни)</div>
+      <ul>
+        <li>Верхняя и нижняя (вентральная/дорсальная) <strong style="color:var(--text)">эндокардиальные подушки</strong> — сердечный гель, заселённый клетками эндотелиально-мезенхимального перехода — сливаются, деля общий АВ-канал на правое и левое отверстия</li>
+        <li>Вместе с мезенхимальным колпачком первичной перегородки и дорсальным мезенхимальным выростом они формируют <strong style="color:var(--text)">АВ-перегородку</strong>, удерживающую аортальный клапан вклиненным между АВ-клапанами</li>
+        <li>Сбой → <strong style="color:var(--text)">АВК (АВСД)</strong>: первичный ДМПП + приточный ДМЖП + общее АВ-соединение с «выклиненной» аортой (деформация выносящего тракта ЛЖ по типу «лебединой шеи»)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-red">
+      <div class="card-title">C · Септация желудочков (≈ 32–56 дни)</div>
+      <ul>
+        <li><strong style="color:var(--text)">Мышечная часть МЖП</strong> растёт вверх со дна желудочков (приточный + верхушечно-трабекулярный отделы) за счёт слияния и компактизации трабекул</li>
+        <li>Межжелудочковое отверстие закрывается <strong style="color:var(--text)">тремя источниками</strong>: тканью АВ-подушек (приточная сторона), выводной (кональной) перегородкой и мышечной перегородкой — окончательное закрытие обеспечивает <strong style="color:var(--text)">мембранозная часть</strong> примерно к 7-й неделе</li>
+        <li>Дефицит в каждой зоне даёт свой тип ДМЖП: <em>приточный</em> (подушки), <em>перимембранозный</em> (мембранозное закрытие), <em>подартериальный / двоякоприлежащий</em> (выводная перегородка), <em>мышечный</em> (слияние трабекул); <em>мальалайнмент-ДМЖП</em> (смещение выводной перегородки) относится к патологии выводного тракта</li>
+      </ul>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="card-title">D · Септация выводного тракта / конотрункуса (≈ 36–46 дни)</div>
+      <ul>
+        <li>Выводной тракт имеет проксимальную мышечную часть (<strong style="color:var(--text)">конус</strong> → выводные отделы желудочков) и дистальную артериальную (<strong style="color:var(--text)">трункус</strong> → аорта и лёгочный ствол)</li>
+        <li>Сливающиеся выводные подушки и аортолёгочная перегородка — заселяемые <strong style="color:var(--text)">кардиальным нервным гребнем</strong> — разделяют его по спирали; затем проксимальный отдел включается в желудочки, а аорта вклинивается над ЛЖ</li>
+        <li>Тот же поток клеток нервного гребня формирует дуги аорты, тимус и паращитовидные железы — отсюда картина <strong style="color:var(--text)">делеции 22q11.2 (<em>TBX1</em>)</strong>: конотрункальные ВПС, перерыв дуги аорты типа B, гипокальциемия, иммунодефицит</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Нарушения выводного тракта → пороки</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Порок</th><th>Эмбриологическая трактовка</th><th>Ключевое анатомическое следствие</th></tr>
+        <tr><td><strong>Общий артериальный ствол</strong></td><td>Несостоятельность септации оттока (отсутствуют трункальная и кональная перегородки)</td><td>Один артериальный сосуд, один трункальный клапан, ДМЖП</td></tr>
+        <tr><td><strong>Аортолёгочное окно</strong></td><td>Частичный дефект аортолёгочной септации артериального ствола</td><td>Сообщение между восходящей аортой и лёгочным стволом при двух раздельных полулунных клапанах</td></tr>
+        <tr><td><strong>Тетрада Фалло</strong></td><td>Переднее-краниальное (вперёд и вверх) смещение выводной (инфундибулярной) перегородки</td><td>Мальалайнмент-ДМЖП, декстрапозиция аорты, подлегочная обструкция (гипертрофия ПЖ вторична)</td></tr>
+        <tr><td><strong>Двойное отхождение сосудов от ПЖ (ДОС ПЖ)</strong></td><td>Неполное вклинивание / ротация оттока; персистирующий субаортальный и/или сублегочный конус</td><td>Обе магистральные артерии преимущественно отходят от ПЖ; ДМЖП служит выходом из ЛЖ</td></tr>
+        <tr><td><strong>Транспозиция (d-ТМА)</strong></td><td><em>Дискутабельно:</em> аномальный рост конуса (персистирующий субаортальный конус), отсутствие спиральной септации или нарушение латеральности</td><td>Несогласованное ВА-соединение, параллельный ход магистральных артерий</td></tr>
+        <tr><td><strong>Заднее смещение выводной перегородки</strong></td><td>Смещение перегородки в противоположную сторону</td><td>Субаортальный стеноз, гипоплазия / перерыв дуги аорты, коарктация</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-teal">
+      <div class="card-title">E · Формирование клапанов (≈ 40–60 дни и позже)</div>
+      <ul>
+        <li><strong style="color:var(--text)">АВ-клапаны</strong> образуются из подушек АВ-канала и путём <em>деламинации</em> (отслоения) миокарда приточного отдела; подклапанный аппарат (хорды, папиллярные мышцы) отделяется от трабекул</li>
+        <li><strong style="color:var(--text)">Полулунные клапаны</strong> формируются из выводных подушек (по три створки) с коронарными синусами со стороны аорты</li>
+      </ul>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <tr><th>Порок</th><th>Механизм</th></tr>
+          <tr><td>Аномалия Эбштейна</td><td>Нарушение деламинации септальной и нижней (задней) створок ТК</td></tr>
+          <tr><td>Парашютный митральный клапан</td><td>Единственная папиллярная мышца; неполное разделение подклапанного аппарата</td></tr>
+          <tr><td>Двустворчатый аортальный клапан</td><td>Сращение / аномальное число створок при ремоделировании подушек (в т.ч. <em>NOTCH1</em>)</td></tr>
+          <tr><td>Стеноз ЛА / аортальный стеноз</td><td>Диспластичные створки или комиссуральное сращение</td></tr>
+          <tr><td>Атрезия клапана</td><td>Ранняя остановка формирования клапана; потокозависимая гипоплазия нижележащих камер</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">F · Проводящая система следует за анатомией перегородок</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Порок</th><th>Ориентир проводящей системы (хирургическая значимость)</th></tr>
+          <tr><td>Перимембранозный ДМЖП</td><td>Пучок Гиса проходит по задне-нижнему краю дефекта — избегать наложения швов в этой зоне</td></tr>
+          <tr><td>АВК / приточный ДМЖП</td><td>АВ-узел смещён кзади и книзу (не в вершине треугольника Коха); пучок идёт по нижнему краю; отклонение ЭОС влево вверх</td></tr>
+          <tr><td>Корригированная ТМА (КТМА)</td><td>Аномальный передний АВ-узел и длинный пучок → прогрессирующая АВ-блокада</td></tr>
+          <tr><td>Аномалия Эбштейна</td><td>Часты правосторонние дополнительные пути проведения (WPW)</td></tr>
+          <tr><td>Подартериальный (двоякоприлежащий) ДМЖП</td><td>Расположен далеко от проводящей оси</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Эмбриология I</button><button onclick="go(1)">Эмбриология III →</button></div>
+
+</section>
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>🩸 Эмбриология III — дуги аорты, вены и коронарные артерии</h2>
+    <p>Сердце расположено между двумя сосудистыми системами, которые перестраиваются параллельно с ним. Аномалии дуги аорты, системных и лёгочных вен, а также коронарных артерий удобнее всего читать по принципу <strong style="color:var(--text)">«какой эмбриональный сегмент сохранился, а какой регрессировал»</strong>.</p>
+  </div>
+
+  <div class="card card-accent-red">
+    <div class="card-title">Артерии глоточных (жаберных) дуг — во что превращается каждая</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Дуга</th><th>Левая сторона</th><th>Правая сторона</th></tr>
+        <tr><td><strong>I</strong></td><td colspan="2">Преимущественно регрессирует; участвует в формировании верхнечелюстной артерии</td></tr>
+        <tr><td><strong>II</strong></td><td colspan="2">Подъязычная и стременная артерии</td></tr>
+        <tr><td><strong>III</strong></td><td colspan="2">Общие сонные артерии и проксимальные отделы внутренних сонных артерий</td></tr>
+        <tr><td><strong>IV</strong></td><td>Дуга аорты между левой общей сонной и левой подключичной артериями</td><td>Проксимальный отдел правой подключичной артерии</td></tr>
+        <tr><td><strong>V</strong></td><td colspan="2">Рудиментарна или отсутствует</td></tr>
+        <tr><td><strong>VI</strong></td><td>Проксимальная левая лёгочная артерия + <strong style="color:var(--text)">артериальный проток</strong></td><td>Проксимальная правая лёгочная артерия (дистальный сегмент регрессирует)</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px"><strong style="color:var(--text)">Аортальный мешок</strong> формирует плечеголовной ствол; дорсальные аорты сливаются в нисходящую аорту. Левая дорсальная аорта сохраняется дистальнее левой подключичной артерии; <strong style="color:var(--text)">правая дорсальная аорта регрессирует</strong> дистальнее устья правой подключичной. Подключичные артерии формируются из седьмых межсегментарных артерий.</p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Гипотетическая двойная дуга Эдвардса — ключ к любой аномалии дуги аорты</div>
+    <p>Представьте двойную дугу: восходящая аорта делится на правую и левую дуги, каждая отдаёт сонную и подключичную артерии, затем они вновь соединяются позади пищевода; проток крепится слева. <strong style="color:var(--text)">Любая частая аномалия дуги — это данная модель с исчезновением одного сегмента.</strong></p>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Аномалия</th><th>Утраченный сегмент</th><th>Клинический комментарий</th></tr>
+        <tr><td><strong>Нормальная левая дуга</strong></td><td>Правая дуга дистальнее правой подключичной артерии</td><td>—</td></tr>
+        <tr><td><strong>Двойная дуга аорты</strong></td><td>Никакой — сохраняются обе</td><td>Полное сосудистое кольцо; стридор/дисфагия в грудном возрасте</td></tr>
+        <tr><td><strong>Левая дуга + аберрантная правая подключичная (lusoria)</strong></td><td>Правая дуга между правой сонной и правой подключичной</td><td>Самая частая аномалия дуги; обычно бессимптомна</td></tr>
+        <tr><td><strong>Правая дуга с зеркальным ветвлением</strong></td><td>Левая дуга дистальнее отхождения протока</td><td>Тесно связана с ВПС (тетрада Фалло, общий артериальный ствол); кольцо бывает редко</td></tr>
+        <tr><td><strong>Правая дуга + аберрантная левая подключичная</strong></td><td>Левая дуга между левой сонной и левой подключичной</td><td>При наличии левой артериальной связки от дивертикула Коммереля → полное кольцо</td></tr>
+        <tr><td><strong>Перерыв дуги аорты типа B</strong></td><td>Левая 4-я дуга (между левой сонной и левой подключичной)</td><td>Самый частый тип перерыва дуги; делеция 22q11.2</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-green">
+      <div class="card-title">Системный венозный полюс</div>
+      <ul>
+        <li><strong style="color:var(--text)">Венозный синус</strong>: правый рог включается в правое предсердие (гладкостенный венозный синус); левый рог превращается в <strong style="color:var(--text)">коронарный синус</strong></li>
+        <li>Кардинальные вены → ВПВ (правая передняя кардинальная); левая передняя кардинальная обычно облитерируется — при её сохранении формируется <strong style="color:var(--text)">персистирующая левая ВПВ</strong> (впадает в коронарный синус)</li>
+        <li>НПВ собирается из печёночного, преренального, субкардинального, супракардинального и постренального сегментов; отсутствие печёночного сегмента → <strong style="color:var(--text)">прерывание НПВ с продолжением в непарную / полунепарную вену</strong> (типично для левой изомерии)</li>
+        <li>«Обнажённый» (unroofed) коронарный синус = дефект крыши между коронарным синусом и ЛП (часто в сочетании с левой ВПВ)</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Лёгочный венозный полюс</div>
+      <ul>
+        <li>Зачатки лёгких исходно дренируются через <strong style="color:var(--text)">спланхническое венозное сплетение</strong> в системные вены; вырост дорсальной стенки ЛП — <strong style="color:var(--text)">общая лёгочная вена</strong> — соединяется со сплетением, после чего системные связи регрессируют, а общая вена встраивается в стенку ЛП</li>
+        <li>Сохранение системных связей для части вен → <strong style="color:var(--text)">ЧАДЛВ</strong>; для всех вен → <strong style="color:var(--text)">ТАДЛВ</strong> (супракардиальный, кардиальный, инфракардиальный, смешанный — по сохранённому пути)</li>
+        <li>Неполное встраивание / аномальная мембрана → <strong style="color:var(--text)">левое трёхпредсердное сердце</strong> (cor triatriatum sinister); атрезия общей вены → стеноз/атрезия лёгочных вен</li>
+        <li>Дренаж правых лёгочных вен в НПВ при гипоплазии правого лёгкого = синдром ятагана (scimitar)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Коронарные артерии (≈ 42–56 дни)</div>
+    <ul>
+      <li>Коронарные сосуды возникают из <strong style="color:var(--text)">проэпикардиального органа</strong> (клетки эпикарда образуют субэпикардиальное сплетение) и врастают в аорту через два синуса, обращённых к лёгочному стволу</li>
+      <li>Ошибочный синус, неверный сосуд или аномальный ход дают пороки: <strong style="color:var(--text)">СБГ (ALCAPA)</strong> (левая коронарная артерия от лёгочной артерии — инфантильная ишемия/МН), <strong style="color:var(--text)">AAOCA</strong> (аномальное отхождение от аорты: устье из противоположного синуса, наибольший риск при межартериальном или интрамуральном ходе), единственная коронарная артерия, фистулы</li>
+      <li>Варианты критичны для хирурга: при ТМА коронарная анатомия определяет технику артериального переключения (Лейденская конвенция); при тетраде Фалло ПМЖВ из ПКА может пересекать выводной отдел ПЖ</li>
+    </ul>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Эмбриология II</button><button onclick="go(1)">Сегментарный анализ →</button></div>
+
+</section>
+<section class="tab" id="t5">
+  <div class="sh">
+    <h2>🔗 Последовательный сегментарный анализ — каркас номенклатуры</h2>
+    <p>Описывайте сердце последовательно: <strong style="color:var(--text)">расположение → соединение → взаимоотношение</strong>, по одному сегменту и одному стыку за шаг. Названия вроде «ТМА», «ДОС ПЖ» или «двойной приток» — лишь краткие ярлыки для конкретных комбинаций.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">Чек-лист</div>
+      <div class="tree">1  Позиция сердца + висцеральный situs
+2  ПРЕДСЕРДИЯ    situs: solitus · inversus · изомерия
+3  АВ-СОЕДИНЕНИЕ тип: согласованное · несогласованное ·
+                 неопределённое · двойной приток · отсутствие П/Л
+                 модус: 2 клапана · общий · straddling
+4  ЖЕЛУДОЧКИ     топология: D-петля · L-петля
+                 бивентрикулярная / унивентрикулярная
+                 взаимоположение: бок о бок · верхне-нижнее
+5  ВА-СОЕДИНЕНИЕ тип: согласованное · несогласованное
+                 двойной выход от ПЖ/ЛЖ · единственный выход
+                 модус: 2 клапана · общий · атрезия
+6  АРТЕРИИ       взаимоотношение · спиральный vs параллельный ход
+7  СОПУТСТВУЮЩИЕ шунты · обструкции · вены · дуга аорты</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Сегментарная нотация Van Praagh {A,B,C}</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Буква</th><th>Смысл</th><th>Значения</th></tr>
+          <tr><td><strong>A</strong></td><td>Situs предсердий</td><td><span class="mono">S</span> solitus · <span class="mono">I</span> inversus · <span class="mono">A</span> ambiguus (изомерия)</td></tr>
+          <tr><td><strong>B</strong></td><td>Желудочковая петля</td><td><span class="mono">D</span> D-петля · <span class="mono">L</span> L-петля · <span class="mono">X</span> неопределяемая</td></tr>
+          <tr><td><strong>C</strong></td><td>Аортальный клапан относительно клапана ЛА</td><td><span class="mono">S</span> норма (кзади и справа) · <span class="mono">I</span> зеркально · <span class="mono">D</span> кпереди и справа · <span class="mono">L</span> кпереди и слева · <span class="mono">A</span> строго кпереди</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Типичные формулы: <span class="mono">{S,D,S}</span> норма · <span class="mono">{S,D,D}</span> d-ТМА · <span class="mono">{S,L,L}</span> КТМА · <span class="mono">{I,L,I}</span> зеркальная норма.</p>
+    </div>
+  </div>
+
+  <div class="sim-panel" style="margin-top:24px">
+    <div class="card-title" style="margin-bottom:4px">🧩 Конструктор сегментарного кода</div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">Выберите расположение и оба стыка. Конструктор <em>вычисляет</em> АВ-соединение из situs + петли (согласованность — следствие взаимного расположения сегментов), называет порок, прослеживает гемодинамику и рисует схему связей.</p>
+    <div class="g12" style="grid-template-columns:minmax(260px,1fr) minmax(280px,1.1fr);align-items:start">
+      <div id="segBuilder"></div>
+      <div>
+        <div class="diag-box seg-out" style="margin-top:0">
+          <div class="out-set" id="bSet">{S,D,S}</div>
+          <div class="out-name" id="bName">Нормально соединённое сердце</div>
+          <ul id="bLines"></ul>
+          <div class="dline" style="margin-top:8px"><b>Гемодинамика:</b> <span id="bPhys"></span></div>
+          <ul id="bNotes" style="margin-top:6px"></ul>
+        </div>
+        <div style="margin-top:12px;max-width:340px" id="bWire"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Те же четыре камеры — разная «коммутация»</div>
+    <div class="wgrid">
+      <div class="wcard"><h4>d-ТМА</h4><div class="sub">АВ согласованное · ВА несогласованное</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"disc","rel":"D","ann":{"asd":true}}'></div><p>Параллельные артерии (нет перекреста). Выживание зависит от смешивания через ООО/ДМПП, ОАП или ДМЖП.</p></div>
+      <div class="wcard"><h4>Корригированная ТМА (КТМА)</h4><div class="sub">АВ несогл. · ВА несогл.</div><div data-wire='{"situs":"S","loop":"L","av":"biv","va":"disc","rel":"L","ann":{"vsd":true}}'></div><p>Последовательное кровообращение, но системным желудочком служит морфологический ПЖ (с ТК). Часты ДМЖП и стеноз ЛА; прогрессирующая АВ-блокада.</p></div>
+      <div class="wcard"><h4>Двойное отхождение от ПЖ</h4><div class="sub">обе артерии от ПЖ</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"dorv","rel":"D"}'></div><p>ДМЖП — единственный выход из ЛЖ. Его позиция (подаортальный, подлегочный, двоякоприлежащий, некоммитированный) определяет физиологию.</p></div>
+      <div class="wcard"><h4>Общий артериальный ствол</h4><div class="sub">единственный выход</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"trunk","rel":"S"}'></div><p>Один сосуд, один (трункальный) клапан, ДМЖП; лёгочные артерии отходят от ствола.</p></div>
+      <div class="wcard"><h4>Тетрада Фалло</h4><div class="sub">соглас. + декстрапозиция Ао + стеноз ЛА</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"vsd":true,"override":true,"ps":true}}'></div><p>Соединения согласованные; суть порока — смещение выводной перегородки (мальалайнмент-ДМЖП, наезд аорты, подлегочная обструкция).</p></div>
+      <div class="wcard"><h4>Атрезия ТК</h4><div class="sub">отсутствие правого АВ-соединения</div><div data-wire='{"situs":"S","loop":"D","av":"tricA","va":"conc","rel":"S"}'></div><p>Облигатный ДМПП; кровь попадает в лёгкие через ДМЖП в рудиментарный ПЖ (или через ОАП). Физиология единственного желудочка.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Словарь соединений (IPCCC / Anderson) с английскими эквивалентами</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Термин</th><th>Определение</th><th class="ru">EN (IPCCC)</th></tr>
+        <tr><td><strong>Согласованное (конкордантное) АВ-соединение</strong></td><td>Морфологическое ПП → морфологический ПЖ и ЛП → ЛЖ</td><td class="ru">concordant AV connection</td></tr>
+        <tr><td><strong>Несогласованное (дискордантное) АВ-соединение</strong></td><td>ПП → ЛЖ и ЛП → ПЖ</td><td class="ru">discordant AV connection</td></tr>
+        <tr><td><strong>Неопределённое (амбигуозное) АВ-соединение</strong></td><td>Изомерия предсердий — предсердия неразличимы по ушкам</td><td class="ru">ambiguous AV connection</td></tr>
+        <tr><td><strong>Двойной приток к желудочку</strong></td><td>Оба предсердия (или общее АВ-соединение) открываются преимущественно в один желудочек</td><td class="ru">double inlet ventricle</td></tr>
+        <tr><td><strong>Отсутствие правого / левого АВ-соединения</strong></td><td>Одно из предсердий не соединяется с желудочком (атрезия ТК / МК)</td><td class="ru">absent right / left AV connection</td></tr>
+        <tr><td><strong>Общее АВ-соединение</strong></td><td>Единое АВ-отверстие с общим клапаном (АВК)</td><td class="ru">common AV junction</td></tr>
+        <tr><td><strong>«Оседлание» (straddling)</strong></td><td>Подклапанный аппарат (хорды/папиллярные мышцы) АВ-клапана прикрепляется через ДМЖП в противоположном желудочке</td><td class="ru">straddling</td></tr>
+        <tr><td><strong>«Верхом сидящий» клапан (overriding)</strong></td><td>Фиброзное кольцо клапана (АВ или артериального) расположено над перегородкой, сообщаясь с обоими желудочками</td><td class="ru">overriding</td></tr>
+        <tr><td><strong>Согласованное (конкордантное) ВА-соединение</strong></td><td>ПЖ → лёгочный ствол, ЛЖ → аорта</td><td class="ru">concordant VA connection</td></tr>
+        <tr><td><strong>Несогласованное (дискордантное) ВА-соединение</strong></td><td>ПЖ → аорта, ЛЖ → лёгочный ствол («транспозиция»)</td><td class="ru">discordant VA connection</td></tr>
+        <tr><td><strong>Двойной выход (отхождение) от желудочка</strong></td><td>Обе артерии полностью или преимущественно отходят от одного желудочка</td><td class="ru">double outlet ventricle</td></tr>
+        <tr><td><strong>Единственный выход</strong></td><td>От сердца отходит один артериальный ствол (общий ствол или атрезия одной из артерий)</td><td class="ru">single outlet</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Van Praagh vs. Anderson — почему учебники звучат по-разному</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th></th><th>Van Praagh</th><th>Anderson / IPCCC</th></tr>
+          <tr><td><strong>Стиль</strong></td><td>Компактный код {A,B,C}</td><td>Развёрнутое описание расположения, соединений и взаимоотношений</td></tr>
+          <tr><td><strong>Идентификация предсердий</strong></td><td>Situs (висцеро-атриальный)</td><td>Морфология ушек предсердий</td></tr>
+          <tr><td><strong>Двойное отхождение от ПЖ</strong></td><td>Наличие подаортального и подлегочного конуса (кональный критерий)</td><td>Обе артерии отходят полностью или преимущественно (&gt; ~50% периметра) от ПЖ</td></tr>
+          <tr><td><strong>«Транспозиция»</strong></td><td>Через мальпозицию (d-, l-ТМА, анатомически корригированная мальпозиция)</td><td>Через соединение: дискордантное ВА-соединение; АВ согл. = полная ТМА, АВ несогл. = КТМА</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">IPCCC намеренно объединяет <em>оба</em> словаря как синонимы одного предпочтительного термина — поэтому любое название из старой статьи привязано к единому коду.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Почему одного слова «ТМА» недостаточно</div>
+      <ul>
+        <li><strong style="color:var(--text)">d-ТМА</strong> — согласованное АВ + несогласованное ВА, аорта кпереди и справа: параллельные круги кровообращения</li>
+        <li><strong style="color:var(--text)">КТМА</strong> — несогласованное АВ + несогласованное ВА: последовательный кровоток, системный ПЖ</li>
+        <li><strong style="color:var(--text)">Изолированная инверсия желудочков</strong> — несогласованное АВ + согласованное ВА: физиологически не корригировано</li>
+        <li><strong style="color:var(--text)">Анатомически корригированная мальпозиция</strong> — оба соединения согласованы, но артерии расположены аномально</li>
+      </ul>
+      <div class="pearl" style="margin:10px 0 0">Всегда указывайте <em>оба</em> соединения. Проверьте каждый из этих вариантов в конструкторе выше.</div>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Эмбриология III</button><button onclick="go(1)">Предсердия и вены →</button></div>
+
+</section>
+<section class="tab" id="t6">
+  <div class="sh">
+    <h2>🔵 Предсердный уровень и венозные соединения</h2>
+    <p>Три семейства: <strong style="color:var(--text)">межпредсердные сообщения</strong> (различаются по положению относительно овальной ямки), <strong style="color:var(--text)">аномалии лёгочных вен</strong> и <strong style="color:var(--text)">аномалии системных вен</strong>.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Межпредсердные сообщения — классификация по локализации</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Тип</th><th>Где / что это</th><th>Эмбриология</th><th>Доля среди ДМПП</th><th class="ru">EN (IPCCC)</th></tr>
+        <tr><td><strong>Вторичный ДМПП</strong></td><td>В пределах овальной ямки: дефицит или фенестрация первичной либо дефицит вторичной перегородки</td><td>Септация предсердий</td><td>≈ 70–75%</td><td class="ru">secundum ASD</td></tr>
+        <tr><td><strong>Первичный ДМПП</strong></td><td>Нижний край перегородки на уровне АВ-перегородки; всегда часть спектра АВК (расщепление левого АВ-клапана)</td><td>АВ-канал / слияние подушек</td><td>≈ 15–20%</td><td class="ru">primum ASD</td></tr>
+        <tr><td><strong>Дефект венозного синуса</strong></td><td>Вне овальной ямки, у устья ВПВ (или НПВ) — отсутствие стенки между полой веной и правыми лёгочными венами; верхняя (или нижняя) правая ЛВ впадает аномально</td><td>Венозный полюс</td><td>≈ 5–10%</td><td class="ru">sinus venosus defect</td></tr>
+        <tr><td><strong>Дефект коронарного синуса</strong></td><td>«Обнажённый» (unroofed) коронарный синус; обычно с персистирующей левой ВПВ</td><td>Левый рог синуса / крыша КС</td><td>&lt; 1%</td><td class="ru">coronary sinus defect</td></tr>
+        <tr><td><strong>Общее предсердие</strong></td><td>Практически полное отсутствие межпредсердной перегородки</td><td>Нарушение септации; гетеротаксия, синдром Эллиса–ван Кревельда</td><td>редко</td><td class="ru">common atrium</td></tr>
+        <tr><td><strong>ООО (открытое овальное окно)</strong></td><td>Неприросшая заслонка овального окна, а не истинный дефицит ткани</td><td>Неполное постнатальное закрытие</td><td>≈ 25% взрослых</td><td class="ru">PFO (patent foramen ovale)</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:12px"><strong>Почему различие принципиально:</strong> «вторичный ДМПП» при достаточных краях можно закрыть окклюдером; первичный ДМПП, дефект венозного и коронарного синуса эндоваскулярному закрытию не подлежат — нужна открытая операция, часто с пластикой клапана или редирекцией лёгочных вен.</div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Частичный аномальный дренаж лёгочных вен (ЧАДЛВ)</div>
+      <ul>
+        <li>От одной до трёх лёгочных вен впадают в системную вену или правое предсердие</li>
+        <li>Чаще всего: правая верхняя ЛВ → ВПВ / зона перехода ВПВ–ПП (вместе с верхним дефектом венозного синуса); левая верхняя ЛВ → левая вертикальная вена → безымянная вена</li>
+        <li><strong style="color:var(--text)">Синдром ятагана (scimitar)</strong>: правые ЛВ → НПВ, гипоплазия правого лёгкого, декстропозиция сердца, системно-лёгочные коллатерали</li>
+        <li>Физиология: сброс слева направо (объёмная перегрузка ПЖ) — клинически напоминает ДМПП</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Тотальный аномальный дренаж лёгочных вен (ТАДЛВ)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Тип (по Darling)</th><th>Уровень дренажа</th><th>≈ доля</th></tr>
+          <tr><td><strong>Супракардиальный</strong></td><td>Левая вертикальная вена → безымянная вена → ВПВ (или прямо в ВПВ)</td><td>45%</td></tr>
+          <tr><td><strong>Кардиальный</strong></td><td>Коронарный синус или непосредственно правое предсердие</td><td>25%</td></tr>
+          <tr><td><strong>Инфракардиальный</strong></td><td>Нисходящая вертикальная вена → воротная / печёночные вены (через диафрагму)</td><td>25%</td></tr>
+          <tr><td><strong>Смешанный</strong></td><td>Сочетание нескольких уровней</td><td>5%</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px">ДМПП — единственный путь поступления крови в левые отделы. <strong style="color:var(--text)">Обструктивный ТАДЛВ</strong> (почти всегда инфракардиальный) — экстренное состояние у новорождённого: цианоз, отёк лёгких при малых размерах сердца.</p>
+      <div class="wcard" style="margin-top:10px;max-width:260px"><h4>ТАДЛВ</h4><div class="sub">вены → ПП, ДМПП облигатный</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"tapvc":true,"asd":true}}'></div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Трёхпредсердное сердце (cor triatriatum sinister)</div>
+      <p>Фиброзно-мышечная мембрана делит левое предсердие на коллектор лёгочных вен и полость, содержащую ушко и митральное отверстие — обструкция на предсердном уровне из-за неполного встраивания общей лёгочной вены. <strong style="color:var(--text)">Правое трёхпредсердное сердце</strong> (персистирующий клапан правого венозного синуса) — отдельная, гораздо более редкая аномалия.</p>
+    </div>
+    <div class="card card-accent-green">
+      <div class="card-title">Аномалии системных вен</div>
+      <ul>
+        <li><strong style="color:var(--text)">Персистирующая левая ВПВ</strong> → коронарный синус (≈ 0.3–0.5% популяции, чаще при ВПС); важна для канюляции, кардиоплегии и дилатации КС</li>
+        <li><strong style="color:var(--text)">Прерывание НПВ с продолжением в непарную / полунепарную вену</strong>: печёночные вены дренируются напрямую в предсердие — маркер левой изомерии; критично перед операциями Гленна/Фонтена или канюляцией</li>
+        <li>Отсутствие правой ВПВ, двусторонняя ВПВ, аномальный дренаж печёночных вен</li>
+      </ul>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Сегментарный анализ</button><button onclick="go(1)">АВ-стык и септы →</button></div>
+
+</section>
+<section class="tab" id="t7">
+  <div class="sh">
+    <h2>⚙️ АВ-соединение и септальные дефекты</h2>
+    <p>Семейство атриовентрикулярных септальных дефектов, дефекты межжелудочковой перегородки и аномалии АВ-клапанов — результат взаимодействия подушек, перегородок и миокарда, описанного в Эмбриологии II.</p>
+  </div>
+
+  <div class="card card-accent-amber">
+    <div class="card-title">Атриовентрикулярный септальный дефект (АВК / АВ-канал)</div>
+    <div class="g2" style="gap:20px">
+      <div>
+        <div class="tbl-wrap" style="margin:0">
+          <table>
+            <tr><th>Форма</th><th>Анатомия</th></tr>
+            <tr><td><strong>Частичный (неполный)</strong></td><td>Первичный ДМПП; <em>раздельные</em> правое и левое АВ-отверстия; левый АВ-клапан имеет «расщепление» (комиссуру, обращённую к перегородке — трёхстворчатый по строению клапан, а не истинный разрыв); приточного ДМЖП нет</td></tr>
+            <tr><td><strong>Промежуточный / переходный</strong></td><td>Два отверстия; небольшой рестриктивный приточный ДМЖП, прикрытый тканью створок</td></tr>
+            <tr><td><strong>Полный</strong></td><td>Общий АВ-клапан (5 створок) с крупным приточным ДМЖП и первичным ДМПП</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:10px"><strong style="color:var(--text)">Типы по Rastelli</strong> (полная форма, по передней мостовидной створке): <strong>A</strong> — хорды крепятся к гребню МЖП; <strong>B</strong> — аномальное прикрепление папиллярной мышцы к перегородочной поверхности ПЖ; <strong>C</strong> — свободно плавающая створка без прикрепления к перегородке.</p>
+        <p><strong style="color:var(--text)">Сбалансированность:</strong> сбалансированный (оба желудочка достаточны) vs. несбалансированный (с преобладанием ПЖ или ЛЖ) — определяет выбор би- или унивентрикулярной коррекции.</p>
+        <p>Сильная ассоциация с трисомией 21 (полная форма) и с правой изомерией.</p>
+      </div>
+      <div><div class="wcard"><h4>Полный АВК</h4><div class="sub">общее АВ-соединение · ДМПП + ДМЖП</div><div data-wire='{"situs":"S","loop":"D","av":"common","va":"conc","rel":"S"}'></div><p>Общий клапан перекрывает оба желудочка; аортальный клапан «выклинен» — длинный узкий выносящий тракт ЛЖ («лебединая шея»).</p></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Дефекты межжелудочковой перегородки (ДМЖП) — один дефект, четыре номенклатуры</div>
+    <svg viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:700px;display:block;margin:0 auto">
+<style>.l{font-family:Segoe UI,system-ui,sans-serif;fill:#e2eaf8;font-size:12.5px;font-weight:700}.m{font-family:Segoe UI,system-ui,sans-serif;fill:#9fb0cf;font-size:11px}</style>
+<path d="M 100 80 Q 44 232 276 352 Q 530 292 572 124 Q 530 30 318 28 Q 170 28 100 80 Z" fill="rgba(76,159,255,.08)" stroke="#4a5a78" stroke-width="2"/>
+<ellipse cx="170" cy="140" rx="66" ry="44" fill="rgba(76,159,255,.18)" stroke="#4c9fff" stroke-width="2"/><text class="l" x="170" y="145" text-anchor="middle">Трикусп. клапан</text>
+<ellipse cx="486" cy="92" rx="54" ry="30" fill="rgba(76,159,255,.18)" stroke="#4c9fff" stroke-width="2"/><text class="l" x="486" y="97" text-anchor="middle">Клапан ЛА</text>
+<circle cx="322" cy="112" r="34" fill="none" stroke="#e85555" stroke-width="2" stroke-dasharray="5 4"/><text class="m" x="322" y="110" text-anchor="middle" style="fill:#f4a3a3">Клапан Ао</text><text class="m" x="322" y="123" text-anchor="middle" style="fill:#f4a3a3">(за МЖП)</text>
+<path d="M 372 168 C 384 236 340 296 292 336" fill="none" stroke="#7b90b8" stroke-width="10" stroke-linecap="round" opacity=".5"/><text class="m" x="398" y="246">септомаргинальная</text><text class="m" x="398" y="260">трабекула</text>
+<ellipse cx="252" cy="170" rx="44" ry="26" fill="#f0c040" fill-opacity=".30" stroke="#f0c040" stroke-width="2"/><text class="l" x="252" y="175" text-anchor="middle">Перимембр.</text>
+<ellipse cx="170" cy="236" rx="52" ry="30" fill="#2dd4bf" fill-opacity=".30" stroke="#2dd4bf" stroke-width="2"/><text class="l" x="170" y="241" text-anchor="middle">Приточный</text>
+<ellipse cx="404" cy="66" rx="54" ry="22" fill="#e85555" fill-opacity=".30" stroke="#e85555" stroke-width="2"/><text class="l" x="404" y="71" text-anchor="middle">Подартер.</text>
+<ellipse cx="410" cy="126" rx="52" ry="28" fill="#fb923c" fill-opacity=".30" stroke="#fb923c" stroke-width="2"/><text class="l" x="410" y="124" text-anchor="middle">Выводной</text><text class="m" x="410" y="140" text-anchor="middle">мышечный</text>
+<ellipse cx="262" cy="286" rx="84" ry="38" fill="#a78bfa" fill-opacity=".30" stroke="#a78bfa" stroke-width="2"/><text class="l" x="262" y="284" text-anchor="middle">Трабекулярный (мыш.)</text><text class="m" x="262" y="300" text-anchor="middle">срединный · верхуш. · передний</text>
+<path d="M 232 194 Q 212 214 196 220" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3"/>
+<text class="m" x="14" y="350" style="fill:#f59e0b">- - - Пучок Гиса: идёт по задне-нижнему краю перимембранозного дефекта</text>
+<text class="m" x="310.0" y="374" text-anchor="middle">Схема перегородочной поверхности со стороны ПЖ — топографические соотношения, не в масштабе</text>
+</svg>
+    <div class="tbl-wrap" style="margin-top:14px">
+      <table>
+        <tr><th>STS-EACTS</th><th>Термин IPCCC / Anderson</th><th>Синонимы</th></tr>
+        <tr><td><strong>Тип 1</strong></td><td>Двоякоприлежащий юкстаартериальный (подартериальный) ДМЖП</td><td>надгребневый (supracristal), конально-септальный, инфундибулярный, выводной</td></tr>
+        <tr><td><strong>Тип 2</strong></td><td>Перимембранозный ДМЖП (центральный / с приточным или выводным распространением)</td><td>парамембранозный, коновентрикулярный, мембранозный</td></tr>
+        <tr><td><strong>Тип 3</strong></td><td>Приточный мышечный ДМЖП / ДМЖП типа АВ-канала</td><td>АВ-септального типа</td></tr>
+        <tr><td><strong>Тип 4</strong></td><td>Мышечный ДМЖП (трабекулярный: срединный, верхушечный, передний; также приточный / выводной мышечный)</td><td>трабекулярный, «швейцарский сыр» (при множественных)</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:12px;color:var(--dim);font-size:12px">IPCCC классифицирует по <em>топографии и границам краёв</em> дефекта (перимембранозный = фиброзное продолжение между АВ- и артериальным клапаном; двоякоприлежащий = крыша образована фиброзным контактом двух артериальных клапанов; мышечный = окружён мышцей по всему периметру). В хирургических сериях преобладают перимембранозные ДМЖП (≈ 80%), подартериальные ≈ 7–8% (чаще в Восточной Азии), мышечные ≈ 4%, приточные ≈ 2–3%.</p>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <tr><th>Тип</th><th>Спонтанное закрытие?</th><th>Особенности</th></tr>
+        <tr><td>Перимембранозный</td><td>Часто (аневризма мембранозной перегородки / ткань ТК)</td><td>Пучок Гиса на задне-нижнем крае; возможен пролапс створки АоК с аортальной регургитацией</td></tr>
+        <tr><td>Мышечный</td><td>Часто (за счёт роста миокарда)</td><td>Бывает множественным; плохо визуализируется со стороны ПЖ</td></tr>
+        <tr><td>Подартериальный (двоякоприлежащий)</td><td>Не закрывается</td><td>Пролапс правой коронарной створки → аортальная регургитация; далеко от проводящей системы</td></tr>
+        <tr><td>Приточный</td><td>Редко</td><td>Исключить спектр АВК; проводящая ось сзади и снизу</td></tr>
+        <tr><td>Мальалайнмент (выводной)</td><td>Нет</td><td>Смещение вперёд → тетрада Фалло; смещение назад → субаортальный стеноз / гипоплазия дуги / перерыв дуги</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:12px"><strong>Дефект Гербоде (Gerbode):</strong> сброс из ЛЖ в правое предсердие через атриовентрикулярную часть мембранозной перегородки (выше септальной створки ТК) — «ДМЖП», сообщающий не желудочки, а ЛЖ с ПП.</div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Трёхстворчатый клапан и правое АВ-соединение</div>
+      <ul>
+        <li><strong style="color:var(--text)">Аномалия Эбштейна</strong> — нарушение деламинации септальной и нижней створок: апикальное смещение крепления септальной створки (стандартный ЭхоКГ-критерий ≥ 8 мм/м²), «атриализованная» часть ПЖ, диспластичная парусовидная передняя створка; часты ДМПП/ООО и дополнительные пути проведения. Классификация Carpentier A–D по объёму функционального ПЖ и подвижности створок</li>
+        <li><strong style="color:var(--text)">Атрезия трёхстворчатого клапана</strong> — отсутствие правого АВ-соединения; типы по Edwards–Burchell по ВА-взаимоотношению: I (нормальные артерии; подтипы a–c по степени стеноза/атрезии ЛА и размеру ДМЖП), II (d-ТМА), III (прочие)</li>
+        <li>Дисплазия ТК, straddling, «незащищённое» (unguarded) отверстие</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Митральный клапан и левое АВ-соединение</div>
+      <ul>
+        <li><strong style="color:var(--text)">Врождённый митральный стеноз</strong>: надклапанное кольцо, типичный (гипоплазия кольца, короткие хорды), «гамаковый» (hammock), <strong style="color:var(--text)">парашютный</strong> (единственная папиллярная мышца)</li>
+        <li>Изолированное расщепление митральной створки, двухотверстный митральный клапан</li>
+        <li><strong style="color:var(--text)">Атрезия митрального клапана</strong> — отсутствие левого АВ-соединения (один из вариантов спектра СГЛОС)</li>
+        <li><strong style="color:var(--text)">Комплекс Шона (Shone)</strong>: парашютный МК + надклапанное митральное кольцо + субаортальный стеноз + коарктация аорты</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Straddling и overriding — не путайте</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Термин</th><th>Что пересекает перегородку</th><th>Пример</th></tr>
+        <tr><td><strong>Overriding («верхом сидящий»)</strong></td><td><em>Фиброзное кольцо</em> клапана располагается над перегородкой, открываясь в оба желудочка</td><td>Декстрапозиция («верхом сидящая» аорта) при ТФ; фиброзное кольцо ТК над МЖП при двойном притоке</td></tr>
+        <tr><td><strong>Straddling («оседлание»)</strong></td><td><em>Подклапанный аппарат</em> (хорды/папиллярные мышцы) АВ-клапана крепится в противоположном желудочке через ДМЖП</td><td>Straddling трёхстворчатого клапана через приточный ДМЖП</td></tr>
+        <tr><td><strong>Пороговое правило</strong></td><td>Считается, что артерия «отходит» от того желудочка, с которым связано более половины её окружности</td><td>Смещение аорты &gt; 50% над ПЖ + ДМЖП → в практике IPCCC классифицируется как ДОС ПЖ</td></tr>
+      </table>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Предсердия и вены</button><button onclick="go(1)">Магистральные артерии →</button></div>
+
+</section>
+<section class="tab" id="t8">
+  <div class="sh">
+    <h2>🎯 Вентрикуло-артериальное соединение и магистральные артерии</h2>
+    <p>Пороки выводного тракта — зона главных номенклатурных споров: одна и та же анатомия в разных эпохах называлась «ТФ с атрезией ЛА», «атрезия ЛА с ДМЖП» или «трункус IV типа». Первым приведён термин IPCCC.</p>
+  </div>
+
+  <div class="card card-accent-red">
+    <div class="card-title">Тетрада Фалло (ТФ) и её спектр</div>
+    <div class="g2" style="gap:20px">
+      <div>
+        <p><strong style="color:var(--text)">Определяющая анатомия:</strong> передне-краниальное смещение выводной перегородки, приводящее к (1) <em>мальалайнмент</em>-ДМЖП, (2) декстрапозиции (наезду) аорты, (3) подклапанной (± клапанной, надклапанной, ветвей) обструкции ЛА; (4) гипертрофия ПЖ развивается вторично. Соединения остаются согласованными.</p>
+        <div class="tbl-wrap" style="margin:8px 0 0">
+          <table>
+            <tr><th>Вариант (IPCCC)</th><th>Отличительная черта</th></tr>
+            <tr><td>Тетрада Фалло (классическая)</td><td>Стеноз ЛА; антеградный лёгочный кровоток сохранён</td></tr>
+            <tr><td>ТФ с атрезией ЛА = атрезия ЛА с ДМЖП</td><td>Источник лёгочного кровотока: только ОАП, ОАП + МАПКА, либо только МАПКА</td></tr>
+            <tr><td>ТФ с отсутствием клапана ЛА</td><td>Аневризматически расширенные лёгочные артерии, сдавливающие дыхательные пути</td></tr>
+            <tr><td>ТФ в сочетании с АВК</td><td>Часто при синдроме Дауна</td></tr>
+            <tr><td>«Бледная» (ацианотичная) тетрада</td><td>Умеренная обструкция, преобладает сброс слева направо</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:8px;color:var(--dim);font-size:12px">Обязательно оценивать: правая дуга аорты (~ 25%), коронарные аномалии (ПМЖВ от ПКА, пересекающая выводной отдел ПЖ), делеция 22q11.2, МАПКА (крупные аортолёгочные коллатеральные артерии).</p>
+      </div>
+      <div class="wcard" style="align-self:start"><h4>Тетрада Фалло</h4><div class="sub">мальалайнмент-ДМЖП · наезд Ао · стеноз ЛА</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"vsd":true,"override":true,"ps":true}}'></div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Общий артериальный ствол (truncus arteriosus)</div>
+      <ul>
+        <li>От основания сердца отходит один артериальный сосуд с единым (трункальным) клапаном из 2–6 створок, дающий начало коронарным, лёгочным и системным артериям; ДМЖП присутствует почти всегда</li>
+        <li>Лёгочные артерии отходят от самого ствола (не от сердца)</li>
+      </ul>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <tr><th>Collett–Edwards</th><th>Van Praagh</th><th>Лёгочные артерии</th></tr>
+          <tr><td>I</td><td>A1</td><td>Короткий общий лёгочный сегмент, затем бифуркация</td></tr>
+          <tr><td>II</td><td>A2</td><td>Два раздельных устья, расположены близко (по задней стенке)</td></tr>
+          <tr><td>III</td><td>A2/A3</td><td>Широко разнесённые боковые устья; либо одна ветвь отсутствует (кровоснабжение через ОАП / коллатерали)</td></tr>
+          <tr><td>—</td><td>A4</td><td>Любой из вариантов выше + перерыв / гипоплазия дуги аорты</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">«Тип IV» по Collett–Edwards описывал псевдотрункус — сегодня его относят к атрезии ЛА с ДМЖП и МАПКА, а не к общему стволу. Термин IPCCC: <em>common arterial trunk</em>.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Аортолёгочное окно</div>
+      <p>Сообщение между <strong style="color:var(--text)">восходящей аортой и лёгочным стволом</strong> при наличии <strong style="color:var(--text)">двух отдельных полноценных полулунных клапанов</strong> — это отличает его от общего артериального ствола (один клапан) и от ОАП (дистальнее ветвей дуги). По локализации: проксимальное, дистальное или тотальное.</p>
+      <div class="pearl" style="margin:10px 0 0">Крупный сброс слева направо в первые недели жизни; рядом с дефектом может отходить коронарная артерия — обязательно уточнить до коррекции.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Спектр транспозиций</div>
+    <div class="g2" style="gap:20px">
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:6px">d-ТМА (полная транспозиция)</h4>
+        <ul>
+          <li>АВ согласованное + ВА несогласованное, аорта обычно кпереди и справа — <strong style="color:var(--text)">параллельные</strong> круги кровообращения</li>
+          <li>Подтипы: с интактной МЖП · с ДМЖП · с ДМЖП + обструкцией выводного тракта ЛЖ (стенозом ЛА)</li>
+          <li>Места смешивания: ООО/ДМПП, ОАП, ДМЖП; коронарная анатомия описывается по <strong style="color:var(--text)">Лейденской конвенции</strong></li>
+          <li>Патогенез дискутируется: рост конуса, спирализация перегородки или нарушение латеральности</li>
+        </ul>
+        <div class="wcard" style="max-width:260px"><h4>d-ТМА</h4><div class="sub">{S,D,D}</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"disc","rel":"D","ann":{"asd":true,"pda":"LR"}}'></div></div>
+      </div>
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:6px">Врождённо корригированная ТМА (КТМА)</h4>
+        <ul>
+          <li>АВ-дискордантность + ВА-дискордантность (обычно {S,L,L}); <strong style="color:var(--text)">последовательное</strong> кровообращение, системный желудочек — морфологический ПЖ</li>
+          <li>ДМЖП у большинства; обструкция оттока к ЛА у значительной части; леворасположенный ТК часто Эбштейноподобный</li>
+          <li>Аномальная проводящая система → прогрессирующая АВ-блокада (порядка 2% в год)</li>
+          <li>Тактика зависит от сопутствующих пороков и функции системного ПЖ; операция «double switch» возвращает ЛЖ роль системного</li>
+        </ul>
+        <div class="wcard" style="max-width:260px"><h4>КТМА</h4><div class="sub">{S,L,L}</div><div data-wire='{"situs":"S","loop":"L","av":"biv","va":"disc","rel":"L","ann":{"vsd":true}}'></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">Двойное отхождение сосудов от правого желудочка (ДОС ПЖ)</div>
+      <p><strong style="color:var(--text)">Определение (IPCCC):</strong> обе магистральные артерии полностью или преимущественно отходят от морфологического ПЖ. ДМЖП является выходом из ЛЖ.</p>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <tr><th>Позиция ДМЖП</th><th>Гемодинамика напоминает</th></tr>
+          <tr><td>Подаортальный</td><td>Крупный ДМЖП или тетраду Фалло (при наличии стеноза ЛА)</td></tr>
+          <tr><td>Подлегочный (аномалия Тауссиг–Бинга)</td><td>d-ТМА — оксигенированная кровь направляется в ЛА</td></tr>
+          <tr><td>Двоякоприлежащий</td><td>Вариабельно</td></tr>
+          <tr><td>Некоммитированный (удалённый)</td><td>Приточный / мышечный ДМЖП; технически сложная бивентрикулярная коррекция</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Определение Van Praagh требует двустороннего инфундибулума; IPCCC опирается на правило преобладания (≈ &gt; 50%) — учитывайте это при чтении старых публикаций.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Обструкции полулунных клапанов и выводных отделов</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Уровень</th><th>Справа (лёгочный)</th><th>Слева (аортальный)</th></tr>
+          <tr><td><strong>Подклапанный</strong></td><td>Инфундибулярный; двухкамерный ПЖ</td><td>Мембрана / фиброзно-мышечный валик / туннель; мальалайнмент выводной перегородки</td></tr>
+          <tr><td><strong>Клапанный</strong></td><td>Куполообразный vs диспластичный (Нунан)</td><td>Одностворчатый / двустворчатый / диспластичный; критический АС новорождённых</td></tr>
+          <tr><td><strong>Надклапанный</strong></td><td>Стеноз ветвей ЛА (Вильямс, Алажилль, краснуха)</td><td>Песочные часы / диффузный (синдром Вильямса, <em>ELN</em>)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px"><strong style="color:var(--text)">Двустворчатый аортальный клапан</strong> (≈ 0.5–2% населения): классификация Sievers — тип 0 (без шва), тип 1 (один шов — чаще всего сращение правой и левой коронарных створок), тип 2 (два шва). Ассоциирован с коарктацией и аортопатией.</p>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← АВ-стык и септы</button><button onclick="go(1)">Дуга аорты и ОАП →</button></div>
+
+</section>
+<section class="tab" id="t9">
+  <div class="sh">
+    <h2>🌉 Дуга аорты, артериальный проток и сосудистые кольца</h2>
+    <p>Эти пороки проще всего читать по <strong style="color:var(--text)">карте дуг аорты</strong> из Эмбриологии III: каждый вариант — это сегмент, который сохранился, регрессировал или не вырос.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-red">
+      <div class="card-title">Коарктация аорты</div>
+      <ul>
+        <li>Сужение аорты напротив места впадения протока (<strong style="color:var(--text)">юкстадуктально</strong>); устаревшие ярлыки «инфантильный / взрослый» и «предуктальный / постдуктальный» не рекомендуются — вместо этого описывают состояние дуги (гипоплазия, перешеек) и сопутствующие пороки</li>
+        <li>Теории: распространение протоковой ткани в стенку аорты или снижение антеградного кровотока через дугу внутриутробно (ДМЖП с задним смещением, левосторонняя обструкция)</li>
+        <li>Ассоциации: двустворчатый АоК, ДМЖП, аномалии МК (Шон), синдром Шерешевского–Тёрнера</li>
+        <li>Критическая коарктация <strong style="color:var(--text)">дуктус-зависима</strong>: коллапс при закрытии протока</li>
+      </ul>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="card-title">Перерыв дуги аорты (Celoria–Patton)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Тип</th><th>Уровень перерыва</th><th>Комментарий</th></tr>
+          <tr><td><strong>A</strong></td><td>Дистальнее левой подключичной артерии</td><td>Уровень перешейка; чаще встречается в сериях без 22q11.2</td></tr>
+          <tr><td><strong>B</strong></td><td>Между левой общей сонной и левой подключичной артериями</td><td>Самый частый; утрата левой 4-й дуги; <strong style="color:var(--text)">делеция 22q11.2</strong>; часто аберрантная правая подключичная</td></tr>
+          <tr><td><strong>C</strong></td><td>Между плечеголовным стволом и левой общей сонной артерией</td><td>Редкий</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px">Почти всегда сочетается с ДМЖП с задним мальалайнментом и субаортальным сужением; нисходящая аорта перфузируется через артериальный проток.</p>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">Открытый артериальный проток (ОАП)</div>
+      <p>Производное 6-й дуги не закрывается после рождения. Ангиографические типы (Krichenko): <strong>A</strong> конический (самый частый), <strong>B</strong> окновидный, <strong>C</strong> трубчатый, <strong>D</strong> сложный, <strong>E</strong> удлинённый.</p>
+      <ul>
+        <li>Недоношенные: функциональная незрелость; доношенные: структурный дефект стенки протока</li>
+        <li>Врождённая краснуха: ОАП + периферический стеноз ветвей ЛА</li>
+        <li>При дуктус-зависимых пороках ОАП спасает жизнь — отсюда инфузия простагландина E<sub>1</sub> у новорождённых</li>
+      </ul>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Другие аномалии дуги</div>
+      <ul>
+        <li><strong style="color:var(--text)">Гипоплазия дуги</strong> — тубулярное сужение сегментов между ветвями дуги / перешейка (механизм низкого кровотока)</li>
+        <li><strong style="color:var(--text)">Шейная дуга</strong>, <strong style="color:var(--text)">циркумфлексная ретропищеводная дуга</strong> — редкие варианты персистенции/регрессии</li>
+        <li><strong style="color:var(--text)">Аневризма дуги / дивертикул Коммереля</strong> — остаток регрессировавшей дорсальной аорты в основании аберрантной подключичной артерии</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Сосудистые кольца и петли (слинги)</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Аномалия</th><th>Структуры</th><th>Кольцо?</th><th>Типичная клиника</th></tr>
+        <tr><td><strong>Двойная дуга аорты</strong></td><td>Правая + левая дуги охватывают трахею и пищевод; обычно доминирует правая</td><td>Полное кольцо</td><td>Стридор у младенца, трудности кормления</td></tr>
+        <tr><td><strong>Правая дуга + аберрантная левая подключичная + левая связка</strong></td><td>Связка от дивертикула Коммереля к левой ЛА</td><td>Полное кольцо</td><td>Стридор / дисфагия</td></tr>
+        <tr><td><strong>Правая дуга с зеркальным ветвлением</strong></td><td>Проток от левого плечеголовного ствола к левой ЛА</td><td>Редко образует кольцо</td><td>Обычно в составе ВПС (ТФ, общий ствол)</td></tr>
+        <tr><td><strong>Левая дуга + аберрантная правая подключичная (lusoria)</strong></td><td>Правая подключичная проходит позади пищевода</td><td>Не кольцо</td><td>Чаще бессимптомна; изредка dysphagia lusoria</td></tr>
+        <tr><td><strong>Лёгочная артериальная петля (слинг ЛА)</strong></td><td>Левая ЛА отходит от правой ЛА и проходит между трахеей и пищеводом</td><td>Петля (не аортальное кольцо)</td><td>Дыхательная недостаточность; часты полные хрящевые кольца трахеи</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px">Диагностика: КТ- / МР-ангиография с оценкой дыхательных путей (бронхоскопия на полные кольца трахеи). Аномалии дуги — повод исключить <strong style="color:var(--text)">делецию 22q11.2</strong> и сопутствующие внутрисердечные пороки.</p>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Магистральные артерии</button><button onclick="go(1)">Единственный желудочек →</button></div>
+
+</section>
+<section class="tab" id="t10">
+  <div class="sh">
+    <h2>1️⃣ Единственный желудочек и гетеротаксия</h2>
+    <p>Сердца, в которых кровообращение способен поддерживать только один желудочек — и нарушения латеральности, которые столь часто к ним приводят. Ключевой вопрос номенклатуры: «какое соединение отсутствует или общее», а не «какая камера отсутствует».</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Унивентрикулярное сердце — сначала анатомия, затем этапность</div>
+    <ul>
+      <li><strong style="color:var(--text)">Унивентрикулярное атриовентрикулярное соединение</strong> (Anderson): двойной приток (оба предсердия или общее АВ-соединение открываются в один желудочек) либо отсутствие одного АВ-соединения (атрезия ТК или МК)</li>
+      <li><strong style="color:var(--text)">Доминантный желудочек</strong> — ЛЖ (чаще), ПЖ или неопределённый — плюс <strong style="color:var(--text)">рудиментарная камера</strong> без приточного отдела (выводная камера), соединённая через бульбовентрикулярное отверстие</li>
+      <li>«Функционально единственный желудочек» — физиологическое понятие, включающее также СГЛОС, несбалансированный АВК и ряд форм атрезии ЛА с интактной МЖП</li>
+    </ul>
+    <div class="wgrid">
+      <div class="wcard"><h4>Двойной вход в ЛЖ</h4><div class="sub">обычно L-петля, несогл. ВА</div><div data-wire='{"situs":"S","loop":"L","av":"dilv","va":"disc","rel":"L"}'></div><p>Оба предсердия открываются в доминантный ЛЖ; выводная камера (ПЖ) в классическом варианте лежит спереди-слева и даёт аорту. Бульбовентрикулярное отверстие может стать причиной субаортальной обструкции.</p></div>
+      <div class="wcard"><h4>Гипоплазия левых отделов (СГЛОС)</h4><div class="sub">атрезия / стеноз МК + АоК</div><div data-wire='{"situs":"S","loop":"D","av":"mitA","va":"conc","rel":"S","ann":{"hypoLV":true,"hypoAo":true,"aoAtresia":true,"pda":"RL"}}'></div><p>ПЖ обеспечивает оба круга; аорта и коронарные артерии кровоснабжаются ретроградно через ОАП. Межпредсердное сообщение облигатно.</p></div>
+      <div class="wcard"><h4>Атрезия ЛА с интактной МЖП</h4><div class="sub">спектр гипоплазии ПЖ</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"paAtresia":true,"hypoRV":true,"asd":true,"pda":"LR"}}'></div><p>Атрезия клапана ЛА, разная степень недоразвития ПЖ (одно-, двух- или трёхкомпонентный); коронарные синусоиды могут делать миокард ПЖ-зависимым.</p></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Спектр СГЛОС — обозначение вариантов</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Вариант</th><th>Митральный</th><th>Аортальный</th></tr>
+          <tr><td>АМ / АА (MA/AA)</td><td>Атрезия</td><td>Атрезия — щелевидный ЛЖ, нитевидная восходящая аорта</td></tr>
+          <tr><td>СМ / АА (MS/AA)</td><td>Стеноз</td><td>Атрезия — полость ЛЖ может определяться</td></tr>
+          <tr><td>СМ / СА (MS/AS)</td><td>Стеноз</td><td>Стеноз</td></tr>
+          <tr><td>АМ / СА (MA/AS)</td><td>Атрезия</td><td>Стеноз (редко)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Патогенез не закрыт окончательно: потокозависимое торможение роста ЛЖ vs первичные миокардиальные/генетические механизмы; вероятно, участвуют оба.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Этапная гемодинамическая коррекция — словарь</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Этап</th><th>Типичное содержание</th></tr>
+          <tr><td><strong>I</strong> (новорождённый)</td><td>Операция Норвуда–Сано / модифицированный шунт Блэлока–Тауссига или гибридная процедура; либо суживание ЛА / шунт по анатомии порока</td></tr>
+          <tr><td><strong>II</strong> (грудной возраст)</td><td>Двунаправленный кавопульмональный анастомоз (Гленна) или геми-Фонтен</td></tr>
+          <tr><td><strong>III</strong> (детский возраст)</td><td>Завершение операции Фонтена: латеральный тоннель или экстракардиальный кондуит, ± фенестрация</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px">Исходная анатомическая номенклатура остаётся важной и после паллиации: рекомендации относят кровообращение Фонтена к высокой анатомической сложности независимо от самочувствия пациента.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Гетеротаксия — изомерия ушек предсердий</div>
+    <p>Предпочтительные термины — <strong style="color:var(--text)">правая / левая предсердная изомерия</strong> (двусторонние правые или двусторонние левые ушки); «аспления» и «полиспления» неточны, так как состояние селезёнки вариабельно.</p>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th></th><th>Правая изомерия («синдром асплении»)</th><th>Левая изомерия («синдром полисплении»)</th></tr>
+        <tr><td><strong>Ушки предсердий</strong></td><td>Оба правого типа (широкие, треугольные)</td><td>Оба левого типа (узкие, пальцевидные)</td></tr>
+        <tr><td><strong>Лёгкие / бронхи</strong></td><td>Оба трёхдолевые; эпартериальные бронхи</td><td>Оба двудолевые; гипартериальные бронхи</td></tr>
+        <tr><td><strong>Селезёнка / печень</strong></td><td>Селезёнка отсутствует или гипоплазирована; срединная печень</td><td>Множественные мелкие селезёнки (или нет); срединная печень; ассоциация с билиарной атрезией</td></tr>
+        <tr><td><strong>Вены</strong></td><td>ТАДЛВ (часто обструктивный), двусторонняя ВПВ</td><td>Прерывание НПВ с продолжением в непарную вену; частичный аномальный дренаж ЛВ</td></tr>
+        <tr><td><strong>Сердце</strong></td><td>Общее АВ-соединение, единственный желудочек, стеноз/атрезия ЛА — обычно тяжёлая</td><td>Частичный или полный АВК, дисфункция синусового узла, АВ-блокада — часто мягче</td></tr>
+        <tr><td><strong>Практический акцент</strong></td><td>Тельца Жолли (Howell–Jolly); риск инфекций из-за гипоспленизма → профилактика</td><td>Брадикардия / блокада могут быть первым проявлением</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:12px">При гетеротаксии абдоминальный situs <strong>не</strong> позволяет надёжно предсказать расположение предсердий. Всегда оценивайте морфологию ушек (ЭхоКГ / КТ), затем описывайте вены, АВ-стык и желудочки — попробуйте «Изомерию» в конструкторе выше.</div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Дуга аорты и ОАП</button><button onclick="go(1)">Классификации и словарь →</button></div>
+
+</section>
+<section class="tab" id="t11">
+  <div class="sh">
+    <h2>📚 Системы классификации, генетика и сводная таблица</h2>
+    <p>Всё изложенное — в сжатом виде: как клинические рекомендации классифицируют пороки, к какому механизму относится каждый из них, какие синдромы и факторы риска сопутствуют, а также сводная таблица с английскими терминами IPCCC.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Какая классификация отвечает на какой вопрос</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Система</th><th>Вопрос</th><th>Содержание</th></tr>
+        <tr><td><strong>Физиологическая (у постели больного)</strong></td><td>Как движется кровь?</td><td>Сброс слева направо (ДМПП, ДМЖП, ОАП, АВК) · обструкция (стеноз ЛА, АС, КоА) · цианоз с ↓ ЛК (ТФ, АЛА, атрезия ТК) · цианоз с ↑ ЛК / смешиванием (общий ствол, ТАДЛВ, ЕЖ без стеноза ЛА) · параллельные круги (d-ТМА) · дуктус-зависимый системный (СГЛОС, ПДА, критическая КоА) · дуктус-зависимый лёгочный (критический стеноз ЛА, АЛА)</td></tr>
+        <tr><td><strong>IPCCC / МКБ-11</strong></td><td>Что это точно за порок, чтобы все кодировали одинаково?</td><td>Иерархические короткие названия с синонимами; МКБ-11 интегрировала термины IPCCC (унифицированная номенклатура 2021)</td></tr>
+        <tr><td><strong>База данных STS-EACTS</strong></td><td>Что было сделано и при какой анатомии?</td><td>Диагнозы и вмешательства для оценки результатов (например, типы ДМЖП 1–4)</td></tr>
+        <tr><td><strong>Классификация AP ACC/AHA 2025</strong></td><td>Насколько сложен ВПС у данного взрослого?</td><td>Анатомическая сложность I–III + физиологическая стадия A–D (статус пациента, не зависящий от ярлыка диагноза)</td></tr>
+        <tr><td><strong>ESC 2020</strong></td><td>Уровень сложности</td><td>Простые · умеренной · высокой сложности (перечни пороков)</td></tr>
+        <tr><td><strong>RACHS-1 · Aristotle · STAT</strong></td><td>Насколько рискованна операция?</td><td>Категории хирургического риска (RACHS-1: 1–6; категории летальности STAT: 1–5; базовый балл сложности Aristotle)</td></tr>
+        <tr><td><strong>Механизмы по Clark</strong></td><td>Как именно нарушилось развитие?</td><td>См. ниже</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Анатомическая сложность — примеры (рекомендации для взрослых)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Класс</th><th>Примеры</th></tr>
+          <tr><td><strong>I · простая</strong></td><td>Изолированный малый ДМПП / ДМЖП / ОАП, лёгкий изолированный клапанный стеноз ЛА, корригированный вторичный ДМПП / ОАП без резидуальных изменений</td></tr>
+          <tr><td><strong>II · умеренная</strong></td><td>Корригированная тетрада Фалло, коарктация аорты, частичный АВК, аномалия Эбштейна, дефект венозного синуса, аномальный дренаж ЛВ, подклапанный / надклапанный АС</td></tr>
+          <tr><td><strong>III · высокая</strong></td><td>Некорригированные цианотические ВПС, гемодинамика Фонтена, d-ТМА и КТМА, общий артериальный ствол, СГЛОС, атрезия ЛА, перерыв дуги аорты, гетеротаксия, синдром Эйзенменгера</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Только примеры — окончательными являются таблицы самих рекомендаций. Документ ACC/AHA 2025 заменяет версию 2018 года; документ ESC 2020 остаётся базовым для Европы.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="card-title">Механизмы патогенеза по Clark</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Механизм</th><th>Примеры</th></tr>
+          <tr><td><strong>Миграция клеток нервного гребня / эктомезенхимы</strong></td><td>Конотрункальные дефекты: общий ствол, ТФ, ДОС ПЖ, ПДА типа B</td></tr>
+          <tr><td><strong>Внутрисердечный кровоток</strong></td><td>Лево- и правосторонние обструктивные пороки, коарктация, гипоплазия камер (потокозависимая)</td></tr>
+          <tr><td><strong>Апоптоз (гибель клеток)</strong></td><td>Мышечный ДМЖП, аномалия Эбштейна, дефекты ремоделирования клапанов</td></tr>
+          <tr><td><strong>Нарушение внеклеточного матрикса / подушек</strong></td><td>АВК, overriding / straddling клапанов</td></tr>
+          <tr><td><strong>Направленный рост</strong></td><td>Аномальный дренаж лёгочных вен, аномалии ротации</td></tr>
+          <tr><td><strong>Situs и петлеобразование</strong></td><td>Гетеротаксия, КТМА, зеркальное и criss-cross сердце</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Генетические ассоциации — наиболее характерные</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Состояние</th><th>Характерные поражения сердца</th></tr>
+          <tr><td>Делеция 22q11.2 (<em>TBX1</em>)</td><td>Тетрада Фалло, общий артериальный ствол, перерыв дуги типа B, ДМЖП; аномалии дуги аорты</td></tr>
+          <tr><td>Трисомия 21</td><td>Полный АВК, ДМЖП, тетрада Фалло</td></tr>
+          <tr><td>Синдром Тёрнера (45,X)</td><td>Двустворчатый АоК, коарктация аорты, СГЛОС</td></tr>
+          <tr><td>Синдром Нунан (<em>PTPN11</em> и др.)</td><td>Диспластический стеноз ЛА, ГКМП, ДМПП</td></tr>
+          <tr><td>Синдром Вильямса (7q11.23, <em>ELN</em>)</td><td>Надклапанный аортальный стеноз, периферический стеноз ЛА</td></tr>
+          <tr><td>Синдром Алажилля (<em>JAG1</em>)</td><td>Периферический стеноз ЛА, тетрада Фалло</td></tr>
+          <tr><td>CHARGE (<em>CHD7</em>)</td><td>Конотрункальные дефекты, АВК, аномалии дуги аорты</td></tr>
+          <tr><td>Синдром Холта–Орама (<em>TBX5</em>)</td><td>Вторичный ДМПП, ДМЖП, нарушения проводимости</td></tr>
+          <tr><td>X-сцепленная гетеротаксия (<em>ZIC3</em>)</td><td>Гетеротаксия, сложные ВПС</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Средовые и материнские факторы</div>
+      <ul>
+        <li><strong style="color:var(--text)">Прегестационный сахарный диабет</strong> — конотрункальные и септальные дефекты, ТМА, кардиомиопатия</li>
+        <li><strong style="color:var(--text)">Краснуха</strong> — ОАП, периферический стеноз лёгочных артерий</li>
+        <li><strong style="color:var(--text)">Ретиноевая кислота, отдельные антиконвульсанты</strong> (например, вальпроат) — конотрункальные и септальные дефекты</li>
+        <li><strong style="color:var(--text)">Фенилкетонурия матери</strong> (неконтролируемая) — коарктация, ТФ, ДМЖП, СГЛОС</li>
+        <li><strong style="color:var(--text)">Литий → аномалия Эбштейна</strong> — исторически цитировалась; в настоящее время связь считается слабой</li>
+        <li>Наиболее уязвимое окно — 3–8 недели после оплодотворения</li>
+      </ul>
+      <div class="pearl" style="margin:10px 0 0">Наличие ВПС у родственника первой линии повышает риск повторения в несколько раз — при таких беременностях показана фетальная ЭхоКГ.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Сводная таблица — порок · анатомия · механизм · термин IPCCC (EN)</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Порок (RU)</th><th>Анатомическое определение</th><th>Эмбриологический механизм</th><th class="ru">EN (IPCCC)</th></tr>
+        <tr><td>ДМПП, вторичный</td><td>Дефект в пределах овальной ямки</td><td>Дефицит первичной / вторичной перегородки</td><td class="ru">ASD, secundum</td></tr>
+        <tr><td>АВК, частичный</td><td>Первичный ДМПП, два АВ-отверстия, расщепление левого АВ-клапана</td><td>Дефект АВ-подушек / АВ-перегородки</td><td class="ru">AVSD, partial</td></tr>
+        <tr><td>АВК, полный</td><td>Общий АВ-клапан + приточный ДМЖП + первичный ДМПП</td><td>Несостоятельность слияния АВ-подушек</td><td class="ru">AVSD, complete</td></tr>
+        <tr><td>Дефект венозного синуса</td><td>Межпредсердное сообщение у полой вены, вне ямки; аномальная ПВЛВ</td><td>Дефицит стенки на венозном полюсе</td><td class="ru">Sinus venosus defect</td></tr>
+        <tr><td>Дефект коронарного синуса («обнажённый»)</td><td>Отсутствие крыши коронарного синуса</td><td>Левый рог синуса / стенка КС</td><td class="ru">Coronary sinus defect (unroofed)</td></tr>
+        <tr><td>ЧАДЛВ / ТАДЛВ</td><td>Часть / все ЛВ соединяются с системными венами или ПП</td><td>Сохранение спланхнических связей, нет встраивания общей ЛВ</td><td class="ru">PAPVC / TAPVC</td></tr>
+        <tr><td>Левое трёхпредсердное сердце</td><td>Мембрана, разделяющая ЛП</td><td>Неполное встраивание общей лёгочной вены</td><td class="ru">Cor triatriatum sinister</td></tr>
+        <tr><td>Персистирующая левая ВПВ</td><td>Левая ВПВ → коронарный синус</td><td>Сохранение левой передней кардинальной вены</td><td class="ru">Persistent left SVC</td></tr>
+        <tr><td>ДМЖП, перимембранозный</td><td>Фиброзное продолжение АВ- и артериального клапана в крыше дефекта</td><td>Нарушение мембранозного закрытия МЖП</td><td class="ru">VSD, perimembranous</td></tr>
+        <tr><td>ДМЖП, мышечный</td><td>Мышечный край по всему периметру</td><td>Слияние трабекул / клеточная гибель</td><td class="ru">VSD, muscular</td></tr>
+        <tr><td>ДМЖП, двоякоприлежащий подартериальный</td><td>Крыша = фиброзное продолжение обоих артериальных клапанов</td><td>Дефицит мышечной выводной перегородки</td><td class="ru">VSD, doubly committed juxta-arterial</td></tr>
+        <tr><td>Тетрада Фалло</td><td>Мальалайнмент-ДМЖП, наезд аорты, подлегочная обструкция, ГПЖ</td><td>Смещение выводной перегородки вперёд</td><td class="ru">Tetralogy of Fallot</td></tr>
+        <tr><td>Атрезия ЛА с ДМЖП и МАПКА</td><td>Нет сообщения ПЖ–ЛА; коллатеральный лёгочный кровоток</td><td>Конотрункальная аномалия с нарушением развития ЛА</td><td class="ru">Pulmonary atresia, VSD, MAPCAs</td></tr>
+        <tr><td>Общий артериальный ствол</td><td>Один артериальный ствол, трункальный клапан, ДМЖП</td><td>Несостоятельность конотрункальной септации</td><td class="ru">Common arterial trunk</td></tr>
+        <tr><td>Аортолёгочное окно</td><td>Сообщение Ао–ЛА, два раздельных клапана</td><td>Частичное нарушение аортолёгочной септации</td><td class="ru">Aortopulmonary window</td></tr>
+        <tr><td>d-ТМА</td><td>АВ согласованное, ВА несогласованное</td><td>Дискутабельно: рост конуса / ход перегородки / латеральность</td><td class="ru">d-TGA (complete transposition)</td></tr>
+        <tr><td>КТМА (корригированная ТМА)</td><td>АВ несогласованное + ВА несогласованное</td><td>L-петля с ВА-дискордантностью</td><td class="ru">ccTGA</td></tr>
+        <tr><td>ДОС ПЖ</td><td>Обе артерии преимущественно от ПЖ</td><td>Нарушение выравнивания / вклинивания оттока</td><td class="ru">DORV (double outlet RV)</td></tr>
+        <tr><td>Аномалия Эбштейна</td><td>Апикальное смещение септальной створки ТК, атриализация ПЖ</td><td>Нарушение деламинации</td><td class="ru">Ebstein anomaly</td></tr>
+        <tr><td>Атрезия трёхстворчатого клапана</td><td>Отсутствие правого АВ-соединения</td><td>Нарушение расширения АВ-канала к ПЖ</td><td class="ru">Tricuspid atresia</td></tr>
+        <tr><td>Клапанный стеноз ЛА</td><td>Куполообразный / диспластичный клапан ЛА</td><td>Ремоделирование выводных подушек</td><td class="ru">Pulmonary stenosis, valvar</td></tr>
+        <tr><td>Стеноз АоК / двустворчатый АоК</td><td>Одно-, двустворчатый или диспластичный АоК</td><td>Сращение створок при ремоделировании подушек</td><td class="ru">Aortic stenosis / bicuspid aortic valve</td></tr>
+        <tr><td>Коарктация аорты</td><td>Юкстадуктальное сужение аорты</td><td>Врастание протоковой ткани / сниженный кровоток</td><td class="ru">Coarctation of the aorta</td></tr>
+        <tr><td>Перерыв дуги аорты</td><td>Разобщение дуги (типы A, B, C)</td><td>Утрата сегмента дуги (B: левая 4-я дуга)</td><td class="ru">Interrupted aortic arch</td></tr>
+        <tr><td>ОАП</td><td>Незаращение артериального протока</td><td>Нарушение постнатального закрытия (6-я дуга)</td><td class="ru">PDA (patent ductus arteriosus)</td></tr>
+        <tr><td>Сосудистое кольцо / двойная дуга</td><td>Трахея и пищевод охвачены кольцом</td><td>Сохранение обеих 4-х дуг</td><td class="ru">Vascular ring / double aortic arch</td></tr>
+        <tr><td>Лёгочная артериальная петля (слинг)</td><td>Левая ЛА от правой ЛА, между трахеей и пищеводом</td><td>Аномальное развитие левой 6-й дуги / сосудов лёгкого</td><td class="ru">Pulmonary artery sling</td></tr>
+        <tr><td>СБГ (ALCAPA)</td><td>Левая коронарная артерия от лёгочного ствола</td><td>Аномальное врастание коронарных сосудов</td><td class="ru">ALCAPA</td></tr>
+        <tr><td>СГЛОС</td><td>Гипоплазия ЛЖ и аорты; атрезия или стеноз МК и/или АоК</td><td>Мультифакториальный (потоковый / миокардиальный)</td><td class="ru">HLHS</td></tr>
+        <tr><td>Двойной вход в ЛЖ</td><td>Оба предсердия открываются преимущественно в ЛЖ</td><td>Дефект расширения АВ-канала</td><td class="ru">Double inlet LV</td></tr>
+        <tr><td>Атрезия ЛА с интактной МЖП</td><td>Атрезия клапана ЛА, вариабельная гипоплазия ПЖ</td><td>Раннее нарушение клапаногенеза / кровотока</td><td class="ru">Pulmonary atresia, intact septum</td></tr>
+        <tr><td>Правая / левая предсердная изомерия</td><td>Двусторонние правые / левые ушки</td><td>Нарушение лево-правого паттернинга</td><td class="ru">Right / left atrial isomerism</td></tr>
+        <tr><td>Situs inversus totalis</td><td>Зеркальное расположение органов и камер</td><td>Лево-правый паттернинг (полная инверсия)</td><td class="ru">Situs inversus totalis</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Проверьте себя</div>
+    <div id="quiz"></div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Единственный желудочек</button><span></span></div>
+
+</section>
+<div class="footnote">
+  <strong>Номенклатурная и клиническая база (проверено при подготовке):</strong> International Paediatric and Congenital Cardiac Code (IPCCC) и МКБ-11 (ICD-11) — "Nomenclature for Pediatric and Congenital Cardiac Care: Unification of Clinical and Administrative Nomenclature — the 2021 IPCCC and the Eleventh Revision of the ICD", <em>Cardiol Young</em> 2021; Franklin RCG et al., <em>Cardiol Young</em> 2017; STS/EACTS Congenital Heart Surgery Nomenclature and Database Project, <em>Ann Thorac Surg</em> 2000. Клинические рекомендации: Baumgartner H et al., 2020 ESC Guidelines for the management of adult congenital heart disease, <em>Eur Heart J</em> 2021;42:563–645; Gurvitz M et al., 2025 ACC/AHA/HRS/ISACHD/SCAI Guideline for the Management of Adults With Congenital Heart Disease, <em>Circulation</em> 2026;153:e115–e251 (заменяют рекомендации 2018 г.). Эпидемиология: van der Linde D et al., <em>J Am Coll Cardiol</em> 2011;58:2241–7. Стадирование эмбриона человека: Hikspoors JPJM et al., <em>Commun Biol</em> 2022;5:226 и <em>Clin Anat</em> 2025.
+  <br><br><strong>Классические первоисточники:</strong> Van Praagh R, <em>Birth Defects</em> 1972;8:4–23 (сегментарный подход); Shinebourne EA, Macartney FJ, Anderson RH, <em>Br Heart J</em> 1976;38:327–40 (последовательная локализация камер); Edwards JE, <em>Med Clin North Am</em> 1948;32:925–49 (двойная дуга); Celoria GC, Patton RB, <em>Am Heart J</em> 1959;58:407–13; Collett RW, Edwards JE, <em>Surg Clin North Am</em> 1949;29:1245–70; Rastelli GC et al., <em>Mayo Clin Proc</em> 1966;41:296–308; Darling RC et al., <em>Lab Invest</em> 1957;6:44–64; Sievers HH, Schmidtke C, <em>J Thorac Cardiovasc Surg</em> 2007;133:1226–33; Clark EB, in Pierpont ME, Moller JH (eds), <em>The Genetics of Cardiovascular Disease</em>, 1986; Jenkins KJ et al. (RACHS-1), <em>J Thorac Cardiovasc Surg</em> 2002;123:110–8; Lacour-Gayet F et al. (Aristotle), <em>Eur J Cardiothorac Surg</em> 2004;25:911–24; O'Brien SM et al. (STAT), <em>J Thorac Cardiovasc Surg</em> 2009;138:1139–53.
+  <br><br><strong>Руководства для углублённого изучения:</strong> Kouchoukos NT, Blackstone EH, Hanley FL, Kirklin JK, <em>Kirklin/Barratt-Boyes Cardiac Surgery</em>, 4th ed. (раздел по ВПС); Cohn LH, Adams DH (eds), <em>Cardiac Surgery in the Adult</em>, 5th ed. (главы по ВПС у взрослых и анатомии); Anderson RH et al. (eds), <em>Paediatric Cardiology</em>, 3rd ed.
+  <br><br>Эмбриологические даты приблизительны и в разных источниках отличаются на несколько дней; проценты округлены по данным цитируемых серий и зависят от профиля центра. Все схемы являются оригинальными иллюстрациями, созданными для этого пособия. Только для образовательных целей — не заменяет данные визуализации, заключение специалиста и локальные протоколы.
+  <br><br>Подготовлено для клинического обучения · StarleyBy · 2026
+</div>
+
+</main>
+<script>
+const TL={"rows": [{"label": "Л–П паттернинг и закладка сердца", "a": 16, "b": 23, "risk": "Гетеротаксия (правая/левая изомерия), situs inversus, декстрокардия с L-петлёй; аномалии латеральности (по ряду теорий — и ТМА)"}, {"label": "Сердечная трубка; первые сокращения", "a": 23, "b": 28, "risk": "Очень редкие и обычно рано летальные аномалии: cardia bifida, эктопия сердца (первые сокращения в разных источниках датируют ~21–28 сутками)"}, {"label": "Петлеобразование (C- → S-петля)", "a": 28, "b": 35, "risk": "L-петля (корригированная ТМА), criss-cross / верхне-нижние желудочки, аномальное выравнивание АВ и ВА, унивентрикулярные сердца"}, {"label": "Баллонирование камер и отделов", "a": 30, "b": 42, "risk": "Гипоплазия желудочков (СГЛОС, АЛА-ИМЖП: мультифакториально), некомпактный миокард, диспропорция желудочков"}, {"label": "Септация предсердий (I → II)", "a": 30, "b": 56, "risk": "Вторичный ДМПП, ООО, общее предсердие (первичный ДМПП относится к семейству АВК)"}, {"label": "Подушки АВ-канала и АВ-септация", "a": 34, "b": 46, "risk": "Спектр АВК (первичный ДМПП, приточный ДМЖП, общий АВ-клапан); аномалии АВ-соединений (атрезия ТК/МК, двойной приток)"}, {"label": "Межжелудочковая перегородка (МЖП)", "a": 32, "b": 56, "risk": "Мышечный, перимембранозный, приточный и подартериальный ДМЖП; мальалайнмент-ДМЖП при пороках выводного тракта"}, {"label": "Септация выводного тракта", "a": 36, "b": 46, "risk": "Тетрада Фалло, ДОС ПЖ, общий артериальный ствол, аортолёгочное окно, (дискутабельно) ТМА, ПДА типа B при делеции 22q11.2"}, {"label": "Дуги аорты: закладка и ремоделинг", "a": 28, "b": 56, "risk": "Коарктация аорты, перерыв дуги аорты, двойная/правая дуга, аберрантные подключичные артерии, ОАП, слинг ЛА"}, {"label": "Венозный полюс: синус и ЛВ", "a": 30, "b": 50, "risk": "ТАДЛВ / ЧАДЛВ, трёхпредсердное сердце, дефекты венозного и коронарного синусов, левая ВПВ, аномалии НПВ"}, {"label": "Клапаны (подушки, деламинация)", "a": 40, "b": 60, "risk": "Двустворчатый АоК, дисплазия / стеноз ЛА и АоК, аномалия Эбштейна, парашютный МК, атрезии клапанов"}, {"label": "Врастание коронарных артерий", "a": 42, "b": 56, "risk": "СБГ (ALCAPA), аномальное отхождение КА от аорты (AAOCA), коронарные фистулы"}], "D0": 14, "D1": 60, "left": 300, "W": 980, "right": 20};
+// ───────────────── WIRING ENGINE ─────────────────
+function wire(o){
+  const d = Object.assign({situs:'S',loop:'D',av:'biv',va:'conc',rel:'S',ann:{}}, o||{});
+  const a = d.ann || {};
+  const X=[92,228], Y={art:52,ven:134,atr:216};
+  const uid='w'+Math.random().toString(36).slice(2,8);
+  const BLUE='#4c9fff', RED='#e85555', PUR='#a78bfa', AMB='#f59e0b', TXT='#e2eaf8', LINE='#cdd6e6';
+  const raC = d.situs==='S'?0:1, laC=1-raC;
+  const rvC = d.loop==='D'?0:1, lvC=1-rvC;
+  const aoC = (d.rel==='S'||d.rel==='D')?0:1, paC=1-aoC;
+  const rvSmall = d.av==='dilv'||d.av==='tricA'||a.hypoRV;
+  const lvSmall = d.av==='dirv'||d.av==='mitA'||a.hypoLV;
+  const aoSmall = !!a.hypoAo;
+  const hh = sm => sm?14:23;
+  let s='';
+  s+=`<svg viewBox="0 0 320 276" xmlns="http://www.w3.org/2000/svg" role="img" style="width:100%;height:auto;display:block">`;
+  s+=`<defs><marker id="${uid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${LINE}"/></marker>`+
+     `<marker id="${uid}b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${AMB}"/></marker></defs>`;
+  const node=(cx,cy,label,col,small)=>{
+    const w=small?66:98,h=small?28:46;
+    const fill=col==='b'?'rgba(76,159,255,.22)':col==='r'?'rgba(232,85,85,.22)':'rgba(167,139,250,.25)';
+    const st=col==='b'?BLUE:col==='r'?RED:PUR;
+    return `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="${small?8:11}" fill="${fill}" stroke="${st}" stroke-width="${small?1.2:2}" ${small?'stroke-dasharray="4 3"':''}/>`+
+           `<text x="${cx}" y="${cy+(small?4:5)}" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="${small?10.5:15}" font-weight="700" fill="${TXT}">${label}</text>`;
+  };
+  const arrow=(x1,y1,x2,y2,opt={})=>{
+    const col=opt.amber?AMB:LINE;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${opt.thin?1.4:2.2}" ${opt.dash?'stroke-dasharray="5 4"':''} ${opt.noHead?'':`marker-end="url(#${uid}${opt.amber?'b':''})"`}/>`;
+  };
+  const txt=(x,y,t,c,sz,anchor)=>`<text x="${x}" y="${y}" text-anchor="${anchor||'middle'}" font-family="Segoe UI,system-ui,sans-serif" font-size="${sz||10}" font-weight="600" fill="${c||'#7b90b8'}">${t}</text>`;
+  const cross=(x,y)=>`<g stroke="${RED}" stroke-width="3" stroke-linecap="round"><line x1="${x-6}" y1="${y-6}" x2="${x+6}" y2="${y+6}"/><line x1="${x-6}" y1="${y+6}" x2="${x+6}" y2="${y-6}"/></g>`;
+  const mid=(a1,b1)=> (a1+b1)/2;
+
+  // ── узлы: предсердия
+  s+=node(X[raC],Y.atr,'ПП','b',false)+node(X[laC],Y.atr,'ЛП','r',false);
+  // ── узлы: желудочки
+  s+=node(X[rvC],Y.ven,'ПЖ','b',rvSmall)+node(X[lvC],Y.ven,'ЛЖ','r',lvSmall);
+  // ── узлы: артерии
+  const trunk = d.va==='trunk';
+  if(trunk){ s+=node(160,Y.art,'Ствол','p',false); }
+  else { s+=node(X[aoC],Y.art,'Ао','r',aoSmall)+node(X[paC],Y.art,'ЛА','b',false); }
+
+  const topA = Y.atr-23;
+  const vBot = c => Y.ven+hh(c==='RV'?rvSmall:lvSmall);
+  const vTop = c => Y.ven-hh(c==='RV'?rvSmall:lvSmall);
+  const colOf = {RV:rvC, LV:lvC};
+  const atCol = {RA:raC, LA:laC};
+  // ── АВ-соединение
+  const avArrow=(atr,vent)=>{
+    const x1=X[atCol[atr]], x2=X[colOf[vent]];
+    const y1=topA, y2=vBot(vent);
+    let o=arrow(x1,y1,x2,y2);
+    o+=txt(mid(x1,x2)+(x1===x2?14:0),mid(y1,y2)+3,vent==='RV'?'ТК':'МК','#7b90b8',9);
+    return o;
+  };
+  let asdAuto=false, vsdAuto=false;
+  if(d.av==='biv'){
+    const rv_for_RA = (raC===rvC)?'RV':'LV';
+    const lv_for_LA = (laC===lvC)?'LV':'RV';
+    s+=avArrow('RA',rv_for_RA)+avArrow('LA',lv_for_LA);
+  } else if(d.av==='dilv'){ s+=avArrow('RA','LV')+avArrow('LA','LV'); vsdAuto=true; }
+  else if(d.av==='dirv'){ s+=avArrow('RA','RV')+avArrow('LA','RV'); vsdAuto=true; }
+  else if(d.av==='tricA'){
+    const x1=X[raC], yb=mid(topA,Y.ven+23);
+    s+=`<line x1="${x1}" y1="${topA}" x2="${x1}" y2="${yb}" stroke="${LINE}" stroke-width="2.2"/>`+cross(x1,yb);
+    s+=avArrow('LA','LV'); asdAuto=true; vsdAuto=true;
+  } else if(d.av==='mitA'){
+    const x1=X[laC], yb=mid(topA,Y.ven+23);
+    s+=`<line x1="${x1}" y1="${topA}" x2="${x1}" y2="${yb}" stroke="${LINE}" stroke-width="2.2"/>`+cross(x1,yb);
+    s+=avArrow('RA','RV'); asdAuto=true; vsdAuto=true;
+  } else if(d.av==='common'){
+    const rvv='RV', lvv='LV';
+    s+=`<rect x="34" y="160" width="252" height="14" rx="7" fill="rgba(240,192,64,.22)" stroke="#f0c040" stroke-width="1.4"/>`+txt(160,170,'общий АВ-клапан','#f0c040',9.5);
+    s+=avArrow('RA',rvv)+avArrow('LA',lvv); asdAuto=true; vsdAuto=true;
+  }
+  // ── ВА-соединение
+  const vaArrow=(vent,art,opt={})=>{
+    const xa = trunk?160:X[art==='Ao'?aoC:paC];
+    const ya = Y.art+((art==='Ao'&&aoSmall)?14:23);
+    const x1=X[colOf[vent]], y1=vTop(vent);
+    let o=arrow(x1,y1,xa,ya,opt);
+    return o;
+  };
+  const stenosisMark=(vent,art)=>{
+    const xa = X[art==='Ao'?aoC:paC]; const x1=X[colOf[vent]];
+    const y1=vTop(vent), y2=Y.art+23; const t=0.55;
+    const px=x1+(xa-x1)*t, py=y1+(y2-y1)*t;
+    return `<line x1="${px-9}" y1="${py}" x2="${px+9}" y2="${py}" stroke="${AMB}" stroke-width="4" stroke-linecap="round"/>`;
+  };
+  const atreticMark=(vent,art)=>{
+    const xa = X[art==='Ao'?aoC:paC]; const x1=X[colOf[vent]];
+    const y1=vTop(vent), y2=Y.art+23; const t=0.55;
+    return cross(x1+(xa-x1)*t, y1+(y2-y1)*t);
+  };
+  if(trunk){ s+=vaArrow('RV','T')+vaArrow('LV','T'); vsdAuto=true; }
+  else if(d.va==='conc'){
+    s+=vaArrow('RV','PA',{});
+    s+=vaArrow('LV','Ao',{});
+    if(a.override) s+=vaArrow('RV','Ao',{dash:true,thin:true});
+    if(a.ps) s+=stenosisMark('RV','PA');
+    if(a.paAtresia) s+=atreticMark('RV','PA');
+    if(a.aoAtresia) s+=atreticMark('LV','Ao');
+  } else if(d.va==='disc'){
+    s+=vaArrow('RV','Ao',{})+vaArrow('LV','PA',{});
+    if(a.ps) s+=stenosisMark('LV','PA');
+  } else if(d.va==='dorv'){ s+=vaArrow('RV','Ao',{})+vaArrow('RV','PA',{}); vsdAuto=true; if(a.ps) s+=stenosisMark('RV','PA'); }
+  else if(d.va==='dolv'){ s+=vaArrow('LV','Ao',{})+vaArrow('LV','PA',{}); vsdAuto=true; }
+
+  // ── шунты / дефекты
+  const vsd = a.vsd || vsdAuto || a.override;
+  const asd = a.asd || asdAuto;
+  if(vsd && !trunk){
+    const xl=X[0]+(rvSmall&&rvC===0||lvSmall&&lvC===0?31:49)+3, xr=X[1]-(rvSmall&&rvC===1||lvSmall&&lvC===1?31:49)-3;
+    s+=`<line x1="${xl}" y1="${Y.ven}" x2="${xr}" y2="${Y.ven}" stroke="${AMB}" stroke-width="2" stroke-dasharray="4 3"/>`+txt(160,Y.ven-6,'ДМЖП',AMB,10);
+  } else if(vsd && trunk){ s+=`<line x1="${X[0]+52}" y1="${Y.ven}" x2="${X[1]-52}" y2="${Y.ven}" stroke="${AMB}" stroke-width="2" stroke-dasharray="4 3"/>`+txt(160,Y.ven-6,'ДМЖП',AMB,10); }
+  if(asd){ s+=`<line x1="${X[0]+52}" y1="${Y.atr}" x2="${X[1]-52}" y2="${Y.atr}" stroke="${AMB}" stroke-width="2" stroke-dasharray="4 3"/>`+txt(160,Y.atr-6,'ДМПП',AMB,10); }
+  if(a.pda && !trunk){
+    const xA=X[aoC], xP=X[paC];
+    const toAo = a.pda==='RL';
+    s+=`<path d="M ${toAo?xP:xA} ${Y.art-24} C ${toAo?xP:xA} 4, ${toAo?xA:xP} 4, ${toAo?xA:xP} ${Y.art-24}" fill="none" stroke="${AMB}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#${uid}b)"/>`+txt(160,15,'ОАП',AMB,10);
+  }
+  if(a.tapvc){
+    s+=node(160,254,'Лёг. вены','r',true)+`<line x1="160" y1="240" x2="${X[raC]}" y2="${Y.atr+25}" stroke="${AMB}" stroke-width="2.2" marker-end="url(#${uid}b)"/>`;
+  }
+  s+=txt(14,Y.art+4,'',LINE,9,'start');
+  s+='</svg>';
+  return s;
+}
+
+// ───────────────── DESCRIBE (описание + гемодинамика) ─────────────────
+function describeHeart(d){
+  const out={set:'',name:'',lines:[],phys:'',notes:[],wireOK:true};
+  const sit = d.situs;
+  const isIso = sit==='RI'||sit==='LI';
+  const SL = sit==='S'?'S':sit==='I'?'I':'A';
+  out.set = `{${SL},${d.loop},${d.rel}}`;
+  if(isIso){
+    out.wireOK=false;
+    out.name = sit==='RI' ? 'Правая предсердная изомерия (гетеротаксия, паттерн «асплении»)' : 'Левая предсердная изомерия (гетеротаксия, паттерн «полисплении»)';
+    out.lines=[ 'Оба предсердия имеют одинаковую морфологию ушек — предсердия нельзя различить, поэтому согласованность АВ-соединения по каждому предсердию отдельно не определяется; АВ-соединение описывается через желудочки (неопределённое/амбигуозное).',
+                'В сегментарной формуле для предсердий ставится A (ambiguus): '+out.set+'.' ];
+    out.phys = sit==='RI' ? 'Обычно тяжёлая: ТАДЛВ (часто обструктивный), общее АВ-соединение, единственный или несбалансированный желудочек, стеноз/атрезия ЛА, двусторонняя ВПВ.'
+                          : 'Обычно менее тяжёлая, но вариабельная: прерывание НПВ с продолжением в непарную/полунепарную вену, частичный или полный АВК, дисфункция СУ / АВ-блокада, ассоциация с билиарной атрезией.';
+    out.notes=['Схема связей не строится: описывайте сердце через морфологию ушек, венозные соединения и анатомию желудочков (см. «Единственный желудочек и гетеротаксия»).'];
+    return out;
+  }
+  const raC = sit==='S'?0:1, laC=1-raC, rvC=d.loop==='D'?0:1, lvC=1-rvC;
+  const avConc = (raC===rvC);
+  const sitTxt = sit==='S'?'обычное (solitus) расположение предсердий':'зеркальное (inversus) расположение предсердий';
+  const topo = d.loop==='D' ? 'правосторонняя топология желудочков (D-петля)' : 'левосторонняя топология желудочков (L-петля)';
+  let name='';
+  const avWord = avConc?'согласованное':'несогласованное';
+  switch(d.av){
+    case 'biv':
+      if(d.va==='conc') name = avConc ? 'Нормально соединённое сердце' : 'АВ-дискордантность при согласованном ВА-соединении (изолированная инверсия желудочков)';
+      else if(d.va==='disc') name = avConc ? 'Транспозиция магистральных артерий (полная / d-ТМА)' : 'Врождённо корригированная транспозиция (двойная дискордантность)';
+      else if(d.va==='dorv') name = 'Двойное отхождение сосудов от правого желудочка (ДОС ПЖ)'+(avConc?'':' с АВ-дискордантностью');
+      else if(d.va==='dolv') name = 'Двойное отхождение сосудов от левого желудочка (ДОС ЛЖ)'+(avConc?'':' с АВ-дискордантностью');
+      else name = 'Общий артериальный ствол (truncus arteriosus)'+(avConc?'':' с АВ-дискордантностью');
+      break;
+    case 'dilv': name='Двойной вход в левый желудочек (DILV)'; break;
+    case 'dirv': name='Двойной вход в правый желудочек (DIRV)'; break;
+    case 'tricA': name='Атрезия трёхстворчатого клапана (отсутствие правого АВ-соединения)'; break;
+    case 'mitA': name='Атрезия митрального клапана (отсутствие левого АВ-соединения)'; break;
+    case 'common': name='Атриовентрикулярный септальный дефект / АВК (общее АВ-соединение)'; break;
+  }
+  if(d.av==='biv' && sit==='I' && d.loop==='L' && d.rel==='I' && d.va==='conc') name='Зеркальное сердце (situs inversus totalis)';
+  else if(sit==='I' && d.av==='biv') name += ' — при situs inversus предсердий';
+  out.name=name;
+
+  const arteryRel = {S:'нормальное (аортальный клапан кзади и справа от клапана ЛА)', I:'зеркальное (аортальный клапан кзади и слева)', D:'D-мальпозиция (аортальный клапан кпереди и справа)', L:'L-мальпозиция (аортальный клапан кпереди и слева)'}[d.rel];
+  const vaWord = {conc:'согласованное',disc:'несогласованное',dorv:'двойное отхождение от ПЖ',dolv:'двойное отхождение от ЛЖ',trunk:'единственный выход (общий артериальный ствол)'}[d.va];
+  const avTxt = {biv:avWord+' (каждое предсердие к ипсилатеральному желудочку)', dilv:'двойной вход в левый желудочек', dirv:'двойной вход в правый желудочек', tricA:'отсутствие правого АВ-соединения', mitA:'отсутствие левого АВ-соединения', common:'общее АВ-соединение (общий клапан)'}[d.av];
+  out.lines=[ `Предсердия: ${sitTxt}.`, `Желудочки: ${topo}.`, `АВ-соединение: ${avTxt}.`, `ВА-соединение: ${vaWord}.`, `Взаимоотношение магистральных артерий: ${arteryRel}.` ];
+
+  if(d.av==='biv' && (d.va==='conc'||d.va==='disc')){
+    const aoC=(d.rel==='S'||d.rel==='D')?0:1, paC=1-aoC;
+    const rvArt = d.va==='conc'?paC:aoC, lvArt = d.va==='conc'?aoC:paC;
+    const crossing = (rvC<lvC && rvArt>lvArt) || (rvC>lvC && rvArt<lvArt);
+    out.lines.push('Ход магистральных артерий: '+(crossing?'спиральный (сосуды перекрещиваются — нормальное строение).':'параллельный (не перекрещиваются — типично для ТМА).'));
+  }
+  const outlets = v => d.va==='conc'?(v==='RV'?['PA']:['Ao']) : d.va==='disc'?(v==='RV'?['Ao']:['PA']) : d.va==='dorv'?(v==='RV'?['Ao','PA']:[]) : d.va==='dolv'?(v==='LV'?['Ao','PA']:[]) : ['Trunk'];
+  const sysVent = d.va==='conc'?'LV':d.va==='disc'?'RV':d.va==='dorv'?'RV':d.va==='dolv'?'LV':null;
+  if(d.av==='biv'){
+    const vRA = (raC===rvC)?'RV':'LV', vLA=(laC===lvC)?'LV':'RV';
+    const sv=outlets(vRA), pv=outlets(vLA);
+    if(sv.length===1&&sv[0]==='PA'&&pv.length===1&&pv[0]==='Ao') out.phys='ПОСЛЕДОВАТЕЛЬНЫЕ круги кровообращения (системная венозная кровь → лёгкие; лёгочная венозная кровь → большой круг).';
+    else if(sv.length===1&&sv[0]==='Ao'&&pv.length===1&&pv[0]==='PA') out.phys='ПАРАЛЛЕЛЬНЫЕ круги кровообращения — несовместимо с жизнью без смешивания крови (ООО/ДМПП, ОАП, ДМЖП): дуктус-/шунт-зависимый новорождённый.';
+    else out.phys='Облигатное смешивание: гемодинамика напоминает ДМЖП, ТФ или ТМА в зависимости от позиции ДМЖП, обструкции выносящего тракта и степени прилежания сосудов.';
+    if(sysVent==='RV') out.notes.push('Системным желудочком является морфологически ПРАВЫЙ желудочек (трёхстворчатый клапан на системной стороне).');
+    if(d.va==='disc'&&avConc) out.notes.push('Несогласованное ВА-соединение при согласованном АВ-соединении обычно сочетается с D- или L-мальпозицией (аорта кпереди).');
+    if(d.va==='conc'&&(d.rel==='D'||d.rel==='L')) out.notes.push('Согласованные соединения при мальпозиции магистральных артерий = «анатомически корригированная мальпозиция» (редко).');
+    if(d.va==='conc'&&!avConc) out.notes.push('Физиологически НЕ корригировано: ПП → ЛЖ → аорта и ЛП → ПЖ → ЛА (параллельные круги).');
+    if(d.va==='disc'&&!avConc) out.notes.push('Физиологически корригировано (последовательный кровоток), но системным служит ПЖ; проводящая система аномальна (риск прогрессирующей АВ-блокады).');
+  } else if(['dilv','dirv','tricA','mitA'].includes(d.av)){
+    out.phys='Физиология единственного (унивентрикулярного) желудочка: системная и лёгочная венозная кровь смешиваются в одном доминантном желудочке; лёгочный кровоток зависит от отхождения сосудов и обструкции.';
+  } else if(d.av==='common'){
+    out.phys='Смешивание на предсердном и желудочковом уровнях (сброс слева направо после снижения ЛСС) при сбалансированной полной форме.';
+  }
+  if(d.va==='trunk') out.notes.push('Единственный выход: почти всегда имеется ДМЖП; лёгочный кровоток зависит от анатомии отхождения ЛА от ствола.');
+  if(d.va==='dorv'||d.va==='dolv') out.notes.push('ДМЖП служит единственным выходом для противоположного желудочка — его локализация (подаортальный, подлегочный, двоякоприлежащий, удалённый) определяет гемодинамику.');
+  if(d.av==='tricA'||d.av==='mitA') out.notes.push('Межпредсердное сообщение облигатно (единственный выход для «слепого» предсердия).');
+  if(d.av==='dilv'||d.av==='dirv') out.notes.push('Рудиментарная камера сообщается через бульбовентрикулярное отверстие (функциональный ДМЖП) — его размер критичен, если из этой камеры отходит магистральный сосуд.');
+  if(d.av==='common') out.notes.push('Полная форма: первичный ДМПП + приточный ДМЖП + общий АВ-клапан; «сбалансированный» — когда оба желудочка пригодны для бивентрикулярной коррекции.');
+  return out;
+}
+
+// ───────────────── TAB NAVIGATION ─────────────────
+const tabs = document.querySelectorAll('.tab');
+const tgBtns = document.querySelectorAll('.tg-btn');
+let curTab = 0;
+function gt(idx, btn){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgBtns.forEach(b=>b.classList.remove('active'));
+  tabs[idx].classList.add('active');
+  (btn||tgBtns[idx]).classList.add('active');
+  curTab = idx;
+  const page = document.querySelector('.page');
+  if(page){ window.scrollTo({top: page.getBoundingClientRect().top + window.scrollY - 10, behavior:'smooth'}); }
+}
+function go(delta){
+  const n = curTab + delta;
+  if(n>=0 && n<tabs.length) gt(n, tgBtns[n]);
+}
+
+// ───────────────── STATIC WIRING GALLERY ─────────────────
+document.querySelectorAll('[data-wire]').forEach(el=>{
+  try{ el.innerHTML = wire(JSON.parse(el.getAttribute('data-wire'))); }catch(e){ el.textContent='ошибка схемы'; }
+});
+
+// ───────────────── SEGMENTAL BUILDER ─────────────────
+(function(){
+  const root = document.getElementById('segBuilder');
+  if(!root) return;
+  const groups = [
+    {k:'situs', title:'1 · Расположение предсердий (situs)', opts:[['S','Solitus (обычное)'],['I','Inversus (зеркальное)'],['RI','Изомерия – правая'],['LI','Изомерия – левая']]},
+    {k:'loop',  title:'2 · Топология желудочков (петля)', opts:[['D','D-петля (правая)'],['L','L-петля (левая)']]},
+    {k:'av',    title:'3 · АВ-соединение', opts:[['biv','Два АВ-клапана, бивентрик.'],['dilv','Двойной вход в ЛЖ'],['dirv','Двойной вход в ПЖ'],['tricA','Отсутствие правого АВ'],['mitA','Отсутствие левого АВ'],['common','Общее АВ-соединение']]},
+    {k:'va',    title:'4 · ВА-соединение', opts:[['conc','Согласованное'],['disc','Несогласованное'],['dorv','ДОС ПЖ'],['dolv','ДОС ЛЖ'],['trunk','Единственный выход (ствол)']]},
+    {k:'rel',   title:'5 · Клапан аорты относительно клапана ЛА', opts:[['S','Норма (S)'],['I','Зеркальное (I)'],['D','D-мальпозиция'],['L','L-мальпозиция']]}
+  ];
+  const state = {situs:'S',loop:'D',av:'biv',va:'conc',rel:'S'};
+  const presets = [
+    ['Норма',{situs:'S',loop:'D',av:'biv',va:'conc',rel:'S'}],
+    ['d-ТМА',{situs:'S',loop:'D',av:'biv',va:'disc',rel:'D'}],
+    ['КТМА',{situs:'S',loop:'L',av:'biv',va:'disc',rel:'L'}],
+    ['ДОС ПЖ',{situs:'S',loop:'D',av:'biv',va:'dorv',rel:'D'}],
+    ['Общий ствол',{situs:'S',loop:'D',av:'biv',va:'trunk',rel:'S'}],
+    ['Атрезия ТК',{situs:'S',loop:'D',av:'tricA',va:'conc',rel:'S'}],
+    ['Двойной вход ЛЖ',{situs:'S',loop:'L',av:'dilv',va:'disc',rel:'L'}],
+    ['Полный АВК',{situs:'S',loop:'D',av:'common',va:'conc',rel:'S'}],
+    ['Зеркальное',{situs:'I',loop:'L',av:'biv',va:'conc',rel:'I'}],
+    ['Правая изомерия',{situs:'RI',loop:'D',av:'common',va:'conc',rel:'S'}]
+  ];
+  let html = '<div class="sl-row" style="margin-bottom:14px"><div class="sl-label"><span>Готовые профили</span></div><div class="mode-grid" id="bPresets" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">'+
+    presets.map((p,i)=>`<button class="mode-btn" data-p="${i}">${p[0]}</button>`).join('')+'</div></div>';
+  groups.forEach(g=>{
+    html += `<div class="sl-row" style="margin-bottom:12px"><div class="sl-label"><span>${g.title}</span></div><div class="mode-grid" data-k="${g.k}" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">`+
+      g.opts.map(o=>`<button class="mode-btn" data-v="${o[0]}">${o[1]}</button>`).join('')+'</div></div>';
+  });
+  root.innerHTML = html;
+  function render(){
+    root.querySelectorAll('.mode-grid[data-k]').forEach(grid=>{
+      grid.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active', b.dataset.v===state[grid.dataset.k]));
+    });
+    const r = describeHeart(state);
+    document.getElementById('bSet').textContent = r.set;
+    document.getElementById('bName').textContent = r.name;
+    document.getElementById('bLines').innerHTML = r.lines.map(l=>'<li>'+l+'</li>').join('');
+    document.getElementById('bPhys').textContent = r.phys;
+    document.getElementById('bNotes').innerHTML = r.notes.map(n=>'<li>'+n+'</li>').join('');
+    document.getElementById('bWire').innerHTML = r.wireOK ? wire(state) : '<div style="padding:30px 10px;text-align:center;color:var(--muted);font-size:13px">Изомерия предсердий — схема связей не строится (предсердия неразличимы по морфологии ушек).</div>';
+  }
+  root.querySelectorAll('.mode-grid[data-k]').forEach(grid=>{
+    grid.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{ state[grid.dataset.k]=b.dataset.v; render(); }));
+  });
+  root.querySelectorAll('#bPresets .mode-btn').forEach(b=>b.addEventListener('click',()=>{ Object.assign(state, presets[+b.dataset.p][1]); render(); }));
+  render();
+})();
+
+// ───────────────── EMBRYOLOGY TIMELINE EXPLORER ─────────────────
+(function(){
+  const sl = document.getElementById('tlSlider');
+  if(!sl || typeof TL==='undefined') return;
+  const cursor = document.getElementById('tlCursor');
+  function upd(){
+    const d = +sl.value;
+    const x = TL.left + (d-TL.D0)/(TL.D1-TL.D0)*(TL.W-TL.left-TL.right);
+    cursor.setAttribute('x1',x.toFixed(1)); cursor.setAttribute('x2',x.toFixed(1));
+    document.getElementById('tlDay').textContent = d;
+    document.getElementById('tlWeek').textContent = (d/7).toFixed(1);
+    document.getElementById('tlGA').textContent = d+14;
+    const act = TL.rows.filter(r=>d>=r.a && d<=r.b);
+    document.getElementById('tlActive').innerHTML = act.length ? act.map(r=>`<li><strong style="color:var(--text)">${r.label}</strong><br><span style="color:var(--muted)">При сбое → ${r.risk}</span></li>`).join('') : '<li style="color:var(--muted)">На эти сутки не приходится крупных морфогенетических событий сердца.</li>';
+  }
+  sl.addEventListener('input', upd); upd();
+})();
+
+// ───────────────── QUIZ ─────────────────
+(function(){
+  const root = document.getElementById('quiz');
+  if(!root) return;
+  const Q = [
+    {q:'Какой признак определяет морфологически ПРАВОЕ предсердие?', o:['Впадение лёгочных вен','Широкое треугольное ушко с гребенчатыми мышцами, охватывающими преддверие ТК','Расположение в правой половине грудной клетки','Соединение с морфологически правым желудочком'], a:1, e:'Принадлежность предсердия определяется морфологией ушка (а не позицией в груди, впадением вен или связью с желудочком). Правое ушко широкое и треугольное, левое — узкое и пальцевидное.'},
+    {q:'Какое АВ-соединение возникает при situs solitus предсердий и L-петле (без прочих аномалий)?', o:['Согласованное (конкордантное)','Несогласованное (дискордантное)','Двойной приток','Неопределённое (амбигуозное)'], a:1, e:'Каждое предсердие соединяется с ипсилатеральным желудочком: правостороннее ПП встречает правосторонний при L-петле ЛЖ → АВ-дискордантность.'},
+    {q:'Врождённо корригированная ТМА (КТМА) описывается как:', o:['Согласованное АВ + несогласованное ВА','Несогласованное АВ + согласованное ВА','Несогласованное АВ + несогласованное ВА','Согласованное АВ + согласованное ВА при мальпозиции артерий'], a:2, e:'Двойная дискордантность, обычно {S,L,L}: круги остаются последовательными, но системную нагрузку несёт морфологический ПЖ.'},
+    {q:'В номенклатуре STS/EACTS ДМЖП «2 типа» — это:', o:['Подартериальный (двоякоприлежащий)','Перимембранозный','Приточный (типа АВ-канала)','Мышечный'], a:1, e:'Тип 1 — подартериальный, тип 2 — перимембранозный, тип 3 — приточный, тип 4 — мышечный.'},
+    {q:'Тетрада Фалло формируется вследствие:', o:['Несращения первичной межпредсердной перегородки','Передне-краниального смещения выводной (инфундибулярной) перегородки','Персистенции правой дорсальной аорты','Неполного встраивания общей лёгочной вены'], a:1, e:'Мальалайнмент выводной перегородки даёт смещённый ДМЖП, наезд аорты и подлегочную обструкцию; гипертрофия ПЖ развивается вторично.'},
+    {q:'Дефект венозного синуса точнее всего описать как:', o:['Дефект в пределах овальной ямки','Вариант атриовентрикулярного септального дефекта','Межпредсердное сообщение вне овальной ямки, обычно с аномальным впадением правой верхней ЛВ','Дефект исключительно между коронарным синусом и ЛП'], a:2, e:'Дефект расположен в стенке, разделяющей ВПВ/НПВ и правые лёгочные вены; это не истинный дефект собственной межпредсердной перегородки.'},
+    {q:'Какой тип перерыва дуги аорты наиболее тесно связан с делецией 22q11.2?', o:['Тип A (дистальнее левой подключичной)','Тип B (между левой сонной и левой подключичной)','Тип C (между плечеголовным стволом и левой сонной)','Никакой — связи нет'], a:1, e:'Тип B обусловлен утратой левой 4-й дуги (зависимой от нервного гребня) и преобладает при делеции 22q11.2.'},
+    {q:'Во что превращается фетальный венозный проток (ductus venosus)?', o:['Артериальная связка (ligamentum arteriosum)','Венозная связка (ligamentum venosum)','Круглая связка печени (ligamentum teres)','Овальная ямка (fossa ovalis)'], a:1, e:'Артериальный проток → артериальная связка; пупочная вена → круглая связка; овальное окно → овальная ямка.'},
+    {q:'Для правой предсердной изомерии (паттерн «асплении») наиболее характерно:', o:['Прерывание НПВ с продолжением в непарную вену и АВ-блокада','ТАДЛВ, общее АВ-соединение и обструкция выводного отдела ЛА','Изолированный вторичный ДМПП','Двустворчатый АоК и коарктация аорты'], a:1, e:'При правой изомерии пороки обычно тяжёлые: ТАДЛВ, общий АВ-клапан, физиология единственного желудочка, стеноз/атрезия ЛА. Прерывание НПВ и блокады типичны для левой изомерии.'}
+  ];
+  let score=0, done=0;
+  const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  root.innerHTML = Q.map((x,i)=>{
+    const order = shuffle(x.o.map((_,k)=>k));
+    return `<div class="card" style="margin-bottom:14px" data-q="${i}"><div class="card-title" style="font-size:15px">В${i+1}. ${x.q}</div><div class="dt-opts">${order.map(k=>`<button class="dt-opt" data-j="${k}">${x.o[k]}</button>`).join('')}</div><div class="qz-ex" style="display:none;margin-top:8px;font-size:13px"></div></div>`;
+  }).join('')+'<div class="diag-box"><div class="dline"><b>Счёт:</b> <span id="qzScore">0</span> / '+Q.length+'</div></div>';
+  root.querySelectorAll('[data-q]').forEach(card=>{
+    const i=+card.dataset.q;
+    card.querySelectorAll('.dt-opt').forEach(btn=>btn.addEventListener('click',()=>{
+      if(card.dataset.done) return; card.dataset.done=1; done++;
+      const j=+btn.dataset.j, ok=(j===Q[i].a);
+      if(ok) score++;
+      card.querySelectorAll('.dt-opt').forEach(b=>{ const k=+b.dataset.j; if(k===Q[i].a) b.style.borderColor='var(--green)'; else if(k===j) b.style.borderColor='var(--red)'; });
+      const ex=card.querySelector('.qz-ex'); ex.style.display='block'; ex.innerHTML=(ok?'<strong style="color:var(--green)">Верно.</strong> ':'<strong style="color:var(--red)">Не совсем.</strong> ')+Q[i].e;
+      document.getElementById('qzScore').textContent=score;
+    }));
+  });
+})();
+
+</script>
+</body>
+</html>

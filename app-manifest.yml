@@ -1,7 +1,7 @@
 meta:
   app: CS Helper
   version: 1.0.0
-  updated: 2026-12-01 07:35
+  updated: 2026-12-11 17:51
 
 sections:
   - id: calculators
@@ -178,6 +178,12 @@ sections:
         type: cheatsheet
         visible: true
         tags: [doppler, carotid, vascular, ultrasound]
+      - id: chd-atlas
+        title: "Congenital Heart Disease — Anatomy, Embryology & Nomenclature"
+        file: books/cheatsheets/chd-atlas.html
+        type: cheatsheet
+        visible: true
+        tags: [chd, congenital, anatomy, embryology, nomenclature, ipccc, tetralogy, tga, vsd, asd, avsd, heterotaxy]
       - id: cirrhosis
         title: "Cirrhosis — Quick Reference"
         file: books/cheatsheets/cirrhosis.md

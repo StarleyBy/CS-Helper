@@ -179,6 +179,12 @@ sections:
         type: cheatsheet
         visible: true
         tags: [допплер, сонные артерии, уздг, стеноз, кровоток]
+      - id: chd-atlas
+        title: "Врождённые пороки сердца — анатомия, эмбриология и номенклатура"
+        file: books_ru/cheatsheets/chd-atlas.html
+        type: cheatsheet
+        visible: true
+        tags: [впс, врождённые пороки, анатомия, эмбриология, номенклатура, ipccc, фалло, тма, дмжп, дмпп, авк, гетеротаксия]
       - id: cirrhosis
         title: "Цирроз печени — Краткий справочник"
         file: books_ru/cheatsheets/cirrhosis.md

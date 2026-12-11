@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+metadata:
+  id: chd-atlas
+  title: "Congenital Heart Disease — Anatomy, Embryology & Nomenclature"
+  tags: [chd, congenital, anatomy, embryology, nomenclature, ipccc, tetralogy, tga, vsd, asd, avsd, heterotaxy]
+  visible: true
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congenital Heart Disease — Anatomy, Embryology &amp; Nomenclature</title>
+<style>
+/* ─── TOKENS ───────────────────────────────────────────────────── */
+:root {
+  --bg:#070d1a;--bg2:#0d1627;--bg3:#111e35;--bg4:#162440;
+  --rim:rgba(255,255,255,0.07);--glass:rgba(255,255,255,0.025);
+  --text:#e2eaf8;--muted:#7b90b8;--dim:#4a5a78;
+
+  --gold:#f0c040;--gold2:#c99a20;
+  --red:#e85555;--red-dim:rgba(232,85,85,0.15);
+  --green:#42c47a;--green-dim:rgba(66,196,122,0.12);
+  --blue:#4c9fff;--blue-dim:rgba(76,159,255,0.12);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);
+  --teal:#2dd4bf;--teal-dim:rgba(45,212,191,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+
+  --r:14px;--r2:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, -apple-system, sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(240,192,64,.3);color:#fff}
+
+/* ─── HEADER ───────────────────────────────────────────────────── */
+.header{position:sticky;top:0;z-index:300;background:rgba(7,13,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rim)}
+.header-inner{display:flex;align-items:center;padding:12px 24px;gap:12px}
+.logo{font-size:17px;font-weight:800;color:var(--gold);line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+
+/* TAB GRID */
+.tab-grid-wrap{
+  background:var(--bg2);
+  border-bottom:2px solid var(--rim);
+  padding:14px 20px;
+  position:sticky;top:53px;z-index:200;
+}
+.tab-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:6px;
+  max-width:1440px;
+  margin:0 auto;
+}
+.tg-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  background:var(--bg3);
+  border:1px solid var(--rim);
+  border-radius:12px;
+  padding:10px 6px 8px;
+  cursor:pointer;
+  transition:all .18s;
+  min-height:64px;
+}
+.tg-btn:hover{border-color:rgba(240,192,64,.4);background:rgba(240,192,64,.06)}
+.tg-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tg-icon{font-size:18px;line-height:1}
+.tg-label{font-size:9.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;letter-spacing:.01em}
+.tg-btn.active .tg-label{color:var(--gold)}
+.tg-btn:hover .tg-label{color:var(--text)}
+
+@media(max-width:860px){
+  .tab-grid-wrap{padding:10px 12px;top:49px}
+  .tab-grid{grid-template-columns:repeat(5,1fr)}
+  .tg-btn{padding:8px 4px 6px;min-height:56px;border-radius:10px}
+  .tg-icon{font-size:16px}
+  .tg-label{font-size:9px}
+}
+@media(max-width:400px){
+  .tab-grid{gap:4px}
+  .tg-btn{min-height:52px;padding:6px 3px}
+  .tg-icon{font-size:15px}
+  .tg-label{font-size:8.5px}
+}
+
+.page{max-width:1440px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none}.tab.active{display:block}
+
+.sh{margin-bottom:28px}
+.sh h2{font-size:28px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh p{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:800px}
+
+/* ─── GRID HELPERS ─────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+
+/* ─── CARD ──────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:var(--glass);pointer-events:none}
+.card-title{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-accent-red .card-title{color:var(--red)}
+.card-accent-green .card-title{color:var(--green)}
+.card-accent-blue .card-title{color:var(--blue)}
+.card-accent-amber .card-title{color:var(--amber)}
+.card-accent-teal .card-title{color:var(--teal)}
+.card-accent-purple .card-title{color:var(--purple)}
+.card-accent-gold .card-title{color:var(--gold)}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.7}
+.card ul,.card ol{padding-left:18px}
+.card li{margin-bottom:5px}
+.card-accent-red{border-top:3px solid var(--red)}
+.card-accent-green{border-top:3px solid var(--green)}
+.card-accent-blue{border-top:3px solid var(--blue)}
+.card-accent-amber{border-top:3px solid var(--amber)}
+.card-accent-teal{border-top:3px solid var(--teal)}
+.card-accent-purple{border-top:3px solid var(--purple)}
+.card-accent-gold{border-top:3px solid var(--gold)}
+
+/* ─── PEARL / ALERT ─────────────────────────────────────────────── */
+.pearl{background:rgba(240,192,64,0.07);border:1px solid rgba(240,192,64,0.25);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.pearl strong{color:var(--gold)}
+.alert-red{background:var(--red-dim);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-red strong{color:var(--red)}
+.alert-blue{background:var(--blue-dim);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-blue strong{color:var(--blue)}
+.alert-green{background:var(--green-dim);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text)}
+.alert-green strong{color:var(--green)}
+
+/* ─── TABLE ──────────────────────────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--rim);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg3);color:var(--gold);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--rim);letter-spacing:.03em}
+td{padding:9px 14px;border-bottom:1px solid var(--rim);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.up{color:var(--red)}.dn{color:var(--green)}.nc{color:var(--muted)}
+td strong{color:var(--text)}
+
+/* ─── BADGE ──────────────────────────────────────────────────────── */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:40px;letter-spacing:.06em;margin-right:4px;margin-bottom:4px}
+.badge-red{background:var(--red-dim);color:var(--red)}
+.badge-green{background:var(--green-dim);color:var(--green)}
+.badge-blue{background:var(--blue-dim);color:var(--blue)}
+.badge-amber{background:var(--amber-dim);color:var(--amber)}
+.badge-teal{background:var(--teal-dim);color:var(--teal)}
+.badge-gold{background:rgba(240,192,64,0.12);color:var(--gold)}
+.badge-purple{background:var(--purple-dim);color:var(--purple)}
+
+.divider{height:1px;background:var(--rim);margin:32px 0}
+
+/* ─── PARAMETER STRIP (glance card) ─────────────────────────────── */
+.glance-strip{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.glance-pill{background:var(--bg3);border:1px solid var(--rim);border-radius:40px;padding:8px 16px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.glance-pill b{color:var(--text)}
+.glance-pill .arrow-up{color:var(--red)}
+.glance-pill .arrow-dn{color:var(--green)}
+
+/* ─── EFFECT TREE ────────────────────────────────────────────────── */
+.tree{font-family:'Courier New', Courier, monospace;font-size:13px;line-height:1.9;background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);padding:18px 22px;color:var(--muted);overflow-x:auto;white-space:pre}
+.tree .node{color:var(--text)}
+.tree .up{color:var(--red)}.tree .dn{color:var(--green)}
+
+/* ─── INTERACTIVE SIM ────────────────────────────────────────────── */
+.sim-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px;margin-bottom:24px}
+.sim-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.canvas-wrap{background:var(--bg);border:1px solid var(--rim);border-radius:var(--r);overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+canvas{display:block;max-width:100%;height:auto}
+.sliders{display:flex;flex-direction:column;gap:16px;min-width:230px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mode-btn{background:var(--bg3);border:1px solid var(--rim);border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;transition:all .15s}
+.mode-btn:hover{border-color:var(--gold);color:var(--text)}
+.mode-btn.active{background:rgba(240,192,64,.14);border-color:var(--gold);color:var(--gold)}
+.sl-row{display:flex;flex-direction:column;gap:6px}
+.sl-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text)}
+.sl-label span:last-child{font-family:'Courier New', Courier, monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:4px;cursor:pointer}
+.diag-box{margin-top:16px;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:14px 18px}
+.diag-box .dline{font-size:12.5px;margin-bottom:6px;color:var(--muted)}
+.diag-box .dline b{color:var(--gold)}
+.diag-box .dline:last-child{margin-bottom:0}
+
+/* ─── DECISION TREE TOOL ─────────────────────────────────────────── */
+.dt-panel{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:24px}
+.dt-q{font-size:16px;color:var(--text);margin-bottom:16px;font-weight:600}
+.dt-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.dt-opt{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 16px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;text-align:left;width:100%}
+.dt-opt:hover{border-color:var(--gold);color:var(--text)}
+.dt-result{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:16px 20px;margin-top:8px}
+.dt-result.res-ok{border-color:var(--green);background:var(--green-dim)}
+.dt-result.res-caution{border-color:var(--amber);background:var(--amber-dim)}
+.dt-result.res-no{border-color:var(--red);background:var(--red-dim)}
+.dt-trail{font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+.dt-restart{margin-top:14px;background:var(--bg4);border:1px solid var(--rim);border-radius:var(--r);padding:8px 16px;cursor:pointer;color:var(--muted);font-size:12.5px}
+.dt-restart:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ─── CALCULATORS ────────────────────────────────────────────────── */
+.calc-card{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:18px 20px}
+.calc-card h4{font-size:13.5px;color:var(--gold);margin-bottom:12px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px}
+.calc-row label{flex:1;color:var(--muted)}
+.calc-row input{width:90px;background:var(--bg);border:1px solid var(--rim);border-radius:6px;padding:5px 8px;color:var(--text);font-family:'Courier New', Courier, monospace;font-size:12.5px}
+.calc-out{margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:8px;font-family:'Courier New', Courier, monospace;font-size:14px;color:var(--gold);text-align:center}
+.calc-out .unit{font-size:10px;color:var(--dim);display:block;margin-top:2px}
+
+.formula{font-family:'Courier New', Courier, monospace;background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:12px 18px;margin:12px 0;font-size:13px;color:var(--teal);display:block}
+
+/* ─── KEY POINTS LIST ────────────────────────────────────────────── */
+.kp-list{list-style:none;padding:0;margin:0}
+.kp-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rim);font-size:14px;color:var(--muted)}
+.kp-list li:last-child{border-bottom:none}
+.kp-list .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px}
+
+/* ─── FLOW / ALGORITHM DIAGRAM ───────────────────────────────────── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0}
+.flow-step{background:var(--bg3);border:1px solid var(--rim);border-radius:var(--r);padding:10px 18px;font-size:13px;color:var(--text);text-align:center;min-width:220px}
+.flow-step.warn{border-color:var(--red);background:var(--red-dim);color:var(--red)}
+.flow-arrow{color:var(--dim);font-size:16px;line-height:1}
+
+.footnote{text-align:center;font-size:12px;color:var(--dim);padding:40px 20px 0;border-top:1px solid var(--rim);margin-top:60px}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .g12,.g21{grid-template-columns:1fr}
+  .sim-top{grid-template-columns:1fr}
+  .sliders{flex-direction:column}
+  .header-inner{padding:10px 16px}
+  .page{padding:20px 16px 60px}
+  .sh h2{font-size:24px}
+}
+
+/* ─── CHD page extras ─── */
+.chapter-nav{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.chapter-nav button{background:var(--bg3);border:1px solid var(--rim);border-radius:12px;padding:10px 18px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
+.chapter-nav button:hover{border-color:var(--gold);color:var(--gold)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.wcard{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r);padding:14px}
+.wcard h4{font-size:14px;color:var(--gold);margin-bottom:2px}
+.wcard .sub{font-size:11.5px;color:var(--dim);margin-bottom:8px;font-family:'Courier New',monospace}
+.wcard p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:8px}
+.ru{color:var(--teal);font-size:12px}
+.mono{font-family:'Courier New',monospace;color:var(--teal)}
+.tl-box{background:var(--bg2);border:1px solid var(--rim);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.tl-ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.tl-ctl input[type=range]{flex:1;min-width:220px}
+.tl-list{list-style:none;padding:0;margin:0}
+.tl-list li{padding:9px 0;border-bottom:1px solid var(--rim);font-size:13px}
+.tl-list li:last-child{border-bottom:none}
+.out-set{font-family:'Courier New',monospace;font-size:22px;color:var(--gold);font-weight:800}
+.out-name{font-size:17px;color:var(--text);font-weight:700;margin:4px 0 10px}
+.seg-out ul{padding-left:18px}.seg-out li{font-size:13px;color:var(--muted);margin-bottom:4px}
+.ref-list{font-size:12.5px;color:var(--muted);line-height:1.65;padding-left:18px}
+.ref-list li{margin-bottom:6px}
+.tbl-wrap table td:first-child{white-space:normal}
+@media(max-width:900px){.out-set{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">🫀 CHD Atlas
+      <small>Congenital heart disease — anatomy, embryology &amp; nomenclature (IPCCC / ICD-11)</small>
+    </div>
+  </div>
+</header>
+<div class="tab-grid-wrap">
+  <div class="tab-grid" id="tabGrid">
+    <button class="tg-btn active" onclick="gt(0,this)"><span class="tg-icon">🧭</span><span class="tg-label">Orientation</span></button>
+    <button class="tg-btn" onclick="gt(1,this)"><span class="tg-icon">🫀</span><span class="tg-label">Normal Anatomy</span></button>
+    <button class="tg-btn" onclick="gt(2,this)"><span class="tg-icon">⏱️</span><span class="tg-label">Embryology I</span></button>
+    <button class="tg-btn" onclick="gt(3,this)"><span class="tg-icon">🧱</span><span class="tg-label">Embryology II</span></button>
+    <button class="tg-btn" onclick="gt(4,this)"><span class="tg-icon">🩸</span><span class="tg-label">Embryology III</span></button>
+    <button class="tg-btn" onclick="gt(5,this)"><span class="tg-icon">🔗</span><span class="tg-label">Segmental Analysis</span></button>
+    <button class="tg-btn" onclick="gt(6,this)"><span class="tg-icon">🔵</span><span class="tg-label">Atrial &amp; Venous</span></button>
+    <button class="tg-btn" onclick="gt(7,this)"><span class="tg-icon">⚙️</span><span class="tg-label">AV Junction &amp; Septa</span></button>
+    <button class="tg-btn" onclick="gt(8,this)"><span class="tg-icon">🎯</span><span class="tg-label">Great Arteries</span></button>
+    <button class="tg-btn" onclick="gt(9,this)"><span class="tg-icon">🌉</span><span class="tg-label">Arch &amp; Duct</span></button>
+    <button class="tg-btn" onclick="gt(10,this)"><span class="tg-icon">1️⃣</span><span class="tg-label">Single Ventricle</span></button>
+    <button class="tg-btn" onclick="gt(11,this)"><span class="tg-icon">📚</span><span class="tg-label">Classification &amp; Glossary</span></button>
+  </div>
+</div>
+<main class="page">
+<section class="tab active" id="t0">
+  <div class="sh">
+    <h2>🧭 Orientation — how to read a congenital heart</h2>
+    <p>One framework, three lenses. After this article you should be able to (1) describe any heart with sequential segmental analysis, (2) place every major lesion on the embryologic timeline, (3) translate between Van Praagh, Anderson, IPCCC/ICD-11 and STS-EACTS vocabulary, and (4) apply the physiologic and complexity classifications used in the current guidelines.</p>
+  </div>
+
+  <div class="g21">
+    <div class="card card-accent-gold">
+      <div class="card-title">The big idea</div>
+      <p>The heart is built from <strong style="color:var(--text)">three segments</strong> (atria, ventricles, great arteries) joined by <strong style="color:var(--text)">two junctions</strong> (atrioventricular and ventriculo-arterial). Almost every congenital malformation is either a <em>mis-assembly of the segments</em> (wrong arrangement or wrong connection), a <em>septation failure</em>, a <em>valve or vessel malformation</em>, or a <em>hypoplasia</em> of a part — and each of these maps onto a specific embryologic event.</p>
+      <div class="tree">ATRIA ──(AV junction)── VENTRICLES ──(VA junction)── GREAT ARTERIES
+ situs            connection / mode      connection / mode       relationship / course
+ appendage        concordant / discordant concordant / discordant spiral / parallel
+ morphology       double inlet / absent   double outlet / single  arch sidedness</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Epidemiology in one breath</div>
+      <ul>
+        <li>Congenital heart disease is the most common birth defect: birth prevalence ≈ <strong style="color:var(--text)">9 per 1000</strong> live births (≈ 1%), higher if trivial lesions and bicuspid aortic valve are counted</li>
+        <li>About one quarter are <strong style="color:var(--text)">critical</strong> (need intervention in infancy)</li>
+        <li>VSD is the most frequent single lesion; TOF is the most frequent cyanotic lesion beyond infancy; d-TGA the most frequent cyanotic lesion presenting in the first days</li>
+        <li>Adults with CHD now outnumber children in high-income countries — hence the adult guidelines (ESC 2020; ACC/AHA 2025)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">Three lenses — they answer different questions</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Lens</th><th>Question it answers</th><th>Typical vocabulary</th><th>Where you use it</th></tr>
+        <tr><td><strong>Anatomic (segmental)</strong></td><td>What is connected to what, and how?</td><td>situs, concordant / discordant, double inlet, double outlet, {S,D,S}</td><td>Echo / CT / MRI reports, operative notes, IPCCC coding</td></tr>
+        <tr><td><strong>Embryologic</strong></td><td>When and why did development deviate?</td><td>looping, septation, conotruncus, neural crest, second heart field</td><td>Understanding associations, genetics, counselling, surgical landmarks</td></tr>
+        <tr><td><strong>Physiologic</strong></td><td>What does the blood do?</td><td>shunt, obstruction, mixing, duct-dependent, series vs parallel</td><td>Bedside triage, timing of intervention, guidelines</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:14px"><strong>Rule of thumb:</strong> name a lesion anatomically, explain it embryologically, and decide about it physiologically. Disagreements between textbooks are almost always disagreements about <em>which lens</em> they are using.</div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">How the nomenclature got here</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Era</th><th>Milestone</th><th>Why it matters</th></tr>
+        <tr><td>1936</td><td>Maude Abbott, <em>Atlas of Congenital Cardiac Disease</em></td><td>First systematic catalogue of lesions</td></tr>
+        <tr><td>1972</td><td>Van Praagh — <em>segmental approach</em>; {A,B,C} set notation</td><td>Describes any heart as segments + their relationships</td></tr>
+        <tr><td>1976</td><td>Shinebourne, Macartney, Anderson — <em>sequential chamber localization</em></td><td>Morphologic method: identify chambers by their own features, then describe connections</td></tr>
+        <tr><td>1990s–2000</td><td>STS/EACTS Congenital Heart Surgery Nomenclature &amp; Database Project</td><td>Shared surgical names/definitions (e.g. VSD types 1–4); outcome databases</td></tr>
+        <tr><td>2000s–2017</td><td>International Society for Nomenclature of Paediatric and Congenital Heart Disease → <strong>IPCCC</strong></td><td>One hierarchical code with synonyms, mapped to existing systems</td></tr>
+        <tr><td>2018–2022</td><td><strong>ICD-11</strong> adopts IPCCC terms (≈ 320 terms submitted, later extended); unified 2021 IPCCC/ICD-11 nomenclature</td><td>Clinical and administrative nomenclature finally unified</td></tr>
+        <tr><td>2020 / 2025</td><td>ESC 2020 ACHD guideline; <strong>2025 ACC/AHA/HRS/ISACHD/SCAI</strong> ACHD guideline (replaces 2018)</td><td>Current complexity (AP) classification and management frame</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-teal">
+      <div class="card-title">Reading map</div>
+      <ul class="kp-list">
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Normal Anatomy</strong> — the morphologic method; the baseline you compare against</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Embryology I–III</strong> — tube &amp; loop; septation &amp; valves; vessels (timeline explorer inside)</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Segmental Analysis</strong> — the nomenclature backbone + interactive builder</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Lesion chapters</strong> — atrial/venous, AV junction &amp; septa, great arteries, arch &amp; duct, single ventricle &amp; heterotaxy</span></li>
+        <li><span class="dot" style="background:var(--teal)"></span><span><strong style="color:var(--text)">Classification &amp; Glossary</strong> — physiology, complexity, genetics, master table (EN/RU), self-test</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">Conventions used on this page</div>
+      <ul>
+        <li>Morphologic labels (RA, LA, RV, LV, Ao, PA) always mean the <em>chamber's own morphology</em>, never its position</li>
+        <li>Diagrams: <span style="color:var(--blue)">blue</span> = systemic-venous-side structures (RA, RV, PA); <span style="color:var(--red)">red</span> = pulmonary-venous-side (LA, LV, Ao); picture-left = patient's right</li>
+        <li>Preferred IPCCC/ICD-11 terms are given first, common synonyms after; Russian terms are marked <span class="ru">RU</span></li>
+        <li>Embryologic dates are <strong style="color:var(--text)">approximate days after fertilization</strong>; textbooks differ by several days</li>
+      </ul>
+    </div>
+  </div>
+<div class="chapter-nav"><span></span><button onclick="go(1)">Normal Anatomy →</button></div>
+
+</section>
+<section class="tab" id="t1">
+  <div class="sh">
+    <h2>🫀 Normal Anatomy — the morphologic method</h2>
+    <p>Congenital hearts are described by identifying each chamber from its <strong style="color:var(--text)">own constant morphology</strong> — not from where it lies, which vessel enters it, or what it is connected to. Those features are exactly what malformations change.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-blue">
+      <div class="card-title">Atria — identified by the appendage</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th></th><th>Right atrium</th><th>Left atrium</th></tr>
+          <tr><td><strong>Appendage</strong></td><td>Broad, triangular; wide junction with the atrial body</td><td>Narrow, tubular, finger-like; constricted junction</td></tr>
+          <tr><td><strong>Pectinate muscles</strong></td><td>Extend around the vestibule of the tricuspid valve to the crista terminalis</td><td>Confined within the appendage; smooth vestibule</td></tr>
+          <tr><td><strong>Septal surface</strong></td><td>Fossa ovalis (limbus = septum secundum fold)</td><td>Flap valve of foramen ovale (septum primum)</td></tr>
+          <tr><td><strong>Veins</strong></td><td>SVC, IVC, coronary sinus (usually)</td><td>Pulmonary veins (usually four)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px;color:var(--dim);font-size:12.5px">Venous connections are <em>not</em> reliable identifiers: pulmonary veins may drain to the right atrium, and systemic veins to the left.</p>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Ventricles — three components</div>
+      <p>Every ventricle has an <strong style="color:var(--text)">inlet</strong>, an <strong style="color:var(--text)">apical trabecular</strong> part and an <strong style="color:var(--text)">outlet</strong>. A chamber lacking an inlet is rudimentary (an "outlet chamber"), not a ventricle in its own right.</p>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th></th><th>Right ventricle</th><th>Left ventricle</th></tr>
+          <tr><td><strong>Apical trabeculations</strong></td><td>Coarse</td><td>Fine</td></tr>
+          <tr><td><strong>Septal surface</strong></td><td>Septomarginal trabecula + moderator band; septal chordal attachments of the tricuspid valve</td><td>Smooth; no septal chordal attachments</td></tr>
+          <tr><td><strong>AV valve</strong></td><td>Tricuspid (3 leaflets), hinges more apically than the mitral valve</td><td>Mitral (2 leaflets), two papillary muscle groups</td></tr>
+          <tr><td><strong>Outlet</strong></td><td>Muscular infundibulum separates AV and semilunar valves</td><td>Mitral–aortic fibrous continuity</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Valves and great arteries</div>
+      <ul>
+        <li><strong style="color:var(--text)">The AV valve belongs to its ventricle</strong>: a morphologically tricuspid valve always lies in the right ventricle, whatever its position</li>
+        <li><strong style="color:var(--text)">Aorta</strong> = vessel that gives coronary arteries (from the two sinuses facing the pulmonary trunk) and the head/neck branches; <strong style="color:var(--text)">pulmonary trunk</strong> = vessel that bifurcates early into the branch pulmonary arteries</li>
+        <li>Normal relationship: aortic valve posterior and to the right of the pulmonary valve; the vessels <em>spiral</em> around each other</li>
+        <li>The aortic valve is wedged between the AV valves; the pulmonary valve is separated from the tricuspid valve by the infundibulum</li>
+      </ul>
+    </div>
+    <div class="card card-accent-gold">
+      <div class="card-title">The normal segmental set</div>
+      <div class="out-set">{S,D,S}</div>
+      <ul style="margin-top:8px">
+        <li><strong style="color:var(--text)">S</strong> — atrial situs solitus (RA right, LA left)</li>
+        <li><strong style="color:var(--text)">D</strong> — D-loop (right-hand ventricular topology: RV on the right)</li>
+        <li><strong style="color:var(--text)">S</strong> — solitus great-artery relationship (spiralling)</li>
+        <li>AV: concordant (RA→RV, LA→LV) · VA: concordant (RV→PA, LV→Ao)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Normal connections — the reference wiring</div>
+    <div class="wgrid">
+      <div class="wcard"><h4>Normal heart</h4><div class="sub">{S,D,S} · AV conc. · VA conc.</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S"}'></div><p>Systemic venous blood: RA→RV→PA. Pulmonary venous blood: LA→LV→Ao. The arrows cross: the great arteries spiral.</p></div>
+      <div class="wcard"><h4>Mirror-image heart</h4><div class="sub">{I,L,I} · situs inversus totalis</div><div data-wire='{"situs":"I","loop":"L","av":"biv","va":"conc","rel":"I"}'></div><p>Every arrangement reversed; connections remain concordant. Associated CHD is uncommon in true mirror-image situs inversus, unlike isolated dextrocardia and heterotaxy.</p></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Position vs. arrangement — keep them apart</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Term</th><th>Describes</th></tr>
+          <tr><td><strong>Levocardia / mesocardia / dextrocardia</strong></td><td>Where the heart lies and where the apex points</td></tr>
+          <tr><td><strong>Situs solitus / inversus / ambiguus</strong></td><td>Arrangement of atria (and viscera)</td></tr>
+          <tr><td><strong>Dextroposition</strong></td><td>Heart displaced to the right by an extracardiac cause (e.g. hypoplastic right lung, scimitar syndrome)</td></tr>
+          <tr><td><strong>Ventricular topology</strong></td><td>Right-hand vs left-hand pattern of the ventricular loop</td></tr>
+        </table>
+      </div>
+      <div class="pearl" style="margin:12px 0 0"><strong>Example:</strong> "dextrocardia with situs solitus" (isolated dextrocardia) is a different — and usually much more complex — problem than "dextrocardia with situs inversus".</div>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Fetal circulation → what is left after birth</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Fetal structure</th><th>Postnatal remnant</th></tr>
+          <tr><td>Foramen ovale</td><td>Fossa ovalis (anatomic closure not universal: PFO in about a quarter of adults)</td></tr>
+          <tr><td>Ductus arteriosus</td><td>Ligamentum arteriosum</td></tr>
+          <tr><td>Ductus venosus</td><td>Ligamentum venosum</td></tr>
+          <tr><td>Umbilical vein</td><td>Ligamentum teres</td></tr>
+          <tr><td>Umbilical arteries</td><td>Medial umbilical ligaments</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Lesions that depend on a fetal channel (duct for systemic flow in HLHS/IAA/critical coarctation; duct for pulmonary flow in critical PS/PA) present as the duct closes — days, not weeks.</p>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Orientation</button><button onclick="go(1)">Embryology I →</button></div>
+
+</section>
+<section class="tab" id="t2">
+  <div class="sh">
+    <h2>⏱️ Embryology I — from cardiac crescent to looped heart</h2>
+    <p>The heart is the first functioning organ. Its critical period is short — roughly the third to the eighth week after fertilization — which is why almost every structural lesion is "fixed" by the end of week 8.</p>
+  </div>
+
+  <div class="tl-box">
+    <div class="card-title" style="margin-bottom:4px">Timeline explorer — what is being built, and what breaks if it is disturbed</div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:8px">Bars show the approximate window of each process (days after fertilization; Carnegie stages in gold). Drag the slider to see which processes are active and which lesion families belong to that window.</p>
+    <svg viewBox="0 0 980 470" xmlns="http://www.w3.org/2000/svg" id="tlSvg" style="width:100%;height:auto;display:block">
+<style>.tt{font-family:Segoe UI,system-ui,sans-serif;fill:#cdd6e6;font-size:12px}.tm{font-family:Segoe UI,system-ui,sans-serif;fill:#7b90b8;font-size:11px}</style>
+<rect x="314.3" y="48" width="100.4" height="348" fill="rgba(255,255,255,.035)"/>
+<text class="tm" x="364.6" y="42" text-anchor="middle">wk 3</text>
+<rect x="414.8" y="48" width="100.4" height="348" fill="rgba(255,255,255,.0)"/>
+<text class="tm" x="465.0" y="42" text-anchor="middle">wk 4</text>
+<rect x="515.2" y="48" width="100.4" height="348" fill="rgba(255,255,255,.035)"/>
+<text class="tm" x="565.4" y="42" text-anchor="middle">wk 5</text>
+<rect x="615.7" y="48" width="100.4" height="348" fill="rgba(255,255,255,.0)"/>
+<text class="tm" x="665.9" y="42" text-anchor="middle">wk 6</text>
+<rect x="716.1" y="48" width="100.4" height="348" fill="rgba(255,255,255,.035)"/>
+<text class="tm" x="766.3" y="42" text-anchor="middle">wk 7</text>
+<rect x="816.5" y="48" width="100.4" height="348" fill="rgba(255,255,255,.0)"/>
+<text class="tm" x="866.7" y="42" text-anchor="middle">wk 8</text>
+<line x1="314.3" y1="48" x2="314.3" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="314.3" y="412" text-anchor="middle">15</text>
+<line x1="386.1" y1="48" x2="386.1" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="386.1" y="412" text-anchor="middle">20</text>
+<line x1="457.8" y1="48" x2="457.8" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="457.8" y="412" text-anchor="middle">25</text>
+<line x1="529.6" y1="48" x2="529.6" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="529.6" y="412" text-anchor="middle">30</text>
+<line x1="601.3" y1="48" x2="601.3" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="601.3" y="412" text-anchor="middle">35</text>
+<line x1="673.0" y1="48" x2="673.0" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="673.0" y="412" text-anchor="middle">40</text>
+<line x1="744.8" y1="48" x2="744.8" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="744.8" y="412" text-anchor="middle">45</text>
+<line x1="816.5" y1="48" x2="816.5" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="816.5" y="412" text-anchor="middle">50</text>
+<line x1="888.3" y1="48" x2="888.3" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="888.3" y="412" text-anchor="middle">55</text>
+<line x1="960.0" y1="48" x2="960.0" y2="396" stroke="rgba(255,255,255,.08)"/>
+<text class="tm" x="960.0" y="412" text-anchor="middle">60</text>
+<text class="tm" x="300" y="432">Days after fertilization (gestational age by LMP ≈ days + 14)</text>
+<text class="tm" x="472.2" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS9</text>
+<line x1="472.2" y1="30" x2="472.2" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="500.9" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS10</text>
+<line x1="500.9" y1="30" x2="500.9" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="529.6" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS12</text>
+<line x1="529.6" y1="30" x2="529.6" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="587.0" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS14</text>
+<line x1="587.0" y1="30" x2="587.0" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="644.3" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS16</text>
+<line x1="644.3" y1="30" x2="644.3" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="673.0" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS17</text>
+<line x1="673.0" y1="30" x2="673.0" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="716.1" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS18</text>
+<line x1="716.1" y1="30" x2="716.1" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tm" x="902.6" y="26" text-anchor="middle" fill="#f0c040" style="fill:#f0c040">CS23</text>
+<line x1="902.6" y1="30" x2="902.6" y2="48" stroke="#f0c040" stroke-width="1" opacity=".7"/>
+<text class="tt" x="290" y="71.0" text-anchor="end" dominant-baseline="middle">L–R patterning &amp; cardiac specification</text>
+<rect x="328.7" y="60" width="100.4" height="19" rx="6" fill="#a78bfa" opacity=".78" id="tlBar0"/>
+<text class="tt" x="290" y="99.0" text-anchor="end" dominant-baseline="middle">Heart tube formation; first contractions</text>
+<rect x="429.1" y="88" width="71.7" height="19" rx="6" fill="#4c9fff" opacity=".78" id="tlBar1"/>
+<text class="tt" x="290" y="127.0" text-anchor="end" dominant-baseline="middle">Ventricular looping (C- → S-loop)</text>
+<rect x="500.9" y="116" width="100.4" height="19" rx="6" fill="#2dd4bf" opacity=".78" id="tlBar2"/>
+<text class="tt" x="290" y="155.0" text-anchor="end" dominant-baseline="middle">Chamber ballooning &amp; compartments</text>
+<rect x="529.6" y="144" width="172.2" height="19" rx="6" fill="#2dd4bf" opacity=".78" id="tlBar3"/>
+<text class="tt" x="290" y="183.0" text-anchor="end" dominant-baseline="middle">Atrial septation (primum → secundum)</text>
+<rect x="529.6" y="172" width="373.0" height="19" rx="6" fill="#f0c040" opacity=".78" id="tlBar4"/>
+<text class="tt" x="290" y="211.0" text-anchor="end" dominant-baseline="middle">AV canal cushions &amp; AV septation</text>
+<rect x="587.0" y="200" width="172.2" height="19" rx="6" fill="#f0c040" opacity=".78" id="tlBar5"/>
+<text class="tt" x="290" y="239.0" text-anchor="end" dominant-baseline="middle">Ventricular septation (muscular → membranous)</text>
+<rect x="558.3" y="228" width="344.3" height="19" rx="6" fill="#f0c040" opacity=".78" id="tlBar6"/>
+<text class="tt" x="290" y="267.0" text-anchor="end" dominant-baseline="middle">Outflow tract septation &amp; remodeling</text>
+<rect x="615.7" y="256" width="143.5" height="19" rx="6" fill="#e85555" opacity=".78" id="tlBar7"/>
+<text class="tt" x="290" y="295.0" text-anchor="end" dominant-baseline="middle">Aortic arch artery formation &amp; remodeling</text>
+<rect x="500.9" y="284" width="401.7" height="19" rx="6" fill="#e85555" opacity=".78" id="tlBar8"/>
+<text class="tt" x="290" y="323.0" text-anchor="end" dominant-baseline="middle">Venous pole: sinus venosus &amp; pulmonary veins</text>
+<rect x="529.6" y="312" width="287.0" height="19" rx="6" fill="#42c47a" opacity=".78" id="tlBar9"/>
+<text class="tt" x="290" y="351.0" text-anchor="end" dominant-baseline="middle">Valve formation (cushion remodeling, delamination)</text>
+<rect x="673.0" y="340" width="287.0" height="19" rx="6" fill="#42c47a" opacity=".78" id="tlBar10"/>
+<text class="tt" x="290" y="379.0" text-anchor="end" dominant-baseline="middle">Coronary artery ingrowth</text>
+<rect x="701.7" y="368" width="200.9" height="19" rx="6" fill="#42c47a" opacity=".78" id="tlBar11"/>
+<line id="tlCursor" x1="529.6" y1="48" x2="529.6" y2="396" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>
+    <div class="tl-ctl"><label for="tlSlider" style="font-size:12.5px;color:var(--text);font-weight:600">Day</label><input type="range" id="tlSlider" min="15" max="60" value="30">
+      <span style="font-size:13px;color:var(--muted)">day <b id="tlDay" style="color:var(--gold)">30</b> · week <b id="tlWeek" style="color:var(--gold)">4.3</b> post-fertilization · gestational age ≈ <b id="tlGA" style="color:var(--gold)">44</b> d</span></div>
+    <ul class="tl-list" id="tlActive"></ul>
+    <p style="margin-top:10px;color:var(--dim);font-size:11.5px">Dating is approximate (± several days) and based on staged human embryo reconstructions and standard embryology texts; first contractions are dated anywhere from ~day 21 to ~day 28 depending on the source and staging convention. Gestational age by last menstrual period ≈ days after fertilization + 14.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-purple">
+      <div class="card-title">1 · Specification and left–right patterning (≈ days 16–23)</div>
+      <ul>
+        <li>Cardiogenic mesoderm forms the <strong style="color:var(--text)">cardiac crescent</strong> with a <strong style="color:var(--text)">first heart field (FHF)</strong> and a <strong style="color:var(--text)">second heart field (SHF)</strong></li>
+        <li>The embryonic <strong style="color:var(--text)">node</strong> (ciliary flow → Nodal/Lefty/Pitx2 signalling) establishes left–right asymmetry</li>
+        <li>Failure → <strong style="color:var(--text)">heterotaxy</strong>, situs inversus, ambiguous atrial arrangement; ciliopathies (e.g. primary ciliary dyskinesia) are a classic cause</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">2 · The primary heart tube (≈ days 23–28)</div>
+      <ul>
+        <li>The paired heart-forming regions fuse in the midline into a <strong style="color:var(--text)">linear heart tube</strong>; contractions begin</li>
+        <li>Blood flows <em>in</em> at the venous pole and <em>out</em> at the arterial pole; the future chambers are laid out in series</li>
+        <li>The SHF adds myocardium at both poles — outflow tract, right ventricle and parts of the atria — which is why SHF/neural-crest disturbances produce <strong style="color:var(--text)">outflow-tract (conotruncal) defects</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">The linear tube and its adult derivatives</div>
+    <svg viewBox="0 0 980 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+<style>.a{font-family:Segoe UI,system-ui,sans-serif;fill:#e2eaf8;font-size:13px;font-weight:700}.b{font-family:Segoe UI,system-ui,sans-serif;fill:#cdd6e6;font-size:10.5px}.c{font-family:Segoe UI,system-ui,sans-serif;fill:#7b90b8;font-size:11px}</style>
+<defs><marker id="tubeArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b90b8"/></marker></defs>
+<text class="c" x="20" y="18">VENOUS (inflow) pole</text><text class="c" x="960" y="18" text-anchor="end">ARTERIAL (outflow) pole</text>
+<rect x="20.0" y="34" width="140" height="58" rx="14" fill="#42c47a" opacity="0.30" stroke="#42c47a" stroke-width="2"/>
+<text class="a" x="90.0" y="60" text-anchor="middle">Sinus venosus</text>
+<text class="c" x="90.0" y="79" text-anchor="middle" style="fill:#42c47a">SHF-added</text>
+<text class="b" x="90.0" y="112" text-anchor="middle">→ sinus venarum of RA,</text>
+<text class="b" x="90.0" y="126" text-anchor="middle">coronary sinus, caval/</text>
+<text class="b" x="90.0" y="140" text-anchor="middle">pulmonary vein orifices</text>
+<line x1="163.0" y1="63" x2="177.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="180.0" y="34" width="140" height="58" rx="14" fill="#4c9fff" opacity="0.30" stroke="#4c9fff" stroke-width="2"/>
+<text class="a" x="250.0" y="60" text-anchor="middle">Primitive atrium</text>
+<text class="c" x="250.0" y="79" text-anchor="middle" style="fill:#4c9fff">FHF-derived</text>
+<text class="b" x="250.0" y="112" text-anchor="middle">→ atrial appendages,</text>
+<text class="b" x="250.0" y="126" text-anchor="middle">trabeculated atrial</text>
+<text class="b" x="250.0" y="140" text-anchor="middle">walls</text>
+<line x1="323.0" y1="63" x2="337.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="340.0" y="34" width="140" height="58" rx="14" fill="#f0c040" opacity="0.30" stroke="#f0c040" stroke-width="2"/>
+<text class="a" x="410.0" y="60" text-anchor="middle">AV canal</text>
+<text class="c" x="410.0" y="79" text-anchor="middle" style="fill:#f0c040">FHF-derived</text>
+<text class="b" x="410.0" y="112" text-anchor="middle">→ AV junction, AV</text>
+<text class="b" x="410.0" y="126" text-anchor="middle">valves, AV septum</text>
+<line x1="483.0" y1="63" x2="497.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="500.0" y="34" width="140" height="58" rx="14" fill="#e85555" opacity="0.30" stroke="#e85555" stroke-width="2"/>
+<text class="a" x="570.0" y="60" text-anchor="middle">Primitive LV</text>
+<text class="c" x="570.0" y="79" text-anchor="middle" style="fill:#e85555">FHF-derived</text>
+<text class="b" x="570.0" y="112" text-anchor="middle">→ left ventricle (inlet</text>
+<text class="b" x="570.0" y="126" text-anchor="middle">+ apical trabecular)</text>
+<line x1="643.0" y1="63" x2="657.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="660.0" y="34" width="140" height="58" rx="14" fill="#a78bfa" opacity="0.30" stroke="#a78bfa" stroke-width="2"/>
+<text class="a" x="730.0" y="60" text-anchor="middle">Primitive RV</text>
+<text class="c" x="730.0" y="79" text-anchor="middle" style="fill:#a78bfa">SHF-added</text>
+<text class="b" x="730.0" y="112" text-anchor="middle">→ right ventricle (inlet</text>
+<text class="b" x="730.0" y="126" text-anchor="middle">+ apical trabecular)</text>
+<line x1="803.0" y1="63" x2="817.0" y2="63" stroke="#7b90b8" stroke-width="2" marker-end="url(#tubeArr)"/>
+<rect x="820.0" y="34" width="140" height="58" rx="14" fill="#fb923c" opacity="0.30" stroke="#fb923c" stroke-width="2"/>
+<text class="a" x="890.0" y="60" text-anchor="middle">Outflow tract</text>
+<text class="c" x="890.0" y="79" text-anchor="middle" style="fill:#fb923c">SHF-added</text>
+<text class="b" x="890.0" y="112" text-anchor="middle">→ infundibula (conus) +</text>
+<text class="b" x="890.0" y="126" text-anchor="middle">arterial trunks</text>
+<text class="b" x="890.0" y="140" text-anchor="middle">(truncus)</text>
+<text class="c" x="490.0" y="182" text-anchor="middle">Schematic of the linear heart tube (≈ day 23–28). Contributions of the first and second heart fields overlap; shown in the usual simplified form.</text>
+</svg>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-teal">
+      <div class="card-title">3 · Looping (≈ days 28–35)</div>
+      <ul>
+        <li>The tube bends first into a <strong style="color:var(--text)">C-</strong> and then an <strong style="color:var(--text)">S-shaped</strong> loop. Normal looping is <strong style="color:var(--text)">rightward (D-loop)</strong>: the future RV lies to the right of the future LV</li>
+        <li>Looping brings inflow and outflow components into alignment; the <strong style="color:var(--text)">AV canal initially opens mainly to the left-ventricular precursor</strong> and later expands rightward to give the RV its own inlet</li>
+        <li>The outflow tract initially arises from the right-ventricular precursor and is then "wedged" over the septum so that the aorta connects to the LV</li>
+      </ul>
+      <div class="pearl" style="margin-top:12px"><strong>Why this matters for nomenclature:</strong> the AV connection (<em>which atrium reaches which ventricle</em>) and the VA connection (<em>which ventricle reaches which artery</em>) are exactly the two remodelling steps that can stall — giving double inlet, absent AV connection, double outlet, or TGA-type arrangements.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">What leftward (L-) looping produces</div>
+      <div class="wgrid" style="grid-template-columns:1fr 1fr;margin:8px 0">
+        <div class="wcard"><h4>D-loop</h4><div class="sub">{S,D,S}</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S"}'></div></div>
+        <div class="wcard"><h4>L-loop (ventricular inversion)</h4><div class="sub">{S,L,S}: AV discordant</div><div data-wire='{"situs":"S","loop":"L","av":"biv","va":"conc","rel":"S"}'></div></div>
+      </div>
+      <p>An L-loop with usual atria gives <strong style="color:var(--text)">AV discordance</strong>. Add discordant VA connection and you have congenitally corrected TGA (see Segmental Analysis). Notice that the atria and ventricles are individually normal — only the connections differ.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Early events → lesion families</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Process</th><th>Disturbance</th><th>Resulting lesions</th></tr>
+        <tr><td><strong>L–R patterning</strong></td><td>Node / Nodal–Pitx2 pathway, cilia, <em>ZIC3</em> and others</td><td>Right / left isomerism (heterotaxy), situs inversus, dextrocardia with complex CHD</td></tr>
+        <tr><td><strong>Looping direction</strong></td><td>Leftward or abnormal looping</td><td>L-loop (ccTGA), criss-cross and superoinferior ventricles, mirror-image arrangements</td></tr>
+        <tr><td><strong>AV canal alignment</strong></td><td>Rightward expansion of the AV canal incomplete</td><td>Double inlet LV, absent right AV connection (tricuspid atresia), straddling</td></tr>
+        <tr><td><strong>Outflow alignment</strong></td><td>Incomplete wedging / rotation of the outflow tract</td><td>Double outlet RV, TGA-type connections, malalignment VSDs</td></tr>
+        <tr><td><strong>SHF addition</strong></td><td><em>TBX1</em> (22q11.2), <em>FGF8</em>, <em>ISL1</em> pathways; neural-crest interaction</td><td>Conotruncal anomalies: TOF, common arterial trunk, IAA type B, DORV</td></tr>
+        <tr><td><strong>Ventricular growth</strong></td><td>Reduced flow and/or intrinsic myocardial defects (not settled)</td><td>Hypoplastic left heart, pulmonary atresia with intact septum, non-compaction</td></tr>
+      </table>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Normal Anatomy</button><button onclick="go(1)">Embryology II →</button></div>
+
+</section>
+<section class="tab" id="t3">
+  <div class="sh">
+    <h2>🧱 Embryology II — septation, outflow tract and valves</h2>
+    <p>Four septation systems divide the looped tube: <strong style="color:var(--text)">atrial</strong>, <strong style="color:var(--text)">atrioventricular canal</strong>, <strong style="color:var(--text)">ventricular</strong> and <strong style="color:var(--text)">outflow-tract (conotruncal)</strong>. Each has its own cells, its own timing and its own family of defects.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">A · Atrial septation (≈ days 30–56)</div>
+      <ul>
+        <li><strong style="color:var(--text)">Septum primum</strong> grows from the atrial roof toward the AV cushions, leaving the <em>ostium primum</em>; the ostium closes by fusion with the cushion-derived mesenchyme</li>
+        <li>Before that closes, perforations coalesce into the <em>ostium secundum</em>; a muscular infolding to the right — <strong style="color:var(--text)">septum secundum</strong> — leaves the foramen ovale</li>
+        <li>Septum primum becomes the flap valve of the foramen ovale (left-atrial side); after birth higher LA pressure presses it shut</li>
+      </ul>
+      <div class="pearl" style="margin:12px 0 0"><strong>Nomenclature consequence:</strong> only defects <em>within the oval fossa</em> are true atrial septal defects of the secundum type. Defects <em>outside</em> the fossa — primum (AV septal family), sinus venosus, coronary sinus — are interatrial communications of different embryologic origin.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-title">B · AV canal septation (≈ days 34–46)</div>
+      <ul>
+        <li>Superior and inferior (ventral/dorsal) <strong style="color:var(--text)">endocardial cushions</strong> — cardiac jelly invaded by cells from endothelial-to-mesenchymal transition — fuse to divide the common AV canal into right and left orifices</li>
+        <li>With the mesenchymal cap of the septum primum and the dorsal mesenchymal protrusion they form the <strong style="color:var(--text)">AV septum</strong>, which also keeps the aortic valve wedged between the AV valves</li>
+        <li>Failure → <strong style="color:var(--text)">AVSD</strong>: primum ASD + inlet VSD + common AV junction, with an unwedged aorta ("gooseneck" left-ventricular outflow)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-red">
+      <div class="card-title">C · Ventricular septation (≈ days 32–56)</div>
+      <ul>
+        <li>The <strong style="color:var(--text)">muscular septum</strong> grows up from the ventricular floor (inlet + apical trabecular parts); trabecular coalescence and compaction shape it</li>
+        <li>The interventricular foramen is closed by <strong style="color:var(--text)">three contributors</strong>: AV-cushion tissue (inlet side), the outlet (conal) septum, and the muscular septum — completed by the <strong style="color:var(--text)">membranous septum</strong> around week 7</li>
+        <li>Deficiency at each site gives its own defect: <em>inlet</em> (cushions), <em>perimembranous</em> (membranous closure), <em>subarterial / doubly committed</em> (outlet septum), <em>muscular</em> (trabecular coalescence); <em>malalignment</em> (outlet septum displaced) belongs to the outflow family</li>
+      </ul>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="card-title">D · Outflow tract (conotruncal) septation (≈ days 36–46)</div>
+      <ul>
+        <li>The outflow tract has a proximal myocardial part (<strong style="color:var(--text)">conus</strong> → ventricular outlets) and a distal arterial part (<strong style="color:var(--text)">truncus</strong> → aortic and pulmonary trunks)</li>
+        <li>Fusing outlet cushions and the aorticopulmonary septum — populated by <strong style="color:var(--text)">cardiac neural crest</strong> — divide it with a spiral course; then the proximal outflow is incorporated into the ventricles and the aorta is wedged over the LV</li>
+        <li>The same neural-crest stream populates the aortic arch arteries and the thymus/parathyroids — hence the <strong style="color:var(--text)">22q11.2 deletion (<em>TBX1</em>)</strong> picture: conotruncal CHD, IAA type B, hypocalcaemia, immune deficiency</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Outflow-tract disturbances → lesions</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Lesion</th><th>Developmental interpretation</th><th>Key anatomic consequence</th></tr>
+        <tr><td><strong>Common arterial trunk</strong></td><td>Outflow septation fails (truncal and conal septum absent)</td><td>One arterial vessel, one truncal valve, VSD</td></tr>
+        <tr><td><strong>Aortopulmonary window</strong></td><td>Partial failure of aorticopulmonary septation of the arterial trunk</td><td>Communication between ascending aorta and pulmonary trunk, two separate semilunar valves</td></tr>
+        <tr><td><strong>Tetralogy of Fallot</strong></td><td>Anterior-cephalad deviation of the outlet (infundibular) septum</td><td>Malaligned VSD, overriding aorta, subpulmonary obstruction (RV hypertrophy secondary)</td></tr>
+        <tr><td><strong>Double outlet RV</strong></td><td>Incomplete wedging / rotation of the outflow; persistent subaortic and/or subpulmonary conus</td><td>Both arteries predominantly from the RV; VSD is the LV exit</td></tr>
+        <tr><td><strong>Transposition (d-TGA)</strong></td><td><em>Debated:</em> abnormal conal growth (persistent subaortic conus), failure of spiral septation, or a laterality disorder</td><td>Discordant VA connection, parallel great arteries</td></tr>
+        <tr><td><strong>Posterior outlet-septum deviation</strong></td><td>Opposite direction of malalignment</td><td>Subaortic stenosis, aortic arch hypoplasia / interruption, coarctation</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-teal">
+      <div class="card-title">E · Valve formation (≈ days 40–60 and later)</div>
+      <ul>
+        <li><strong style="color:var(--text)">AV valves</strong> form from AV-canal cushions plus <em>delamination</em> of the inlet myocardium; the tension apparatus (cords, papillary muscles) separates from trabecular muscle</li>
+        <li><strong style="color:var(--text)">Semilunar valves</strong> form from the outlet cushions (three cusps each) with the coronary sinuses on the aortic side</li>
+      </ul>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <tr><th>Defect</th><th>Mechanism</th></tr>
+          <tr><td>Ebstein anomaly</td><td>Failure of delamination of septal and inferior tricuspid leaflets</td></tr>
+          <tr><td>Parachute mitral valve</td><td>Single papillary muscle; incomplete separation of the tension apparatus</td></tr>
+          <tr><td>Bicuspid aortic valve</td><td>Fusion / abnormal number of cusps during cushion remodelling (<em>NOTCH1</em> among others)</td></tr>
+          <tr><td>Pulmonary / aortic stenosis</td><td>Dysplastic or commissurally fused cusps</td></tr>
+          <tr><td>Valve atresia</td><td>Early arrest of valve formation; flow-related hypoplasia of downstream chambers</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">F · Conduction tissue follows the septal anatomy</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Lesion</th><th>Conduction landmark (surgical relevance)</th></tr>
+          <tr><td>Perimembranous VSD</td><td>His bundle runs along the postero-inferior rim — keep sutures away from it</td></tr>
+          <tr><td>AVSD / inlet VSD</td><td>AV node displaced postero-inferiorly (not at the apex of Koch's triangle); bundle along the inferior rim; superior (left) QRS axis</td></tr>
+          <tr><td>Congenitally corrected TGA</td><td>Anomalous anterior AV node and long bundle → progressive AV block</td></tr>
+          <tr><td>Ebstein anomaly</td><td>Right-sided accessory pathways (WPW) are frequent</td></tr>
+          <tr><td>Doubly committed VSD</td><td>Remote from the conduction axis</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Embryology I</button><button onclick="go(1)">Embryology III →</button></div>
+
+</section>
+<section class="tab" id="t4">
+  <div class="sh">
+    <h2>🩸 Embryology III — arches, veins and coronary arteries</h2>
+    <p>The heart sits between two vascular systems that are remodelled at the same time. Anomalies of the aortic arch, the systemic and pulmonary veins, and the coronary arteries are best read as <strong style="color:var(--text)">"which embryonic segment persisted, and which regressed"</strong>.</p>
+  </div>
+
+  <div class="card card-accent-red">
+    <div class="card-title">Pharyngeal arch arteries — what each becomes</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Arch</th><th>Left side</th><th>Right side</th></tr>
+        <tr><td><strong>I</strong></td><td colspan="2">Mostly regresses; contributes to the maxillary artery</td></tr>
+        <tr><td><strong>II</strong></td><td colspan="2">Hyoid and stapedial arteries</td></tr>
+        <tr><td><strong>III</strong></td><td colspan="2">Common carotid arteries and proximal internal carotid arteries</td></tr>
+        <tr><td><strong>IV</strong></td><td>Aortic arch between the left common carotid and left subclavian arteries</td><td>Proximal right subclavian artery</td></tr>
+        <tr><td><strong>V</strong></td><td colspan="2">Rudimentary or absent</td></tr>
+        <tr><td><strong>VI</strong></td><td>Proximal left pulmonary artery + <strong style="color:var(--text)">ductus arteriosus</strong></td><td>Proximal right pulmonary artery (distal part regresses)</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px">The <strong style="color:var(--text)">aortic sac</strong> forms the brachiocephalic trunk; the dorsal aortae fuse into the descending aorta. The left dorsal aorta persists distal to the left subclavian; the <strong style="color:var(--text)">right dorsal aorta regresses</strong> beyond the right subclavian origin. The subclavian arteries arise from the seventh intersegmental arteries.</p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Edwards' hypothetical double arch — the key to every arch anomaly</div>
+    <p>Imagine a double arch: the ascending aorta divides into a right and a left arch, each giving a carotid and a subclavian artery, rejoining behind the oesophagus; the ductus attaches on the left. <strong style="color:var(--text)">Every common arch pattern is this model with one segment missing.</strong></p>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Anomaly</th><th>Segment lost</th><th>Clinical comment</th></tr>
+        <tr><td><strong>Normal left arch</strong></td><td>Right arch distal to the right subclavian artery</td><td>—</td></tr>
+        <tr><td><strong>Double aortic arch</strong></td><td>None — both persist</td><td>Complete vascular ring; stridor/dysphagia in infancy</td></tr>
+        <tr><td><strong>Left arch + aberrant right subclavian (lusoria)</strong></td><td>Right arch between right carotid and right subclavian</td><td>Most frequent arch anomaly; usually asymptomatic</td></tr>
+        <tr><td><strong>Right arch, mirror-image branching</strong></td><td>Left arch distal to the ductus origin</td><td>Strongly associated with CHD (TOF, common arterial trunk); ring uncommon</td></tr>
+        <tr><td><strong>Right arch + aberrant left subclavian</strong></td><td>Left arch between left carotid and left subclavian</td><td>With a left ligamentum arteriosum from the Kommerell diverticulum → ring</td></tr>
+        <tr><td><strong>Interrupted arch type B</strong></td><td>Left 4th arch (between left carotid and left subclavian)</td><td>Most common IAA type; 22q11.2 deletion</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-green">
+      <div class="card-title">Systemic venous pole</div>
+      <ul>
+        <li><strong style="color:var(--text)">Sinus venosus</strong>: the right horn is absorbed into the right atrium (smooth sinus venarum); the left horn becomes the <strong style="color:var(--text)">coronary sinus</strong></li>
+        <li>Cardinal veins → SVC (right anterior cardinal); the left anterior cardinal normally regresses — if it persists: <strong style="color:var(--text)">persistent left SVC</strong> (draining to the coronary sinus)</li>
+        <li>IVC is assembled from hepatic, prerenal, subcardinal, supracardinal and postrenal segments; failure of the hepatic segment → <strong style="color:var(--text)">interrupted IVC with azygos/hemiazygos continuation</strong> (typical of left isomerism)</li>
+        <li>Unroofed coronary sinus = deficient wall between the coronary sinus and the left atrium (often with persistent left SVC)</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Pulmonary venous pole</div>
+      <ul>
+        <li>The lung buds first drain through a <strong style="color:var(--text)">splanchnic venous plexus</strong> into systemic veins; an outgrowth of the dorsal left atrium — the <strong style="color:var(--text)">common pulmonary vein</strong> — connects to the plexus, after which the systemic links regress and the common vein is incorporated into the left atrial wall</li>
+        <li>Persisting systemic links for some veins → <strong style="color:var(--text)">PAPVC</strong>; for all veins → <strong style="color:var(--text)">TAPVC</strong> (supracardiac, cardiac, infracardiac, mixed — by the route retained)</li>
+        <li>Incomplete incorporation / abnormal membrane → <strong style="color:var(--text)">cor triatriatum sinister</strong>; atresia of the common vein → pulmonary vein stenosis/atresia</li>
+        <li>Right-sided pulmonary veins draining to the IVC with a hypoplastic right lung = scimitar syndrome</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Coronary arteries (≈ days 42–56)</div>
+    <ul>
+      <li>Coronary vessels arise from the <strong style="color:var(--text)">proepicardial organ</strong> (epicardium-derived cells forming a subepicardial plexus) and grow into the aorta through the two sinuses facing the pulmonary trunk</li>
+      <li>Wrong sinus, wrong vessel or wrong course give the anomalies: <strong style="color:var(--text)">ALCAPA</strong> (left coronary from the pulmonary artery — infantile ischaemia/MR), <strong style="color:var(--text)">AAOCA</strong> (anomalous aortic origin: an ostium from the opposite sinus, risk concentrated in interarterial or intramural courses), single coronary, fistulae</li>
+      <li>Patterns matter surgically: in TGA the coronary arrangement dictates feasibility of the arterial switch (Leiden convention); in TOF a left anterior descending artery from the right coronary artery may cross the RV outflow</li>
+    </ul>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Embryology II</button><button onclick="go(1)">Segmental Analysis →</button></div>
+
+</section>
+<section class="tab" id="t5">
+  <div class="sh">
+    <h2>🔗 Sequential Segmental Analysis — the nomenclature backbone</h2>
+    <p>Describe the heart in sequence: <strong style="color:var(--text)">arrangement → connection → relationship</strong>, one segment and one junction at a time. Names such as "TGA", "DORV" or "double inlet" are only shorthand for particular combinations.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-gold">
+      <div class="card-title">The checklist</div>
+      <div class="tree">1  Cardiac position + visceral situs
+2  ATRIA       situs: solitus · inversus · isomerism
+3  AV JUNCTION connection: concordant · discordant ·
+               ambiguous · double inlet · absent R/L
+               mode: 2 valves · common · straddling
+4  VENTRICLES  topology: D-loop · L-loop
+               biventricular / univentricular
+               relation: side-by-side · superoinferior
+5  VA JUNCTION connection: concordant · discordant
+               double outlet RV/LV · single outlet
+               mode: 2 valves · common · atresia
+6  ARTERIES    relationship · spiral vs parallel
+7  ASSOCIATED  shunts · obstructions · veins · arch</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Van Praagh set notation {A,B,C}</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Letter</th><th>Meaning</th><th>Values</th></tr>
+          <tr><td><strong>A</strong></td><td>Atrial situs</td><td><span class="mono">S</span> solitus · <span class="mono">I</span> inversus · <span class="mono">A</span> ambiguus (isomerism)</td></tr>
+          <tr><td><strong>B</strong></td><td>Ventricular loop</td><td><span class="mono">D</span> D-loop · <span class="mono">L</span> L-loop · <span class="mono">X</span> undeterminable</td></tr>
+          <tr><td><strong>C</strong></td><td>Aortic valve relative to pulmonary valve</td><td><span class="mono">S</span> normal (posterior, right) · <span class="mono">I</span> mirror · <span class="mono">D</span> anterior-right · <span class="mono">L</span> anterior-left · <span class="mono">A</span> directly anterior</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">Typical sets: <span class="mono">{S,D,S}</span> normal · <span class="mono">{S,D,D}</span> d-TGA · <span class="mono">{S,L,L}</span> ccTGA · <span class="mono">{I,L,I}</span> mirror-image normal.</p>
+    </div>
+  </div>
+
+  <div class="sim-panel" style="margin-top:24px">
+    <div class="card-title" style="margin-bottom:4px">🧩 Segmental code builder</div>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">Choose the arrangement and the two junctions. The page <em>derives</em> the AV connection from situs + loop (concordance is a consequence of how the segments are arranged), names the heart, traces the circulation and draws the wiring.</p>
+    <div class="g12" style="grid-template-columns:minmax(260px,1fr) minmax(280px,1.1fr);align-items:start">
+      <div id="segBuilder"></div>
+      <div>
+        <div class="diag-box seg-out" style="margin-top:0">
+          <div class="out-set" id="bSet">{S,D,S}</div>
+          <div class="out-name" id="bName">Normally connected heart</div>
+          <ul id="bLines"></ul>
+          <div class="dline" style="margin-top:8px"><b>Circulation:</b> <span id="bPhys"></span></div>
+          <ul id="bNotes" style="margin-top:6px"></ul>
+        </div>
+        <div style="margin-top:12px;max-width:340px" id="bWire"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Same four chambers, different wiring</div>
+    <div class="wgrid">
+      <div class="wcard"><h4>d-TGA</h4><div class="sub">AV concordant · VA discordant</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"disc","rel":"D","ann":{"asd":true}}'></div><p>Parallel arteries (no crossing). Survival depends on mixing through PFO/ASD, PDA or VSD.</p></div>
+      <div class="wcard"><h4>Congenitally corrected TGA</h4><div class="sub">AV discordant · VA discordant</div><div data-wire='{"situs":"S","loop":"L","av":"biv","va":"disc","rel":"L","ann":{"vsd":true}}'></div><p>Series circulation, but the morphological RV (tricuspid valve) is systemic. VSD and pulmonary stenosis common; progressive AV block.</p></div>
+      <div class="wcard"><h4>Double outlet RV</h4><div class="sub">both arteries from RV</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"dorv","rel":"D"}'></div><p>The VSD is the LV exit. Its position (subaortic, subpulmonary, doubly committed, remote) decides the physiology.</p></div>
+      <div class="wcard"><h4>Common arterial trunk</h4><div class="sub">single outlet</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"trunk","rel":"S"}'></div><p>One vessel, one (truncal) valve, VSD; the pulmonary arteries arise from the trunk.</p></div>
+      <div class="wcard"><h4>Tetralogy of Fallot</h4><div class="sub">concordant + aortic override + PS</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"vsd":true,"override":true,"ps":true}}'></div><p>Connections are concordant; the problem is malalignment of the outlet septum (malaligned VSD, override, subpulmonary obstruction).</p></div>
+      <div class="wcard"><h4>Tricuspid atresia</h4><div class="sub">absent right AV connection</div><div data-wire='{"situs":"S","loop":"D","av":"tricA","va":"conc","rel":"S"}'></div><p>Obligatory ASD; blood reaches the lungs through a VSD into a rudimentary RV (or a duct). Univentricular physiology.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Connection vocabulary (IPCCC / Anderson) with Russian equivalents</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Term</th><th>Definition</th><th class="ru">RU</th></tr>
+        <tr><td><strong>Concordant AV connection</strong></td><td>Morphologic RA → morphologic RV and LA → LV</td><td class="ru">согласованное АВ-соединение</td></tr>
+        <tr><td><strong>Discordant AV connection</strong></td><td>RA → LV and LA → RV</td><td class="ru">несогласованное АВ-соединение</td></tr>
+        <tr><td><strong>Ambiguous AV connection</strong></td><td>Atrial isomerism — the atria cannot be told apart</td><td class="ru">неопределённое (амбигуозное) АВ-соединение</td></tr>
+        <tr><td><strong>Double inlet ventricle</strong></td><td>Both atria (or a common AV junction) open mainly into one ventricle</td><td class="ru">двойной приток к желудочку</td></tr>
+        <tr><td><strong>Absent right / left AV connection</strong></td><td>One atrium has no connection to a ventricle (tricuspid / mitral atresia)</td><td class="ru">отсутствие правого / левого АВ-соединения</td></tr>
+        <tr><td><strong>Common AV junction</strong></td><td>Single AV junction guarded by a common valve (AVSD)</td><td class="ru">общее АВ-соединение</td></tr>
+        <tr><td><strong>Straddling</strong></td><td>Tension apparatus of an AV valve inserts across the septum into the other ventricle</td><td class="ru">«оседлание» (straddling)</td></tr>
+        <tr><td><strong>Overriding</strong></td><td>A valve annulus (AV or arterial) lies over the septum, connecting to both ventricles</td><td class="ru">декстрапозиция / «верхом сидящий» клапан</td></tr>
+        <tr><td><strong>Concordant VA connection</strong></td><td>RV → pulmonary trunk, LV → aorta</td><td class="ru">согласованное ВА-соединение</td></tr>
+        <tr><td><strong>Discordant VA connection</strong></td><td>RV → aorta, LV → pulmonary trunk ("transposition")</td><td class="ru">несогласованное ВА-соединение (транспозиция)</td></tr>
+        <tr><td><strong>Double outlet ventricle</strong></td><td>Both arteries arise entirely or predominantly from one ventricle</td><td class="ru">двойное отхождение сосудов от желудочка</td></tr>
+        <tr><td><strong>Single outlet</strong></td><td>One arterial trunk leaves the heart (common arterial trunk, or one artery atretic)</td><td class="ru">единственный выход</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Van Praagh vs. Anderson — why textbooks sound different</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th></th><th>Van Praagh</th><th>Anderson / IPCCC</th></tr>
+          <tr><td><strong>Style</strong></td><td>Compact code {A,B,C}</td><td>Verbal description of arrangement, connection, relationship</td></tr>
+          <tr><td><strong>Atrial identity</strong></td><td>Situs (viscero-atrial)</td><td>Appendage morphology</td></tr>
+          <tr><td><strong>Double outlet RV</strong></td><td>Subarterial conus under both vessels (conal criteria)</td><td>Both arteries arise entirely or predominantly (&gt; ~50% commitment) from the RV</td></tr>
+          <tr><td><strong>"Transposition"</strong></td><td>Malposition-based (d-, l-TGA, anatomically corrected malposition)</td><td>Connection-based: discordant VA connection; AV concordant = complete TGA, AV discordant = congenitally corrected TGA</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px">IPCCC deliberately holds <em>both</em> vocabularies as synonyms of one preferred term — so a name used in an older paper maps to a unique code.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Why "TGA" alone is ambiguous</div>
+      <ul>
+        <li><strong style="color:var(--text)">d-TGA</strong> — AV concordant + VA discordant, aorta anterior and rightward: parallel circulations</li>
+        <li><strong style="color:var(--text)">ccTGA</strong> — AV discordant + VA discordant: series circulation, systemic RV</li>
+        <li><strong style="color:var(--text)">Isolated ventricular inversion</strong> — AV discordant + VA concordant: physiologically uncorrected</li>
+        <li><strong style="color:var(--text)">Anatomically corrected malposition</strong> — both connections concordant but arteries malposed</li>
+      </ul>
+      <div class="pearl" style="margin:10px 0 0">Always state <em>both</em> junctions. Try each of these in the builder above.</div>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Embryology III</button><button onclick="go(1)">Atrial &amp; Venous →</button></div>
+
+</section>
+<section class="tab" id="t6">
+  <div class="sh">
+    <h2>🔵 Atrial level and venous connections</h2>
+    <p>Three families: <strong style="color:var(--text)">interatrial communications</strong> (distinguished by position relative to the oval fossa), <strong style="color:var(--text)">pulmonary venous anomalies</strong>, and <strong style="color:var(--text)">systemic venous anomalies</strong>.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Interatrial communications — classify by position</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Type</th><th>Where / what</th><th>Embryology</th><th>Approx. share of ASDs</th><th class="ru">RU</th></tr>
+        <tr><td><strong>Secundum ASD</strong></td><td>Within the oval fossa: deficient or fenestrated septum primum, or deficient septum secundum</td><td>Atrial septation</td><td>≈ 70–75%</td><td class="ru">вторичный ДМПП (в области овальной ямки)</td></tr>
+        <tr><td><strong>Primum ASD</strong></td><td>Lower margin of the septum, at the AV septal level; always part of the AVSD spectrum (cleft left AV valve)</td><td>AV canal / cushion fusion</td><td>≈ 15–20%</td><td class="ru">первичный ДМПП (частичный АВК)</td></tr>
+        <tr><td><strong>Sinus venosus defect</strong></td><td>Outside the fossa, at the SVC (or IVC) orifice — deficiency of the wall between the cava and the right pulmonary veins; right upper (or lower) pulmonary veins connect anomalously</td><td>Venous pole</td><td>≈ 5–10%</td><td class="ru">дефект венозного синуса</td></tr>
+        <tr><td><strong>Coronary sinus defect</strong></td><td>Unroofed coronary sinus; usually with persistent left SVC</td><td>Left sinus horn / coronary sinus wall</td><td>&lt; 1%</td><td class="ru">«обнажённый» коронарный синус</td></tr>
+        <tr><td><strong>Common atrium</strong></td><td>Virtually no atrial septum</td><td>Septation failure; heterotaxy, chondroectodermal dysplasia</td><td>rare</td><td class="ru">общее предсердие</td></tr>
+        <tr><td><strong>PFO</strong></td><td>Patent foramen ovale — a flap valve that never fused, not a defect of tissue</td><td>Incomplete postnatal fusion</td><td>≈ 25% of adults</td><td class="ru">открытое овальное окно</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:12px"><strong>Why the distinction matters:</strong> a "secundum ASD" can be closed with a device if the rims allow; primum, sinus venosus and coronary-sinus defects are not device-closable — they need surgical repair, often with repair of the associated valve or venous anomaly.</div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Partial anomalous pulmonary venous connection (PAPVC)</div>
+      <ul>
+        <li>One to three pulmonary veins connect to a systemic vein or the right atrium</li>
+        <li>Commonest: right upper pulmonary vein → SVC / SVC–RA junction (with a superior sinus venosus defect); left upper → left vertical vein → innominate vein</li>
+        <li><strong style="color:var(--text)">Scimitar syndrome</strong>: right pulmonary veins → IVC, hypoplastic right lung, dextroposition, systemic arterial collaterals</li>
+        <li>Physiology: left-to-right shunt (volume load of the RV) — resembles an ASD</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Total anomalous pulmonary venous connection (TAPVC)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Type (Darling)</th><th>Drainage</th><th>≈ share</th></tr>
+          <tr><td><strong>Supracardiac</strong></td><td>Left vertical vein → innominate vein → SVC (or directly to SVC)</td><td>45%</td></tr>
+          <tr><td><strong>Cardiac</strong></td><td>Coronary sinus or directly to the right atrium</td><td>25%</td></tr>
+          <tr><td><strong>Infracardiac</strong></td><td>Descending vertical vein → portal / hepatic veins (via diaphragm)</td><td>25%</td></tr>
+          <tr><td><strong>Mixed</strong></td><td>More than one level</td><td>5%</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px">An ASD is the only way blood reaches the left heart. <strong style="color:var(--text)">Obstructed TAPVC</strong> (nearly always infracardiac) is a neonatal surgical emergency: cyanosis, pulmonary oedema, a small normal-sized heart.</p>
+      <div class="wcard" style="margin-top:10px;max-width:260px"><h4>TAPVC</h4><div class="sub">veins → RA, ASD obligatory</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"tapvc":true,"asd":true}}'></div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Cor triatriatum sinister</div>
+      <p>A membrane divides the left atrium into a pulmonary-venous chamber and a chamber that contains the appendage and mitral orifice — an obstruction at atrial level, from incomplete incorporation of the common pulmonary vein. <strong style="color:var(--text)">Cor triatriatum dexter</strong> (persistent right sinus-venosus valve) is a different, much rarer entity.</p>
+    </div>
+    <div class="card card-accent-green">
+      <div class="card-title">Systemic venous anomalies</div>
+      <ul>
+        <li><strong style="color:var(--text)">Persistent left SVC</strong> → coronary sinus (≈ 0.3–0.5% of the population, more frequent in CHD); matters for cannulation, cardioplegia and CS dilatation</li>
+        <li><strong style="color:var(--text)">Interrupted IVC with azygos / hemiazygos continuation</strong>: hepatic veins drain directly to the atrium — left-isomerism marker; critical before Glenn/Fontan or caval cannulation</li>
+        <li>Absent right SVC, bilateral SVC, anomalous hepatic vein drainage</li>
+      </ul>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Segmental Analysis</button><button onclick="go(1)">AV Junction &amp; Septa →</button></div>
+
+</section>
+<section class="tab" id="t7">
+  <div class="sh">
+    <h2>⚙️ AV junction and septal defects</h2>
+    <p>The atrioventricular septal family, the ventricular septal defects, and the anomalies of the AV valves — all products of the cushion–septum–myocardium interplay described in Embryology II.</p>
+  </div>
+
+  <div class="card card-accent-amber">
+    <div class="card-title">Atrioventricular septal defect (AVSD / "AV canal")</div>
+    <div class="g2" style="gap:20px">
+      <div>
+        <div class="tbl-wrap" style="margin:0">
+          <table>
+            <tr><th>Form</th><th>Anatomy</th></tr>
+            <tr><td><strong>Partial</strong></td><td>Primum ASD; <em>separate</em> right and left AV orifices; left AV valve has a "cleft" (a commissure toward the septum — a trifoliate valve, not a true cleft); no inlet VSD</td></tr>
+            <tr><td><strong>Intermediate / transitional</strong></td><td>Two orifices; small restrictive inlet VSD closed by valve tissue</td></tr>
+            <tr><td><strong>Complete</strong></td><td>Common AV valve (five leaflets) with a large inlet VSD and primum ASD</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:10px"><strong style="color:var(--text)">Rastelli types</strong> (complete form, by the superior bridging leaflet): <strong>A</strong> — chordae attach to the septal crest; <strong>B</strong> — anomalous papillary attachment to the RV septal surface; <strong>C</strong> — free-floating leaflet, no septal attachment.</p>
+        <p><strong style="color:var(--text)">Balance:</strong> balanced (both ventricles adequate) vs. unbalanced (right- or left-dominant) — this decides biventricular vs. univentricular pathway.</p>
+        <p>Strong association with trisomy 21 (complete form) and with right isomerism.</p>
+      </div>
+      <div><div class="wcard"><h4>Complete AVSD</h4><div class="sub">common AV junction · ASD + VSD</div><div data-wire='{"situs":"S","loop":"D","av":"common","va":"conc","rel":"S"}'></div><p>Common valve spans both ventricles; the aortic valve is "unwedged" — long, narrow ("gooseneck") left outflow.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Ventricular septal defects — one defect, four languages</div>
+    <svg viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:700px;display:block;margin:0 auto">
+<style>.l{font-family:Segoe UI,system-ui,sans-serif;fill:#e2eaf8;font-size:13px;font-weight:700}.m{font-family:Segoe UI,system-ui,sans-serif;fill:#9fb0cf;font-size:11px}</style>
+<path d="M 100 80 Q 44 232 276 352 Q 530 292 572 124 Q 530 30 318 28 Q 170 28 100 80 Z" fill="rgba(76,159,255,.08)" stroke="#4a5a78" stroke-width="2"/>
+<ellipse cx="170" cy="140" rx="66" ry="44" fill="rgba(76,159,255,.18)" stroke="#4c9fff" stroke-width="2"/><text class="l" x="170" y="145" text-anchor="middle">Tricuspid valve</text>
+<ellipse cx="486" cy="92" rx="54" ry="30" fill="rgba(76,159,255,.18)" stroke="#4c9fff" stroke-width="2"/><text class="l" x="486" y="97" text-anchor="middle">Pulmonary valve</text>
+<circle cx="322" cy="112" r="34" fill="none" stroke="#e85555" stroke-width="2" stroke-dasharray="5 4"/><text class="m" x="322" y="110" text-anchor="middle" style="fill:#f4a3a3">Ao valve</text><text class="m" x="322" y="123" text-anchor="middle" style="fill:#f4a3a3">(behind septum)</text>
+<path d="M 372 168 C 384 236 340 296 292 336" fill="none" stroke="#7b90b8" stroke-width="10" stroke-linecap="round" opacity=".5"/><text class="m" x="398" y="246">septomarginal</text><text class="m" x="398" y="260">trabecula</text>
+<ellipse cx="252" cy="170" rx="44" ry="26" fill="#f0c040" fill-opacity=".30" stroke="#f0c040" stroke-width="2"/><text class="l" x="252" y="175" text-anchor="middle">Perimembranous</text>
+<ellipse cx="170" cy="236" rx="52" ry="30" fill="#2dd4bf" fill-opacity=".30" stroke="#2dd4bf" stroke-width="2"/><text class="l" x="170" y="241" text-anchor="middle">Inlet</text>
+<ellipse cx="404" cy="66" rx="54" ry="22" fill="#e85555" fill-opacity=".30" stroke="#e85555" stroke-width="2"/><text class="l" x="404" y="71" text-anchor="middle">Subarterial</text>
+<ellipse cx="410" cy="126" rx="52" ry="28" fill="#fb923c" fill-opacity=".30" stroke="#fb923c" stroke-width="2"/><text class="l" x="410" y="124" text-anchor="middle">Outlet</text><text class="m" x="410" y="140" text-anchor="middle">muscular</text>
+<ellipse cx="262" cy="286" rx="84" ry="38" fill="#a78bfa" fill-opacity=".30" stroke="#a78bfa" stroke-width="2"/><text class="l" x="262" y="284" text-anchor="middle">Trabecular (muscular)</text><text class="m" x="262" y="300" text-anchor="middle">mid-septal · apical · anterior</text>
+<path d="M 232 194 Q 212 214 196 220" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3"/>
+<text class="m" x="14" y="350" style="fill:#f59e0b">- - - His bundle: runs along the postero-inferior rim of a perimembranous defect</text>
+<text class="m" x="310.0" y="374" text-anchor="middle">Schematic view of the septal surface from the right ventricle — topographic relationships, not to scale</text>
+</svg>
+    <div class="tbl-wrap" style="margin-top:14px">
+      <table>
+        <tr><th>STS-EACTS</th><th>IPCCC / Anderson term</th><th>Synonyms</th></tr>
+        <tr><td><strong>Type 1</strong></td><td>Doubly committed juxta-arterial (subarterial) VSD</td><td>supracristal, conal septal, infundibular, outlet</td></tr>
+        <tr><td><strong>Type 2</strong></td><td>Perimembranous VSD (central / inlet / outlet extension)</td><td>paramembranous, conoventricular, membranous</td></tr>
+        <tr><td><strong>Type 3</strong></td><td>Inlet muscular VSD / VSD of AV canal type</td><td>AV septal-type VSD</td></tr>
+        <tr><td><strong>Type 4</strong></td><td>Muscular VSD (trabecular: mid-septal, apical, anterior; also inlet / outlet muscular)</td><td>trabecular, "Swiss-cheese" if multiple</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:12px;color:var(--dim);font-size:12px">IPCCC classifies by the <em>geography and borders</em> of the defect (perimembranous = fibrous continuity between an AV and an arterial valve; doubly committed = the roof is the fibrous continuity of the two arterial valves; muscular = a muscular rim all round). In surgical series perimembranous defects dominate (≈ 80%), subarterial ≈ 7–8% (more in East Asia), muscular ≈ 4%, inlet ≈ 2–3%.</p>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <tr><th>Type</th><th>Closes spontaneously?</th><th>Special points</th></tr>
+        <tr><td>Perimembranous</td><td>Often (aneurysm of the membranous septum / tricuspid tissue)</td><td>His bundle on the postero-inferior rim; aortic cusp prolapse and regurgitation possible</td></tr>
+        <tr><td>Muscular</td><td>Often (muscular growth)</td><td>May be multiple; hard to see from the right side</td></tr>
+        <tr><td>Doubly committed subarterial</td><td>Does not close</td><td>Prolapse of the right coronary cusp → aortic regurgitation; far from the conduction axis</td></tr>
+        <tr><td>Inlet</td><td>Rarely</td><td>Look for AVSD continuum; conduction axis posterior-inferior</td></tr>
+        <tr><td>Malalignment (outlet)</td><td>No</td><td>Anterior deviation → TOF; posterior deviation → subaortic stenosis / arch hypoplasia / IAA</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:12px"><strong>Gerbode defect:</strong> a shunt from the LV to the right atrium through the atrioventricular part of the membranous septum (above the tricuspid septal leaflet) — a "VSD" that is not between ventricles.</div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Tricuspid valve and the right AV junction</div>
+      <ul>
+        <li><strong style="color:var(--text)">Ebstein anomaly</strong> — failed delamination of septal and inferior leaflets: apical displacement of the septal leaflet hinge (≥ 8 mm/m² is the usual echo criterion), "atrialized" RV, dysplastic anterior leaflet; ASD/PFO and accessory pathways frequent. Carpentier grades A–D by size of the functional RV and leaflet mobility</li>
+        <li><strong style="color:var(--text)">Tricuspid atresia</strong> — absent right AV connection; Edwards–Burchell types by VA relationship: I (normally related arteries; subtypes a–c by PS/PA and VSD size), II (d-TGA), III (other)</li>
+        <li>Tricuspid dysplasia, straddling, unguarded orifice</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <div class="card-title">Mitral valve and the left AV junction</div>
+      <ul>
+        <li><strong style="color:var(--text)">Congenital mitral stenosis</strong>: supravalvar ring, typical (hypoplastic annulus, short cords), hammock, <strong style="color:var(--text)">parachute</strong> (single papillary muscle)</li>
+        <li>Isolated mitral cleft, double-orifice mitral valve</li>
+        <li><strong style="color:var(--text)">Mitral atresia</strong> — absent left AV connection (a form of the hypoplastic-left-heart spectrum)</li>
+        <li><strong style="color:var(--text)">Shone complex</strong>: parachute mitral valve + supravalvar mitral ring + subaortic stenosis + coarctation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Straddling and overriding — do not mix them up</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Term</th><th>What straddles / overrides</th><th>Example</th></tr>
+        <tr><td><strong>Overriding</strong></td><td>The <em>annulus</em> of a valve lies over the septum, so it connects to both ventricles</td><td>Aortic override in TOF; an overriding tricuspid annulus in a double-inlet heart</td></tr>
+        <tr><td><strong>Straddling</strong></td><td>The <em>tension apparatus</em> (cords/papillary muscles) of an AV valve inserts into the opposite ventricle through a VSD</td><td>Straddling tricuspid valve through an inlet VSD</td></tr>
+        <tr><td><strong>Threshold</strong></td><td>An artery is called "committed" to the ventricle to which more than half of its circumference is connected</td><td>&gt; 50% aortic override + a VSD → counts as DORV in IPCCC practice</td></tr>
+      </table>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Atrial &amp; Venous</button><button onclick="go(1)">Great Arteries →</button></div>
+
+</section>
+<section class="tab" id="t8">
+  <div class="sh">
+    <h2>🎯 Ventriculo-arterial junction and great arteries</h2>
+    <p>Outflow-tract lesions are where nomenclature disputes concentrate: the same anatomy appears as "TOF with pulmonary atresia", "pulmonary atresia with VSD", or "truncus type IV" depending on the era. The IPCCC term is given first.</p>
+  </div>
+
+  <div class="card card-accent-red">
+    <div class="card-title">Tetralogy of Fallot and its family</div>
+    <div class="g2" style="gap:20px">
+      <div>
+        <p><strong style="color:var(--text)">Defining anatomy:</strong> anterior-cephalad deviation of the outlet septum producing (1) a <em>malaligned</em> VSD, (2) an aorta overriding the septum, (3) subpulmonary (± valvar, supravalvar, branch) obstruction; (4) RV hypertrophy follows. Connections remain concordant.</p>
+        <div class="tbl-wrap" style="margin:8px 0 0">
+          <table>
+            <tr><th>Variant (IPCCC)</th><th>Distinguishing point</th></tr>
+            <tr><td>Tetralogy of Fallot (classic)</td><td>Pulmonary stenosis; antegrade pulmonary flow</td></tr>
+            <tr><td>TOF with pulmonary atresia = pulmonary atresia with VSD</td><td>Source of lung flow: duct only, duct + MAPCAs, or MAPCAs only</td></tr>
+            <tr><td>TOF with absent pulmonary valve</td><td>Aneurysmal pulmonary arteries compressing the airways</td></tr>
+            <tr><td>TOF with AVSD</td><td>Common in Down syndrome</td></tr>
+            <tr><td>"Pink" tetralogy</td><td>Mild obstruction, net left-to-right shunt</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:8px;color:var(--dim);font-size:12px">Look for: right aortic arch (~ 25%), coronary variants (LAD from the RCA crossing the outflow), 22q11.2 deletion, MAPCAs. MAPCA = major aortopulmonary collateral arteries.</p>
+      </div>
+      <div class="wcard" style="align-self:start"><h4>Tetralogy of Fallot</h4><div class="sub">malaligned VSD · override · PS</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"vsd":true,"override":true,"ps":true}}'></div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-purple">
+      <div class="card-title">Common arterial trunk (truncus arteriosus)</div>
+      <ul>
+        <li>One arterial vessel leaves the base of the heart, with a single (truncal) valve of 2–6 leaflets, giving coronary, pulmonary and systemic arteries; VSD almost always</li>
+        <li>The pulmonary arteries arise from the trunk (not from the heart)</li>
+      </ul>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <tr><th>Collett–Edwards</th><th>Van Praagh</th><th>Pulmonary arteries</th></tr>
+          <tr><td>I</td><td>A1</td><td>Short main pulmonary segment, then bifurcation</td></tr>
+          <tr><td>II</td><td>A2</td><td>Two separate orifices, close together (posterior)</td></tr>
+          <tr><td>III</td><td>A2/A3</td><td>Widely separated lateral origins; or one branch absent (supplied by duct / collaterals)</td></tr>
+          <tr><td>—</td><td>A4</td><td>Any of the above + interrupted / hypoplastic arch</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Collett–Edwards "type IV" described a pseudotruncus — now classified as pulmonary atresia with VSD and MAPCAs, not truncus. IPCCC term: <em>common arterial trunk</em>.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Aortopulmonary window</div>
+      <p>A communication between the <strong style="color:var(--text)">ascending aorta and the pulmonary trunk</strong> with <strong style="color:var(--text)">two separate, competent semilunar valves</strong> — this separates it from truncus (one valve) and from PDA (distal to the arch vessels). Classified by site: proximal, distal or total.</p>
+      <div class="pearl" style="margin:10px 0 0">Large left-to-right shunt in the first weeks of life; a coronary artery may arise near the defect — check before repair.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Transposition spectrum</div>
+    <div class="g2" style="gap:20px">
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:6px">d-TGA (complete transposition)</h4>
+        <ul>
+          <li>AV concordant + VA discordant, aorta usually anterior and rightward — <strong style="color:var(--text)">parallel</strong> circulations</li>
+          <li>Subtypes: intact ventricular septum · with VSD · with VSD + LV outflow (pulmonary) obstruction</li>
+          <li>Mixing sites: PFO/ASD, PDA, VSD; coronary patterns described with the <strong style="color:var(--text)">Leiden convention</strong></li>
+          <li>Pathogenesis debated: conal growth, septal spiralling, or laterality</li>
+        </ul>
+        <div class="wcard" style="max-width:260px"><h4>d-TGA</h4><div class="sub">{S,D,D}</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"disc","rel":"D","ann":{"asd":true,"pda":"LR"}}'></div></div>
+      </div>
+      <div>
+        <h4 style="color:var(--gold);margin-bottom:6px">Congenitally corrected TGA</h4>
+        <ul>
+          <li>AV discordance + VA discordance (typically {S,L,L}); <strong style="color:var(--text)">series</strong> circulation, systemic morphological RV</li>
+          <li>VSD in most; outflow obstruction in a large minority; the left-sided tricuspid valve is often Ebstein-like</li>
+          <li>Anomalous conduction → progressive heart block (on the order of 2% per year)</li>
+          <li>Management goes by associated lesions and systemic-RV function; "double switch" restores the LV as the systemic ventricle</li>
+        </ul>
+        <div class="wcard" style="max-width:260px"><h4>ccTGA</h4><div class="sub">{S,L,L}</div><div data-wire='{"situs":"S","loop":"L","av":"biv","va":"disc","rel":"L","ann":{"vsd":true}}'></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">Double outlet right ventricle</div>
+      <p><strong style="color:var(--text)">Definition (IPCCC):</strong> both great arteries arise entirely or predominantly from the morphologic RV. The VSD is the LV exit.</p>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <tr><th>VSD relation</th><th>Physiology resembles</th></tr>
+          <tr><td>Subaortic</td><td>Large VSD, or TOF if pulmonary stenosis</td></tr>
+          <tr><td>Subpulmonary (Taussig–Bing)</td><td>d-TGA — oxygenated blood streamed to the PA</td></tr>
+          <tr><td>Doubly committed</td><td>Variable</td></tr>
+          <tr><td>Non-committed (remote)</td><td>Inlet / muscular VSD; difficult biventricular repair</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Van Praagh's definition requires a bilateral infundibulum; IPCCC follows the predominance (≈ &gt; 50%) rule — remember this when reading older papers.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="card-title">Semilunar valve and outflow obstructions</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Level</th><th>Right (pulmonary)</th><th>Left (aortic)</th></tr>
+          <tr><td><strong>Subvalvar</strong></td><td>Infundibular; double-chambered RV</td><td>Membrane / fibromuscular ridge / tunnel; malalignment of the outlet septum</td></tr>
+          <tr><td><strong>Valvar</strong></td><td>Dome vs dysplastic (Noonan)</td><td>Unicuspid / bicuspid / dysplastic; critical neonatal AS</td></tr>
+          <tr><td><strong>Supravalvar</strong></td><td>Branch PA stenosis (Williams, Alagille, rubella)</td><td>Hourglass / diffuse (Williams, <em>ELN</em>)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px"><strong style="color:var(--text)">Bicuspid aortic valve</strong> (≈ 0.5–2% of the population): Sievers type 0 (no raphe), type 1 (one raphe — right–left fusion commonest), type 2 (two raphes). Associated with coarctation and aortopathy.</p>
+    </div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← AV Junction &amp; Septa</button><button onclick="go(1)">Arch &amp; Duct →</button></div>
+
+</section>
+<section class="tab" id="t9">
+  <div class="sh">
+    <h2>🌉 Aortic arch, ductus and vascular rings</h2>
+    <p>Read these lesions with the <strong style="color:var(--text)">arch-artery map</strong> from Embryology III: each one is a segment that persisted, regressed, or failed to grow.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card card-accent-red">
+      <div class="card-title">Coarctation of the aorta</div>
+      <ul>
+        <li>Narrowing of the aorta opposite the ductal insertion (<strong style="color:var(--text)">juxtaductal</strong>); the obsolete labels "infantile / adult" and "preductal / postductal" are discouraged — describe the arch (hypoplasia, isthmus) and the associated lesions instead</li>
+        <li>Theories: extension of ductal tissue into the aortic wall; or reduced antegrade flow through the arch in utero (VSD with posterior malalignment, left-sided obstruction)</li>
+        <li>Associations: bicuspid aortic valve, VSD, mitral anomalies (Shone), Turner syndrome</li>
+        <li>Critical coarctation is <strong style="color:var(--text)">duct-dependent</strong>: collapse when the duct closes</li>
+      </ul>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="card-title">Interrupted aortic arch (Celoria–Patton)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Type</th><th>Site of interruption</th><th>Comment</th></tr>
+          <tr><td><strong>A</strong></td><td>Distal to the left subclavian artery</td><td>Aortic isthmus level; commoner in series without 22q11.2</td></tr>
+          <tr><td><strong>B</strong></td><td>Between left common carotid and left subclavian arteries</td><td>Commonest; loss of the left 4th arch; <strong style="color:var(--text)">22q11.2 deletion</strong>; often aberrant right subclavian</td></tr>
+          <tr><td><strong>C</strong></td><td>Between innominate and left common carotid arteries</td><td>Rare</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px">Nearly always with a posterior-malalignment VSD and subaortic narrowing; the descending aorta is perfused through the duct.</p>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-amber">
+      <div class="card-title">Patent ductus arteriosus</div>
+      <p>The sixth-arch derivative fails to close postnatally. Angiographic morphology (Krichenko): <strong>A</strong> conical (most common), <strong>B</strong> window, <strong>C</strong> tubular, <strong>D</strong> complex, <strong>E</strong> elongated.</p>
+      <ul>
+        <li>Preterm infants: functional immaturity; term infants: structural deficiency of the ductal wall</li>
+        <li>Rubella embryopathy: PDA + branch pulmonary stenosis</li>
+        <li>In ductal-dependent lesions the PDA is a lifeline — hence prostaglandin E<sub>1</sub> in the neonate</li>
+      </ul>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Other arch lesions</div>
+      <ul>
+        <li><strong style="color:var(--text)">Arch hypoplasia</strong> — tubular narrowing of segments between arch vessels / isthmus (low-flow mechanism)</li>
+        <li><strong style="color:var(--text)">Cervical arch</strong>, <strong style="color:var(--text)">circumflex retro-oesophageal arch</strong> — rare variants of persistence/regression</li>
+        <li><strong style="color:var(--text)">Aortic arch aneurysm / Kommerell diverticulum</strong> — remnant of the regressed dorsal aorta at an aberrant subclavian origin</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Vascular rings and slings</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Lesion</th><th>Structures</th><th>Ring?</th><th>Typical presentation</th></tr>
+        <tr><td><strong>Double aortic arch</strong></td><td>Right + left arch around trachea and oesophagus; usually right-dominant</td><td>Complete ring</td><td>Infant stridor, feeding difficulty</td></tr>
+        <tr><td><strong>Right arch + aberrant left subclavian + left ligamentum</strong></td><td>Ligamentum from Kommerell diverticulum to the left pulmonary artery</td><td>Complete ring</td><td>Stridor / dysphagia</td></tr>
+        <tr><td><strong>Right arch, mirror-image branching</strong></td><td>Ductus from left innominate artery to the left PA</td><td>Rarely a ring</td><td>Usually with CHD (TOF, truncus)</td></tr>
+        <tr><td><strong>Left arch + aberrant right subclavian (lusoria)</strong></td><td>Right subclavian crosses behind the oesophagus</td><td>Not a ring</td><td>Mostly silent; dysphagia lusoria in a minority</td></tr>
+        <tr><td><strong>Pulmonary artery sling</strong></td><td>Left PA arises from the right PA and passes between trachea and oesophagus</td><td>Sling (not a vascular ring)</td><td>Respiratory distress; complete tracheal rings frequent</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px">Imaging: CT / MR angiography with airway assessment (bronchoscopy for tracheal rings). Anomalies of the arch should prompt a look for <strong style="color:var(--text)">22q11.2 deletion</strong> and associated intracardiac disease.</p>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Great Arteries</button><button onclick="go(1)">Single Ventricle →</button></div>
+
+</section>
+<section class="tab" id="t10">
+  <div class="sh">
+    <h2>1️⃣ Single ventricle and heterotaxy</h2>
+    <p>Hearts in which only one ventricle can sustain the circulation — and the laterality disorders that so often produce them. The nomenclature question is "which connection is missing or shared", not "which chamber is absent".</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Univentricular heart — anatomy first, then the pathway</div>
+    <ul>
+      <li><strong style="color:var(--text)">Univentricular atrioventricular connection</strong> (Anderson): double inlet (both atria / a common junction open into one ventricle) or absence of one AV connection (tricuspid or mitral atresia)</li>
+      <li><strong style="color:var(--text)">Dominant ventricle</strong> — LV (most), RV, or indeterminate — plus a <strong style="color:var(--text)">rudimentary chamber</strong> lacking an inlet (an outlet chamber), joined by a bulboventricular foramen</li>
+      <li>"Functionally single ventricle" is a physiologic umbrella that also includes HLHS, unbalanced AVSD and some forms of pulmonary atresia with intact septum</li>
+    </ul>
+    <div class="wgrid">
+      <div class="wcard"><h4>Double inlet LV</h4><div class="sub">typically L-loop, discordant VA</div><div data-wire='{"situs":"S","loop":"L","av":"dilv","va":"disc","rel":"L"}'></div><p>Both atria into the dominant LV; the outlet chamber (RV) sits anterior-left and gives the aorta in the classic form. The bulboventricular foramen may become a subaortic obstruction.</p></div>
+      <div class="wcard"><h4>Hypoplastic left heart</h4><div class="sub">mitral + aortic atresia / stenosis</div><div data-wire='{"situs":"S","loop":"D","av":"mitA","va":"conc","rel":"S","ann":{"hypoLV":true,"hypoAo":true,"aoAtresia":true,"pda":"RL"}}'></div><p>The RV supports both circulations; the aorta and coronary arteries are perfused retrogradely through the duct. Obligatory atrial communication.</p></div>
+      <div class="wcard"><h4>Pulmonary atresia, intact septum</h4><div class="sub">RV hypoplasia spectrum</div><div data-wire='{"situs":"S","loop":"D","av":"biv","va":"conc","rel":"S","ann":{"paAtresia":true,"hypoRV":true,"asd":true,"pda":"LR"}}'></div><p>Atretic pulmonary valve, RV of variable size (unipartite / bipartite / tripartite); coronary sinusoids can make the myocardium RV-dependent.</p></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">HLHS spectrum — naming the variants</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Variant</th><th>Mitral</th><th>Aortic</th></tr>
+          <tr><td>MA / AA</td><td>Atresia</td><td>Atresia — slit-like LV, tiny ascending aorta</td></tr>
+          <tr><td>MS / AA</td><td>Stenosis</td><td>Atresia — a small LV can exist</td></tr>
+          <tr><td>MS / AS</td><td>Stenosis</td><td>Stenosis</td></tr>
+          <tr><td>MA / AS</td><td>Atresia</td><td>Stenosis (rare)</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Pathogenesis is not settled: flow-related reduction of LV growth versus primary myocardial/genetic mechanisms; both likely contribute.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <div class="card-title">Staged palliation — the vocabulary</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Stage</th><th>Typical content</th></tr>
+          <tr><td><strong>I</strong> (neonate)</td><td>Norwood–Sano / modified BT shunt, or hybrid approach; or banding/shunt, according to lesion</td></tr>
+          <tr><td><strong>II</strong> (infant)</td><td>Bidirectional cavopulmonary (Glenn) or hemi-Fontan</td></tr>
+          <tr><td><strong>III</strong> (child)</td><td>Fontan completion: lateral tunnel or extracardiac conduit, ± fenestration</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px">The nomenclature of the original anatomy still matters after palliation: the guidelines classify Fontan circulation as great anatomic complexity regardless of how well the patient looks.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Heterotaxy — isomerism of the atrial appendages</div>
+    <p>Preferred terms are <strong style="color:var(--text)">right / left atrial isomerism</strong> (bilateral right or bilateral left appendages); "asplenia" and "polysplenia" are inexact, because splenic status varies.</p>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th></th><th>Right isomerism ("asplenia")</th><th>Left isomerism ("polysplenia")</th></tr>
+        <tr><td><strong>Atrial appendages</strong></td><td>Both right-type (broad, triangular)</td><td>Both left-type (narrow, finger-like)</td></tr>
+        <tr><td><strong>Lungs / bronchi</strong></td><td>Bilateral trilobed; eparterial bronchi</td><td>Bilateral bilobed; hyparterial bronchi</td></tr>
+        <tr><td><strong>Spleen / liver</strong></td><td>Spleen absent or hypoplastic; midline liver</td><td>Multiple small spleens (or none); midline liver; biliary atresia association</td></tr>
+        <tr><td><strong>Veins</strong></td><td>TAPVC (often obstructed), bilateral SVC</td><td>Interrupted IVC with azygos continuation; partial anomalous pulmonary veins</td></tr>
+        <tr><td><strong>Heart</strong></td><td>Common AV junction, single ventricle, pulmonary stenosis/atresia — usually severe</td><td>Partial or complete AVSD, sinus node dysfunction, heart block — often milder</td></tr>
+        <tr><td><strong>Practical point</strong></td><td>Howell–Jolly bodies; infection risk from hyposplenism → prophylaxis</td><td>Bradycardia / block may be the presenting finding</td></tr>
+      </table>
+    </div>
+    <div class="pearl" style="margin-top:12px">In heterotaxy the abdominal situs does <strong>not</strong> reliably predict atrial arrangement. Always identify the appendages (echo / CT), then describe the veins, AV junction and ventricles — try "Isomerism" in the builder above.</div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Arch &amp; Duct</button><button onclick="go(1)">Classification &amp; Glossary →</button></div>
+
+</section>
+<section class="tab" id="t11">
+  <div class="sh">
+    <h2>📚 Classification systems, genetics and master table</h2>
+    <p>Everything above, compressed: how guidelines classify lesions, which mechanism each belongs to, which genes and exposures travel with them — and a lesion-by-lesion master table with Russian terms.</p>
+  </div>
+
+  <div class="card card-accent-gold">
+    <div class="card-title">Which classification answers which question</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>System</th><th>Question</th><th>Content</th></tr>
+        <tr><td><strong>Physiologic (bedside)</strong></td><td>What does the blood do?</td><td>Left-to-right shunt (ASD, VSD, PDA, AVSD) · obstruction (PS, AS, coarctation) · cyanotic with ↓ pulmonary flow (TOF, PA, tricuspid atresia) · cyanotic with ↑ pulmonary flow / mixing (truncus, TAPVC, single ventricle without PS) · parallel circulation (d-TGA) · duct-dependent systemic (HLHS, IAA, critical CoA) · duct-dependent pulmonary (critical PS, PA)</td></tr>
+        <tr><td><strong>IPCCC / ICD-11</strong></td><td>What exactly is it, so that everyone codes it the same way?</td><td>Hierarchical short names with synonyms; ICD-11 incorporates the IPCCC terms (unified 2021 nomenclature)</td></tr>
+        <tr><td><strong>STS-EACTS database</strong></td><td>What was done, to which anatomy?</td><td>Diagnoses and procedures for outcome reporting (e.g. VSD types 1–4)</td></tr>
+        <tr><td><strong>ACC/AHA 2025 AP classification</strong></td><td>How complex is this adult's CHD?</td><td>Anatomic complexity I–III + physiologic stage A–D (a patient's status, independent of the lesion label)</td></tr>
+        <tr><td><strong>ESC 2020</strong></td><td>Complexity tier</td><td>Simple · moderate · great complexity (lesion lists)</td></tr>
+        <tr><td><strong>RACHS-1 · Aristotle · STAT</strong></td><td>How risky is this operation?</td><td>Surgical-risk categories (RACHS-1: 1–6; STAT mortality categories: 1–5; Aristotle: basic complexity score)</td></tr>
+        <tr><td><strong>Clark mechanisms</strong></td><td>How did development fail?</td><td>See below</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card card-accent-blue">
+      <div class="card-title">Anatomic complexity — examples (adult guidelines)</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Tier</th><th>Examples</th></tr>
+          <tr><td><strong>I · simple</strong></td><td>Isolated small ASD / VSD / PDA, mild isolated valvar PS, repaired secundum ASD / PDA without residua</td></tr>
+          <tr><td><strong>II · moderate</strong></td><td>Repaired TOF, coarctation, partial AVSD, Ebstein, sinus venosus defect, anomalous pulmonary venous connection, subvalvar / supravalvar AS</td></tr>
+          <tr><td><strong>III · great</strong></td><td>Unrepaired cyanotic CHD, Fontan circulation, d-TGA and ccTGA, common arterial trunk, HLHS, pulmonary atresia, IAA, heterotaxy, Eisenmenger</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:8px;color:var(--dim);font-size:12px">Examples only — the guideline tables are authoritative. The 2025 ACC/AHA document replaces the 2018 one; the ESC 2020 document remains the ESC reference.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="card-title">Clark's mechanistic classes</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Mechanism</th><th>Examples</th></tr>
+          <tr><td><strong>Neural-crest / ectomesenchymal migration</strong></td><td>Conotruncal defects: truncus, TOF, DORV, IAA-B</td></tr>
+          <tr><td><strong>Intracardiac blood flow</strong></td><td>Left- and right-sided obstructive lesions, coarctation, hypoplastic chambers (flow-related)</td></tr>
+          <tr><td><strong>Cell death</strong></td><td>Muscular VSD, Ebstein, valve remodelling defects</td></tr>
+          <tr><td><strong>Extracellular matrix / cushion abnormalities</strong></td><td>AVSD, overriding / straddling valves</td></tr>
+          <tr><td><strong>Targeted growth</strong></td><td>Anomalous pulmonary venous connections, rotation anomalies</td></tr>
+          <tr><td><strong>Situs and looping</strong></td><td>Heterotaxy, ccTGA, mirror-image and criss-cross hearts</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-title">Genetic associations — the most characteristic</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <tr><th>Condition</th><th>Characteristic cardiac findings</th></tr>
+          <tr><td>22q11.2 deletion (<em>TBX1</em>)</td><td>TOF, common arterial trunk, IAA type B, VSD; aortic arch anomalies</td></tr>
+          <tr><td>Trisomy 21</td><td>Complete AVSD, VSD, TOF</td></tr>
+          <tr><td>Turner (45,X)</td><td>Bicuspid aortic valve, coarctation, HLHS</td></tr>
+          <tr><td>Noonan (<em>PTPN11</em> etc.)</td><td>Dysplastic pulmonary stenosis, HCM, ASD</td></tr>
+          <tr><td>Williams (7q11.23, <em>ELN</em>)</td><td>Supravalvar aortic stenosis, peripheral PS</td></tr>
+          <tr><td>Alagille (<em>JAG1</em>)</td><td>Peripheral PS, TOF</td></tr>
+          <tr><td>CHARGE (<em>CHD7</em>)</td><td>Conotruncal defects, AVSD, arch anomalies</td></tr>
+          <tr><td>Holt–Oram (<em>TBX5</em>)</td><td>Secundum ASD, VSD, conduction disease</td></tr>
+          <tr><td>X-linked heterotaxy (<em>ZIC3</em>)</td><td>Heterotaxy, complex CHD</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Environmental / maternal associations</div>
+      <ul>
+        <li><strong style="color:var(--text)">Pre-gestational diabetes</strong> — conotruncal and septal defects, TGA, cardiomyopathy</li>
+        <li><strong style="color:var(--text)">Rubella</strong> — PDA, peripheral pulmonary stenosis</li>
+        <li><strong style="color:var(--text)">Retinoic acid, certain antiepileptics</strong> (e.g. valproate) — conotruncal and septal defects</li>
+        <li><strong style="color:var(--text)">Maternal phenylketonuria</strong> (uncontrolled) — coarctation, TOF, VSD, hypoplastic left heart</li>
+        <li><strong style="color:var(--text)">Lithium → Ebstein</strong> — historically cited; the association is now considered weak</li>
+        <li>Risk is highest for exposures during weeks 3–8 after fertilization</li>
+      </ul>
+      <div class="pearl" style="margin:10px 0 0">A first-degree relative with CHD raises recurrence risk several-fold — fetal echocardiography is offered in such pregnancies.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Master table — lesion · anatomy · mechanism · Russian term</div>
+    <div class="tbl-wrap" style="margin:0">
+      <table>
+        <tr><th>Lesion (IPCCC)</th><th>Anatomic definition</th><th>Embryologic mechanism</th><th class="ru">RU</th></tr>
+        <tr><td>ASD, secundum</td><td>Defect within the oval fossa</td><td>Septum primum / secundum deficiency</td><td class="ru">ДМПП (вторичный)</td></tr>
+        <tr><td>AVSD, partial</td><td>Primum ASD, two AV orifices, cleft left AV valve</td><td>AV cushion / septum deficiency</td><td class="ru">частичный АВК, первичный ДМПП</td></tr>
+        <tr><td>AVSD, complete</td><td>Common AV valve + inlet VSD + primum ASD</td><td>AV cushion fusion failure</td><td class="ru">полный АВК</td></tr>
+        <tr><td>Sinus venosus defect</td><td>Interatrial communication at the cava, outside the fossa; anomalous RUPV</td><td>Venous-pole wall deficiency</td><td class="ru">дефект венозного синуса</td></tr>
+        <tr><td>Coronary sinus defect (unroofed)</td><td>Deficient coronary-sinus roof</td><td>Left sinus horn / CS wall</td><td class="ru">«обнажённый» коронарный синус</td></tr>
+        <tr><td>PAPVC / TAPVC</td><td>Some / all pulmonary veins connect to systemic veins or the RA</td><td>Persistent splanchnic links, no common-vein incorporation</td><td class="ru">ЧАДЛВ / ТАДЛВ</td></tr>
+        <tr><td>Cor triatriatum sinister</td><td>Membrane dividing the LA</td><td>Incomplete incorporation of the common pulmonary vein</td><td class="ru">трёхпредсердное сердце</td></tr>
+        <tr><td>Persistent left SVC</td><td>Left SVC → coronary sinus</td><td>Left anterior cardinal vein persists</td><td class="ru">персистирующая левая верхняя полая вена</td></tr>
+        <tr><td>VSD, perimembranous</td><td>Fibrous continuity of AV and arterial valve in the roof</td><td>Membranous septum closure failure</td><td class="ru">ДМЖП, перимембранозный</td></tr>
+        <tr><td>VSD, muscular</td><td>Muscular rim all round</td><td>Trabecular coalescence / cell death</td><td class="ru">ДМЖП, мышечный</td></tr>
+        <tr><td>VSD, doubly committed juxta-arterial</td><td>Roof = fibrous continuity of the two arterial valves</td><td>Deficient muscular outlet septum</td><td class="ru">подартериальный (надгребневый) ДМЖП</td></tr>
+        <tr><td>Tetralogy of Fallot</td><td>Malaligned VSD, aortic override, subpulmonary obstruction, RVH</td><td>Anterior deviation of the outlet septum</td><td class="ru">тетрада Фалло</td></tr>
+        <tr><td>Pulmonary atresia, VSD, MAPCAs</td><td>No RV–PA continuity; collateral lung supply</td><td>Conotruncal anomaly with abnormal pulmonary arterial development</td><td class="ru">атрезия лёгочной артерии с ДМЖП и МАПКА</td></tr>
+        <tr><td>Common arterial trunk</td><td>One arterial trunk, truncal valve, VSD</td><td>Conotruncal septation failure</td><td class="ru">общий артериальный ствол</td></tr>
+        <tr><td>Aortopulmonary window</td><td>Aorta–PA communication, two valves</td><td>Partial aorticopulmonary septation failure</td><td class="ru">аортолёгочное окно</td></tr>
+        <tr><td>d-TGA</td><td>AV concordant, VA discordant</td><td>Debated: conal growth / septal course / laterality</td><td class="ru">транспозиция магистральных артерий (ТМА)</td></tr>
+        <tr><td>ccTGA</td><td>AV discordant + VA discordant</td><td>L-loop with VA discordance</td><td class="ru">корригированная ТМА</td></tr>
+        <tr><td>DORV</td><td>Both arteries predominantly from RV</td><td>Outflow alignment / wedging failure</td><td class="ru">двойное отхождение сосудов от ПЖ</td></tr>
+        <tr><td>Ebstein anomaly</td><td>Apical displacement of septal tricuspid leaflet, atrialized RV</td><td>Failed delamination</td><td class="ru">аномалия Эбштейна</td></tr>
+        <tr><td>Tricuspid atresia</td><td>Absent right AV connection</td><td>Defective AV-canal expansion to the RV</td><td class="ru">атрезия трёхстворчатого клапана</td></tr>
+        <tr><td>Pulmonary stenosis, valvar</td><td>Dome / dysplastic pulmonary valve</td><td>Outlet cushion remodelling</td><td class="ru">клапанный стеноз лёгочной артерии</td></tr>
+        <tr><td>Aortic stenosis / bicuspid aortic valve</td><td>Unicuspid / bicuspid / dysplastic aortic valve</td><td>Cusp fusion in cushion remodelling</td><td class="ru">стеноз аортального клапана / двустворчатый АК</td></tr>
+        <tr><td>Coarctation of the aorta</td><td>Juxtaductal aortic narrowing</td><td>Ductal tissue extension / reduced flow</td><td class="ru">коарктация аорты</td></tr>
+        <tr><td>Interrupted aortic arch</td><td>Discontinuity of the arch (types A, B, C)</td><td>Loss of an arch segment (B: left 4th arch)</td><td class="ru">перерыв дуги аорты</td></tr>
+        <tr><td>PDA</td><td>Persisting ductus arteriosus</td><td>Failure of postnatal closure (6th arch)</td><td class="ru">открытый артериальный проток (ОАП)</td></tr>
+        <tr><td>Vascular ring / double aortic arch</td><td>Trachea and oesophagus encircled</td><td>Persistence of both 4th arches</td><td class="ru">сосудистое кольцо / двойная дуга аорты</td></tr>
+        <tr><td>Pulmonary artery sling</td><td>Left PA from right PA, passes between trachea and oesophagus</td><td>Abnormal left 6th-arch / lung-bud vascular development</td><td class="ru">лёгочная артериальная петля (слинг)</td></tr>
+        <tr><td>ALCAPA</td><td>Left coronary artery from the pulmonary trunk</td><td>Abnormal coronary ingrowth</td><td class="ru">аномальное отхождение ЛКА от лёгочной артерии</td></tr>
+        <tr><td>HLHS</td><td>Hypoplastic LV and aorta; mitral and/or aortic atresia or stenosis</td><td>Multifactorial (flow-related / myocardial)</td><td class="ru">синдром гипоплазии левых отделов сердца</td></tr>
+        <tr><td>Double inlet LV</td><td>Both atria open mainly into LV</td><td>Defective AV-canal expansion</td><td class="ru">двойной вход в левый желудочек</td></tr>
+        <tr><td>Pulmonary atresia, intact septum</td><td>Atretic pulmonary valve, variable RV hypoplasia</td><td>Early valve formation / flow disturbance</td><td class="ru">атрезия лёгочной артерии с интактной МЖП</td></tr>
+        <tr><td>Right / left atrial isomerism</td><td>Bilateral right / left appendages</td><td>Left–right patterning failure</td><td class="ru">правая / левая изомерия ушек</td></tr>
+        <tr><td>Situs inversus totalis</td><td>Mirror-image arrangement</td><td>Left–right patterning (complete reversal)</td><td class="ru">полная обратная позиция органов</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Check yourself</div>
+    <div id="quiz"></div>
+  </div>
+<div class="chapter-nav"><button onclick="go(-1)">← Single Ventricle</button><span></span></div>
+
+</section>
+<div class="footnote">
+  <strong>Nomenclature and guideline basis (verified online during preparation):</strong> International Paediatric and Congenital Cardiac Code (IPCCC) and ICD-11 — "Nomenclature for Pediatric and Congenital Cardiac Care: Unification of Clinical and Administrative Nomenclature — the 2021 IPCCC and the Eleventh Revision of the ICD", <em>Cardiol Young</em> 2021; Franklin RCG et al., <em>Cardiol Young</em> 2017; STS/EACTS Congenital Heart Surgery Nomenclature and Database Project, <em>Ann Thorac Surg</em> 2000. Guidelines: Baumgartner H et al., 2020 ESC Guidelines for the management of adult congenital heart disease, <em>Eur Heart J</em> 2021;42:563–645; Gurvitz M et al., 2025 ACC/AHA/HRS/ISACHD/SCAI Guideline for the Management of Adults With Congenital Heart Disease, <em>Circulation</em> 2026;153:e115–e251 (replaces the 2018 guideline). Epidemiology: van der Linde D et al., <em>J Am Coll Cardiol</em> 2011;58:2241–7. Human embryo staging: Hikspoors JPJM et al., <em>Commun Biol</em> 2022;5:226 and <em>Clin Anat</em> 2025.
+  <br><br><strong>Classic sources:</strong> Van Praagh R, <em>Birth Defects</em> 1972;8:4–23 (segmental approach); Shinebourne EA, Macartney FJ, Anderson RH, <em>Br Heart J</em> 1976;38:327–40 (sequential chamber localization); Edwards JE, <em>Med Clin North Am</em> 1948;32:925–49 (double arch); Celoria GC, Patton RB, <em>Am Heart J</em> 1959;58:407–13; Collett RW, Edwards JE, <em>Surg Clin North Am</em> 1949;29:1245–70; Rastelli GC et al., <em>Mayo Clin Proc</em> 1966;41:296–308; Darling RC et al., <em>Lab Invest</em> 1957;6:44–64; Sievers HH, Schmidtke C, <em>J Thorac Cardiovasc Surg</em> 2007;133:1226–33; Clark EB, in Pierpont ME, Moller JH (eds), <em>The Genetics of Cardiovascular Disease</em>, 1986; Jenkins KJ et al. (RACHS-1), <em>J Thorac Cardiovasc Surg</em> 2002;123:110–8; Lacour-Gayet F et al. (Aristotle), <em>Eur J Cardiothorac Surg</em> 2004;25:911–24; O'Brien SM et al. (STAT), <em>J Thorac Cardiovasc Surg</em> 2009;138:1139–53.
+  <br><br><strong>Textbooks for further reading and verification of detail:</strong> Kouchoukos NT, Blackstone EH, Hanley FL, Kirklin JK, <em>Kirklin/Barratt-Boyes Cardiac Surgery</em>, 4th ed. (congenital section); Cohn LH, Adams DH (eds), <em>Cardiac Surgery in the Adult</em>, 5th ed. (adult congenital and anatomical chapters); Anderson RH et al. (eds), <em>Paediatric Cardiology</em>, 3rd ed.
+  <br><br>Embryologic dates are approximate and differ between sources by several days; percentages are rounded from the cited series and vary with referral pattern. All diagrams are original schematic illustrations created for this page. Educational reference only — not a substitute for imaging, specialist judgment or institutional protocol.
+  <br><br>Built for clinical education · StarleyBy · 2026
+</div>
+
+</main>
+<script>
+const TL={"rows": [{"label": "L–R patterning & cardiac specification", "a": 16, "b": 23, "risk": "Heterotaxy (right/left isomerism), situs inversus, dextrocardia with L-loop; laterality-linked lesions (some theories include TGA)"}, {"label": "Heart tube formation; first contractions", "a": 23, "b": 28, "risk": "Very rare and usually lethal early: cardia bifida, ectopia cordis; (first contractions are dated to days ~21–28 depending on source)"}, {"label": "Ventricular looping (C- → S-loop)", "a": 28, "b": 35, "risk": "L-loop (congenitally corrected TGA), criss-cross / superoinferior ventricles, abnormal AV and VA alignment, univentricular hearts"}, {"label": "Chamber ballooning & compartments", "a": 30, "b": 42, "risk": "Hypoplastic ventricles (HLHS, PA-IVS: multifactorial), non-compaction, ventricular size disproportion"}, {"label": "Atrial septation (primum → secundum)", "a": 30, "b": 56, "risk": "Secundum ASD, PFO, common atrium; (ostium primum defect belongs to the AV septal family)"}, {"label": "AV canal cushions & AV septation", "a": 34, "b": 46, "risk": "AVSD spectrum (primum ASD, inlet VSD, common AV valve); AV connection anomalies (tricuspid / mitral atresia, double inlet)"}, {"label": "Ventricular septation (muscular → membranous)", "a": 32, "b": 56, "risk": "Muscular, perimembranous, inlet and doubly committed VSDs; malalignment VSDs with outflow-tract defects"}, {"label": "Outflow tract septation & remodeling", "a": 36, "b": 46, "risk": "TOF, DORV, common arterial trunk, aortopulmonary window, (debated) TGA, IAA type B with 22q11.2 deletion"}, {"label": "Aortic arch artery formation & remodeling", "a": 28, "b": 56, "risk": "Coarctation, IAA, double / right arch, aberrant subclavian arteries, PDA, PA sling"}, {"label": "Venous pole: sinus venosus & pulmonary veins", "a": 30, "b": 50, "risk": "TAPVC / PAPVC, cor triatriatum, sinus venosus & coronary sinus defects, persistent left SVC, IVC anomalies"}, {"label": "Valve formation (cushion remodeling, delamination)", "a": 40, "b": 60, "risk": "Bicuspid aortic valve, PS / AS dysplasia, Ebstein anomaly, parachute mitral valve, valve atresias"}, {"label": "Coronary artery ingrowth", "a": 42, "b": 56, "risk": "ALCAPA, anomalous aortic origin of a coronary artery (AAOCA), fistulae"}], "D0": 14, "D1": 60, "left": 300, "W": 980, "right": 20};
+// ───────────────── WIRING ENGINE (one function draws every connection diagram) ─────────────────
+function wire(o){
+  const d = Object.assign({situs:'S',loop:'D',av:'biv',va:'conc',rel:'S',ann:{}}, o||{});
+  const a = d.ann || {};
+  const X=[92,228], Y={art:52,ven:134,atr:216};
+  const uid='w'+Math.random().toString(36).slice(2,8);
+  const BLUE='#4c9fff', RED='#e85555', PUR='#a78bfa', AMB='#f59e0b', TXT='#e2eaf8', LINE='#cdd6e6';
+  const raC = d.situs==='S'?0:1, laC=1-raC;
+  const rvC = d.loop==='D'?0:1, lvC=1-rvC;
+  const aoC = (d.rel==='S'||d.rel==='D')?0:1, paC=1-aoC;
+  const uni = ['dilv','dirv','tricA','mitA'].includes(d.av);
+  const rvSmall = d.av==='dilv'||d.av==='tricA'||a.hypoRV;
+  const lvSmall = d.av==='dirv'||d.av==='mitA'||a.hypoLV;
+  const aoSmall = !!a.hypoAo;
+  const hh = sm => sm?14:23;
+  let s='';
+  s+=`<svg viewBox="0 0 320 276" xmlns="http://www.w3.org/2000/svg" role="img" style="width:100%;height:auto;display:block">`;
+  s+=`<defs><marker id="${uid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${LINE}"/></marker>`+
+     `<marker id="${uid}b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${AMB}"/></marker></defs>`;
+  const node=(cx,cy,label,col,small)=>{
+    const w=small?62:98,h=small?28:46;
+    const fill=col==='b'?'rgba(76,159,255,.22)':col==='r'?'rgba(232,85,85,.22)':'rgba(167,139,250,.25)';
+    const st=col==='b'?BLUE:col==='r'?RED:PUR;
+    return `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="${small?8:11}" fill="${fill}" stroke="${st}" stroke-width="${small?1.2:2}" ${small?'stroke-dasharray="4 3"':''}/>`+
+           `<text x="${cx}" y="${cy+(small?4:5)}" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="${small?11:15}" font-weight="700" fill="${TXT}">${label}</text>`;
+  };
+  const arrow=(x1,y1,x2,y2,opt={})=>{
+    const col=opt.amber?AMB:LINE;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${opt.thin?1.4:2.2}" ${opt.dash?'stroke-dasharray="5 4"':''} ${opt.noHead?'':`marker-end="url(#${uid}${opt.amber?'b':''})"`}/>`;
+  };
+  const txt=(x,y,t,c,sz,anchor)=>`<text x="${x}" y="${y}" text-anchor="${anchor||'middle'}" font-family="Segoe UI,system-ui,sans-serif" font-size="${sz||10}" font-weight="600" fill="${c||'#7b90b8'}">${t}</text>`;
+  const cross=(x,y)=>`<g stroke="${RED}" stroke-width="3" stroke-linecap="round"><line x1="${x-6}" y1="${y-6}" x2="${x+6}" y2="${y+6}"/><line x1="${x-6}" y1="${y+6}" x2="${x+6}" y2="${y-6}"/></g>`;
+  const mid=(a1,b1)=> (a1+b1)/2;
+
+  // ── nodes: atria
+  s+=node(X[raC],Y.atr,'RA','b',false)+node(X[laC],Y.atr,'LA','r',false);
+  // ── nodes: ventricles
+  s+=node(X[rvC],Y.ven,rvSmall?'RV':'RV','b',rvSmall)+node(X[lvC],Y.ven,'LV','r',lvSmall);
+  // ── nodes: arteries
+  const trunk = d.va==='trunk';
+  if(trunk){ s+=node(160,Y.art,'Trunk','p',false); }
+  else { s+=node(X[aoC],Y.art,'Ao','r',aoSmall)+node(X[paC],Y.art,'PA','b',false); }
+
+  const topA = Y.atr-23;                       // top edge of atria
+  const vBot = c => Y.ven+hh(c==='RV'?rvSmall:lvSmall);  // bottom edge of a ventricle
+  const vTop = c => Y.ven-hh(c==='RV'?rvSmall:lvSmall);
+  const colOf = {RV:rvC, LV:lvC};
+  const atCol = {RA:raC, LA:laC};
+  // ── AV junction
+  const avArrow=(atr,vent)=>{
+    const x1=X[atCol[atr]], x2=X[colOf[vent]];
+    const y1=topA, y2=vBot(vent);
+    let o=arrow(x1,y1,x2,y2);
+    o+=txt(mid(x1,x2)+(x1===x2?14:0),mid(y1,y2)+3,vent==='RV'?'TV':'MV','#7b90b8',9);
+    return o;
+  };
+  let asdAuto=false, vsdAuto=false;
+  if(d.av==='biv'){
+    const rv_for_RA = (raC===rvC)?'RV':'LV';
+    const lv_for_LA = (laC===lvC)?'LV':'RV';
+    s+=avArrow('RA',rv_for_RA)+avArrow('LA',lv_for_LA);
+  } else if(d.av==='dilv'){ s+=avArrow('RA','LV')+avArrow('LA','LV'); vsdAuto=true; }
+  else if(d.av==='dirv'){ s+=avArrow('RA','RV')+avArrow('LA','RV'); vsdAuto=true; }
+  else if(d.av==='tricA'){
+    const x1=X[raC], yb=mid(topA,Y.ven+23);
+    s+=`<line x1="${x1}" y1="${topA}" x2="${x1}" y2="${yb}" stroke="${LINE}" stroke-width="2.2"/>`+cross(x1,yb);
+    s+=avArrow('LA','LV'); asdAuto=true; vsdAuto=true;
+  } else if(d.av==='mitA'){
+    const x1=X[laC], yb=mid(topA,Y.ven+23);
+    s+=`<line x1="${x1}" y1="${topA}" x2="${x1}" y2="${yb}" stroke="${LINE}" stroke-width="2.2"/>`+cross(x1,yb);
+    s+=avArrow('RA','RV'); asdAuto=true; vsdAuto=true;
+  } else if(d.av==='common'){
+    const rvv='RV', lvv='LV';
+    s+=`<rect x="34" y="160" width="252" height="14" rx="7" fill="rgba(240,192,64,.22)" stroke="#f0c040" stroke-width="1.4"/>`+txt(160,170,'common AV valve','#f0c040',9.5);
+    s+=avArrow('RA',rvv)+avArrow('LA',lvv); asdAuto=true; vsdAuto=true;
+  }
+  // ── VA junction
+  const vaArrow=(vent,art,opt={})=>{
+    const xa = trunk?160:X[art==='Ao'?aoC:paC];
+    const ya = Y.art+((art==='Ao'&&aoSmall)?14:23);
+    const x1=X[colOf[vent]], y1=vTop(vent);
+    let o=arrow(x1,y1,xa,ya,opt);
+    return o;
+  };
+  const stenosisMark=(vent,art)=>{
+    const xa = X[art==='Ao'?aoC:paC]; const x1=X[colOf[vent]];
+    const y1=vTop(vent), y2=Y.art+23; const t=0.55;
+    const px=x1+(xa-x1)*t, py=y1+(y2-y1)*t;
+    return `<line x1="${px-9}" y1="${py}" x2="${px+9}" y2="${py}" stroke="${AMB}" stroke-width="4" stroke-linecap="round"/>`;
+  };
+  const atreticMark=(vent,art)=>{
+    const xa = X[art==='Ao'?aoC:paC]; const x1=X[colOf[vent]];
+    const y1=vTop(vent), y2=Y.art+23; const t=0.55;
+    return cross(x1+(xa-x1)*t, y1+(y2-y1)*t);
+  };
+  if(trunk){ s+=vaArrow('RV','T')+vaArrow('LV','T'); vsdAuto=true; }
+  else if(d.va==='conc'){
+    s+=vaArrow('RV','PA',{});
+    s+=vaArrow('LV','Ao',{});
+    if(a.override) s+=vaArrow('RV','Ao',{dash:true,thin:true});
+    if(a.ps) s+=stenosisMark('RV','PA');
+    if(a.paAtresia) s+=atreticMark('RV','PA');
+    if(a.aoAtresia) s+=atreticMark('LV','Ao');
+  } else if(d.va==='disc'){
+    s+=vaArrow('RV','Ao',{})+vaArrow('LV','PA',{});
+    if(a.ps) s+=stenosisMark('LV','PA');
+  } else if(d.va==='dorv'){ s+=vaArrow('RV','Ao',{})+vaArrow('RV','PA',{}); vsdAuto=true; if(a.ps) s+=stenosisMark('RV','PA'); }
+  else if(d.va==='dolv'){ s+=vaArrow('LV','Ao',{})+vaArrow('LV','PA',{}); vsdAuto=true; }
+
+  // ── shunts / defects
+  const vsd = a.vsd || vsdAuto || a.override;
+  const asd = a.asd || asdAuto;
+  if(vsd && !trunk){
+    const xl=X[0]+(rvSmall&&rvC===0||lvSmall&&lvC===0?31:49)+3, xr=X[1]-(rvSmall&&rvC===1||lvSmall&&lvC===1?31:49)-3;
+    s+=`<line x1="${xl}" y1="${Y.ven}" x2="${xr}" y2="${Y.ven}" stroke="${AMB}" stroke-width="2" stroke-dasharray="4 3"/>`+txt(160,Y.ven-6,'VSD',AMB,10);
+  } else if(vsd && trunk){ s+=`<line x1="${X[0]+52}" y1="${Y.ven}" x2="${X[1]-52}" y2="${Y.ven}" stroke="${AMB}" stroke-width="2" stroke-dasharray="4 3"/>`+txt(160,Y.ven-6,'VSD',AMB,10); }
+  if(asd){ s+=`<line x1="${X[0]+52}" y1="${Y.atr}" x2="${X[1]-52}" y2="${Y.atr}" stroke="${AMB}" stroke-width="2" stroke-dasharray="4 3"/>`+txt(160,Y.atr-6,'ASD',AMB,10); }
+  if(a.pda && !trunk){
+    const xA=X[aoC], xP=X[paC];
+    const toAo = a.pda==='RL';
+    s+=`<path d="M ${toAo?xP:xA} ${Y.art-24} C ${toAo?xP:xA} 4, ${toAo?xA:xP} 4, ${toAo?xA:xP} ${Y.art-24}" fill="none" stroke="${AMB}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#${uid}b)"/>`+txt(160,15,'PDA',AMB,10);
+  }
+  if(a.tapvc){
+    s+=node(160,254,'Pulm. veins','r',true)+`<line x1="160" y1="240" x2="${X[raC]}" y2="${Y.atr+25}" stroke="${AMB}" stroke-width="2.2" marker-end="url(#${uid}b)"/>`+txt(160,236,'',AMB,9);
+  }
+  s+=txt(14,Y.art+4,'',LINE,9,'start');
+  s+='</svg>';
+  return s;
+}
+
+// ───────────────── DESCRIBE (naming + physiology) ─────────────────
+function describeHeart(d){
+  const out={set:'',name:'',lines:[],phys:'',notes:[],wireOK:true};
+  const sit = d.situs;
+  const isIso = sit==='RI'||sit==='LI';
+  const SL = sit==='S'?'S':sit==='I'?'I':'A';
+  out.set = `{${SL},${d.loop},${d.rel}}`;
+  if(isIso){
+    out.wireOK=false;
+    out.name = sit==='RI' ? 'Right atrial isomerism (heterotaxy, "asplenia" pattern)' : 'Left atrial isomerism (heterotaxy, "polysplenia" pattern)';
+    out.lines=[ 'Both atria carry the same appendage morphology — the atria cannot be told apart, so concordance of the AV junction is not defined atrium-by-atrium; the AV junction is described through the ventricles (ambiguous connection).',
+                'Segmental set uses A (ambiguus) for the atrial position: '+out.set+'.' ];
+    out.phys = sit==='RI' ? 'Typically severe: TAPVC (often obstructed), common AV junction, single or unbalanced ventricles, pulmonary stenosis/atresia, bilateral SVC.'
+                          : 'Typically less severe but variable: interrupted IVC with azygos/hemiazygos continuation, partial or complete AVSD, sinus node dysfunction / heart block, biliary atresia association.';
+    out.notes=['Wiring diagram not drawn: use the appendage morphology, venous connections and ventricular anatomy to describe the heart (see Single Ventricle & Heterotaxy).'];
+    return out;
+  }
+  const raC = sit==='S'?0:1, laC=1-raC, rvC=d.loop==='D'?0:1, lvC=1-rvC;
+  const avConc = (raC===rvC);
+  const sitTxt = sit==='S'?'usual (solitus) atrial arrangement':'mirror-image (inversus) atrial arrangement';
+  const topo = d.loop==='D' ? 'right-hand ventricular topology (D-loop)' : 'left-hand ventricular topology (L-loop)';
+  let name='';
+  const avWord = avConc?'concordant':'discordant';
+  switch(d.av){
+    case 'biv':
+      if(d.va==='conc') name = avConc ? 'Normally connected heart' : 'AV discordance with concordant VA connection (isolated ventricular inversion)';
+      else if(d.va==='disc') name = avConc ? 'Transposition of the great arteries (complete / d-TGA)' : 'Congenitally corrected transposition (double discordance)';
+      else if(d.va==='dorv') name = 'Double outlet right ventricle'+(avConc?'':' with AV discordance');
+      else if(d.va==='dolv') name = 'Double outlet left ventricle'+(avConc?'':' with AV discordance');
+      else name = 'Common arterial trunk (truncus arteriosus)'+(avConc?'':' with AV discordance');
+      break;
+    case 'dilv': name='Double inlet left ventricle'; break;
+    case 'dirv': name='Double inlet right ventricle'; break;
+    case 'tricA': name='Tricuspid atresia (absent right AV connection)'; break;
+    case 'mitA': name='Mitral atresia (absent left AV connection)'; break;
+    case 'common': name='Atrioventricular septal defect (common AV junction)'; break;
+  }
+  if(d.av==='biv' && sit==='I' && d.loop==='L' && d.rel==='I' && d.va==='conc') name='Mirror-image heart (situs inversus totalis)';
+  else if(sit==='I' && d.av==='biv') name += ' — in atrial situs inversus';
+  out.name=name;
+
+  const arteryRel = {S:'normal (aortic valve posterior and to the right of the pulmonary valve)', I:'mirror-image (aortic valve posterior and to the left)', D:'D-malposition (aortic valve anterior and to the right)', L:'L-malposition (aortic valve anterior and to the left)'}[d.rel];
+  const vaWord = {conc:'concordant',disc:'discordant',dorv:'double outlet right ventricle',dolv:'double outlet left ventricle',trunk:'single outlet (common arterial trunk)'}[d.va];
+  const avTxt = {biv:avWord+' (each atrium to the ipsilateral ventricle)', dilv:'double inlet left ventricle', dirv:'double inlet right ventricle', tricA:'absent right AV connection', mitA:'absent left AV connection', common:'common AV junction (common valve)'}[d.av];
+  out.lines=[ `Atria: ${sitTxt}.`, `Ventricles: ${topo}.`, `AV junction: ${avTxt}.`, `VA junction: ${vaWord}.`, `Great-artery relationship: ${arteryRel}.` ];
+
+  // course of great arteries (spiral vs parallel) — only meaningful when each ventricle gives one artery
+  if(d.av==='biv' && (d.va==='conc'||d.va==='disc')){
+    const aoC=(d.rel==='S'||d.rel==='D')?0:1, paC=1-aoC;
+    const rvArt = d.va==='conc'?paC:aoC, lvArt = d.va==='conc'?aoC:paC;
+    const crossing = (rvC<lvC && rvArt>lvArt) || (rvC>lvC && rvArt<lvArt);
+    out.lines.push('Course of the great arteries: '+(crossing?'spiralling (they cross — the normal arrangement).':'parallel (they do not cross — typical of TGA).'));
+  }
+  // physiology
+  const outlets = v => d.va==='conc'?(v==='RV'?['PA']:['Ao']) : d.va==='disc'?(v==='RV'?['Ao']:['PA']) : d.va==='dorv'?(v==='RV'?['Ao','PA']:[]) : d.va==='dolv'?(v==='LV'?['Ao','PA']:[]) : ['Trunk'];
+  const sysVent = d.va==='conc'?'LV':d.va==='disc'?'RV':d.va==='dorv'?'RV':d.va==='dolv'?'LV':null;
+  if(d.av==='biv'){
+    const vRA = (raC===rvC)?'RV':'LV', vLA=(laC===lvC)?'LV':'RV';
+    const sv=outlets(vRA), pv=outlets(vLA);
+    if(sv.length===1&&sv[0]==='PA'&&pv.length===1&&pv[0]==='Ao') out.phys='Circulations in SERIES (systemic venous blood → lungs; pulmonary venous blood → body).';
+    else if(sv.length===1&&sv[0]==='Ao'&&pv.length===1&&pv[0]==='PA') out.phys='Circulations in PARALLEL — not compatible with life unless blood mixes (PFO/ASD, PDA, VSD): duct-/shunt-dependent neonate.';
+    else out.phys='Obligatory mixing: physiology resembles a VSD, TOF or TGA depending on VSD position, outlet obstruction and which vessel is committed to which ventricle.';
+    if(sysVent==='RV') out.notes.push('The systemic ventricle is the morphologically RIGHT ventricle (tricuspid valve on the systemic side).');
+    if(d.va==='disc'&&avConc) out.notes.push('Discordant VA connection with concordant AV connection usually coexists with D- or L-malposition (aorta anterior).');
+    if(d.va==='conc'&&(d.rel==='D'||d.rel==='L')) out.notes.push('Concordant connections with malposed great arteries = "anatomically corrected malposition" (rare).');
+    if(d.va==='conc'&&!avConc) out.notes.push('Physiologically UNcorrected: RA → LV → aorta and LA → RV → PA (parallel circuits).');
+    if(d.va==='disc'&&!avConc) out.notes.push('Physiologically corrected (series circulation) — but the systemic ventricle is the right ventricle; conduction tissue is abnormal (progressive AV block risk).');
+  } else if(['dilv','dirv','tricA','mitA'].includes(d.av)){
+    out.phys='Single-ventricle (univentricular) physiology: systemic and pulmonary venous blood mix in one dominant ventricle; pulmonary blood flow is set by the outlet connection and any obstruction.';
+  } else if(d.av==='common'){
+    out.phys='Mixing at atrial and ventricular level (left-to-right shunt when pulmonary resistance falls) in the balanced complete form.';
+  }
+  if(d.va==='trunk') out.notes.push('Single outlet: a VSD is almost always present; pulmonary flow depends on how the pulmonary arteries arise from the trunk.');
+  if(d.va==='dorv'||d.va==='dolv') out.notes.push('The VSD is the only outlet of the opposite ventricle — its position (subaortic, subpulmonary, doubly committed, remote) decides the physiology.');
+  if(d.av==='tricA'||d.av==='mitA') out.notes.push('An atrial communication is obligatory (the only exit for the blind atrium).');
+  if(d.av==='dilv'||d.av==='dirv') out.notes.push('The rudimentary chamber connects through a bulboventricular foramen (a VSD in function) — its size matters when it lies beneath an outlet.');
+  if(d.av==='common') out.notes.push('Complete form: primum ASD + inlet VSD + common AV valve; "balanced" when both ventricles are adequate for a biventricular repair.');
+  return out;
+}
+
+// ───────────────── TAB NAVIGATION ─────────────────
+const tabs = document.querySelectorAll('.tab');
+const tgBtns = document.querySelectorAll('.tg-btn');
+let curTab = 0;
+function gt(idx, btn){
+  tabs.forEach(t=>t.classList.remove('active'));
+  tgBtns.forEach(b=>b.classList.remove('active'));
+  tabs[idx].classList.add('active');
+  (btn||tgBtns[idx]).classList.add('active');
+  curTab = idx;
+  const page = document.querySelector('.page');
+  if(page){ window.scrollTo({top: page.getBoundingClientRect().top + window.scrollY - 10, behavior:'smooth'}); }
+}
+function go(delta){
+  const n = curTab + delta;
+  if(n>=0 && n<tabs.length) gt(n, tgBtns[n]);
+}
+
+// ───────────────── STATIC WIRING GALLERY ─────────────────
+document.querySelectorAll('[data-wire]').forEach(el=>{
+  try{ el.innerHTML = wire(JSON.parse(el.getAttribute('data-wire'))); }catch(e){ el.textContent='diagram error'; }
+});
+
+// ───────────────── SEGMENTAL BUILDER ─────────────────
+(function(){
+  const root = document.getElementById('segBuilder');
+  if(!root) return;
+  const groups = [
+    {k:'situs', title:'1 · Atrial arrangement (situs)', opts:[['S','Solitus (usual)'],['I','Inversus (mirror)'],['RI','Isomerism – right'],['LI','Isomerism – left']]},
+    {k:'loop',  title:'2 · Ventricular topology (loop)', opts:[['D','D-loop (right-hand)'],['L','L-loop (left-hand)']]},
+    {k:'av',    title:'3 · AV junction', opts:[['biv','Two AV valves, biventricular'],['dilv','Double inlet LV'],['dirv','Double inlet RV'],['tricA','Absent right connection'],['mitA','Absent left connection'],['common','Common AV junction']]},
+    {k:'va',    title:'4 · VA junction', opts:[['conc','Concordant'],['disc','Discordant'],['dorv','Double outlet RV'],['dolv','Double outlet LV'],['trunk','Single outlet (trunk)']]},
+    {k:'rel',   title:'5 · Aortic valve relative to pulmonary valve', opts:[['S','Normal (S)'],['I','Mirror (I)'],['D','D-malposition'],['L','L-malposition']]}
+  ];
+  const state = {situs:'S',loop:'D',av:'biv',va:'conc',rel:'S'};
+  const presets = [
+    ['Normal',{situs:'S',loop:'D',av:'biv',va:'conc',rel:'S'}],
+    ['d-TGA',{situs:'S',loop:'D',av:'biv',va:'disc',rel:'D'}],
+    ['ccTGA',{situs:'S',loop:'L',av:'biv',va:'disc',rel:'L'}],
+    ['DORV',{situs:'S',loop:'D',av:'biv',va:'dorv',rel:'D'}],
+    ['Truncus',{situs:'S',loop:'D',av:'biv',va:'trunk',rel:'S'}],
+    ['Tricuspid atresia',{situs:'S',loop:'D',av:'tricA',va:'conc',rel:'S'}],
+    ['DILV',{situs:'S',loop:'L',av:'dilv',va:'disc',rel:'L'}],
+    ['Complete AVSD',{situs:'S',loop:'D',av:'common',va:'conc',rel:'S'}],
+    ['Mirror image',{situs:'I',loop:'L',av:'biv',va:'conc',rel:'I'}],
+    ['Right isomerism',{situs:'RI',loop:'D',av:'common',va:'conc',rel:'S'}]
+  ];
+  let html = '<div class="sl-row" style="margin-bottom:14px"><div class="sl-label"><span>Presets</span></div><div class="mode-grid" id="bPresets" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">'+
+    presets.map((p,i)=>`<button class="mode-btn" data-p="${i}">${p[0]}</button>`).join('')+'</div></div>';
+  groups.forEach(g=>{
+    html += `<div class="sl-row" style="margin-bottom:12px"><div class="sl-label"><span>${g.title}</span></div><div class="mode-grid" data-k="${g.k}" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">`+
+      g.opts.map(o=>`<button class="mode-btn" data-v="${o[0]}">${o[1]}</button>`).join('')+'</div></div>';
+  });
+  root.innerHTML = html;
+  function render(){
+    root.querySelectorAll('.mode-grid[data-k]').forEach(grid=>{
+      grid.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active', b.dataset.v===state[grid.dataset.k]));
+    });
+    const r = describeHeart(state);
+    document.getElementById('bSet').textContent = r.set;
+    document.getElementById('bName').textContent = r.name;
+    document.getElementById('bLines').innerHTML = r.lines.map(l=>'<li>'+l+'</li>').join('');
+    document.getElementById('bPhys').textContent = r.phys;
+    document.getElementById('bNotes').innerHTML = r.notes.map(n=>'<li>'+n+'</li>').join('');
+    document.getElementById('bWire').innerHTML = r.wireOK ? wire(state) : '<div style="padding:30px 10px;text-align:center;color:var(--muted);font-size:13px">Atrial isomerism — no wiring diagram (atria cannot be told apart by appendage morphology).</div>';
+  }
+  root.querySelectorAll('.mode-grid[data-k]').forEach(grid=>{
+    grid.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{ state[grid.dataset.k]=b.dataset.v; render(); }));
+  });
+  root.querySelectorAll('#bPresets .mode-btn').forEach(b=>b.addEventListener('click',()=>{ Object.assign(state, presets[+b.dataset.p][1]); render(); }));
+  render();
+})();
+
+// ───────────────── EMBRYOLOGY TIMELINE EXPLORER ─────────────────
+(function(){
+  const sl = document.getElementById('tlSlider');
+  if(!sl || typeof TL==='undefined') return;
+  const cursor = document.getElementById('tlCursor');
+  function upd(){
+    const d = +sl.value;
+    const x = TL.left + (d-TL.D0)/(TL.D1-TL.D0)*(TL.W-TL.left-TL.right);
+    cursor.setAttribute('x1',x.toFixed(1)); cursor.setAttribute('x2',x.toFixed(1));
+    document.getElementById('tlDay').textContent = d;
+    document.getElementById('tlWeek').textContent = (d/7).toFixed(1);
+    document.getElementById('tlGA').textContent = d+14;
+    const act = TL.rows.filter(r=>d>=r.a && d<=r.b);
+    document.getElementById('tlActive').innerHTML = act.length ? act.map(r=>`<li><strong style="color:var(--text)">${r.label}</strong><br><span style="color:var(--muted)">If disrupted → ${r.risk}</span></li>`).join('') : '<li style="color:var(--muted)">No major cardiac morphogenetic event is scheduled in this window.</li>';
+  }
+  sl.addEventListener('input', upd); upd();
+})();
+
+// ───────────────── QUIZ ─────────────────
+(function(){
+  const root = document.getElementById('quiz');
+  if(!root) return;
+  const Q = [
+    {q:'Which feature identifies a morphologically RIGHT atrium?', o:['Pulmonary veins entering the chamber','A broad, triangular appendage with pectinate muscles extending around the vestibule','Position on the right side of the chest','Connection to the morphologically right ventricle'], a:1, e:'Atrial identity is defined by appendage morphology (not by position, venous connections or ventricular connection). The right appendage is broad and triangular; the left is narrow and finger-like.'},
+    {q:'Atrial situs solitus with an L-loop (no other anomaly) produces which AV connection?', o:['Concordant','Discordant','Double inlet','Ambiguous'], a:1, e:'Each atrium connects to the ipsilateral ventricle: a right-sided RA meets the right-sided LV in an L-loop → AV discordance.'},
+    {q:'Congenitally corrected TGA is best described as:', o:['AV concordance + VA discordance','AV discordance + VA concordance','AV discordance + VA discordance','AV concordance + VA concordance with malposed arteries'], a:2, e:'Double discordance, typically {S,L,L}: circulations stay in series but the morphological RV supports the aorta.'},
+    {q:'In the STS/EACTS nomenclature, a "type 2" VSD is:', o:['Subarterial (doubly committed)','Perimembranous','Inlet (AV canal type)','Muscular'], a:1, e:'Type 1 subarterial, type 2 perimembranous, type 3 inlet, type 4 muscular.'},
+    {q:'Tetralogy of Fallot arises from:', o:['Failure of septum primum to fuse','Anterior-cephalad deviation of the outlet (infundibular) septum','Persistence of the right dorsal aorta','Failure of the common pulmonary vein to be incorporated'], a:1, e:'Malalignment of the outlet septum gives a malaligned VSD, an overriding aorta and subpulmonary obstruction; RV hypertrophy is secondary.'},
+    {q:'A sinus venosus defect is best described as:', o:['A defect within the oval fossa','Part of the AV septal family','An interatrial communication outside the oval fossa, usually with anomalous right upper pulmonary vein connection','A defect between the coronary sinus and left atrium only'], a:2, e:'The defect lies in the wall shared by the SVC/IVC and the right pulmonary veins; it is not a true defect of the atrial septum itself.'},
+    {q:'Which interrupted aortic arch type is most strongly associated with 22q11.2 deletion?', o:['Type A (distal to left subclavian)','Type B (between left carotid and left subclavian)','Type C (between innominate and left carotid)','None — it is unrelated'], a:1, e:'Type B reflects loss of the left fourth arch artery (neural-crest dependent) and is the common type in 22q11.2 deletion.'},
+    {q:'The fetal ductus venosus becomes:', o:['Ligamentum arteriosum','Ligamentum venosum','Ligamentum teres','Fossa ovalis'], a:1, e:'Ductus arteriosus → ligamentum arteriosum; umbilical vein → ligamentum teres; foramen ovale → fossa ovalis.'},
+    {q:'Right atrial isomerism ("asplenia" pattern) is most characteristically associated with:', o:['Interrupted IVC with azygos continuation and heart block','TAPVC, common AV junction and pulmonary outflow obstruction','Isolated secundum ASD','Bicuspid aortic valve and coarctation'], a:1, e:'The right-isomerism group is typically severe: TAPVC, common AV valve, single ventricle physiology, pulmonary stenosis/atresia. Interrupted IVC/heart block fit left isomerism.'}
+  ];
+  let score=0, done=0;
+  const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  root.innerHTML = Q.map((x,i)=>{
+    const order = shuffle(x.o.map((_,k)=>k));
+    return `<div class="card" style="margin-bottom:14px" data-q="${i}"><div class="card-title" style="font-size:15px">Q${i+1}. ${x.q}</div><div class="dt-opts">${order.map(k=>`<button class="dt-opt" data-j="${k}">${x.o[k]}</button>`).join('')}</div><div class="qz-ex" style="display:none;margin-top:8px;font-size:13px"></div></div>`;
+  }).join('')+'<div class="diag-box"><div class="dline"><b>Score:</b> <span id="qzScore">0</span> / '+Q.length+'</div></div>';
+  root.querySelectorAll('[data-q]').forEach(card=>{
+    const i=+card.dataset.q;
+    card.querySelectorAll('.dt-opt').forEach(btn=>btn.addEventListener('click',()=>{
+      if(card.dataset.done) return; card.dataset.done=1; done++;
+      const j=+btn.dataset.j, ok=(j===Q[i].a);
+      if(ok) score++;
+      card.querySelectorAll('.dt-opt').forEach(b=>{ const k=+b.dataset.j; if(k===Q[i].a) b.style.borderColor='var(--green)'; else if(k===j) b.style.borderColor='var(--red)'; });
+      const ex=card.querySelector('.qz-ex'); ex.style.display='block'; ex.innerHTML=(ok?'<strong style="color:var(--green)">Correct.</strong> ':'<strong style="color:var(--red)">Not quite.</strong> ')+Q[i].e;
+      document.getElementById('qzScore').textContent=score;
+    }));
+  });
+})();
+
+</script>
+</body>
+</html>
